@@ -1,0 +1,969 @@
+{
+  "runId": "kinfolk",
+  "site": null,
+  "url": "https://www.kinfolk.com/",
+  "label": "reference",
+  "createdAt": "2026-11-08T19:27:39.222Z",
+  "browser": {
+    "version": "158.0.8127.18",
+    "executable": "playwright default"
+  },
+  "options": {
+    "viewports": [
+      "desktop",
+      "mobile"
+    ],
+    "freeze": false,
+    "reducedMotion": false,
+    "audit": true,
+    "axe": "none",
+    "motion": false
+  },
+  "contactSheet": "contact-sheet.png",
+  "motionSheets": {},
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "mobile": false,
+      "docHeight": 15848,
+      "blocked": null,
+      "shots": {
+        "folds": [
+          "desktop/fold-01.png",
+          "desktop/fold-02.png",
+          "desktop/fold-03.png",
+          "desktop/fold-04.png",
+          "desktop/fold-05.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-six-blocks",
+            "file": "desktop/sections/01-six-blocks.png",
+            "y": 0,
+            "h": 15091
+          },
+          {
+            "name": "02-section",
+            "file": "desktop/sections/02-section.png",
+            "y": 0,
+            "h": 900
+          }
+        ],
+        "motion": []
+      },
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 410 ()"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 ()"
+        }
+      ],
+      "pageErrors": [
+        "The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22",
+        "The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"
+      ],
+      "failedRequests": [],
+      "httpErrors": [
+        {
+          "url": "https://www.paypal.com/tagmanager/pptm.js?id=397b4241-b24b-11e7-92c4-9376b287860f",
+          "status": 410
+        },
+        {
+          "url": "https://player.vimeo.com/progressive_redirect/playback/919689290/rendition/1440p/file.mp4?loc=external&oauth2_token_id=1760517222&signature=3e8bcc415bfef0293f5419eb6f7ebf2f36cfa761e313e3a5b78c53c6d705",
+          "status": 404
+        }
+      ],
+      "measure": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "width": 1440,
+          "height": 15848
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [],
+          "tapTargets": [],
+          "tapAdvisory": 0,
+          "stickyObstruction": [],
+          "longLines": [],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [
+            {
+              "selector": "header.[.SiteHeader > div.[.SiteHeader__fixed-items:nth-of-type(2) > div > button.MiniCartIcon:nth-of-type(1)",
+              "text": "Cart",
+              "opacity": 0
+            },
+            {
+              "selector": "div.[.StoryModule__content:nth-of-type(2) > div.[.StoryModule__left:nth-of-type(1) > h3.[.StoryModule__title:nth-of-type(2) > a",
+              "text": "Home Tour: Sphinx Hill",
+              "opacity": 0
+            },
+            {
+              "selector": "div.[.StoryModule__left:nth-of-type(1) > h3.[.StoryModule__title:nth-of-type(2) > a > span",
+              "text": "John Outram’s postmodern Egyptianate fantasy.",
+              "opacity": 0
+            },
+            {
+              "selector": "div.[.StoryModule__content:nth-of-type(2) > div.[.StoryModule__left:nth-of-type(1) > h3.[.StoryModule__title:nth-of-type(3) > a",
+              "text": "Balming Tiger",
+              "opacity": 0
+            },
+            {
+              "selector": "div.[.StoryModule__left:nth-of-type(1) > h3.[.StoryModule__title:nth-of-type(3) > a > span",
+              "text": "An hour with the alternative K-pop group.",
+              "opacity": 0
+            },
+            {
+              "selector": "div.[.StoryModule__content:nth-of-type(2) > div.[.StoryModule__left:nth-of-type(1) > h3.[.StoryModule__title:nth-of-type(4) > a",
+              "text": "Taking Play Seriously",
+              "opacity": 0
+            },
+            {
+              "selector": "div.[.StoryModule__left:nth-of-type(1) > h3.[.StoryModule__title:nth-of-type(4) > a > span",
+              "text": "A conversation with the National Institute for Pla",
+              "opacity": 0
+            },
+            {
+              "selector": "div.[.StoryModule__content:nth-of-type(2) > div.[.StoryModule__left:nth-of-type(1) > h3.[.StoryModule__title:nth-of-type(5) > a",
+              "text": "Kyle Kuzma",
+              "opacity": 0
+            },
+            {
+              "selector": "div.[.StoryModule__left:nth-of-type(1) > h3.[.StoryModule__title:nth-of-type(5) > a > span",
+              "text": "The NBA forward is playing the long game.",
+              "opacity": 0
+            },
+            {
+              "selector": "div.[.StoryModule__content:nth-of-type(2) > div.[.StoryModule__left:nth-of-type(1) > h3.[.StoryModule__title:nth-of-type(6) > a",
+              "text": "Press Here",
+              "opacity": 0
+            },
+            {
+              "selector": "div.[.StoryModule__left:nth-of-type(1) > h3.[.StoryModule__title:nth-of-type(6) > a > span",
+              "text": "A visual guide to giving a massage.",
+              "opacity": 0
+            },
+            {
+              "selector": "div.[.StoryModule__content:nth-of-type(2) > div.[.StoryModule__left:nth-of-type(1) > h3.[.StoryModule__title:nth-of-type(7) > a",
+              "text": "Rice is Nice",
+              "opacity": 0
+            }
+          ],
+          "placeholderText": [],
+          "images": {
+            "broken": [],
+            "missingAlt": [],
+            "upscaled": [
+              {
+                "src": "https://ik.imagekit.io/kinfolk/wp-content/uploads/2026/08/Kyle_Kuzma_01-400x500.jpg",
+                "natural": 288,
+                "needed": 328
+              },
+              {
+                "src": "https://ik.imagekit.io/kinfolk/wp-content/uploads/2026/09/K61_Launch_CJ1A8873-aspect-ratio",
+                "natural": 360,
+                "needed": 444
+              },
+              {
+                "src": "https://ik.imagekit.io/kinfolk/wp-content/uploads/2025/03/WEB_FINAL_Kinfolk_model_shoot270",
+                "natural": 360,
+                "needed": 444
+              },
+              {
+                "src": "https://ik.imagekit.io/kinfolk/wp-content/uploads/2024/05/John_Pawson-aspect-ratio-7-9-400",
+                "natural": 360,
+                "needed": 444
+              }
+            ],
+            "oversized": [],
+            "noDimensions": [
+              "https://ik.imagekit.io/kinfolk/wp-content/uploads/2025/12/Kinfolk_Notes_Desktop_01-1536x96",
+              "https://ik.imagekit.io/kinfolk/wp-content/uploads/2025/12/Kinfolk_Notes_Desktop_02-1536x96"
+            ],
+            "placeholder": []
+          },
+          "imageCount": 66
+        },
+        "semantics": {
+          "title": "Home - Kinfolk",
+          "description": null,
+          "lang": "en-US",
+          "viewportMeta": "width=device-width, initial-scale=1.0, maximum-scale=5.0",
+          "ogImage": "https://ik.imagekit.io/kinfolk/wp-content/uploads/2024/05/KF-Share-Card.jpeg",
+          "canonical": "https://www.kinfolk.com/",
+          "favicon": true,
+          "h1Count": 2,
+          "headingSkips": [
+            "h3 → h5 (\"Inside Issue Sixty-One\")",
+            "h3 → h6 (\"The Flow State\")",
+            "h1 → h5 (\"Come Out to Play\")",
+            "h3 → h5 (\"Worth Revisiting\")"
+          ],
+          "landmarks": {
+            "main": 1,
+            "header": 1,
+            "nav": 5,
+            "footer": 1
+          },
+          "fakeButtons": []
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "kinfolk-sans",
+              "count": 165
+            },
+            {
+              "value": "kinfolk-serif-deck",
+              "count": 76
+            },
+            {
+              "value": "kinfolk-serif-text",
+              "count": 31
+            },
+            {
+              "value": "kinfolk-serif-display",
+              "count": 1
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "15px",
+              "count": 130
+            },
+            {
+              "value": "32px",
+              "count": 57
+            },
+            {
+              "value": "13px",
+              "count": 50
+            },
+            {
+              "value": "20px",
+              "count": 14
+            },
+            {
+              "value": "25px",
+              "count": 10
+            },
+            {
+              "value": "60px",
+              "count": 8
+            },
+            {
+              "value": "50px",
+              "count": 4
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "400",
+              "count": 273
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#000000",
+              "count": 199
+            },
+            {
+              "value": "#ffffff",
+              "count": 73
+            },
+            {
+              "value": "#898989",
+              "count": 1
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#dbded5",
+              "count": 42
+            },
+            {
+              "value": "#ffffff",
+              "count": 16
+            },
+            {
+              "value": "#000000",
+              "count": 7
+            },
+            {
+              "value": "#ffffffbf",
+              "count": 4
+            }
+          ],
+          "radii": [
+            {
+              "value": "2px",
+              "count": 3
+            }
+          ],
+          "shadows": [],
+          "spacing": [
+            {
+              "value": "20px",
+              "count": 65
+            },
+            {
+              "value": "2px",
+              "count": 34
+            },
+            {
+              "value": "15px",
+              "count": 30
+            },
+            {
+              "value": "5px",
+              "count": 21
+            },
+            {
+              "value": "1px",
+              "count": 16
+            },
+            {
+              "value": "25px",
+              "count": 15
+            },
+            {
+              "value": "10px",
+              "count": 14
+            },
+            {
+              "value": "6px",
+              "count": 13
+            },
+            {
+              "value": "30px",
+              "count": 13
+            },
+            {
+              "value": "170px",
+              "count": 13
+            },
+            {
+              "value": "35px",
+              "count": 8
+            },
+            {
+              "value": "60px",
+              "count": 7
+            },
+            {
+              "value": "4px",
+              "count": 6
+            },
+            {
+              "value": "8px",
+              "count": 6
+            },
+            {
+              "value": "40px",
+              "count": 5
+            },
+            {
+              "value": "90px",
+              "count": 4
+            },
+            {
+              "value": "80px",
+              "count": 4
+            },
+            {
+              "value": "70px",
+              "count": 3
+            },
+            {
+              "value": "110px",
+              "count": 3
+            },
+            {
+              "value": "24px",
+              "count": 2
+            }
+          ],
+          "unique": {
+            "fontFamilies": 4,
+            "fontSizes": 7,
+            "textColors": 3,
+            "bgColors": 4,
+            "radii": 1,
+            "shadows": 0,
+            "spacing": 31
+          },
+          "bodySize": 15,
+          "maxHeading": 60,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "pure-black-text",
+            "detail": "73% of text is #000000"
+          },
+          {
+            "id": "repetitive-grid",
+            "detail": "10 identical-size <div> items in div.[.ProductHero__gallery > section.[.Carousel > div.flickity-viewport:nth-of-type(2) > div.flickity-slider"
+          }
+        ],
+        "perf": {
+          "lcp": 28452,
+          "cls": 0,
+          "lcpElement": "img"
+        }
+      },
+      "axe": null,
+      "ms": 29151
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "docHeight": 10759,
+      "blocked": null,
+      "shots": {
+        "folds": [
+          "mobile/fold-01.png",
+          "mobile/fold-02.png",
+          "mobile/fold-03.png",
+          "mobile/fold-04.png",
+          "mobile/fold-05.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-six-blocks",
+            "file": "mobile/sections/01-six-blocks.png",
+            "y": 0,
+            "h": 9913
+          },
+          {
+            "name": "02-section",
+            "file": "mobile/sections/02-section.png",
+            "y": 0,
+            "h": 844
+          },
+          {
+            "name": "03-section-2",
+            "file": "mobile/sections/03-section-2.png",
+            "y": 822,
+            "h": 90
+          }
+        ],
+        "motion": []
+      },
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 410 ()"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 ()"
+        }
+      ],
+      "pageErrors": [
+        "The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22",
+        "The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"
+      ],
+      "failedRequests": [],
+      "httpErrors": [
+        {
+          "url": "https://www.paypal.com/tagmanager/pptm.js?id=397b4241-b24b-11e7-92c4-9376b287860f",
+          "status": 410
+        },
+        {
+          "url": "https://player.vimeo.com/progressive_redirect/playback/919689290/rendition/1440p/file.mp4?loc=external&oauth2_token_id=1760517222&signature=3e8bcc415bfef0293f5419eb6f7ebf2f36cfa761e313e3a5b78c53c6d705",
+          "status": 404
+        }
+      ],
+      "measure": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 10759
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [],
+          "tapTargets": [
+            {
+              "selector": "div.[.SiteHeader__inner:nth-of-type(1) > div > div.[.SiteHeader__logo > a",
+              "w": 142,
+              "h": 18,
+              "text": ""
+            },
+            {
+              "selector": "header.[.SiteHeader > div.[.SiteHeader__fixed-items:nth-of-type(2) > div > button.MiniCartIcon:nth-of-type(1)",
+              "w": 27,
+              "h": 17,
+              "text": "Cart"
+            },
+            {
+              "selector": "div.[.ProductHero__bottom:nth-of-type(2) > div.[.ProductHero__col > div > a.[.ProductHero__product-link:nth-of-type(1)",
+              "w": 23,
+              "h": 17,
+              "text": "Buy"
+            },
+            {
+              "selector": "div.[.ProductHero__bottom:nth-of-type(2) > div.[.ProductHero__col > div > a.[.ProductHero__product-link:nth-of-type(2)",
+              "w": 31,
+              "h": 17,
+              "text": "Read"
+            },
+            {
+              "selector": "div.[.FeaturedRow:nth-of-type(2) > div.[.FeaturedRow__inner > div.[.FeaturedRow__header:nth-of-type(1) > a.[.FeaturedRow__link",
+              "w": 47,
+              "h": 17,
+              "text": "View All"
+            },
+            {
+              "selector": "div.[.JournalCard__details:nth-of-type(2) > div.[.JournalCard__categories > p:nth-of-type(1) > a",
+              "w": 90,
+              "h": 16,
+              "text": "Arts & Culture,"
+            },
+            {
+              "selector": "div.[.JournalCard__details:nth-of-type(2) > div.[.JournalCard__categories > p:nth-of-type(2) > a",
+              "w": 46,
+              "h": 16,
+              "text": "Issue 61"
+            },
+            {
+              "selector": "article.[.JournalCard > div.[.JournalCard__details:nth-of-type(2) > h6.[.JournalCard__title > a",
+              "w": 276,
+              "h": 17,
+              "text": "Suit Yourself"
+            },
+            {
+              "selector": "article.[.JournalCard > div.[.JournalCard__details:nth-of-type(2) > p.[.JournalCard__sub-title > a",
+              "w": 276,
+              "h": 17,
+              "text": "An access pass to Furry Weeken"
+            },
+            {
+              "selector": "div.[.JournalCard__details:nth-of-type(2) > div.[.JournalCard__categories > p:nth-of-type(1) > a",
+              "w": 90,
+              "h": 16,
+              "text": "Arts & Culture,"
+            },
+            {
+              "selector": "div.[.JournalCard__details:nth-of-type(2) > div.[.JournalCard__categories > p:nth-of-type(2) > a",
+              "w": 46,
+              "h": 16,
+              "text": "Issue 61"
+            },
+            {
+              "selector": "article.[.JournalCard > div.[.JournalCard__details:nth-of-type(2) > h6.[.JournalCard__title > a",
+              "w": 276,
+              "h": 17,
+              "text": "Starter For Ten"
+            }
+          ],
+          "tapAdvisory": 33,
+          "stickyObstruction": [],
+          "longLines": [],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [
+            {
+              "selector": "header.[.SiteHeader > div.[.SiteHeader__fixed-items:nth-of-type(2) > div > button.MiniCartIcon:nth-of-type(1)",
+              "text": "Cart",
+              "opacity": 0
+            },
+            {
+              "selector": "div.[.StoryModule__content:nth-of-type(2) > div.[.StoryModule__left:nth-of-type(1) > h3.[.StoryModule__title:nth-of-type(1) > a",
+              "text": "The Flow State",
+              "opacity": 0
+            },
+            {
+              "selector": "div.[.StoryModule__left:nth-of-type(1) > h3.[.StoryModule__title:nth-of-type(1) > a > span",
+              "text": "Mind. Body. Clothes: The total absorption of creat",
+              "opacity": 0
+            },
+            {
+              "selector": "div.[.StoryModule__content:nth-of-type(2) > div.[.StoryModule__left:nth-of-type(1) > h3.[.StoryModule__title:nth-of-type(3) > a",
+              "text": "Balming Tiger",
+              "opacity": 0
+            },
+            {
+              "selector": "div.[.StoryModule__left:nth-of-type(1) > h3.[.StoryModule__title:nth-of-type(3) > a > span",
+              "text": "An hour with the alternative K-pop group.",
+              "opacity": 0
+            },
+            {
+              "selector": "div.[.StoryModule__content:nth-of-type(2) > div.[.StoryModule__left:nth-of-type(1) > h3.[.StoryModule__title:nth-of-type(4) > a",
+              "text": "Taking Play Seriously",
+              "opacity": 0
+            },
+            {
+              "selector": "div.[.StoryModule__left:nth-of-type(1) > h3.[.StoryModule__title:nth-of-type(4) > a > span",
+              "text": "A conversation with the National Institute for Pla",
+              "opacity": 0
+            },
+            {
+              "selector": "div.[.StoryModule__content:nth-of-type(2) > div.[.StoryModule__left:nth-of-type(1) > h3.[.StoryModule__title:nth-of-type(5) > a",
+              "text": "Kyle Kuzma",
+              "opacity": 0
+            },
+            {
+              "selector": "div.[.StoryModule__left:nth-of-type(1) > h3.[.StoryModule__title:nth-of-type(5) > a > span",
+              "text": "The NBA forward is playing the long game.",
+              "opacity": 0
+            },
+            {
+              "selector": "div.[.StoryModule__content:nth-of-type(2) > div.[.StoryModule__left:nth-of-type(1) > h3.[.StoryModule__title:nth-of-type(6) > a",
+              "text": "Press Here",
+              "opacity": 0
+            },
+            {
+              "selector": "div.[.StoryModule__left:nth-of-type(1) > h3.[.StoryModule__title:nth-of-type(6) > a > span",
+              "text": "A visual guide to giving a massage.",
+              "opacity": 0
+            },
+            {
+              "selector": "div.[.StoryModule__content:nth-of-type(2) > div.[.StoryModule__left:nth-of-type(1) > h3.[.StoryModule__title:nth-of-type(7) > a",
+              "text": "Rice is Nice",
+              "opacity": 0
+            }
+          ],
+          "placeholderText": [],
+          "images": {
+            "broken": [],
+            "missingAlt": [],
+            "upscaled": [
+              {
+                "src": "https://ik.imagekit.io/kinfolk/wp-content/uploads/2026/09/The_Flow_State_01-800x533.jpg",
+                "natural": 390,
+                "needed": 780
+              },
+              {
+                "src": "https://ik.imagekit.io/kinfolk/wp-content/uploads/2026/08/HomeTour_Sphinx_Hill_03-800x533.",
+                "natural": 390,
+                "needed": 780
+              },
+              {
+                "src": "https://ik.imagekit.io/kinfolk/wp-content/uploads/2026/08/Balming_Tiger_01-800x1067.jpg",
+                "natural": 390,
+                "needed": 780
+              },
+              {
+                "src": "https://ik.imagekit.io/kinfolk/wp-content/uploads/2026/08/Taking_Play_Seriously_08-800x103",
+                "natural": 390,
+                "needed": 780
+              },
+              {
+                "src": "https://ik.imagekit.io/kinfolk/wp-content/uploads/2026/08/Press_Here_08-e1786533884157-800",
+                "natural": 390,
+                "needed": 780
+              },
+              {
+                "src": "https://ik.imagekit.io/kinfolk/wp-content/uploads/2026/08/Rice_is_Nice_01-800x1067.jpg",
+                "natural": 390,
+                "needed": 780
+              },
+              {
+                "src": "https://ik.imagekit.io/kinfolk/wp-content/uploads/2026/08/AtWorkWith_Faya_Toogood_04-800x1",
+                "natural": 390,
+                "needed": 780
+              },
+              {
+                "src": "https://ik.imagekit.io/kinfolk/wp-content/uploads/2026/08/Suit_Yourself_04-aspect-ratio-29",
+                "natural": 273,
+                "needed": 553
+              },
+              {
+                "src": "https://ik.imagekit.io/kinfolk/wp-content/uploads/2026/08/StarterForTen_Sage_Elsesser-aspe",
+                "natural": 273,
+                "needed": 553
+              },
+              {
+                "src": "https://ik.imagekit.io/kinfolk/wp-content/uploads/2026/08/Always_Go_To_the_Funeral_crop-as",
+                "natural": 273,
+                "needed": 553
+              },
+              {
+                "src": "https://ik.imagekit.io/kinfolk/wp-content/uploads/2025/12/Kinfolk_Notes_Mobile_01_2x-800x5",
+                "natural": 390,
+                "needed": 780
+              },
+              {
+                "src": "https://ik.imagekit.io/kinfolk/wp-content/uploads/2026/09/KINFOLK_COVER_0154-copy-aspect-r",
+                "natural": 273,
+                "needed": 553
+              }
+            ],
+            "oversized": [],
+            "noDimensions": [
+              "https://ik.imagekit.io/kinfolk/wp-content/uploads/2025/12/Kinfolk_Notes_Mobile_01_2x-800x5",
+              "https://ik.imagekit.io/kinfolk/wp-content/uploads/2025/12/Kinfolk_Notes_Mobile_02_2x-800x5"
+            ],
+            "placeholder": []
+          },
+          "imageCount": 66
+        },
+        "semantics": {
+          "title": "Home - Kinfolk",
+          "description": null,
+          "lang": "en-US",
+          "viewportMeta": "width=device-width, initial-scale=1.0, maximum-scale=5.0",
+          "ogImage": "https://ik.imagekit.io/kinfolk/wp-content/uploads/2024/05/KF-Share-Card.jpeg",
+          "canonical": "https://www.kinfolk.com/",
+          "favicon": true,
+          "h1Count": 2,
+          "headingSkips": [
+            "h3 → h5 (\"Inside Issue Sixty-One\")",
+            "h3 → h6 (\"The Flow State\")",
+            "h1 → h5 (\"Come Out to Play\")",
+            "h3 → h5 (\"Worth Revisiting\")"
+          ],
+          "landmarks": {
+            "main": 1,
+            "header": 1,
+            "nav": 5,
+            "footer": 1
+          },
+          "fakeButtons": []
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "kinfolk-sans",
+              "count": 164
+            },
+            {
+              "value": "kinfolk-serif-deck",
+              "count": 62
+            },
+            {
+              "value": "kinfolk-serif-text",
+              "count": 21
+            },
+            {
+              "value": "kinfolk-serif-display",
+              "count": 1
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "13px",
+              "count": 121
+            },
+            {
+              "value": "12px",
+              "count": 50
+            },
+            {
+              "value": "25px",
+              "count": 45
+            },
+            {
+              "value": "16px",
+              "count": 13
+            },
+            {
+              "value": "20px",
+              "count": 12
+            },
+            {
+              "value": "30px",
+              "count": 4
+            },
+            {
+              "value": "15px",
+              "count": 3
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "400",
+              "count": 248
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#000000",
+              "count": 182
+            },
+            {
+              "value": "#ffffff",
+              "count": 65
+            },
+            {
+              "value": "#898989",
+              "count": 1
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#dbded5",
+              "count": 41
+            },
+            {
+              "value": "#ffffff",
+              "count": 15
+            },
+            {
+              "value": "#000000",
+              "count": 7
+            }
+          ],
+          "radii": [
+            {
+              "value": "2px",
+              "count": 3
+            }
+          ],
+          "shadows": [],
+          "spacing": [
+            {
+              "value": "10px",
+              "count": 57
+            },
+            {
+              "value": "15px",
+              "count": 40
+            },
+            {
+              "value": "2px",
+              "count": 34
+            },
+            {
+              "value": "5px",
+              "count": 24
+            },
+            {
+              "value": "20px",
+              "count": 21
+            },
+            {
+              "value": "40px",
+              "count": 12
+            },
+            {
+              "value": "80px",
+              "count": 12
+            },
+            {
+              "value": "30px",
+              "count": 10
+            },
+            {
+              "value": "25px",
+              "count": 8
+            },
+            {
+              "value": "8px",
+              "count": 7
+            },
+            {
+              "value": "1px",
+              "count": 6
+            },
+            {
+              "value": "16px",
+              "count": 5
+            },
+            {
+              "value": "6px",
+              "count": 5
+            },
+            {
+              "value": "35px",
+              "count": 5
+            },
+            {
+              "value": "100px",
+              "count": 4
+            },
+            {
+              "value": "45px",
+              "count": 3
+            },
+            {
+              "value": "4px",
+              "count": 3
+            },
+            {
+              "value": "50px",
+              "count": 2
+            },
+            {
+              "value": "60px",
+              "count": 2
+            },
+            {
+              "value": "9px",
+              "count": 2
+            }
+          ],
+          "unique": {
+            "fontFamilies": 4,
+            "fontSizes": 7,
+            "textColors": 3,
+            "bgColors": 3,
+            "radii": 1,
+            "shadows": 0,
+            "spacing": 27
+          },
+          "bodySize": 13,
+          "maxHeading": 30,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "pure-black-text",
+            "detail": "73% of text is #000000"
+          },
+          {
+            "id": "repetitive-grid",
+            "detail": "10 identical-size <div> items in div.[.ProductHero__gallery > section.[.Carousel > div.flickity-viewport:nth-of-type(2) > div.flickity-slider"
+          }
+        ],
+        "perf": {
+          "lcp": 17540,
+          "cls": 0.021,
+          "lcpElement": "img"
+        }
+      },
+      "axe": null,
+      "ms": 19076
+    }
+  ]
+}

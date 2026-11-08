@@ -1,0 +1,927 @@
+{
+  "runId": "vipp",
+  "site": null,
+  "url": "https://vipp.com/",
+  "label": "reference",
+  "createdAt": "2026-11-08T19:46:09.444Z",
+  "browser": {
+    "version": "158.0.8127.18",
+    "executable": "playwright default"
+  },
+  "options": {
+    "viewports": [
+      "desktop",
+      "mobile"
+    ],
+    "freeze": false,
+    "reducedMotion": false,
+    "audit": true,
+    "axe": "none",
+    "motion": false
+  },
+  "contactSheet": "contact-sheet.png",
+  "motionSheets": {},
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "mobile": false,
+      "docHeight": 14675,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [
+        "#CybotCookiebotDialog",
+        "#CybotCookiebotDialogBodyUnderlay"
+      ],
+      "shots": {
+        "folds": [
+          "desktop/fold-01.png",
+          "desktop/fold-02.png",
+          "desktop/fold-03.png",
+          "desktop/fold-04.png",
+          "desktop/fold-05.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-page-wrapper",
+            "file": "desktop/sections/01-page-wrapper.png",
+            "y": 0,
+            "h": 14127
+          },
+          {
+            "name": "02-relative",
+            "file": "desktop/sections/02-relative.png",
+            "y": 0,
+            "h": 14127
+          },
+          {
+            "name": "03-footer-root-oo3xp",
+            "file": "desktop/sections/03-footer-root-oo3xp.png",
+            "y": 14127,
+            "h": 548
+          }
+        ],
+        "motion": []
+      },
+      "console": [
+        {
+          "type": "warning",
+          "text": "<link rel=preload> uses an unsupported `as` value"
+        },
+        {
+          "type": "warning",
+          "text": "<link rel=preload> uses an unsupported `as` value"
+        },
+        {
+          "type": "warning",
+          "text": "<link rel=preload> uses an unsupported `as` value"
+        },
+        {
+          "type": "warning",
+          "text": "<link rel=preload> uses an unsupported `as` value"
+        },
+        {
+          "type": "warning",
+          "text": "<link rel=preload> uses an unsupported `as` value"
+        },
+        {
+          "type": "warning",
+          "text": "A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component."
+        }
+      ],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "measure": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "width": 1440,
+          "height": 14675
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [
+            {
+              "selector": "ul.main-navbar_list__vkuox > li.main-navbar_item__aodf7.main-navbar_logoItem__1Xek4:nth-of-type(1) > a.main-navbar_link__1CBrL.main-navbar_logoLink__uqd60 > span.sr-only",
+              "text": "Go to homepage"
+            },
+            {
+              "selector": "ul.main-navbar_list__vkuox > li.main-navbar_item__aodf7.main-navbar_icons__rV3M6:nth-of-type(3) > a.main-navbar_search__Bwogt > span.sr-only",
+              "text": "Search"
+            },
+            {
+              "selector": "div.main-navbar_cart__7BAmd > div.main-navbar_cartWrapper__NBHQn > button.cart_cartButton__Xw1pr > span.sr-only",
+              "text": "Open cart"
+            },
+            {
+              "selector": "form.footer_footerColumnSection__FcLOO.footer_newsletter__oeYs0 > div.footer_newsletterForm__l8XK2 > div:nth-of-type(1) > label.sr-only",
+              "text": "Enter your email"
+            }
+          ],
+          "tapTargets": [],
+          "tapAdvisory": 0,
+          "stickyObstruction": [],
+          "longLines": [],
+          "shortLines": [
+            {
+              "selector": "div.m5-two-spaced-media_root__aEKO6:nth-of-type(9) > div.m5-two-spaced-media_mediaWrapper__mxd8S.m5-two-spaced-media_reversed__fBdEk:nth-of-type(1) > div.m5-two-spaced-media_textItem__NXVnY.hide-on-mobile:nth-of-type(2) > p:nth-of-type(2)",
+              "chars": 16
+            },
+            {
+              "selector": "div.m5-two-spaced-media_root__aEKO6:nth-of-type(25) > div.m5-two-spaced-media_mediaWrapper__mxd8S.m5-two-spaced-media_reversed__fBdEk:nth-of-type(1) > div.m5-two-spaced-media_textItem__NXVnY.hide-on-mobile:nth-of-type(2) > p:nth-of-type(2)",
+              "chars": 15
+            },
+            {
+              "selector": "div.m2-media-split-description_description__IIa93.m2-media-split-description_desktop__aoRVM:nth-of-type(1) > div > div > p:nth-of-type(1)",
+              "chars": 27
+            },
+            {
+              "selector": "div.m5-two-spaced-media_root__aEKO6:nth-of-type(39) > div.m5-two-spaced-media_mediaWrapper__mxd8S.m5-two-spaced-media_textAboveMedia__hyza0:nth-of-type(1) > div.m5-two-spaced-media_textItem__NXVnY.hide-on-mobile:nth-of-type(2) > p:nth-of-type(1)",
+              "chars": 18
+            }
+          ]
+        },
+        "content": {
+          "hiddenContent": [],
+          "placeholderText": [],
+          "images": {
+            "broken": [
+              "https://bat.bing.com/action/0?ti=25000906&tm=gtm002&Ver=2&mid=62f8e53a-421e-4816-8e76-dfc7"
+            ],
+            "missingAlt": [],
+            "upscaled": [],
+            "oversized": [],
+            "noDimensions": [
+              "https://media.umbraco.io/vipp-com-2/grkd3u02/vipp-437-swivel-table-medium-light-oak-12.jpg",
+              "https://media.umbraco.io/vipp-com-2/v5pcn2mv/vipp-432-work-desk-bosco-dark-oak-02.jpg?widt",
+              "https://media.umbraco.io/vipp-com-2/wvalwss0/vipp-437-swivel-table-medium-light-oak-05.jpg",
+              "https://media.umbraco.io/vipp-com-2/pslpbiaw/vipp-434-table-large-dark-oak-08.jpg?width=64",
+              "https://media.umbraco.io/vipp-com-2/uhjn3y22/vipp-mallorca-richard-gaston-8.jpg?width=750&",
+              "https://media.umbraco.io/vipp-com-2/fa4lgx2q/vipp-residences-mallorca-livingroom-02.jpg?wi",
+              "https://media.umbraco.io/vipp-com-2/qfopd33h/2026_05_20_vipp_amalie8751.jpg?width=640&form",
+              "https://media.umbraco.io/vipp-com-2/xeqlke05/2026_05_20_vipp_amalie8638_portrait-retouch-w",
+              "https://media.umbraco.io/vipp-com-2/lwxhbhao/vipp-farmhouse-portrait-01.jpg?width=640&form",
+              "https://media.umbraco.io/vipp-com-2/fkehejxw/02-catskills_outdoor01.jpg?width=640&format=w",
+              "https://media.umbraco.io/vipp-com-2/vysfty4i/vipp-upstate-new-york-livingroom-01.jpg?width",
+              "https://media.umbraco.io/vipp-com-2/lv2fl32u/vipp-452-swivel-chair-sand-05.jpg?width=384&f"
+            ],
+            "placeholder": []
+          },
+          "imageCount": 53
+        },
+        "semantics": {
+          "title": "Official Vipp Online Shop | Vipp",
+          "description": "Vipp creates enduring objects for everyday life – from the iconic pedal bin to full kitchens, furniture and guesthouses. Explore the collection.",
+          "lang": "en",
+          "viewportMeta": "width=device-width, initial-scale=1",
+          "ogImage": "https://media.umbraco.io/vipp-com-2/grkd3u02/vipp-437-swivel-table-medium-light-oak-12.jpg",
+          "canonical": "https://vipp.com/en/home",
+          "favicon": true,
+          "h1Count": 0,
+          "headingSkips": [],
+          "landmarks": {
+            "main": 1,
+            "header": 1,
+            "nav": 1,
+            "footer": 1
+          },
+          "fakeButtons": []
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "__vippneue_cb73ae",
+              "count": 94
+            },
+            {
+              "value": "ivypresto-headline",
+              "count": 12
+            },
+            {
+              "value": "ivypresto-text",
+              "count": 3
+            },
+            {
+              "value": "arial",
+              "count": 2
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "14px",
+              "count": 59
+            },
+            {
+              "value": "18px",
+              "count": 17
+            },
+            {
+              "value": "16px",
+              "count": 10
+            },
+            {
+              "value": "30px",
+              "count": 10
+            },
+            {
+              "value": "13px",
+              "count": 6
+            },
+            {
+              "value": "42px",
+              "count": 5
+            },
+            {
+              "value": "17px",
+              "count": 1
+            },
+            {
+              "value": "22px",
+              "count": 1
+            },
+            {
+              "value": "43px",
+              "count": 1
+            },
+            {
+              "value": "12px",
+              "count": 1
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "400",
+              "count": 106
+            },
+            {
+              "value": "700",
+              "count": 4
+            },
+            {
+              "value": "600",
+              "count": 1
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#000000",
+              "count": 36
+            },
+            {
+              "value": "#000000b3",
+              "count": 25
+            },
+            {
+              "value": "#ffffff",
+              "count": 22
+            },
+            {
+              "value": "#222325",
+              "count": 14
+            },
+            {
+              "value": "#0d0d0d",
+              "count": 10
+            },
+            {
+              "value": "#f4f3ec",
+              "count": 4
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#ffffff",
+              "count": 29
+            },
+            {
+              "value": "#000000",
+              "count": 5
+            },
+            {
+              "value": "#f4f3ec",
+              "count": 5
+            },
+            {
+              "value": "#804a2e",
+              "count": 5
+            },
+            {
+              "value": "#222325",
+              "count": 4
+            },
+            {
+              "value": "#bab2a8",
+              "count": 4
+            }
+          ],
+          "radii": [],
+          "shadows": [],
+          "spacing": [
+            {
+              "value": "22px",
+              "count": 159
+            },
+            {
+              "value": "16px",
+              "count": 32
+            },
+            {
+              "value": "12px",
+              "count": 30
+            },
+            {
+              "value": "20px",
+              "count": 24
+            },
+            {
+              "value": "32px",
+              "count": 20
+            },
+            {
+              "value": "9px",
+              "count": 12
+            },
+            {
+              "value": "18px",
+              "count": 10
+            },
+            {
+              "value": "10px",
+              "count": 9
+            },
+            {
+              "value": "24px",
+              "count": 7
+            },
+            {
+              "value": "45px",
+              "count": 4
+            },
+            {
+              "value": "15px",
+              "count": 4
+            },
+            {
+              "value": "50px",
+              "count": 2
+            },
+            {
+              "value": "40px",
+              "count": 1
+            },
+            {
+              "value": "8px",
+              "count": 1
+            }
+          ],
+          "unique": {
+            "fontFamilies": 4,
+            "fontSizes": 10,
+            "textColors": 6,
+            "bgColors": 6,
+            "radii": 0,
+            "shadows": 0,
+            "spacing": 14
+          },
+          "bodySize": 16,
+          "maxHeading": 18,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "weak-scale-contrast",
+            "detail": "largest heading 18px is only 1.1× body 16px"
+          },
+          {
+            "id": "repetitive-grid",
+            "detail": "9 identical-size <li> items in div.footer_footerGroups__HAKkj:nth-of-type(1) > div.footer_footerColumnSection__FcLOO:nth-of-type(1) > div.footer_desktopListView__7_t1l > ul"
+          }
+        ],
+        "perf": {
+          "lcp": 34164,
+          "cls": 0,
+          "lcpElement": "img"
+        }
+      },
+      "axe": null,
+      "ms": 34269
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "docHeight": 12130,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [
+        "#CybotCookiebotDialog",
+        "#CybotCookiebotDialogBodyUnderlay"
+      ],
+      "shots": {
+        "folds": [
+          "mobile/fold-01.png",
+          "mobile/fold-02.png",
+          "mobile/fold-03.png",
+          "mobile/fold-04.png",
+          "mobile/fold-05.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-page-wrapper",
+            "file": "mobile/sections/01-page-wrapper.png",
+            "y": 0,
+            "h": 11534
+          },
+          {
+            "name": "02-relative",
+            "file": "mobile/sections/02-relative.png",
+            "y": 0,
+            "h": 11534
+          },
+          {
+            "name": "03-footer-root-oo3xp",
+            "file": "mobile/sections/03-footer-root-oo3xp.png",
+            "y": 11534,
+            "h": 596
+          }
+        ],
+        "motion": []
+      },
+      "console": [
+        {
+          "type": "warning",
+          "text": "<link rel=preload> uses an unsupported `as` value"
+        },
+        {
+          "type": "warning",
+          "text": "<link rel=preload> uses an unsupported `as` value"
+        },
+        {
+          "type": "warning",
+          "text": "<link rel=preload> uses an unsupported `as` value"
+        },
+        {
+          "type": "warning",
+          "text": "<link rel=preload> uses an unsupported `as` value"
+        },
+        {
+          "type": "warning",
+          "text": "<link rel=preload> uses an unsupported `as` value"
+        },
+        {
+          "type": "warning",
+          "text": "A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component."
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://o1130196.ingest.us.sentry.io/api/4507254385410048/envelope/?sentry_version=7&sentry_key=e1a5c9f4b58512d0bf875cdde5a12b33&sentry_client=sentry.javascript.nextjs%2F8.55.0' from origin 'https://vipp.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' heade"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        }
+      ],
+      "pageErrors": [],
+      "failedRequests": [
+        {
+          "url": "https://o1130196.ingest.us.sentry.io/api/4507254385410048/envelope/?sentry_version=7&sentry_key=e1a5c9f4b58512d0bf875cdde5a12b33&sentry_client=sentry.javascript.nextjs%2F8.55.0",
+          "failure": "net::ERR_FAILED"
+        }
+      ],
+      "httpErrors": [],
+      "measure": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 12130
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [
+            {
+              "selector": "ul.main-navbar_list__vkuox > li.main-navbar_item__aodf7.main-navbar_logoItem__1Xek4:nth-of-type(1) > a.main-navbar_link__1CBrL.main-navbar_logoLink__uqd60 > span.sr-only",
+              "text": "Go to homepage"
+            },
+            {
+              "selector": "ul.main-navbar_list__vkuox > li.main-navbar_item__aodf7.main-navbar_icons__rV3M6:nth-of-type(3) > a.main-navbar_search__Bwogt > span.sr-only",
+              "text": "Search"
+            },
+            {
+              "selector": "div.main-navbar_cart__7BAmd > div.main-navbar_cartWrapper__NBHQn > button.cart_cartButton__Xw1pr > span.sr-only",
+              "text": "Open cart"
+            },
+            {
+              "selector": "form.footer_footerColumnSection__FcLOO.footer_newsletter__oeYs0 > div.footer_newsletterForm__l8XK2 > div:nth-of-type(1) > label.sr-only",
+              "text": "Enter your email"
+            }
+          ],
+          "tapTargets": [
+            {
+              "selector": "li.main-navbar_item__aodf7.main-navbar_icons__rV3M6:nth-of-type(3) > div.main-navbar_cart__7BAmd > div.main-navbar_cartWrapper__NBHQn > button.cart_cartButton__Xw1pr",
+              "w": 15,
+              "h": 48,
+              "text": "Open cart"
+            },
+            {
+              "selector": "div.m23-two-fullscreen-images_text__ZsBeC.m23-two-fullscreen-images_mobileText__97e9s:nth-of-type(2) > p:nth-of-type(1) > span.fancyLink.chevronLeft:nth-of-type(2) > a",
+              "w": 129,
+              "h": 22,
+              "text": "Now available"
+            },
+            {
+              "selector": "div > p:nth-of-type(4) > span.fancyLink.chevronLeft > a",
+              "w": 132,
+              "h": 22,
+              "text": "Tour the home"
+            },
+            {
+              "selector": "div > p:nth-of-type(4) > span.fancyLink.chevronLeft > a",
+              "w": 132,
+              "h": 22,
+              "text": "Discover more"
+            },
+            {
+              "selector": "div.m6-rich-content_richContent__Ls_Ll.m6-rich-content_mobile__eiR1U:nth-of-type(2) > p:nth-of-type(5) > span.vipp-neue-14.fancyLink > a",
+              "w": 255,
+              "h": 22,
+              "text": "Discover the Vipp Cabinet syst"
+            },
+            {
+              "selector": "div.m8-hero_content__lEngW.m8-hero_noAlign__2URMm > div.rich-content-module.m6-rich-content_root__W7wnq > div.m6-rich-content_richContentWrapper__nqfKB > a.m8-hero_link__ZHWIW",
+              "w": 372,
+              "h": 22,
+              "text": "Explore Cabinet System"
+            },
+            {
+              "selector": "div > p:nth-of-type(3) > span.vipp-neue-14.fancyLink > a",
+              "w": 150,
+              "h": 22,
+              "text": "Discover the bins"
+            },
+            {
+              "selector": "div.m6-rich-content_richContent__Ls_Ll.m6-rich-content_mobile__eiR1U:nth-of-type(2) > p > span.fancyLink.chevronRight > a",
+              "w": 97,
+              "h": 19,
+              "text": "View all"
+            },
+            {
+              "selector": "div.footer_footerGroups__HAKkj:nth-of-type(1) > div.footer_footerColumnSection__FcLOO:nth-of-type(1) > details.footer_mobileAccordion__vzNjM.accordion_accordion__8qVfO > summary",
+              "w": 372,
+              "h": 22,
+              "text": "Company"
+            },
+            {
+              "selector": "details.footer_mobileAccordion__vzNjM.accordion_accordion__8qVfO > ul.accordion_list__nZzov > li:nth-of-type(1) > a",
+              "w": 58,
+              "h": 19,
+              "text": "Contact"
+            },
+            {
+              "selector": "details.footer_mobileAccordion__vzNjM.accordion_accordion__8qVfO > ul.accordion_list__nZzov > li:nth-of-type(2) > a",
+              "w": 83,
+              "h": 19,
+              "text": "About Vipp"
+            },
+            {
+              "selector": "details.footer_mobileAccordion__vzNjM.accordion_accordion__8qVfO > ul.accordion_list__nZzov > li:nth-of-type(3) > a",
+              "w": 104,
+              "h": 19,
+              "text": "Responsibility"
+            }
+          ],
+          "tapAdvisory": 7,
+          "stickyObstruction": [],
+          "longLines": [
+            {
+              "selector": "div.m2-media-split-description_description__IIa93.m2-media-split-description_mobile__WjQAS:nth-of-type(1) > div > div > p:nth-of-type(1)",
+              "chars": 116
+            }
+          ],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [
+            {
+              "selector": "div.main-navbar_content__1rj94:nth-of-type(2) > div.main-navbar_menuback__FqDgE:nth-of-type(1) > button.main-navbar_menubackButton__DefPz > span.main-navbar_menubackLabel__hPNw1",
+              "text": "back",
+              "opacity": 0
+            }
+          ],
+          "placeholderText": [],
+          "images": {
+            "broken": [
+              "/en",
+              "/en",
+              "/en",
+              "/en",
+              "https://bat.bing.net/action/0?ti=25000906&tm=gtm002&Ver=2&mid=34bf67e6-0205-4cb4-aca0-ec00"
+            ],
+            "missingAlt": [],
+            "upscaled": [
+              {
+                "src": "https://media.umbraco.io/vipp-com-2/lo3ikqyh/vipp-437-swivel-table-medium-light-oak-15.jpg",
+                "natural": 562,
+                "needed": 780
+              },
+              {
+                "src": "https://media.umbraco.io/vipp-com-2/gkldf3yg/vipp-residences-mallorca-livingroom-02-web-re",
+                "natural": 539,
+                "needed": 780
+              },
+              {
+                "src": "https://media.umbraco.io/vipp-com-2/ul1nldlx/vipp-cold-hawaii-richard-gaston-28.png?width=",
+                "natural": 261,
+                "needed": 485
+              },
+              {
+                "src": "https://media.umbraco.io/vipp-com-2/g1thd1xe/vipp-todos-santos-hi-res-richard-gaston-31.jp",
+                "natural": 261,
+                "needed": 485
+              },
+              {
+                "src": "https://media.umbraco.io/vipp-com-2/tssmkrzh/vipp-showroom-new-york-04.jpg?width=640&forma",
+                "natural": 307,
+                "needed": 613
+              },
+              {
+                "src": "https://media.umbraco.io/vipp-com-2/fimmwty5/vipp-portrait-family-03.jpg?width=640&format=",
+                "natural": 307,
+                "needed": 613
+              }
+            ],
+            "oversized": [],
+            "noDimensions": [
+              "https://media.umbraco.io/vipp-com-2/lo3ikqyh/vipp-437-swivel-table-medium-light-oak-15.jpg",
+              "https://media.umbraco.io/vipp-com-2/v5pcn2mv/vipp-432-work-desk-bosco-dark-oak-02.jpg?widt",
+              "https://media.umbraco.io/vipp-com-2/wvalwss0/vipp-437-swivel-table-medium-light-oak-05.jpg",
+              "https://media.umbraco.io/vipp-com-2/pslpbiaw/vipp-434-table-large-dark-oak-08.jpg?width=38",
+              "https://media.umbraco.io/vipp-com-2/gkldf3yg/vipp-residences-mallorca-livingroom-02-web-re",
+              "https://media.umbraco.io/vipp-com-2/qfopd33h/2026_05_20_vipp_amalie8751.jpg?width=384&form",
+              "https://media.umbraco.io/vipp-com-2/xeqlke05/2026_05_20_vipp_amalie8638_portrait-retouch-w",
+              "https://media.umbraco.io/vipp-com-2/lwxhbhao/vipp-farmhouse-portrait-01.jpg?width=384&form",
+              "https://media.umbraco.io/vipp-com-2/fkehejxw/02-catskills_outdoor01.jpg?width=384&format=w",
+              "https://media.umbraco.io/vipp-com-2/vysfty4i/vipp-upstate-new-york-livingroom-01.jpg?width",
+              "https://media.umbraco.io/vipp-com-2/lv2fl32u/vipp-452-swivel-chair-sand-05.jpg?width=640&f",
+              "https://media.umbraco.io/vipp-com-2/os5lwdqk/vipp-452-swivel-chair-alu-bosco-green-detail-"
+            ],
+            "placeholder": []
+          },
+          "imageCount": 53
+        },
+        "semantics": {
+          "title": "Official Vipp Online Shop | Vipp",
+          "description": "Vipp creates enduring objects for everyday life – from the iconic pedal bin to full kitchens, furniture and guesthouses. Explore the collection.",
+          "lang": "en",
+          "viewportMeta": "width=device-width, initial-scale=1",
+          "ogImage": "https://media.umbraco.io/vipp-com-2/grkd3u02/vipp-437-swivel-table-medium-light-oak-12.jpg",
+          "canonical": "https://vipp.com/en/home",
+          "favicon": true,
+          "h1Count": 0,
+          "headingSkips": [],
+          "landmarks": {
+            "main": 1,
+            "header": 1,
+            "nav": 1,
+            "footer": 1
+          },
+          "fakeButtons": []
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "__vippneue_cb73ae",
+              "count": 87
+            },
+            {
+              "value": "ivypresto-headline",
+              "count": 11
+            },
+            {
+              "value": "ivypresto-text",
+              "count": 5
+            },
+            {
+              "value": "arial",
+              "count": 2
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "14px",
+              "count": 50
+            },
+            {
+              "value": "16px",
+              "count": 35
+            },
+            {
+              "value": "30px",
+              "count": 7
+            },
+            {
+              "value": "18px",
+              "count": 6
+            },
+            {
+              "value": "21px",
+              "count": 2
+            },
+            {
+              "value": "22px",
+              "count": 2
+            },
+            {
+              "value": "17px",
+              "count": 1
+            },
+            {
+              "value": "12px",
+              "count": 1
+            },
+            {
+              "value": "13px",
+              "count": 1
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "400",
+              "count": 99
+            },
+            {
+              "value": "600",
+              "count": 6
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#0d0d0d",
+              "count": 38
+            },
+            {
+              "value": "#000000",
+              "count": 29
+            },
+            {
+              "value": "#ffffff",
+              "count": 19
+            },
+            {
+              "value": "#222325",
+              "count": 15
+            },
+            {
+              "value": "#f4f3ec",
+              "count": 4
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#ffffff",
+              "count": 29
+            },
+            {
+              "value": "#000000",
+              "count": 5
+            },
+            {
+              "value": "#f4f3ec",
+              "count": 5
+            },
+            {
+              "value": "#804a2e",
+              "count": 5
+            },
+            {
+              "value": "#222325",
+              "count": 4
+            },
+            {
+              "value": "#bab2a8",
+              "count": 4
+            }
+          ],
+          "radii": [],
+          "shadows": [],
+          "spacing": [
+            {
+              "value": "9px",
+              "count": 151
+            },
+            {
+              "value": "16px",
+              "count": 32
+            },
+            {
+              "value": "10px",
+              "count": 27
+            },
+            {
+              "value": "12px",
+              "count": 20
+            },
+            {
+              "value": "32px",
+              "count": 20
+            },
+            {
+              "value": "15px",
+              "count": 20
+            },
+            {
+              "value": "18px",
+              "count": 18
+            },
+            {
+              "value": "20px",
+              "count": 6
+            },
+            {
+              "value": "5px",
+              "count": 6
+            },
+            {
+              "value": "24px",
+              "count": 2
+            },
+            {
+              "value": "48px",
+              "count": 1
+            },
+            {
+              "value": "64px",
+              "count": 1
+            },
+            {
+              "value": "30px",
+              "count": 1
+            },
+            {
+              "value": "40px",
+              "count": 1
+            },
+            {
+              "value": "8px",
+              "count": 1
+            }
+          ],
+          "unique": {
+            "fontFamilies": 4,
+            "fontSizes": 9,
+            "textColors": 5,
+            "bgColors": 6,
+            "radii": 0,
+            "shadows": 0,
+            "spacing": 15
+          },
+          "bodySize": 16,
+          "maxHeading": 14,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "repetitive-grid",
+            "detail": "9 identical-size <li> items in div.footer_footerGroups__HAKkj:nth-of-type(1) > div.footer_footerColumnSection__FcLOO:nth-of-type(1) > details.footer_mobileAccordion__vzNjM.accordion_accordion__8qVfO > ul.accordion_list__nZzov"
+          }
+        ],
+        "perf": {
+          "lcp": 33860,
+          "cls": 0.001,
+          "lcpElement": "img"
+        }
+      },
+      "axe": null,
+      "ms": 33956
+    }
+  ]
+}

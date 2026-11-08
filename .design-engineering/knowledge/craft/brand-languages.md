@@ -25,7 +25,7 @@ The industry sets the *grammar* (what visitors expect to find and trust); the br
 - **Fonts:** (GF) = in the Google Fonts list; (FS) = on Fontshare, ITF Free Font Licence (research/05 §D). All names were checked on 2026-11-08 against those two sources. The first-listed pairing is the safe default. The last one is the riskier, more ownable choice. Check tabular figures, small caps and language coverage in the font file before committing.
 - **Motion appetite:** M0 = state feedback only; M1 = feedback plus crossfades, at most one scroll effect; M2 = one signature moment plus an orchestrated load; M3 = motion is part of the content. The durations are DEOS defaults (DERIVED), set via `--duration-*` and `--ease-*` tokens.
 - **Light:** the colour temperatures in kelvin are general photography practice and are UNVERIFIED (research/06 §4.5).
-- **Hero archetypes** are named in `layout/hero-compositions.md`.
+- **Hero archetypes** are cited as `#N name` from `layout/hero-compositions.md`. Its decision table gives the top 3 per brief trait; tie-break with its rules.
 - **Bracketed IDs** ([B1], [T9], [Q2]…) resolve to source URLs in research/06 §9.
 
 ### 1. Restaurant / fine dining
@@ -38,7 +38,13 @@ The industry sets the *grammar* (what visitors expect to find and trust); the br
 - **Light / material:** warm, low-key, from one direction. Use paper (the menu card), hairlines and ink; no glass.
 - **Motion:** M1. One flourish (Noma: live weather). Image crossfades of 600–900 ms. Steam or a slow push-in as the only video [T9].
 - **Layout signature:** the menu as typeset HTML with print rhythm, never a PDF [B1]. An asymmetric photo grid that respects the photos' native ratios. Hours and address in both header and footer.
-- **Hero options:** framed image (plate or room); typographic monument (wordmark-led, Noma); full-bleed image with a booking bar. Use a scroll-scrubbed sequence only when one signature dish *is* the brand (research/06 §2.2).
+- **Hero options:**
+  - #9 layered depth: a dish cut-out with its name behind it;
+  - #6 framed image (passe-partout): the plate or the room;
+  - #1 typographic monument: wordmark-led, like Noma;
+  - #25 input-first when bookings dominate;
+  - #4 index / list hero or #24 map / spatial for groups;
+  - #11 scroll-scrubbed sequence only when one signature dish *is* the brand (research/06 §2.2).
 - **Conversion:** a persistent "Book a table" linking to the booking platform. Menu, hours, address and phone within one click. Private dining as a secondary form.
 - **Looks cheap when:** stock food; a PDF menu; a script font standing for "elegance"; gold gradients; invented awards or reviews [T9]; a "Loading 0–100%" gate; an autoplay film that hides the hours.
 
@@ -52,7 +58,10 @@ The industry sets the *grammar* (what visitors expect to find and trust); the br
 - **Light / material:** soft daylight, cool-neutral. Kraft paper, chalk, tile, stamped ink.
 - **Motion:** M1–M2. A slow marquee of today's bakes; tactile hover on products (a 2–3° rotate, 150 ms). No scroll-jacking.
 - **Layout signature:** the day's board as a typographic list with prices. A compact product grid. A location card with the opening hour first (cafés open early).
-- **Hero options:** framed image (crumb or counter); typographic monument with today's bake (CMS-driven); split editorial.
+- **Hero options:**
+  - #6 framed image (passe-partout): the crumb or the counter;
+  - #1 typographic monument: today's bake, driven by the CMS;
+  - #15 grid mosaic: many authentic photos of the day.
 - **Conversion:** order ahead or click-and-collect, today's menu, hours, map link, wholesale enquiry.
 - **Looks cheap when:** an Instagram embed stands in for content; clip-art croissants; Pacifico-style scripts; hours below the fold.
 
@@ -66,7 +75,11 @@ The industry sets the *grammar* (what visitors expect to find and trust); the br
 - **Light / material:** natural, tied to the time of day. Use stone and linen textures, and only a light grain. Go dark only for night-led properties.
 - **Motion:** M2. Durations of 800–1400 ms with `--ease-out-expo`. Slow crossfades; multi-plane drift on landscapes (`layered-parallax`); `view-transitions` between rooms.
 - **Layout signature:** long-form editorial. Full-bleed sections alternate with framed ones. A persistent booking bar [B3].
-- **Hero options:** a muted full-bleed video loop or a framed image, with the booking bar; layered depth (landscape plates); a scroll-scrubbed fly-through (fits per research/06 §2.2).
+- **Hero options:**
+  - #5 full-bleed cinematic photo or video loop, muted and slow, with the booking bar (#25 input-first when booking dominates);
+  - #12 portal / door spatial entry;
+  - #9 layered depth: landscape plates;
+  - #11 scroll-scrubbed sequence: a fly-through (fits per research/06 §2.2).
 - **Conversion:** a sticky date picker with "Check availability", room pages with "from" prices, and an offer stated only if true.
 - **Looks cheap when:** a stock "woman in robe"; a six-slide carousel hero; an unstyled booking iframe; heavy autoplay on mobile; identical room cards.
 
@@ -80,7 +93,11 @@ The industry sets the *grammar* (what visitors expect to find and trust); the br
 - **Light / material:** daylight. No UI shadows; hairlines and paper.
 - **Motion:** M1. Subtle hovers and project-to-project `view-transitions`. Use WebGL only when it shows space (TOSEN [B4]).
 - **Layout signature:** a project index with name, location and year (SOM [B4]). A strict grid derived from the practice's own module. Tiny text, huge images.
-- **Hero options:** full-bleed image (one project); an index/list hero with hover previews; a scroll-scrubbed sequence (`blender-turntable`, an assembly or fly-through); layered depth.
+- **Hero options:**
+  - #6 framed image (passe-partout);
+  - #5 full-bleed cinematic photo: one project;
+  - #4 index / list hero with hover previews;
+  - #11 scroll-scrubbed sequence: an assembly or fly-through from `blender-turntable`.
 - **Conversion:** a quiet project-enquiry route, the studio address, real press and awards, careers.
 - **Looks cheap when:** renders shown as built work; converging verticals; Ken Burns on everything; "We design spaces that inspire"; stock interiors.
 
@@ -95,7 +112,12 @@ The industry sets the *grammar* (what visitors expect to find and trust); the br
 - **Light / material:** whatever the campaign uses (hard flash or soft studio). The UI carries no material; the photograph is the material.
 - **Motion:** M2. Muted autoplay film, an alternate angle on hover, slow page transitions. Nothing bouncy.
 - **Layout signature:** oversized images, extreme scale contrast, small type, two or three crop sizes in the grid. No social or UGC widgets [B5].
-- **Hero options:** full-bleed video loop; typographic monument with text behind a cut-out subject (layered depth, research/06 §3.3); framed image.
+- **Hero options:**
+  - #7 editorial cover;
+  - #19 video loop with type mask;
+  - #9 layered depth: text behind a cut-out subject (research/06 §3.3);
+  - #5 full-bleed cinematic video loop;
+  - #3 minimal logo-first for quiet-luxury houses.
 - **Conversion:** shop the look, a size guide, a single-column checkout [B5], and appointment booking for high-end lines.
 - **Looks cheap when:** gold-foil gradients, scripts, stock models, discount banners, product shots on mismatched backgrounds.
 
@@ -109,7 +131,11 @@ The industry sets the *grammar* (what visitors expect to find and trust); the br
 - **Light / material:** soft, diffused top light with specular highlights on glass. Glass, ceramic, liquid.
 - **Motion:** M1–M2. Calm transitions [B7] and texture video loops. A product cut-out drifting over texture (`layered-parallax`).
 - **Layout signature:** a product grid with consistent heights; regimens as numbered steps (a real sequence, so numbers are allowed); an ingredient glossary.
-- **Hero options:** object on stage (product on its material); layered depth (cut-out over texture); a scroll-scrubbed sequence only for a real transformation (pump to texture).
+- **Hero options:**
+  - #10 object on pedestal: the product on its material;
+  - #9 layered depth: a cut-out over texture;
+  - #6 framed image (passe-partout);
+  - #11 scroll-scrubbed sequence only for a real transformation, such as pump to texture.
 - **Conversion:** regimen finder, add to bag, samples, subscription, ingredient transparency, real reviews.
 - **Looks cheap when:** blanket pink; stock smiling models; manipulated before/after shots; unproven "clean" claims; plastic-looking 3D bottles.
 
@@ -123,7 +149,10 @@ The industry sets the *grammar* (what visitors expect to find and trust); the br
 - **Light / material:** diffused daylight, steam, soft shadows. Stone, linen, water.
 - **Motion:** M2, slow. Durations of 700–1200 ms. Breath-paced ambient loops of 4–6 s, paused under reduced motion.
 - **Layout signature:** one generous column. The treatment menu as a list with duration and price. A first-visit guide.
-- **Hero options:** full-bleed video loop (slow); framed image; soft layered depth.
+- **Hero options:**
+  - #6 framed image (passe-partout);
+  - #5 full-bleed cinematic photo or video loop, at a slow tempo;
+  - #2 manifesto statement.
 - **Conversion:** book a treatment (showing duration and price), gift vouchers, memberships.
 - **Looks cheap when:** lotus or stacked-stone stock; sage + beige + script; chat widgets popping up; health claims without evidence.
 
@@ -137,7 +166,10 @@ The industry sets the *grammar* (what visitors expect to find and trust); the br
 - **Light / material:** screen light, 1px inner rim highlights, elevation shown by lighter surfaces on dark (research/06 §4.2–4.3).
 - **Motion:** M2, fast. 120–250 ms in the UI. The product animates itself [B2]. One signature scroll moment.
 - **Layout signature:** live demo → bento with real UI → proof [B2]. Keycaps for shortcuts (Raycast [U4]). A copyable install command.
-- **Hero options:** a live product (interactive demo); a typographic monument over a product screenshot; `three-hero` only for genuinely abstract products.
+- **Hero options:**
+  - #21 SaaS product-UI preview: an interactive demo;
+  - #1 typographic monument over a product screenshot;
+  - #13 generative scenery backdrop, only behind real UI or for genuinely abstract products (`three-hero`).
 - **Conversion:** "Start free" plus "Read the docs", transparent pricing, a changelog as proof.
 - **Looks cheap when:** a purple-blue gradient glowing on white (the "AI slop" signature [L8][Q4]); a fake dashboard illustration; three icon cards; a wall of invented logos; "Empower your workflow".
 
@@ -152,7 +184,11 @@ The industry sets the *grammar* (what visitors expect to find and trust); the br
 - **Light / material:** precise, cool-neutral. A metal or polymer card render; paper statements.
 - **Motion:** M1–M2. Counting numbers (real values only) and a scroll-driven walkthrough (Ramp [B2]). Quick, never bouncy.
 - **Layout signature:** a formal grid where the bento follows rules (Ramp [B2]). Big numbers with footnoted sources. Regulatory text that is readable, not hidden.
-- **Hero options:** live product (a sandbox, Mercury [B6]); framed image (landscape); object on stage (a card render).
+- **Hero options:**
+  - #21 SaaS product-UI preview: a sandbox, like Mercury [B6];
+  - #23 data-viz hero, with real data only;
+  - #5 full-bleed cinematic photo: a landscape;
+  - #10 object on pedestal: a card render.
 - **Conversion:** open an account, try the demo, a fees table, a status page, disclosures.
 - **Looks cheap when:** handshakes, coins, piggy banks; crypto neon; invented metrics; cartoon 3D illustrations.
 
@@ -167,7 +203,10 @@ The industry sets the *grammar* (what visitors expect to find and trust); the br
 - **Light / material:** soft daylight, non-clinical. Paper and fabric.
 - **Motion:** M0–M1. Feedback only. No autoplay.
 - **Layout signature:** task-first: find care, book, locations, urgent-care notice. Readable 65ch columns; forms built for stress.
-- **Hero options:** split editorial (the task on one side, the image on the other); framed image; an index/list hero ("find care by service").
+- **Hero options:**
+  - #25 input-first: find care or book;
+  - #8 split asymmetric: the task beside the image;
+  - #4 index / list hero: "find care by service".
 - **Conversion:** book an appointment, find a clinician, a tap-to-call phone link, accepted insurance, real accreditation.
 - **Looks cheap when:** a stock doctor with crossed arms; small grey text; a spectacle hero; a chatbot taking over the screen.
 
@@ -183,7 +222,9 @@ The industry sets the *grammar* (what visitors expect to find and trust); the br
 - **Layout signature:**
   - **Agency:** search and filters first.
   - **Single development:** location → building → residences → plans → availability table.
-- **Hero options:** scroll-scrubbed sequence (a Blender fly-through); full-bleed image; layered depth (building cut-out against the sky).
+- **Hero options:**
+  - **Development:** #11 scroll-scrubbed sequence (a Blender fly-through); #5 full-bleed cinematic photo; #12 portal / door spatial entry; #24 map / spatial for the location.
+  - **Agency:** #25 input-first (search).
 - **Conversion:** register interest, book a viewing, an availability table with prices, an agent's direct contact.
 - **Looks cheap when:** overcooked HDR; wide-angle distortion; unlabelled renders; stock families; auto-carousels.
 
@@ -197,7 +238,11 @@ The industry sets the *grammar* (what visitors expect to find and trust); the br
 - **Light / material:** studio strip softboxes that draw long reflections; rim light. Metal, glass, carbon.
 - **Motion:** M3. A scroll-scrubbed turntable or explode (`blender-turntable` → `scroll-sequence`). Speed is conveyed by `--ease-out-expo`, not by duration.
 - **Layout signature:** cinematic full-bleed sections, a specs table with tabular figures, the configurator.
-- **Hero options:** scroll-scrubbed sequence; object on stage; full-bleed video loop.
+- **Hero options:**
+  - #11 scroll-scrubbed sequence;
+  - #22 product configurator;
+  - #10 object on pedestal;
+  - #5 full-bleed cinematic video loop.
 - **Conversion:** configure, book a test drive, find a dealer, "from" price, finance calculator.
 - **Looks cheap when:** stock cars; lens flares; chrome CSS gradients; real-time 3D with poor PBR; autoplay with sound.
 
@@ -212,7 +257,11 @@ The industry sets the *grammar* (what visitors expect to find and trust); the br
 - **Light / material:** neon, flash, haze. Xerox, posters, grain.
 - **Motion:** M3. Kinetic type, lineup marquees (`marquee`), quick cuts. Never more than 3 flashes per second (WCAG 2.3.1); a reduced-motion version is mandatory.
 - **Layout signature:** poster logic, with type as the image and the lineup as a typographic list. Date and venue dominate.
-- **Hero options:** typographic monument (the lineup as a poster); full-bleed video loop; marquee.
+- **Hero options:**
+  - #18 marquee wall;
+  - #1 typographic monument: the lineup as a poster;
+  - #19 video loop with type mask;
+  - #14 collage / scattered frames.
 - **Conversion:** tickets, showing price, date, venue and the sold-out state; add to calendar; RSVP or newsletter; age policy.
 - **Looks cheap when:** a generic neon gradient; stock "hands up" crowds; unreadable kinetic text; a buried ticket link.
 
@@ -227,7 +276,11 @@ The industry sets the *grammar* (what visitors expect to find and trust); the br
 - **Light / material:** set per case. The UI stays neutral.
 - **Motion:** M3, with one director. `view-transitions` between index and case, a purposeful cursor (or none), `text-reveal` once. Performance is part of the proof.
 - **Layout signature:** an index of work (a list with hover previews), long case studies (problem → idea → craft → result), one unexpected grid move.
-- **Hero options:** typographic monument (the statement); an index/list hero with hover images; `three-hero` only for studios that do 3D.
+- **Hero options:**
+  - #4 index / list hero with hover images;
+  - #1 typographic monument: the statement;
+  - #17 horizontal filmstrip;
+  - #10 object on pedestal or `three-hero`, only for studios that do 3D.
 - **Conversion:** a new-business email with a named person, real results, availability.
 - **Looks cheap when:** a cursor blob, default Lenis or a boilerplate WebGL plane [Q2]; "We craft digital experiences"; invented clients; three service cards.
 
@@ -241,7 +294,11 @@ The industry sets the *grammar* (what visitors expect to find and trust); the br
 - **Light / material:** soft studio light; honest materials, never AI-beautified.
 - **Motion:** M2. An image swap on hover, add-to-cart feedback, one hero moment (a scroll-scrubbed explode for hardware). Nothing slows the PDP.
 - **Layout signature:** PDP-first thinking, collection grids at consistent aspect ratios, comparison tables, reviews.
-- **Hero options:** object on stage; scroll-scrubbed sequence (hardware); split editorial.
+- **Hero options:**
+  - #10 object on pedestal;
+  - #11 scroll-scrubbed sequence, for hardware;
+  - #22 product configurator, for variants;
+  - #8 split asymmetric.
 - **Conversion:** add to cart in the first viewport on the PDP; price, shipping and returns stated plainly; real reviews.
 - **Looks cheap when:** mismatched backgrounds; AI mock-ups that misrepresent the product; fake countdown timers; a pop-up on load.
 
@@ -257,7 +314,11 @@ The industry sets the *grammar* (what visitors expect to find and trust); the br
 - **Layout signature:**
   - **Nonprofit:** one person's story → the system → impact → how to help.
   - **Education:** a programme finder → course pages.
-- **Hero options:** framed image (documentary portrait); split editorial with one strong statement; typographic monument around one real number.
+- **Hero options:**
+  - #6 framed image (passe-partout): a documentary portrait;
+  - #2 manifesto statement;
+  - #23 data-viz hero around real numbers;
+  - #25 input-first for an education programme finder.
 - **Conversion:** donate (presets plus monthly), volunteer, apply or enrol, financial transparency.
 - **Looks cheap when:** stock "diverse students laughing"; saviour imagery; vague impact claims; an unstyled third-party donation form.
 
@@ -309,7 +370,7 @@ Run this after discovery stages 01–03, before the `/creative-direction` style 
 | Palette (from their photos) | soot anchor, ember accent, ash neutral | enamel white, apothecary-glass green anchor, beetroot accent |
 | Layout rule | heavy full-width bands like iron stock | a cabinet grid of small labelled drawers |
 | Signature moment | the embers brighten as the menu section scrolls in (`light-and-depth`) | each drawer opens to a dish (`clip-reveal`) |
-| Hero | full-bleed image of the fire, wordmark burned in | framed image: one plate inside a drawer frame |
+| Hero | #5 full-bleed cinematic photo of the fire, wordmark burned in | #6 framed image: one plate inside a drawer frame |
 
 ### R2 Record format (paste into `ART_DIRECTION.md`)
 ```md
@@ -321,7 +382,7 @@ Run this after discovery stages 01–03, before the `/creative-direction` style 
 - Palette roles: dominant <oklch>, anchor <oklch>, neutrals <oklch…>, accent <oklch> (from <photo ids>)
 - Layout rule: "<one sentence>"
 - Signature moment: <what> → recipe <name|none>; reduced-motion state: <what shows>
-- Hero archetype: <name from layout/hero-compositions.md>
+- Hero archetype: #<N> <name> (layout/hero-compositions.md); runners-up: <#, #>
 - Divergence: swap test <pass/fail>; axes differing vs <site>: <n>/6; clusters hit + evidence: <…>
 ```
 

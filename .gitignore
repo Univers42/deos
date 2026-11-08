@@ -9,6 +9,10 @@ sites/*/design/assets/raw/
 .design-engineering/reports/mcp/
 .design-engineering/references/*/desktop/
 .design-engineering/references/*/mobile/
+# per-site reference captures: folds and section crops are reproducible; contact sheet, census and manifest stay tracked
+sites/*/design/references/*/desktop/
+sites/*/design/references/*/mobile/
+sites/*/design/references/*.BLOCKED-*/
 *.tmp
 .env
 .env.*

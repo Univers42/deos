@@ -1,0 +1,214 @@
+{
+  "url": "https://normcph.com/",
+  "capturedAt": "2026-11-08T19:23:37.429Z",
+  "census": {
+    "fontFamilies": [
+      {
+        "value": "euclid",
+        "count": 180
+      },
+      {
+        "value": "adobe-caslon-pro",
+        "count": 44
+      }
+    ],
+    "fontSizes": [
+      {
+        "value": "11px",
+        "count": 171
+      },
+      {
+        "value": "13px",
+        "count": 28
+      },
+      {
+        "value": "18px",
+        "count": 19
+      },
+      {
+        "value": "30px",
+        "count": 6
+      }
+    ],
+    "fontWeights": [
+      {
+        "value": "500",
+        "count": 183
+      },
+      {
+        "value": "800",
+        "count": 28
+      },
+      {
+        "value": "400",
+        "count": 13
+      }
+    ],
+    "textColors": [
+      {
+        "value": "#666666",
+        "count": 98
+      },
+      {
+        "value": "#383839",
+        "count": 83
+      },
+      {
+        "value": "#ffffff",
+        "count": 23
+      },
+      {
+        "value": "#f6f0de",
+        "count": 11
+      },
+      {
+        "value": "#000000",
+        "count": 9
+      }
+    ],
+    "bgColors": [
+      {
+        "value": "#ffffff80",
+        "count": 31
+      },
+      {
+        "value": "#f5f1e5",
+        "count": 13
+      },
+      {
+        "value": "#00000033",
+        "count": 1
+      },
+      {
+        "value": "#ffffff",
+        "count": 1
+      },
+      {
+        "value": "#222222",
+        "count": 1
+      }
+    ],
+    "radii": [
+      {
+        "value": "7px",
+        "count": 32
+      }
+    ],
+    "shadows": [],
+    "spacing": [
+      {
+        "value": "10px",
+        "count": 59
+      },
+      {
+        "value": "20px",
+        "count": 25
+      },
+      {
+        "value": "27px",
+        "count": 20
+      },
+      {
+        "value": "50px",
+        "count": 19
+      },
+      {
+        "value": "30px",
+        "count": 19
+      },
+      {
+        "value": "11px",
+        "count": 19
+      },
+      {
+        "value": "6px",
+        "count": 12
+      },
+      {
+        "value": "19px",
+        "count": 10
+      },
+      {
+        "value": "86px",
+        "count": 8
+      },
+      {
+        "value": "101px",
+        "count": 8
+      },
+      {
+        "value": "100px",
+        "count": 8
+      },
+      {
+        "value": "61px",
+        "count": 7
+      },
+      {
+        "value": "15px",
+        "count": 7
+      },
+      {
+        "value": "22px",
+        "count": 5
+      },
+      {
+        "value": "144px",
+        "count": 4
+      },
+      {
+        "value": "80px",
+        "count": 4
+      },
+      {
+        "value": "71px",
+        "count": 4
+      },
+      {
+        "value": "1px",
+        "count": 2
+      },
+      {
+        "value": "2px",
+        "count": 2
+      },
+      {
+        "value": "70px",
+        "count": 1
+      }
+    ],
+    "unique": {
+      "fontFamilies": 2,
+      "fontSizes": 4,
+      "textColors": 5,
+      "bgColors": 5,
+      "radii": 1,
+      "shadows": 0,
+      "spacing": 22
+    },
+    "bodySize": 11,
+    "maxHeading": 13,
+    "tokenAdherence": {
+      "colorUses": 0,
+      "offTokenUses": 0,
+      "offTokenRatio": null,
+      "offTokenColors": [],
+      "radiusUses": 0,
+      "offRadiusUses": 0
+    }
+  },
+  "tells": [
+    {
+      "id": "weak-scale-contrast",
+      "detail": "largest heading 13px is only 1.2× body 11px"
+    },
+    {
+      "id": "repetitive-grid",
+      "detail": "6 identical-size <li> items in ul#menu-mobile-menu"
+    },
+    {
+      "id": "repetitive-grid",
+      "detail": "6 identical-size <li> items in ul#menu-mobile-menu"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "site": "atelier-north",
+  "createdAt": "2026-11-08T19:17:18.939Z",
+  "stack": "next",
+  "appUrl": "http://localhost:3000",
+  "appDir": ".",
+  "tokensOut": [
+    "src/styles"
+  ],
+  "enforce": {
+    "buildGate": true,
+    "stopVerify": true,
+    "writeScopes": true
+  },
+  "approvals": {
+    "PROJECT_BRIEF.md": {
+      "sha": "d1d4c4ccaa14c4a624f80dcf993bef3edf3659db14cf250ba7ec27fa564a471d",
+      "at": "2026-11-08T19:18:41.275Z",
+      "by": "claude (delegated by dlesieur, 2026-11-08)"
+    },
+    "USER_PERSONAS.md": {
+      "sha": "24927466197556f60c5358e719f09b0fe7ffa3b59da8dd0a130f92d9365712d8",
+      "at": "2026-11-08T19:18:41.278Z",
+      "by": "claude (delegated by dlesieur, 2026-11-08)"
+    }
+  }
+}

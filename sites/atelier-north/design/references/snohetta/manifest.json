@@ -1,0 +1,867 @@
+{
+  "runId": "snohetta",
+  "site": null,
+  "url": "https://www.snohetta.com/",
+  "label": "reference",
+  "createdAt": "2026-11-08T19:19:32.692Z",
+  "browser": {
+    "version": "158.0.8127.18",
+    "executable": "playwright default"
+  },
+  "options": {
+    "viewports": [
+      "desktop",
+      "mobile"
+    ],
+    "freeze": false,
+    "reducedMotion": false,
+    "audit": true,
+    "axe": "none",
+    "motion": false
+  },
+  "contactSheet": "contact-sheet.png",
+  "motionSheets": {},
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "mobile": false,
+      "docHeight": 5694,
+      "shots": {
+        "folds": [
+          "desktop/fold-01.png",
+          "desktop/fold-02.png",
+          "desktop/fold-03.png",
+          "desktop/fold-04.png",
+          "desktop/fold-05.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-overflow-hidden",
+            "file": "desktop/sections/01-overflow-hidden.png",
+            "y": 0,
+            "h": 4734
+          },
+          {
+            "name": "02-relative",
+            "file": "desktop/sections/02-relative.png",
+            "y": 0,
+            "h": 734
+          },
+          {
+            "name": "03-div",
+            "file": "desktop/sections/03-div.png",
+            "y": 798,
+            "h": 3856
+          },
+          {
+            "name": "04-bottom",
+            "file": "desktop/sections/04-bottom.png",
+            "y": 4734,
+            "h": 960
+          }
+        ],
+        "motion": []
+      },
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "measure": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "width": 1440,
+          "height": 5694
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [
+            {
+              "selector": "div.col-span-full.l:col-span-1:nth-of-type(2) > div > form.relative.w-full > label.sr-only",
+              "text": "Search"
+            }
+          ],
+          "tapTargets": [],
+          "tapAdvisory": 0,
+          "stickyObstruction": [],
+          "longLines": [],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [
+            {
+              "selector": "div.w-68.l:w-36 > a > div.text-14.leading-18 > p.text-pretty.max-w-[50ch]:nth-of-type(1)",
+              "text": "Laerdal Medical",
+              "opacity": 0
+            },
+            {
+              "selector": "div.w-68.l:w-36 > a > div.text-14.leading-18 > p.text-grey-2.text-pretty:nth-of-type(2)",
+              "text": "New life to the home of the world's leading provid",
+              "opacity": 0
+            },
+            {
+              "selector": "div.w-68.l:w-36 > a > div.text-14.leading-18 > p.text-pretty.max-w-[50ch]:nth-of-type(1)",
+              "text": "Shanghai Grand Opera House",
+              "opacity": 0
+            },
+            {
+              "selector": "div.w-68.l:w-36 > a > div.text-14.leading-18 > p.text-grey-2.text-pretty:nth-of-type(2)",
+              "text": "Connecting performance, architecture, and public l",
+              "opacity": 0
+            },
+            {
+              "selector": "div.w-68.l:w-36 > a > div.text-14.leading-18 > p.text-pretty.max-w-[50ch]:nth-of-type(1)",
+              "text": "Pavilia Farm Clubhouses",
+              "opacity": 0
+            },
+            {
+              "selector": "div.w-68.l:w-36 > a > div.text-14.leading-18 > p.text-grey-2.text-pretty:nth-of-type(2)",
+              "text": "A Network of Community Spaces and Urban Farming",
+              "opacity": 0
+            },
+            {
+              "selector": "div.w-68.l:w-36 > a > div.text-14.leading-18 > p.text-pretty.max-w-[50ch]:nth-of-type(1)",
+              "text": "Lech Mountain Mirror",
+              "opacity": 0
+            },
+            {
+              "selector": "div.w-68.l:w-36 > a > div.text-14.leading-18 > p.text-grey-2.text-pretty:nth-of-type(2)",
+              "text": "A Mountain Experience in Lech",
+              "opacity": 0
+            },
+            {
+              "selector": "div.w-68.l:w-36 > a > div.text-14.leading-18 > p.text-pretty.max-w-[50ch]:nth-of-type(1)",
+              "text": "Sentry Bridge at Watkins Glen State Park",
+              "opacity": 0
+            },
+            {
+              "selector": "div.w-68.l:w-36 > a > div.text-14.leading-18 > p.text-grey-2.text-pretty:nth-of-type(2)",
+              "text": "A new pedestrian bridge crafted with wonder",
+              "opacity": 0
+            },
+            {
+              "selector": "div.w-68.l:w-36 > a > div.text-14.leading-18 > p.text-pretty.max-w-[50ch]:nth-of-type(1)",
+              "text": "The Theodore Roosevelt Presidential Library",
+              "opacity": 0
+            },
+            {
+              "selector": "div.w-68.l:w-36 > a > div.text-14.leading-18 > p.text-grey-2.text-pretty:nth-of-type(2)",
+              "text": "A journey through conservation",
+              "opacity": 0
+            }
+          ],
+          "placeholderText": [],
+          "images": {
+            "broken": [],
+            "missingAlt": [
+              "https://snohetta.b-cdn.net/uploads/oa/bibliotheca-alexandrina/201001_OS_N146_webimageland.",
+              "https://snohetta.b-cdn.net/uploads/oa/the-norwegian-opera-ballet/20000681_N27_webimageland",
+              "https://snohetta.b-cdn.net/uploads/oa/under/2016226_OS_N176_webimageport.jpg?width=400&hei",
+              "https://snohetta.b-cdn.net/uploads/oa/sfmoma-expansion/201006_NY_N329_webimageland.jpg?wid",
+              "https://snohetta.b-cdn.net/uploads/oa/times-square-reconstruction/201001_NY_Times_Square_S",
+              "https://snohetta.b-cdn.net/uploads/oa/traelvikosen-tourist-road/2020057_N29_webimageland.j",
+              "https://snohetta.b-cdn.net/uploads/oa/perspektivenweg/143_IN_N39_webimageland.jpg?width=40",
+              "https://snohetta.b-cdn.net/uploads/images/Graphic-Digital-Design-Projects/DIV-PROJECTS/dd8",
+              "https://snohetta.b-cdn.net/uploads/oa/finse-1222/2017255_N15_webimageland.jpg?width=400&he",
+              "https://snohetta.b-cdn.net/uploads/oa/holzweiler-copenhagen/2019298_CPH_N4_webimageport.jp",
+              "https://snohetta.b-cdn.net/uploads/oa/s-1500-chair-revamping-an-icon-by-rethinking-industr",
+              "https://snohetta.b-cdn.net/uploads/oa/lodes-volum-pendant/012022_N21_webimageport.jpg?widt"
+            ],
+            "upscaled": [],
+            "oversized": [],
+            "noDimensions": [],
+            "placeholder": []
+          },
+          "imageCount": 67
+        },
+        "semantics": {
+          "title": "Snøhetta",
+          "description": "Snøhetta is a global transdisciplinary practice. Creating places for societies to connect with each other and with the world around them is a primary motivation in our work. Dialogue and diversity empower this approach.",
+          "lang": "en",
+          "viewportMeta": "width=device-width, initial-scale=1.0",
+          "ogImage": "https://snohetta.b-cdn.net/uploads/images/thumbnail_2025.jpg?width=1200&height=630&format=jpg&quality=85&crop=1920%2C1008%2C0%2C36",
+          "canonical": "https://www.snohetta.com/",
+          "favicon": true,
+          "h1Count": 1,
+          "headingSkips": [],
+          "landmarks": {
+            "main": 1,
+            "header": 1,
+            "nav": 1,
+            "footer": 1
+          },
+          "fakeButtons": [
+            "div.fixed.left-0 > div.wrapper.grid > div.flex.col-span-2:nth-of-type(2) > a.relative.inline-block"
+          ]
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "dovre",
+              "count": 140
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "18px",
+              "count": 50
+            },
+            {
+              "value": "16px",
+              "count": 34
+            },
+            {
+              "value": "22px",
+              "count": 33
+            },
+            {
+              "value": "48px",
+              "count": 22
+            },
+            {
+              "value": "60px",
+              "count": 1
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "300",
+              "count": 140
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#000000",
+              "count": 57
+            },
+            {
+              "value": "#757575",
+              "count": 45
+            },
+            {
+              "value": "#949494",
+              "count": 35
+            },
+            {
+              "value": "#ffffff",
+              "count": 3
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#ffffff",
+              "count": 18
+            },
+            {
+              "value": "#757575",
+              "count": 2
+            },
+            {
+              "value": "#f3f3f3a6",
+              "count": 1
+            }
+          ],
+          "radii": [
+            {
+              "value": "16px",
+              "count": 1
+            }
+          ],
+          "shadows": [],
+          "spacing": [
+            {
+              "value": "40px",
+              "count": 38
+            },
+            {
+              "value": "8px",
+              "count": 27
+            },
+            {
+              "value": "4px",
+              "count": 22
+            },
+            {
+              "value": "24px",
+              "count": 21
+            },
+            {
+              "value": "80px",
+              "count": 13
+            },
+            {
+              "value": "20px",
+              "count": 12
+            },
+            {
+              "value": "16px",
+              "count": 11
+            },
+            {
+              "value": "154px",
+              "count": 5
+            },
+            {
+              "value": "440px",
+              "count": 5
+            },
+            {
+              "value": "285px",
+              "count": 3
+            },
+            {
+              "value": "31px",
+              "count": 2
+            },
+            {
+              "value": "160px",
+              "count": 1
+            },
+            {
+              "value": "64px",
+              "count": 1
+            },
+            {
+              "value": "230px",
+              "count": 1
+            },
+            {
+              "value": "345px",
+              "count": 1
+            },
+            {
+              "value": "231px",
+              "count": 1
+            },
+            {
+              "value": "284px",
+              "count": 1
+            },
+            {
+              "value": "256px",
+              "count": 1
+            },
+            {
+              "value": "210px",
+              "count": 1
+            }
+          ],
+          "unique": {
+            "fontFamilies": 1,
+            "fontSizes": 5,
+            "textColors": 4,
+            "bgColors": 3,
+            "radii": 1,
+            "shadows": 0,
+            "spacing": 19
+          },
+          "bodySize": 22,
+          "maxHeading": 60,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "repetitive-grid",
+            "detail": "8 identical-size <div> items in div.overflow-hidden > div.relative.mb-40:nth-of-type(1) > div.relative > div.absolute.z-2:nth-of-type(2)"
+          }
+        ],
+        "perf": {
+          "lcp": 17824,
+          "cls": 0.356,
+          "lcpElement": "img"
+        }
+      },
+      "axe": null,
+      "ms": 20934
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "docHeight": 4965,
+      "shots": {
+        "folds": [
+          "mobile/fold-01.png",
+          "mobile/fold-02.png",
+          "mobile/fold-03.png",
+          "mobile/fold-04.png",
+          "mobile/fold-05.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-overflow-hidden",
+            "file": "mobile/sections/01-overflow-hidden.png",
+            "y": 0,
+            "h": 4083
+          },
+          {
+            "name": "02-relative",
+            "file": "mobile/sections/02-relative.png",
+            "y": 0,
+            "h": 440
+          },
+          {
+            "name": "03-div",
+            "file": "mobile/sections/03-div.png",
+            "y": 480,
+            "h": 3523
+          },
+          {
+            "name": "04-bottom",
+            "file": "mobile/sections/04-bottom.png",
+            "y": 4083,
+            "h": 882
+          }
+        ],
+        "motion": []
+      },
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "measure": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 4965
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [
+            {
+              "selector": "div.col-span-full.l:col-span-1:nth-of-type(2) > div > form.relative.w-full > label.sr-only",
+              "text": "Search"
+            }
+          ],
+          "tapTargets": [
+            {
+              "selector": "div.relative:nth-of-type(2) > div.overflow-hidden.js-has-flickity:nth-of-type(1) > div.wrapper.flex:nth-of-type(2) > button.relative.hit:nth-of-type(1)",
+              "w": 14,
+              "h": 25,
+              "text": "<-"
+            },
+            {
+              "selector": "div.relative:nth-of-type(2) > div.overflow-hidden.js-has-flickity:nth-of-type(1) > div.wrapper.flex:nth-of-type(2) > button.relative.hit:nth-of-type(2)",
+              "w": 14,
+              "h": 25,
+              "text": "->"
+            },
+            {
+              "selector": "div.mb-24:nth-of-type(1) > ul.text-grey-1 > li.mb-2.l:mb-4:nth-of-type(1) > a.inline-block.hover:text-foreground",
+              "w": 42,
+              "h": 20,
+              "text": "People"
+            },
+            {
+              "selector": "div.mb-24:nth-of-type(1) > ul.text-grey-1 > li.mb-2.l:mb-4:nth-of-type(2) > a.inline-block.hover:text-foreground",
+              "w": 48,
+              "h": 20,
+              "text": "Process"
+            },
+            {
+              "selector": "div.mb-24:nth-of-type(1) > ul.text-grey-1 > li.mb-8.l:mb-24:nth-of-type(3) > a.inline-block.hover:text-foreground",
+              "w": 49,
+              "h": 20,
+              "text": "Projects"
+            },
+            {
+              "selector": "div.mb-24:nth-of-type(1) > ul.text-grey-1 > li.mb-2.l:mb-4:nth-of-type(4) > a.inline-block.hover:text-foreground",
+              "w": 34,
+              "h": 20,
+              "text": "News"
+            },
+            {
+              "selector": "div.mb-24:nth-of-type(1) > ul.text-grey-1 > li.mb-2.l:mb-4:nth-of-type(5) > a.inline-block.hover:text-foreground",
+              "w": 37,
+              "h": 20,
+              "text": "About"
+            },
+            {
+              "selector": "div.mb-24:nth-of-type(1) > ul.text-grey-1 > li.mb-2.l:mb-4:nth-of-type(6) > a.inline-block.hover:text-foreground",
+              "w": 80,
+              "h": 20,
+              "text": "Sustainability"
+            },
+            {
+              "selector": "div.mb-24:nth-of-type(1) > ul.text-grey-1 > li.mb-2.l:mb-4:nth-of-type(7) > a.inline-block.hover:text-foreground",
+              "w": 77,
+              "h": 20,
+              "text": "Perspectives"
+            },
+            {
+              "selector": "div.mb-24:nth-of-type(1) > ul.text-grey-1 > li.mb-2.l:mb-4:nth-of-type(8) > a.inline-block.hover:text-foreground",
+              "w": 49,
+              "h": 20,
+              "text": "Contact"
+            },
+            {
+              "selector": "div.mb-24:nth-of-type(1) > ul.text-grey-1 > li.mb-2.l:mb-4:nth-of-type(9) > a.inline-block.hover:text-foreground",
+              "w": 45,
+              "h": 20,
+              "text": "Studios"
+            },
+            {
+              "selector": "div.mb-24:nth-of-type(2) > ul.text-grey-1 > li.mb-2.l:mb-4:nth-of-type(1) > a.inline-block.hover:text-foreground",
+              "w": 74,
+              "h": 20,
+              "text": "Architecture"
+            }
+          ],
+          "tapAdvisory": 11,
+          "stickyObstruction": [],
+          "longLines": [
+            {
+              "selector": "div.wrapper.relative > div.relative:nth-of-type(2) > ul.l:-mt-5.technical > li.border-stroke.border-b-1:nth-of-type(1)",
+              "chars": 98
+            },
+            {
+              "selector": "div.wrapper.relative > div.relative:nth-of-type(2) > ul.l:-mt-5.technical > li.border-stroke.border-b-1:nth-of-type(2)",
+              "chars": 102
+            },
+            {
+              "selector": "div.wrapper.relative > div.relative:nth-of-type(2) > ul.l:-mt-5.technical > li.border-stroke.border-b-1:nth-of-type(3)",
+              "chars": 109
+            },
+            {
+              "selector": "div.wrapper.relative > div.relative:nth-of-type(2) > ul.l:-mt-5.technical > li.border-stroke.border-b-1:nth-of-type(4)",
+              "chars": 100
+            },
+            {
+              "selector": "div.wrapper.relative > div.relative:nth-of-type(2) > ul.l:-mt-5.technical > li.border-stroke.border-b-1:nth-of-type(5)",
+              "chars": 100
+            }
+          ],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [
+            {
+              "selector": "div.w-68.l:w-36 > a > div.text-14.leading-18 > p.text-pretty.max-w-[50ch]:nth-of-type(1)",
+              "text": "Laerdal Medical",
+              "opacity": 0
+            },
+            {
+              "selector": "div.w-68.l:w-36 > a > div.text-14.leading-18 > p.text-grey-2.text-pretty:nth-of-type(2)",
+              "text": "New life to the home of the world's leading provid",
+              "opacity": 0
+            },
+            {
+              "selector": "div.w-68.l:w-36 > a > div.text-14.leading-18 > p.text-pretty.max-w-[50ch]:nth-of-type(1)",
+              "text": "Pavilia Farm Clubhouses",
+              "opacity": 0
+            },
+            {
+              "selector": "div.w-68.l:w-36 > a > div.text-14.leading-18 > p.text-grey-2.text-pretty:nth-of-type(2)",
+              "text": "A Network of Community Spaces and Urban Farming",
+              "opacity": 0
+            },
+            {
+              "selector": "div.w-68.l:w-36 > a > div.text-14.leading-18 > p.text-pretty.max-w-[50ch]:nth-of-type(1)",
+              "text": "Lech Mountain Mirror",
+              "opacity": 0
+            },
+            {
+              "selector": "div.w-68.l:w-36 > a > div.text-14.leading-18 > p.text-grey-2.text-pretty:nth-of-type(2)",
+              "text": "A Mountain Experience in Lech",
+              "opacity": 0
+            },
+            {
+              "selector": "div.w-68.l:w-36 > a > div.text-14.leading-18 > p.text-pretty.max-w-[50ch]:nth-of-type(1)",
+              "text": "Élan Coffee Bar",
+              "opacity": 0
+            },
+            {
+              "selector": "div.w-68.l:w-36 > a > div.text-14.leading-18 > p.text-grey-2.text-pretty:nth-of-type(2)",
+              "text": "Putting the art of brewing center stage",
+              "opacity": 0
+            },
+            {
+              "selector": "div.w-68.l:w-36 > a > div.text-14.leading-18 > p.text-pretty.max-w-[50ch]:nth-of-type(1)",
+              "text": "Sentry Bridge at Watkins Glen State Park",
+              "opacity": 0
+            },
+            {
+              "selector": "div.w-68.l:w-36 > a > div.text-14.leading-18 > p.text-grey-2.text-pretty:nth-of-type(2)",
+              "text": "A new pedestrian bridge crafted with wonder",
+              "opacity": 0
+            },
+            {
+              "selector": "div.w-68.l:w-36 > a > div.text-14.leading-18 > p.text-pretty.max-w-[50ch]:nth-of-type(1)",
+              "text": "The Theodore Roosevelt Presidential Library",
+              "opacity": 0
+            },
+            {
+              "selector": "div.w-68.l:w-36 > a > div.text-14.leading-18 > p.text-grey-2.text-pretty:nth-of-type(2)",
+              "text": "A journey through conservation",
+              "opacity": 0
+            }
+          ],
+          "placeholderText": [],
+          "images": {
+            "broken": [],
+            "missingAlt": [],
+            "upscaled": [
+              {
+                "src": "https://snohetta.b-cdn.net/uploads/images/2016299_OS_N846_publication.jpg?width=750&height",
+                "natural": 265,
+                "needed": 531
+              },
+              {
+                "src": "https://snohetta.b-cdn.net/uploads/oa/lovt-vibe-munich/295_IN_webimageland.jpg?width=750&h",
+                "natural": 251,
+                "needed": 502
+              },
+              {
+                "src": "https://snohetta.b-cdn.net/uploads/images/2016299_OS_N846_publication.jpg?width=750&height",
+                "natural": 342,
+                "needed": 684
+              },
+              {
+                "src": "https://snohetta.b-cdn.net/uploads/images/FalstaffLivingDesignSustainabilityAward.JPG?widt",
+                "natural": 251,
+                "needed": 502
+              },
+              {
+                "src": "https://snohetta.b-cdn.net/uploads/oa/shanghai-grand-opera-house/2016299_OS_N591_webimagel",
+                "natural": 342,
+                "needed": 684
+              },
+              {
+                "src": "https://snohetta.b-cdn.net/uploads/oa/S_230327_N23_webimageland.jpg?width=750&height=500&q",
+                "natural": 342,
+                "needed": 684
+              },
+              {
+                "src": "https://snohetta.b-cdn.net/uploads/oa/E_240918_N290_webimageland.jpg?width=750&height=500&",
+                "natural": 342,
+                "needed": 684
+              },
+              {
+                "src": "https://snohetta.b-cdn.net/uploads/images/E_240918_N99_publication-1.png?width=750&height=",
+                "natural": 342,
+                "needed": 684
+              },
+              {
+                "src": "https://snohetta.b-cdn.net/uploads/oa/S_230327_N17_webimageland.jpg?width=750&height=500&q",
+                "natural": 342,
+                "needed": 684
+              }
+            ],
+            "oversized": [],
+            "noDimensions": [],
+            "placeholder": []
+          },
+          "imageCount": 17
+        },
+        "semantics": {
+          "title": "Snøhetta",
+          "description": "Snøhetta is a global transdisciplinary practice. Creating places for societies to connect with each other and with the world around them is a primary motivation in our work. Dialogue and diversity empower this approach.",
+          "lang": "en",
+          "viewportMeta": "width=device-width, initial-scale=1.0",
+          "ogImage": "https://snohetta.b-cdn.net/uploads/images/thumbnail_2025.jpg?width=1200&height=630&format=jpg&quality=85&crop=1920%2C1008%2C0%2C36",
+          "canonical": "https://www.snohetta.com/",
+          "favicon": true,
+          "h1Count": 1,
+          "headingSkips": [],
+          "landmarks": {
+            "main": 1,
+            "header": 1,
+            "nav": 1,
+            "footer": 1
+          },
+          "fakeButtons": [
+            "div.fixed.left-0 > div.wrapper.grid > div.flex.col-span-2:nth-of-type(2) > a.relative.inline-block"
+          ]
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "dovre",
+              "count": 127
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "14px",
+              "count": 62
+            },
+            {
+              "value": "18px",
+              "count": 34
+            },
+            {
+              "value": "24px",
+              "count": 23
+            },
+            {
+              "value": "16px",
+              "count": 8
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "300",
+              "count": 127
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#000000",
+              "count": 47
+            },
+            {
+              "value": "#757575",
+              "count": 45
+            },
+            {
+              "value": "#949494",
+              "count": 32
+            },
+            {
+              "value": "#ffffff",
+              "count": 3
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#ffffff",
+              "count": 19
+            },
+            {
+              "value": "#757575",
+              "count": 2
+            },
+            {
+              "value": "#f3f3f3a6",
+              "count": 1
+            }
+          ],
+          "radii": [
+            {
+              "value": "9999px",
+              "count": 1
+            },
+            {
+              "value": "8px",
+              "count": 1
+            }
+          ],
+          "shadows": [],
+          "spacing": [
+            {
+              "value": "24px",
+              "count": 46
+            },
+            {
+              "value": "8px",
+              "count": 36
+            },
+            {
+              "value": "2px",
+              "count": 22
+            },
+            {
+              "value": "16px",
+              "count": 16
+            },
+            {
+              "value": "80px",
+              "count": 13
+            },
+            {
+              "value": "12px",
+              "count": 12
+            },
+            {
+              "value": "130px",
+              "count": 7
+            },
+            {
+              "value": "228px",
+              "count": 6
+            },
+            {
+              "value": "40px",
+              "count": 3
+            },
+            {
+              "value": "167px",
+              "count": 3
+            },
+            {
+              "value": "96px",
+              "count": 1
+            },
+            {
+              "value": "177px",
+              "count": 1
+            },
+            {
+              "value": "128px",
+              "count": 1
+            },
+            {
+              "value": "64px",
+              "count": 1
+            }
+          ],
+          "unique": {
+            "fontFamilies": 1,
+            "fontSizes": 4,
+            "textColors": 4,
+            "bgColors": 3,
+            "radii": 2,
+            "shadows": 0,
+            "spacing": 14
+          },
+          "bodySize": 18,
+          "maxHeading": 24,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "repetitive-grid",
+            "detail": "8 identical-size <div> items in div.overflow-hidden > div.relative.mb-40:nth-of-type(1) > div.relative > div.absolute.z-2:nth-of-type(2)"
+          }
+        ],
+        "perf": {
+          "lcp": 48752,
+          "cls": 0.449,
+          "lcpElement": "img"
+        }
+      },
+      "axe": null,
+      "ms": 50577
+    }
+  ]
+}

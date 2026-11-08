@@ -25,10 +25,59 @@ export type CaptureOptions = {
   reducedMotion: boolean;
   tokenColors: string[];
   tokenRadii: number[];
+  loadTimeoutMs?: number;
+  hideConsent?: boolean;    // reference captures only: hide cookie-consent overlays without clicking (no consent is given)   // bounded wait for the "load" event after DOM ready (default 30 s); a timeout is recorded, not fatal
 };
 
 export const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const FREEZE_CSS = '*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition-duration:0s!important;transition-delay:0s!important;caret-color:transparent!important}';
+
+/** Bot walls / challenge pages must never be mistaken for the site (they look like a valid render). */
+export function detectBotWall(): string | null {
+  const text = `${document.title}\n${(document.body?.innerText ?? '').slice(0, 2000)}`.toLowerCase();
+  const signals = ['request is being verified', 'verify you are human', 'you have been blocked', 'checking your browser', 'just a moment', 'attention required', 'access denied', 'are you a robot', 'enable javascript and cookies to continue', 'ddos protection', 'captcha'];
+  const hit = signals.find((s) => text.includes(s));
+  return hit ? `bot protection / challenge page detected ("${hit}")` : null;
+}
+
+/**
+ * Hide cookie-consent dialogs and their backdrops (never clicks, so no consent is given) and release the scroll lock.
+ * For third-party reference captures only: on the site under test the banner is part of what gets reviewed.
+ */
+export function hideConsentOverlays(): string[] {
+  const area = innerWidth * innerHeight;
+  const topic = /\b(cookies?|consent|gdpr|cookiebot|usercentrics|onetrust|didomi)\b/i;
+  const action = /\b(accept|allow|agree|reject|decline|deny|necessary|customi[sz]e|preferences|settings|got it|ok)\b/i;
+  const name = (el: Element) => (el.id ? `#${el.id}` : `${el.tagName.toLowerCase()}${el.classList[0] ? `.${el.classList[0]}` : ''}`);
+  const fixed = [...document.querySelectorAll<HTMLElement>('body *')].filter((el) => {
+    const cs = getComputedStyle(el);
+    if ((cs.position !== 'fixed' && cs.position !== 'sticky') || cs.display === 'none' || cs.visibility === 'hidden') return false;
+    const r = el.getBoundingClientRect();
+    return r.width * r.height > 0.01 * area;
+  });
+  const hidden: HTMLElement[] = [];
+  for (const el of fixed) {
+    if (hidden.some((h) => h.contains(el))) continue;
+    const text = (el.innerText ?? '').slice(0, 1500);
+    const controls = [...el.querySelectorAll('button, [role="button"], a, input[type="button"], input[type="submit"]')];
+    if (topic.test(text) && controls.some((c) => action.test((c as HTMLElement).innerText || (c as HTMLInputElement).value || ''))) hidden.push(el);
+  }
+  if (hidden.length) {
+    // backdrops: empty, flat-colour, near-full-viewport layers (a fixed hero image or video is never one)
+    for (const el of fixed) {
+      if (hidden.some((h) => h.contains(el) || el.contains(h))) continue;
+      const r = el.getBoundingClientRect();
+      const cs = getComputedStyle(el);
+      const empty = (el.innerText ?? '').trim().length < 3 && !el.querySelector('img, picture, video, canvas, svg, iframe');
+      if (empty && cs.backgroundImage === 'none' && r.width * r.height >= 0.9 * area) hidden.push(el);
+    }
+    for (const el of hidden) el.style.setProperty('display', 'none', 'important');
+    for (const root of [document.documentElement, document.body]) {
+      if (getComputedStyle(root).overflowY === 'hidden') root.style.setProperty('overflow-y', 'visible', 'important');
+    }
+  }
+  return hidden.map(name);
+}
 
 export type ViewportResult = Awaited<ReturnType<typeof captureViewport>>;
 
@@ -51,11 +100,16 @@ async function captureViewport(browser: Awaited<ReturnType<typeof launch>>, vp: 
   const rel = (f: string) => path.relative(o.outDir, f);
   const shots = { folds: [] as string[], full: null as string | null, sections: [] as Array<{ name: string; file: string; y: number; h: number }>, motion: [] as string[] };
 
-  await page.goto(o.url, { waitUntil: 'load', timeout: 60_000 });
+  // DOM ready is required; "load" can be held hostage by one stuck third-party request, so its wait is bounded and recorded.
+  await page.goto(o.url, { waitUntil: 'domcontentloaded', timeout: 90_000 });
+  const loadTimedOut = await page.waitForLoadState('load', { timeout: o.loadTimeoutMs ?? 30_000 }).then(() => false, () => true);
   await page.waitForLoadState('networkidle', { timeout: 8_000 }).catch(() => {});
   await page.evaluate(() => document.fonts.ready.then(() => true));
+  const blocked = await page.evaluate(detectBotWall);
+  const consentHidden: string[] = o.hideConsent ? await page.evaluate(hideConsentOverlays) : [];
   if (o.freeze) await page.addStyleTag({ content: FREEZE_CSS });
   const docHeight = await page.evaluate(inpageScrollThrough, { stepRatio: 0.7, waitMs: vp.mobile ? 90 : 110 });
+  if (o.hideConsent) for (const h of await page.evaluate(hideConsentOverlays)) if (!consentHidden.includes(h)) consentHidden.push(h); // late-loading banners
 
   if (o.screenshots) {
     const folds = Math.min(o.maxFolds, Math.max(1, Math.ceil(docHeight / vp.height)));
@@ -114,7 +168,7 @@ async function captureViewport(browser: Awaited<ReturnType<typeof launch>>, vp: 
     }
   }
   await ctx.close();
-  return { name: vp.name, width: vp.width, height: vp.height, dpr: vp.dpr, mobile: vp.mobile, docHeight, shots, console: consoleMsgs, pageErrors, failedRequests, httpErrors, measure, axe, ms: Date.now() - t0 };
+  return { name: vp.name, width: vp.width, height: vp.height, dpr: vp.dpr, mobile: vp.mobile, docHeight, blocked, loadTimedOut, consentHidden, shots, console: consoleMsgs, pageErrors, failedRequests, httpErrors, measure, axe, ms: Date.now() - t0 };
 }
 
 /** Compose a labelled overview: the first folds of each viewport side by side. */

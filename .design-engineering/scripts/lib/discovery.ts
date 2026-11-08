@@ -77,7 +77,13 @@ export function nextBatch(bank: Question[], d: Discovery, p: Protocol, stage?: n
 
 export function vagueTermsIn(text: string, p: Protocol): string[] {
   const lower = ` ${text.toLowerCase()} `;
-  return p.vagueTerms.filter((t) => new RegExp(`[^a-z0-9]${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[^a-z0-9]`).test(lower));
+  // A term inside a hyphenated compound ("licence-clean", "pixel-perfect") is not a vague adjective,
+  // unless the listed term is itself hyphenated ("high-end").
+  return p.vagueTerms.filter((t) => {
+    const esc = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const edge = t.includes('-') ? '[^a-z0-9]' : '[^a-z0-9-]';
+    return new RegExp(`${edge}${esc}${edge}`).test(lower);
+  });
 }
 
 /** User answers that lean on a vague word ("premium", "modern"…) without a recorded follow-up. */

@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sticky stack · DEOS recipe</title>
+<meta name="color-scheme" content="light">
+<style>
+/* @inline sticky-stack.css */
+/* sticky-stack.css — DEOS recipe: sticky stacked cards that recede as the next one covers them.
+   Baseline (every browser): opaque cards stick at stepped offsets and overlap cleanly.
+   Enhancement (scroll-driven animations): covered cards scale down and dim, deeper = smaller.
+   Pattern after Bramus' pure-CSS stacking cards (research 06 §5.4, [U3]).
+   NEVER put overflow: hidden/auto on an ancestor: it kills sticky and hijacks the view timeline. */
+
+.stack {
+  --stack-top: clamp(1rem, 7vh, 4.5rem);   /* where the first card sticks */
+  --stack-step: 1rem;                      /* visible lip of each covered card */
+  --stack-n: 4;                            /* number of cards (set inline) */
+  --stack-shrink: 0.045;                   /* scale lost per card stacked in front */
+  --stack-dim: 0.14;                       /* shade opacity gained per card stacked in front */
+  --stack-gap: 8vh;
+  display: grid;
+  gap: var(--stack-gap);
+  margin: 0;
+  padding: 0 0 var(--stack-gap);
+  list-style: none;
+  view-timeline: --stack block;
+}
+
+.stack__item {
+  position: sticky;
+  top: calc(var(--stack-top) + var(--i) * var(--stack-step));
+}
+
+.stack__card {
+  position: relative;
+  transform-origin: 50% 0;
+  background: var(--card-bg, Canvas);     /* opaque: covered content must never show through */
+  /* A shadow cast upward onto the card behind, so each arrival reads even without the enhancement.
+     Map it to the site's elevation token; the fallback is neutral. */
+  box-shadow: var(--shadow-stack-edge, 0 -1px 0 rgb(0 0 0 / 0.04), 0 -18px 40px -24px rgb(0 0 0 / 0.35));
+}
+.stack__card::after {                      /* the dim layer: opacity animates, not filter */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-stack-shade, black); /* tint toward the page's shadow hue on warm themes */
+  opacity: 0;
+  pointer-events: none;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stack__card,
+    .stack__card::after {
+      animation-duration: 1ms;             /* some engines need a non-zero duration */
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --stack;
+      /* Card i starts receding as it sticks (≈ i/n through the list) and keeps going while later cards stack. */
+      animation-range: exit-crossing calc(var(--i) / var(--stack-n) * 100%) exit-crossing 100%;
+    }
+    .stack__card { animation-name: stack-recede; }
+    .stack__card::after { animation-name: stack-dim; }
+  }
+}
+
+@keyframes stack-recede { to { scale: calc(1 - var(--stack-shrink) * (var(--stack-n) - 1 - var(--i))); } }
+@keyframes stack-dim    { to { opacity: calc(var(--stack-dim) * (var(--stack-n) - 1 - var(--i))); } }
+
+/* JS fallback (sticky-stack.js): the same curve from --stack-p (0 → 1 over the card's range). */
+@media (prefers-reduced-motion: no-preference) {
+  .stack[data-stack-mode="js"] .stack__card,
+  .stack[data-stack-mode="js"] .stack__card::after { animation: none; } /* never compound with the CSS path */
+  .stack[data-stack-mode="js"] .stack__card {
+    scale: calc(1 - var(--stack-shrink) * (var(--stack-n) - 1 - var(--i)) * var(--stack-p, 0));
+  }
+  .stack[data-stack-mode="js"] .stack__card::after {
+    opacity: calc(var(--stack-dim) * (var(--stack-n) - 1 - var(--i)) * var(--stack-p, 0));
+  }
+}
+
+/* A card taller than the space left for it would hide its own bottom while stuck: flatten the stack. */
+.stack[data-stack-flat] .stack__item { position: static; }
+.stack[data-stack-flat] .stack__card { animation: none; scale: none; }
+.stack[data-stack-flat] .stack__card::after { animation: none; opacity: 0; }
+/* @end-inline */
+</style>
+<style>
+  :root {
+    --paper: #efeae2;
+    --ink: #1f2124;
+    --muted: #6b665e;
+    --line: rgb(31 33 36 / 0.16);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, P052, "URW Palladio L", Georgia, serif;
+    --sans: "Avenir Next", "Helvetica Neue", "Ubuntu Sans", "Segoe UI", "Noto Sans", sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, "Ubuntu Mono", "DejaVu Sans Mono", monospace;
+    --pad: clamp(1.25rem, 4vw, 3.5rem);
+    --shadow-stack-edge: 0 -1px 0 rgb(60 45 30 / 0.06), 0 -22px 44px -26px rgb(60 45 30 / 0.45);
+    --color-stack-shade: #2a2118;
+    --color-stone: #dcd5c8; --color-stone-ink: #24262a;
+    --color-clay: #c9a289;  --color-clay-ink: #2a1c15;
+    --color-moss: #a3ab93;  --color-moss-ink: #1c2218;
+    --color-slate: #25282d; --color-slate-ink: #ece6dc;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); color: var(--ink); }
+  body { margin: 0; font: 400 1rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .kicker { font: 500 0.72rem/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; }
+
+  header { padding: var(--pad); min-height: 72svh; display: grid; grid-template-rows: auto 1fr auto; gap: 2rem; }
+  .top { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); }
+  header h1 { align-self: end; margin: 0; font: 400 clamp(3rem, 8.4vw, 8rem)/0.95 var(--serif); letter-spacing: -0.025em; max-width: 12ch; }
+  header h1 em { font-style: italic; }
+  .lede { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; border-top: 1px solid var(--line); padding-top: 1.25rem; color: var(--muted); }
+  .lede p { margin: 0; max-width: 46ch; }
+
+  main { padding: 0 var(--pad); }
+  .stack { max-width: 1240px; margin-inline: auto; }
+  .house { color: var(--card-ink); border-radius: 6px; min-height: min(76svh, 640px); padding: clamp(1.5rem, 3.4vw, 3rem);
+           display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(1.5rem, 4vw, 4rem); }
+  .house__text { display: flex; flex-direction: column; gap: 1rem; }
+  .house__text .kicker { opacity: 0.7; }
+  .house h3 { margin: 0.5rem 0 0; font: 400 clamp(2.2rem, 4.2vw, 3.9rem)/1 var(--serif); letter-spacing: -0.02em; }
+  .house__meta { margin: 0; font: 500 0.78rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
+  .house p { margin: 0; max-width: 40ch; }
+  .house__specs { margin: auto 0 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 2.2rem;
+                  padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--card-ink) 22%, transparent); }
+  .house__specs dt { font: 500 0.66rem/1.8 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.65; }
+  .house__specs dd { margin: 0; font: 400 1.15rem/1.3 var(--serif); }
+  .house__link { align-self: start; color: inherit; font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+  .house__link::after { content: " →"; }
+  .house__plan { margin: 0; display: grid; grid-template-rows: 1fr auto; gap: 0.6rem; padding: clamp(0.75rem, 2vw, 1.5rem);
+                 background: color-mix(in srgb, var(--card-bg) 82%, white); border-radius: 3px; }
+  .house__plan svg { width: 100%; height: 100%; max-height: 52svh; color: var(--card-ink); }
+  .house__plan figcaption { display: flex; justify-content: space-between; font: 500 0.66rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.65; }
+  .wall { fill: none; stroke: currentColor; stroke-width: 6; stroke-linejoin: miter; }
+  .wall--thin { stroke-width: 2.5; }
+  .wall--stone { stroke-width: 11; }
+  .door { fill: none; stroke: currentColor; stroke-width: 1; opacity: 0.7; }
+  .hint { fill: none; stroke: currentColor; stroke-width: 1; opacity: 0.45; stroke-dasharray: 4 4; }
+  .fine { fill: none; stroke: currentColor; stroke-width: 1; opacity: 0.55; }
+  .solid { fill: currentColor; }
+  .label { fill: currentColor; font: 500 9px/1 var(--mono); letter-spacing: 0.12em; opacity: 0.7; }
+
+  .outro { padding: 16vh var(--pad) 10vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; max-width: 1240px; margin-inline: auto; }
+  .outro h2 { margin: 0.9rem 0 0; font: 400 clamp(2rem, 4vw, 3.4rem)/1.05 var(--serif); letter-spacing: -0.015em; }
+  .outro p { margin: 0; color: var(--muted); max-width: 46ch; align-self: end; }
+  footer { padding: 2rem var(--pad) 3rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 1px solid var(--line); color: var(--muted); }
+
+  @media (max-width: 767px) {
+    .stack { --stack-step: 0.7rem; --stack-gap: 5vh; }
+    .house { grid-template-columns: 1fr; min-height: 0; gap: 1.2rem; padding: 1.4rem; }
+    .house__text { gap: 0.7rem; }
+    .house p.house__body { display: none; } /* keep each card inside the sticky window on phones */
+    .house__plan svg { max-height: 30svh; }
+    .lede, .outro { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><span class="kicker">Studio Halde · Architects</span><span class="kicker">DEOS recipe · sticky-stack</span></div>
+  <h1>Four houses, <em>one hillside.</em></h1>
+  <div class="lede">
+    <p>Each project stacks onto the last as you scroll. Covered cards step back and dim, so the deck reads as physical depth.</p>
+    <p>The cards are opaque and stick at stepped offsets in every browser. The recede is pure CSS where scroll-driven animations exist, and a small rAF fallback elsewhere.</p>
+  </div>
+</header>
+
+<main>
+  <ol class="stack" id="stack" aria-label="Selected houses">
+    <li class="stack__item" style="--i: 0">
+      <article class="stack__card house" style="--card-bg: var(--color-stone); --card-ink: var(--color-stone-ink)" aria-labelledby="h-1">
+        <div class="house__text">
+          <span class="kicker">01 / 04</span>
+          <h3 id="h-1">Haus am Hang</h3>
+          <p class="house__meta">Lärchenhang, Vorarlberg · 2021</p>
+          <p class="house__body">A larch house set into the slope: the living floor opens to the valley, the bedrooms sit inside the hill.</p>
+          <dl class="house__specs"><div><dt>Area</dt><dd>186 m²</dd></div><div><dt>Frame</dt><dd>Larch, CLT</dd></div><div><dt>Levels</dt><dd>2</dd></div></dl>
+          <a class="house__link" href="#contact">Read the project</a>
+        </div>
+        <figure class="house__plan">
+          <svg viewBox="0 0 400 290" role="img" aria-label="Ground-floor plan: living room and kitchen facing the valley, stair at the back, terrace to the south">
+            <rect class="hint" x="40" y="236" width="230" height="40"/>
+            <path class="wall" d="M40 30 H360 V230 H40 Z"/>
+            <path class="wall wall--thin" d="M230 30 V120 M230 150 V230 M230 140 H360"/>
+            <path class="door" d="M230 120 A30 30 0 0 1 260 150"/>
+            <g class="fine"><path d="M250 160 V220 M262 160 V220 M274 160 V220 M286 160 V220 M298 160 V220 M310 160 V220 M322 160 V220 M334 160 V220 M346 160 V220"/><path d="M250 190 H346"/></g>
+            <path d="M80 230 H190" stroke="var(--card-bg)" stroke-width="7"/><path class="fine" d="M80 227 H190 M80 233 H190"/>
+            <rect class="fine" x="70" y="70" width="90" height="56" rx="3"/><circle class="fine" cx="190" cy="170" r="14"/>
+            <rect class="fine" x="250" y="44" width="96" height="16"/>
+            <text class="label" x="74" y="160">LIVING</text><text class="label" x="262" y="90">KITCHEN</text><text class="label" x="262" y="152">STAIR</text><text class="label" x="120" y="262">TERRACE</text>
+          </svg>
+          <figcaption><span>Ground floor</span><span>1:200</span></figcaption>
+        </figure>
+      </article>
+    </li>
+    <li class="stack__item" style="--i: 1">
+      <article class="stack__card house" style="--card-bg: var(--color-clay); --card-ink: var(--color-clay-ink)" aria-labelledby="h-2">
+        <div class="house__text">
+          <span class="kicker">02 / 04</span>
+          <h3 id="h-2">The Stone Barn</h3>
+          <p class="house__meta">Gordes, Provence · 2023</p>
+          <p class="house__body">Seventy-centimetre walls kept as found. A single new opening frames the Luberon; everything else stays in shade.</p>
+          <dl class="house__specs"><div><dt>Area</dt><dd>240 m²</dd></div><div><dt>Walls</dt><dd>Limestone</dd></div><div><dt>Levels</dt><dd>1</dd></div></dl>
+          <a class="house__link" href="#contact">Read the project</a>
+        </div>
+        <figure class="house__plan">
+          <svg viewBox="0 0 400 290" role="img" aria-label="Plan: a long stone barn divided into three bays, a hearth in the central bay, a walled courtyard to the north">
+            <rect class="hint" x="70" y="22" width="260" height="58"/>
+            <path class="wall wall--stone" d="M30 96 H370 V232 H30 Z"/>
+            <path class="wall wall--thin" d="M140 96 V150 M140 180 V232 M260 96 V150 M260 180 V232"/>
+            <path class="door" d="M140 150 A30 30 0 0 1 170 180 M260 150 A30 30 0 0 0 230 180"/>
+            <rect class="solid" x="186" y="214" width="28" height="12"/>
+            <path d="M175 96 H225" stroke="var(--card-bg)" stroke-width="13"/><path class="fine" d="M175 92 H225 M175 100 H225"/>
+            <rect class="fine" x="48" y="120" width="70" height="88" rx="2"/><rect class="fine" x="290" y="150" width="60" height="60"/>
+            <text class="label" x="56" y="226">SLEEP</text><text class="label" x="180" y="140">HALL</text><text class="label" x="292" y="140">COOK</text><text class="label" x="168" y="56">COURTYARD</text>
+          </svg>
+          <figcaption><span>Plan</span><span>1:250</span></figcaption>
+        </figure>
+      </article>
+    </li>
+    <li class="stack__item" style="--i: 2">
+      <article class="stack__card house" style="--card-bg: var(--color-moss); --card-ink: var(--color-moss-ink)" aria-labelledby="h-3">
+        <div class="house__text">
+          <span class="kicker">03 / 04</span>
+          <h3 id="h-3">Lake Pavilion</h3>
+          <p class="house__meta">Lago Maggiore, Ticino · 2024</p>
+          <p class="house__body">Nine slender columns, one solid core. The glass line sits back from the roof edge so the lake stays in the room.</p>
+          <dl class="house__specs"><div><dt>Area</dt><dd>92 m²</dd></div><div><dt>Frame</dt><dd>Steel</dd></div><div><dt>Levels</dt><dd>1</dd></div></dl>
+          <a class="house__link" href="#contact">Read the project</a>
+        </div>
+        <figure class="house__plan">
+          <svg viewBox="0 0 400 290" role="img" aria-label="Plan: an open glass pavilion on a grid of nine columns around a solid service core, with a deck over the water">
+            <rect class="fine" x="60" y="30" width="280" height="170"/>
+            <path class="wall wall--thin" d="M78 46 H322 V184 H78 Z"/>
+            <g class="solid"><rect x="56" y="26" width="8" height="8"/><rect x="196" y="26" width="8" height="8"/><rect x="336" y="26" width="8" height="8"/><rect x="56" y="111" width="8" height="8"/><rect x="336" y="111" width="8" height="8"/><rect x="56" y="196" width="8" height="8"/><rect x="196" y="196" width="8" height="8"/><rect x="336" y="196" width="8" height="8"/></g>
+            <path class="wall" d="M170 86 H230 V144 H170 Z"/>
+            <rect class="hint" x="120" y="200" width="160" height="40"/>
+            <path class="fine" d="M30 258 q 15 -8 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 M30 274 q 15 -8 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0"/>
+            <text class="label" x="182" y="118">CORE</text><text class="label" x="98" y="76">LIVE</text><text class="label" x="268" y="76">SLEEP</text><text class="label" x="178" y="224">DECK</text>
+          </svg>
+          <figcaption><span>Plan</span><span>1:150</span></figcaption>
+        </figure>
+      </article>
+    </li>
+    <li class="stack__item" style="--i: 3">
+      <article class="stack__card house" style="--card-bg: var(--color-slate); --card-ink: var(--color-slate-ink)" aria-labelledby="h-4">
+        <div class="house__text">
+          <span class="kicker">04 / 04</span>
+          <h3 id="h-4">Courtyard House</h3>
+          <p class="house__meta">Foz do Douro, Porto · 2026</p>
+          <p class="house__body">Rooms wrap a planted court. Every room borrows the same square of sky, and the street side stays closed.</p>
+          <dl class="house__specs"><div><dt>Area</dt><dd>210 m²</dd></div><div><dt>Walls</dt><dd>Lime render</dd></div><div><dt>Levels</dt><dd>1</dd></div></dl>
+          <a class="house__link" href="#contact">Read the project</a>
+        </div>
+        <figure class="house__plan">
+          <svg viewBox="0 0 400 290" role="img" aria-label="Plan: rooms arranged in a ring around a square planted courtyard with one tree">
+            <path class="wall" d="M40 26 H360 V264 H40 Z"/>
+            <path class="wall wall--thin" d="M140 96 H260 V196 H140 Z"/>
+            <path class="wall wall--thin" d="M140 26 V96 M260 196 V264 M40 140 H140 M260 120 H360"/>
+            <circle class="fine" cx="200" cy="146" r="26"/><circle class="fine" cx="200" cy="146" r="12"/>
+            <path d="M176 196 H224" stroke="var(--card-bg)" stroke-width="4"/><path class="door" d="M176 196 A24 24 0 0 0 200 220"/>
+            <text class="label" x="60" y="70">ENTRY</text><text class="label" x="290" y="70">COOK</text><text class="label" x="60" y="220">SLEEP</text><text class="label" x="290" y="220">LIVE</text><text class="label" x="174" y="186">COURT</text>
+          </svg>
+          <figcaption><span>Plan</span><span>1:200</span></figcaption>
+        </figure>
+      </article>
+    </li>
+  </ol>
+
+  <section class="outro" id="contact" tabindex="-1" aria-labelledby="contact-title">
+    <div><span class="kicker">After the stack</span><h2 id="contact-title">The deck releases, the page carries on.</h2></div>
+    <p>Sticky positioning is bounded by the list, so the whole stack scrolls away together once the last card has landed. Nothing is pinned with JavaScript.</p>
+  </section>
+</main>
+<footer><span class="kicker">recipes/sticky-stack</span><span class="kicker" id="mode">—</span></footer>
+
+<script type="module">
+/* @inline sticky-stack.js */
+// sticky-stack.js — DEOS recipe: progressive enhancement for sticky-stack.css.
+// 1. Fallback: where scroll-driven animations are missing, writes --stack-p per card (rAF-throttled).
+// 2. Focus: keyboard focus inside a covered card scrolls that card back to the top of the stack (WCAG 2.4.11).
+// 3. Flatten: if a card is taller than the space left for it, the stack falls back to normal flow.
+
+/**
+ * @param {HTMLElement} list  The .stack element (its children are .stack__item with --i set).
+ * @param {{ mode?: 'auto' | 'css' | 'js' }} [options]
+ * @returns {{ destroy: () => void }}
+ */
+export function mountStickyStack(list, options = {}) {
+  const { mode = 'auto' } = options;
+  const items = /** @type {HTMLElement[]} */ ([...list.children]);
+  const cards = items.map((li) => /** @type {HTMLElement} */ (li.querySelector('.stack__card') ?? li));
+  const n = items.length;
+  list.style.setProperty('--stack-n', String(n));
+  items.forEach((li, i) => li.style.setProperty('--i', String(i)));
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const useJS = !reduced && (mode === 'js' || (mode === 'auto' && !CSS.supports('animation-timeline: view()')));
+  const cleanups = [];
+  let raf = 0;
+
+  if (useJS) {
+    list.dataset.stackMode = 'js';
+    // Same mapping as `exit-crossing`: 0 when the list top reaches the viewport top, 1 when its bottom does.
+    const update = () => {
+      raf = 0;
+      const r = list.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / r.height));
+      cards.forEach((card, i) => {
+        const start = i / n;
+        const local = start >= 1 ? 0 : Math.min(1, Math.max(0, (p - start) / (1 - start)));
+        card.style.setProperty('--stack-p', local.toFixed(4));
+      });
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    addEventListener('scroll', onScroll, { passive: true });
+    update();
+    cleanups.push(() => { removeEventListener('scroll', onScroll); delete list.dataset.stackMode; });
+  }
+
+  // Natural (unstuck) document top of item i: list top + heights and gaps of the items before it.
+  const naturalTop = (/** @type {number} */ i) => {
+    const gap = parseFloat(getComputedStyle(list).rowGap) || 0;
+    let y = list.getBoundingClientRect().top + scrollY;
+    for (let j = 0; j < i; j++) y += items[j].offsetHeight + gap;
+    return y;
+  };
+
+  const onFocus = (/** @type {FocusEvent} */ e) => {
+    if (list.hasAttribute('data-stack-flat')) return;
+    const i = items.findIndex((li) => li.contains(/** @type {Node} */ (e.target)));
+    const next = items[i + 1];
+    if (i < 0 || !next) return;
+    const target = /** @type {HTMLElement} */ (e.target).getBoundingClientRect();
+    if (next.getBoundingClientRect().top >= target.bottom) return; // not obscured
+    const stickyTop = parseFloat(getComputedStyle(items[i]).top) || 0;
+    const top = naturalTop(i) - stickyTop;
+    // Smooth only for short hops; a long animated scroll on focus disorients keyboard users.
+    scrollTo({ top, behavior: reduced || Math.abs(top - scrollY) > innerHeight ? 'instant' : 'smooth' });
+  };
+  list.addEventListener('focusin', onFocus);
+  cleanups.push(() => list.removeEventListener('focusin', onFocus));
+
+  const ro = new ResizeObserver(() => {
+    const tooTall = items.some((li) => {
+      const top = parseFloat(getComputedStyle(li).top) || 0;
+      return li.offsetHeight > innerHeight - top - (n - 1) * 4;
+    });
+    list.toggleAttribute('data-stack-flat', tooTall);
+  });
+  items.forEach((li) => ro.observe(li));
+  cleanups.push(() => { ro.disconnect(); list.removeAttribute('data-stack-flat'); });
+
+  return { destroy() { cancelAnimationFrame(raf); cleanups.forEach((fn) => fn()); } };
+}
+/* @end-inline */
+
+const mode = new URLSearchParams(location.search).has('fallback') ? 'js' : 'auto';
+const list = document.getElementById('stack');
+mountStickyStack(list, { mode });
+document.getElementById('mode').textContent =
+  matchMedia('(prefers-reduced-motion: reduce)').matches ? 'Reduced motion: stack only, no recede'
+  : list.dataset.stackMode === 'js' ? 'Recede: JS fallback' : 'Recede: CSS view timeline';
+</script>
+</body>
+</html>

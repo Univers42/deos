@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layered parallax · DEOS recipe</title>
+<meta name="color-scheme" content="dark light">
+<style>
+/* @inline layered-parallax.css */
+/* layered-parallax.css — DEOS recipe: multi-plane depth on scroll.
+   Primary path: CSS scroll-driven animation on a named view timeline (compositor, no JS).
+   Fallback: layered-parallax.js writes --lp-progress (IntersectionObserver + rAF).
+   Optional: pointer tilt via --lp-px/--lp-py, composed through `transform` while scroll uses `translate`.
+
+   Depth convention: --lp-depth from -1 (far, lags behind the scroll) to +1 (near, leads it). 0 moves with the page. */
+
+.lp-scene {
+  --lp-drift: 18vh;             /* max travel of a depth ±1 plane, each way */
+  --lp-tilt-x: 26px;            /* pointer travel of a depth ±1 plane */
+  --lp-tilt-y: 14px;
+  position: relative;
+  overflow: clip;               /* clip the over-scan; `clip` does not create a scroll container */
+  isolation: isolate;           /* keeps plane z-indexes local to the scene */
+  view-timeline: --lp-scene block;
+}
+
+.lp-plane {
+  --lp-depth: 0;
+  position: absolute;
+  /* Over-scan by the drift distance so no edge is ever exposed while drifting. */
+  inset: calc(var(--lp-drift) * -1) calc(var(--lp-tilt-x) * -1);
+  pointer-events: none;
+  transform: translate3d(
+    calc(var(--lp-px, 0) * var(--lp-depth) * var(--lp-tilt-x) * -1),
+    calc(var(--lp-py, 0) * var(--lp-depth) * var(--lp-tilt-y) * -1),
+    0
+  );
+}
+.lp-plane--content { pointer-events: auto; } /* a plane holding links or buttons */
+
+@media (max-width: 767px) {
+  .lp-scene { --lp-drift: 9vh; --lp-tilt-x: 0px; --lp-tilt-y: 0px; } /* half the drift on phones */
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lp-plane {
+      will-change: transform;
+      animation: lp-drift 1ms linear both;   /* 1ms: some engines need a non-zero duration */
+      animation-timeline: --lp-scene;        /* must come after the shorthand, which resets it */
+      animation-range: cover;
+    }
+  }
+}
+
+@keyframes lp-drift {
+  from { translate: 0 calc(var(--lp-depth) * var(--lp-drift)); }
+  to   { translate: 0 calc(var(--lp-depth) * var(--lp-drift) * -1); }
+}
+
+/* JS fallback: same curve, driven by --lp-progress (0 → 1 over the cover range). */
+@media (prefers-reduced-motion: no-preference) {
+  .lp-scene[data-lp-mode="js"] .lp-plane {
+    animation: none;
+    will-change: transform;
+    translate: 0 calc(var(--lp-depth) * var(--lp-drift) * (1 - 2 * var(--lp-progress, 0.5)));
+  }
+}
+
+/* Reduced motion: the static composition is the design. No drift, no tilt. */
+@media (prefers-reduced-motion: reduce) {
+  .lp-plane { transform: none; translate: none; animation: none; }
+}
+/* @end-inline */
+</style>
+<style>
+  :root {
+    --night: #0c1017;
+    --ink: #f3e9db;
+    --muted: #b7ab9f;
+    --paper: #ebe4d8;
+    --paper-ink: #1c2230;
+    --rust: #a5532f;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, P052, "URW Palladio L", Georgia, serif;
+    --sans: "Avenir Next", "Helvetica Neue", "Ubuntu Sans", "Segoe UI", "Noto Sans", sans-serif;
+    --condensed: "Avenir Next Condensed", "Helvetica Neue Condensed", "Nimbus Sans Narrow", "Arial Narrow", "Ubuntu Sans", sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, "Ubuntu Mono", "DejaVu Sans Mono", monospace;
+    --pad: clamp(1.25rem, 4vw, 3.5rem);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--night); color: var(--ink); }
+  body { margin: 0; font: 400 1rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid #f0c79a; outline-offset: 4px; }
+  .kicker { font: 500 0.72rem/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; }
+
+  /* ── Hero scene ───────────────────────────── */
+  .hero { height: max(100svh, 600px); background: #121b29; }
+  .sky { inset: calc(var(--lp-drift) * -1) 0;
+         background: linear-gradient(180deg, #111a28 0%, #213049 34%, #4f4f63 56%, #a4775f 72%, #e2ad7f 84%, #f0c99d 92%); }
+  .sun::before { content: ""; position: absolute; left: 63%; top: calc(var(--lp-drift) + 43svh); width: 52vmin; aspect-ratio: 1; translate: -50% -50%;
+                 border-radius: 50%; background: radial-gradient(circle, #fff3dc 0 6.5%, rgb(255 222 176 / 0.6) 9%, rgb(255 196 140 / 0.24) 30%, transparent 68%); }
+  /* Ridge paths close far below their viewBox (overflow: visible), so the fill always reaches the scene bottom. */
+  .ridge { position: absolute; left: 50%; width: max(100%, 1120px); transform: translateX(var(--focus, -50%)); display: block; overflow: visible; }
+  .ridge--far { bottom: calc(var(--lp-drift) + 19svh); }
+  .ridge--mid { bottom: calc(var(--lp-drift) + 1svh); }
+  .ridge--fore { bottom: calc(var(--lp-drift) - 1svh); }
+  .mist { background: linear-gradient(180deg, transparent 52%, rgb(233 196 160 / 0.16) 66%, transparent 78%); }
+
+  .title { display: grid; place-items: start center; padding-top: calc(var(--lp-drift) + 21svh); }
+  .title h1 { margin: 0; font: 700 clamp(4.2rem, 16.5vw, 17rem)/0.8 var(--condensed); font-stretch: condensed; letter-spacing: -0.015em;
+              text-transform: uppercase; text-align: center; color: var(--ink); text-wrap: balance; }
+  .title h1 span { display: block; }
+  .title h1 span + span { color: #f6d7b2; }
+
+  .hero__meta { position: absolute; z-index: 10; left: var(--pad); right: var(--pad); bottom: var(--pad); display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; }
+  .hero__meta p { margin: 0.8rem 0 0; max-width: 34ch; color: var(--muted); }
+  .hero__top { position: absolute; z-index: 10; top: var(--pad); left: var(--pad); right: var(--pad); display: flex; justify-content: space-between; color: var(--muted); }
+  .cta { display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.95rem 1.4rem; border-radius: 999px; background: var(--ink); color: #141922;
+         font: 600 0.9rem/1 var(--sans); text-decoration: none; white-space: nowrap; transition: background-color 0.25s ease-out; }
+  .cta:hover { background: #fff; }
+  .cta::after { content: "→"; }
+
+  /* ── Mid-page layered composition ───────────── */
+  .journal { position: relative; background: var(--paper); color: var(--paper-ink); }
+  .journal .lp-scene { --lp-drift: 12vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); padding: 18vh var(--pad); }
+  .journal__copy { position: relative; z-index: 5; }
+  .journal__copy .kicker { color: var(--rust); }
+  .journal__copy h2 { margin: 1.1rem 0 1.2rem; font: 400 clamp(2.3rem, 4.6vw, 4.2rem)/1.02 var(--serif); letter-spacing: -0.02em; }
+  .journal__copy p { margin: 0; max-width: 42ch; color: #4a4f5c; font-size: 1.05rem; }
+  .stack { position: relative; aspect-ratio: 5 / 4.2; }
+  .stack .lp-plane { inset: 0; }
+  .map { position: absolute; inset: 0 12% 14% 0; background: #f5f0e6; border-radius: 4px; overflow: clip;
+         box-shadow: 0 1px 1px rgb(60 40 25 / 0.08), 0 4px 8px rgb(60 40 25 / 0.08), 0 16px 32px rgb(60 40 25 / 0.1); }
+  .map svg { width: 100%; height: 100%; display: block; }
+  .photo { position: absolute; right: 0; bottom: 4%; width: 52%; aspect-ratio: 4 / 5; border-radius: 4px; overflow: clip;
+           background: linear-gradient(180deg, #1a2638 0%, #3b4a63 40%, #b9805d 70%, #eab689 86%);
+           box-shadow: 0 2px 2px rgb(40 30 25 / 0.1), 0 8px 16px rgb(40 30 25 / 0.14), 0 28px 56px rgb(40 30 25 / 0.2); }
+  .photo svg { position: absolute; inset: auto 0 0 0; width: 100%; display: block; }
+  .photo::before { content: ""; position: absolute; left: 58%; top: 68%; width: 30%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+                   background: radial-gradient(circle, #fff0d4 0 12%, rgb(255 214 160 / 0.4) 22%, transparent 64%); }
+  .chip { position: absolute; left: 6%; bottom: 0; display: grid; gap: 0.35rem; padding: 0.9rem 1.1rem; background: var(--paper-ink); color: #f1e8da; border-radius: 3px;
+          box-shadow: 0 2px 2px rgb(20 20 30 / 0.12), 0 10px 24px rgb(20 20 30 / 0.22); }
+  .chip strong { font: 400 1.9rem/1 var(--serif); }
+  .chip span { font: 500 0.68rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: #b9b0a3; }
+
+  footer { padding: 2.5rem var(--pad) 3rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--muted); }
+  .mode { font: 500 0.72rem/1.4 var(--mono); letter-spacing: 0.08em; }
+
+  @media (max-width: 767px) {
+    .hero { height: max(100svh, 640px); }
+    .title { padding-top: calc(var(--lp-drift) + 25svh); }
+    .title h1 { font-size: clamp(4rem, 22vw, 7rem); }
+    .ridge { width: max(100%, 1300px); }
+    .ridge--far { bottom: calc(var(--lp-drift) + 36svh); }
+    .ridge--mid { --focus: -33%; bottom: calc(var(--lp-drift) + 20svh); } /* centre the summit behind the headline */
+    .ridge--fore { bottom: calc(var(--lp-drift) + 12svh); }
+    .hero__top span + span { display: none; }
+    .hero__meta p { color: #cfc4b8; }
+    .hero__meta { flex-direction: column; align-items: start; }
+    .journal .lp-scene { grid-template-columns: 1fr; min-height: auto; padding: 14vh var(--pad); }
+  }
+  @media (prefers-reduced-motion: reduce) { .cta { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero lp-scene" id="hero" aria-labelledby="hero-title">
+    <div class="lp-plane sky" style="--lp-depth: -1" aria-hidden="true"></div>
+    <div class="lp-plane sun" style="--lp-depth: -0.85" aria-hidden="true"></div>
+    <div class="lp-plane" style="--lp-depth: -0.55" aria-hidden="true">
+      <svg class="ridge ridge--far" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <defs><linearGradient id="g-far" gradientUnits="userSpaceOnUse" x1="0" y1="240" x2="0" y2="600"><stop offset="0" stop-color="#5d6478"/><stop offset="0.55" stop-color="#8a7a80"/><stop offset="1" stop-color="#c2917a"/></linearGradient></defs>
+        <path d="M0 3000 L0 293 L11 292 L22 295 L34 294 L45 292 L56 290 L68 286 L79 281 L90 280 L101 283 L112 283 L124 282 L135 280 L146 280 L158 283 L169 280 L180 280 L191 283 L202 284 L214 291 L225 294 L236 293 L248 296 L259 300 L270 303 L281 301 L292 302 L304 304 L315 305 L326 306 L338 307 L349 307 L360 303 L371 302 L382 296 L394 294 L405 291 L416 293 L428 291 L439 290 L450 290 L461 287 L472 287 L484 288 L495 287 L506 283 L518 283 L529 279 L540 277 L551 279 L562 281 L574 283 L585 285 L596 284 L608 286 L619 286 L630 289 L641 288 L652 285 L664 282 L675 280 L686 281 L698 278 L709 278 L720 274 L731 273 L742 272 L754 267 L765 263 L776 263 L788 263 L799 263 L810 261 L821 262 L832 262 L844 260 L855 258 L866 256 L878 254 L889 252 L900 247 L911 246 L922 246 L934 242 L945 239 L956 240 L968 240 L979 238 L990 239 L1001 238 L1012 239 L1024 244 L1035 246 L1046 248 L1058 251 L1069 252 L1080 253 L1091 256 L1102 263 L1114 265 L1125 267 L1136 270 L1148 273 L1159 271 L1170 273 L1181 278 L1192 283 L1204 288 L1215 292 L1226 294 L1238 300 L1249 302 L1260 303 L1271 307 L1282 311 L1294 317 L1305 322 L1316 324 L1328 327 L1339 327 L1350 326 L1361 329 L1372 329 L1384 328 L1395 330 L1406 329 L1418 331 L1429 334 L1440 335 L1440 3000 Z" fill="url(#g-far)"/>
+      </svg>
+    </div>
+    <!-- Text behind the subject: the headline plane sits between the far range and the summit. -->
+    <div class="lp-plane title" style="--lp-depth: -0.3">
+      <h1 id="hero-title"><span>High</span> <span>Country</span></h1>
+    </div>
+    <div class="lp-plane" style="--lp-depth: 0.15" aria-hidden="true">
+      <svg class="ridge ridge--mid" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <defs>
+          <linearGradient id="g-mid" gradientUnits="userSpaceOnUse" x1="0" y1="180" x2="0" y2="640"><stop offset="0" stop-color="#2f3748"/><stop offset="1" stop-color="#121822"/></linearGradient>
+          <linearGradient id="g-rim" x1="0" y1="0" x2="1" y2="0"><stop offset="0.25" stop-color="#f0c79a" stop-opacity="0"/><stop offset="0.6" stop-color="#f6d3a8" stop-opacity="0.85"/><stop offset="0.95" stop-color="#f0c79a" stop-opacity="0"/></linearGradient>
+        </defs>
+        <path d="M0 3000 L0 414 L11 417 L22 423 L34 424 L45 429 L56 426 L68 429 L79 430 L90 429 L101 426 L112 427 L124 428 L135 428 L146 429 L158 429 L169 422 L180 419 L191 419 L202 416 L214 407 L225 401 L236 397 L248 389 L259 377 L270 368 L281 359 L292 351 L304 338 L315 327 L326 316 L338 307 L349 301 L360 289 L371 274 L382 257 L394 243 L405 232 L416 225 L428 216 L439 210 L450 209 L461 205 L472 204 L484 210 L495 214 L506 221 L518 229 L529 234 L540 244 L551 255 L562 260 L574 267 L585 278 L596 289 L608 302 L619 310 L630 314 L641 318 L652 323 L664 325 L675 328 L686 330 L698 337 L709 335 L720 338 L731 338 L742 338 L754 336 L765 338 L776 342 L788 346 L799 357 L810 369 L821 374 L832 379 L844 390 L855 395 L866 407 L878 418 L889 425 L900 430 L911 438 L922 441 L934 444 L945 449 L956 452 L968 459 L979 461 L990 458 L1001 458 L1012 455 L1024 453 L1035 454 L1046 449 L1058 448 L1069 450 L1080 450 L1091 452 L1102 450 L1114 447 L1125 448 L1136 449 L1148 444 L1159 442 L1170 435 L1181 436 L1192 435 L1204 437 L1215 440 L1226 437 L1238 438 L1249 439 L1260 444 L1271 447 L1282 445 L1294 445 L1305 448 L1316 452 L1328 453 L1339 449 L1350 448 L1361 449 L1372 445 L1384 442 L1395 438 L1406 432 L1418 429 L1429 426 L1440 427 L1440 3000 Z" fill="url(#g-mid)"/>
+        <path d="M0 414 L11 417 L22 423 L34 424 L45 429 L56 426 L68 429 L79 430 L90 429 L101 426 L112 427 L124 428 L135 428 L146 429 L158 429 L169 422 L180 419 L191 419 L202 416 L214 407 L225 401 L236 397 L248 389 L259 377 L270 368 L281 359 L292 351 L304 338 L315 327 L326 316 L338 307 L349 301 L360 289 L371 274 L382 257 L394 243 L405 232 L416 225 L428 216 L439 210 L450 209 L461 205 L472 204 L484 210 L495 214 L506 221 L518 229 L529 234 L540 244 L551 255 L562 260 L574 267 L585 278 L596 289 L608 302 L619 310 L630 314 L641 318 L652 323 L664 325 L675 328 L686 330 L698 337 L709 335 L720 338 L731 338 L742 338 L754 336 L765 338 L776 342 L788 346 L799 357 L810 369 L821 374 L832 379 L844 390 L855 395 L866 407 L878 418 L889 425 L900 430 L911 438 L922 441 L934 444 L945 449 L956 452 L968 459 L979 461 L990 458 L1001 458 L1012 455 L1024 453 L1035 454 L1046 449 L1058 448 L1069 450 L1080 450 L1091 452 L1102 450 L1114 447 L1125 448 L1136 449 L1148 444 L1159 442 L1170 435 L1181 436 L1192 435 L1204 437 L1215 440 L1226 437 L1238 438 L1249 439 L1260 444 L1271 447 L1282 445 L1294 445 L1305 448 L1316 452 L1328 453 L1339 449 L1350 448 L1361 449 L1372 445 L1384 442 L1395 438 L1406 432 L1418 429 L1429 426 L1440 427" fill="none" stroke="url(#g-rim)" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+      </svg>
+    </div>
+    <div class="lp-plane mist" style="--lp-depth: 0.35" aria-hidden="true"></div>
+    <div class="lp-plane" style="--lp-depth: 0.7" aria-hidden="true">
+      <svg class="ridge ridge--fore" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <path d="M0 3000 L0 545 L22 550 L45 553 L68 556 L90 558 L112 561 L135 564 L158 567 L180 570 L202 570 L225 572 L248 574 L270 577 L292 579 L315 582 L338 584 L360 584 L382 586 L405 588 L428 589 L450 591 L472 591 L495 593 L518 592 L540 593 L562 591 L585 591 L608 589 L630 587 L652 588 L675 588 L698 586 L720 584 L742 579 L765 573 L788 568 L810 563 L832 559 L855 556 L878 552 L900 547 L922 544 L945 542 L968 539 L990 537 L1012 534 L1035 532 L1058 530 L1080 527 L1102 525 L1125 521 L1148 519 L1170 516 L1192 513 L1215 511 L1238 510 L1260 510 L1282 510 L1305 509 L1328 511 L1350 513 L1372 515 L1395 516 L1418 517 L1440 520 L1440 3000 Z" fill="#0b1017"/>
+        <path d="M1145 436 L1158 458 L1150 458 L1164 481 L1152 481 L1169 503 L1154 503 L1175 525 L1115 525 L1137 503 L1121 503 L1139 481 L1127 481 L1141 458 L1132 458 Z M1144 525 h3 v8 h-3 Z M1065 496 L1071 506 L1067 506 L1074 516 L1068 516 L1076 526 L1069 526 L1079 536 L1052 536 L1062 526 L1055 526 L1063 516 L1057 516 L1063 506 L1060 506 Z M1064 536 h3 v8 h-3 Z M670 520 L681 539 L674 539 L686 557 L676 557 L690 575 L677 575 L695 594 L646 594 L664 575 L651 575 L665 557 L655 557 L667 539 L660 539 Z M669 594 h3 v8 h-3 Z M1297 460 L1305 474 L1300 474 L1309 488 L1301 488 L1312 501 L1303 501 L1316 515 L1279 515 L1292 501 L1282 501 L1293 488 L1286 488 L1295 474 L1289 474 Z M1296 515 h3 v8 h-3 Z M19 493 L28 509 L22 509 L32 524 L23 524 L36 540 L25 540 L40 556 L-2 556 L13 540 L2 540 L14 524 L6 524 L16 509 L10 509 Z M17 556 h3 v8 h-3 Z M402 515 L414 535 L406 535 L419 555 L408 555 L424 575 L410 575 L429 594 L376 594 L395 575 L381 575 L397 555 L386 555 L398 535 L391 535 Z M401 594 h3 v8 h-3 Z M230 497 L242 517 L234 517 L247 538 L236 538 L252 558 L238 558 L257 578 L203 578 L222 558 L208 558 L224 538 L213 538 L226 517 L218 517 Z M228 578 h3 v8 h-3 Z M200 487 L213 510 L204 510 L218 532 L206 532 L224 554 L208 554 L230 576 L170 576 L191 554 L176 554 L193 532 L181 532 L195 510 L187 510 Z M198 576 h3 v8 h-3 Z M182 528 L189 540 L185 540 L192 552 L186 552 L195 564 L187 564 L198 576 L166 576 L178 564 L169 564 L179 552 L173 552 L180 540 L176 540 Z M181 576 h3 v8 h-3 Z M1255 454 L1264 470 L1258 470 L1268 485 L1259 485 L1272 500 L1261 500 L1276 516 L1234 516 L1249 500 L1238 500 L1250 485 L1242 485 L1252 470 L1246 470 Z M1253 516 h3 v8 h-3 Z M310 497 L323 520 L315 520 L329 543 L317 543 L335 566 L319 566 L341 588 L280 588 L302 566 L286 566 L304 543 L291 543 L306 520 L297 520 Z M309 588 h3 v8 h-3 Z M1256 449 L1266 465 L1260 465 L1270 482 L1261 482 L1274 499 L1263 499 L1279 516 L1234 516 L1250 499 L1238 499 L1251 482 L1242 482 L1253 465 L1247 465 Z M1255 516 h3 v8 h-3 Z M1385 438 L1397 459 L1389 459 L1402 480 L1391 480 L1407 501 L1393 501 L1413 522 L1356 522 L1377 501 L1362 501 L1378 480 L1367 480 L1380 459 L1372 459 Z M1383 522 h3 v8 h-3 Z M1355 425 L1369 448 L1360 448 L1375 472 L1362 472 L1381 495 L1364 495 L1387 519 L1323 519 L1346 495 L1329 495 L1348 472 L1335 472 L1350 448 L1341 448 Z M1354 519 h3 v8 h-3 Z M1392 414 L1407 441 L1397 441 L1414 468 L1400 468 L1421 495 L1402 495 L1428 522 L1356 522 L1382 495 L1363 495 L1384 468 L1369 468 L1386 441 L1376 441 Z M1390 522 h3 v8 h-3 Z M239 534 L246 546 L241 546 L249 557 L242 557 L251 569 L243 569 L254 580 L224 580 L235 569 L227 569 L236 557 L229 557 L237 546 L232 546 Z M237 580 h3 v8 h-3 Z M94 496 L104 513 L97 513 L108 530 L99 530 L112 547 L100 547 L117 564 L71 564 L87 547 L75 547 L89 530 L80 530 L90 513 L84 513 Z M92 564 h3 v8 h-3 Z M446 533 L456 549 L450 549 L460 565 L451 565 L464 581 L452 581 L468 597 L425 597 L440 581 L429 581 L442 565 L433 565 L443 549 L437 549 Z M445 597 h3 v8 h-3 Z M1404 473 L1411 485 L1407 485 L1414 497 L1408 497 L1417 509 L1409 509 L1421 522 L1388 522 L1399 509 L1391 509 L1401 497 L1394 497 L1402 485 L1397 485 Z M1403 522 h3 v8 h-3 Z M1080 494 L1085 504 L1082 504 L1088 514 L1083 514 L1090 523 L1083 523 L1093 533 L1067 533 L1076 523 L1069 523 L1077 514 L1072 514 L1078 504 L1074 504 Z M1078 533 h3 v8 h-3 Z M1134 470 L1143 484 L1137 484 L1146 499 L1139 499 L1150 513 L1140 513 L1154 527 L1115 527 L1129 513 L1119 513 L1130 499 L1122 499 L1131 484 L1126 484 Z M1133 527 h3 v8 h-3 Z M67 502 L76 517 L70 517 L80 532 L72 532 L84 547 L73 547 L87 562 L47 562 L62 547 L51 547 L63 532 L55 532 L64 517 L59 517 Z M66 562 h3 v8 h-3 Z M1375 460 L1384 475 L1379 475 L1388 491 L1380 491 L1392 506 L1381 506 L1396 521 L1355 521 L1370 506 L1359 506 L1371 491 L1363 491 L1372 475 L1367 475 Z M1374 521 h3 v8 h-3 Z M1088 444 L1101 467 L1093 467 L1107 489 L1095 489 L1112 511 L1097 511 L1118 533 L1058 533 L1080 511 L1064 511 L1082 489 L1070 489 L1084 467 L1075 467 Z M1087 533 h3 v8 h-3 Z M756 535 L762 546 L758 546 L765 557 L759 557 L767 568 L760 568 L770 579 L741 579 L751 568 L744 568 L752 557 L746 557 L753 546 L749 546 Z M754 579 h3 v8 h-3 Z M1078 449 L1090 470 L1082 470 L1095 491 L1084 491 L1101 512 L1086 512 L1106 533 L1049 533 L1070 512 L1055 512 L1072 491 L1060 491 L1073 470 L1066 470 Z M1076 533 h3 v8 h-3 Z M53 447 L69 475 L58 475 L76 503 L61 503 L83 531 L63 531 L90 559 L15 559 L42 531 L22 531 L45 503 L30 503 L47 475 L37 475 Z M51 559 h3 v8 h-3 Z M131 499 L141 517 L135 517 L146 534 L136 534 L150 552 L138 552 L155 570 L108 570 L125 552 L112 552 L126 534 L117 534 L128 517 L121 517 Z M130 570 h3 v8 h-3 Z M880 502 L888 516 L882 516 L891 530 L884 530 L895 544 L885 544 L899 558 L861 558 L874 544 L864 544 L875 530 L868 530 L877 516 L871 516 Z M878 558 h3 v8 h-3 Z M1331 433 L1343 454 L1335 454 L1348 475 L1337 475 L1354 496 L1339 496 L1359 517 L1303 517 L1323 496 L1308 496 L1325 475 L1313 475 L1327 454 L1319 454 Z M1329 517 h3 v8 h-3 Z M256 538 L262 548 L258 548 L264 559 L259 559 L267 570 L260 570 L270 580 L241 580 L252 570 L244 570 L252 559 L247 559 L253 548 L249 548 Z M254 580 h3 v8 h-3 Z M214 503 L225 522 L218 522 L230 541 L220 541 L235 559 L222 559 L240 578 L189 578 L207 559 L194 559 L209 541 L199 541 L211 522 L204 522 Z M213 578 h3 v8 h-3 Z M1435 467 L1444 482 L1438 482 L1447 497 L1440 497 L1451 511 L1441 511 L1455 526 L1416 526 L1430 511 L1419 511 L1431 497 L1423 497 L1432 482 L1427 482 Z M1434 526 h3 v8 h-3 Z M70 447 L86 476 L76 476 L94 505 L78 505 L101 533 L81 533 L108 562 L32 562 L59 533 L39 533 L62 505 L46 505 L64 476 L53 476 Z M68 562 h3 v8 h-3 Z M1190 456 L1199 472 L1193 472 L1203 488 L1194 488 L1207 503 L1196 503 L1211 519 L1169 519 L1184 503 L1173 503 L1185 488 L1177 488 L1187 472 L1181 472 Z M1188 519 h3 v8 h-3 Z M1319 467 L1326 480 L1322 480 L1329 492 L1323 492 L1333 505 L1324 505 L1336 517 L1302 517 L1314 505 L1306 505 L1316 492 L1309 492 L1317 480 L1312 480 Z M1318 517 h3 v8 h-3 Z M711 545 L717 557 L713 557 L720 568 L714 568 L723 579 L715 579 L726 590 L696 590 L706 579 L698 579 L707 568 L701 568 L708 557 L704 557 Z M709 590 h3 v8 h-3 Z M1054 464 L1064 482 L1057 482 L1069 500 L1059 500 L1073 518 L1060 518 L1078 536 L1029 536 L1047 518 L1034 518 L1048 500 L1039 500 L1050 482 L1043 482 Z M1052 536 h3 v8 h-3 Z M1135 484 L1141 495 L1137 495 L1144 506 L1138 506 L1147 516 L1139 516 L1149 527 L1120 527 L1131 516 L1123 516 L1132 506 L1126 506 L1133 495 L1128 495 Z M1133 527 h3 v8 h-3 Z M1216 463 L1224 477 L1219 477 L1228 490 L1220 490 L1231 504 L1222 504 L1235 517 L1198 517 L1211 504 L1202 504 L1212 490 L1205 490 L1214 477 L1209 477 Z M1215 517 h3 v8 h-3 Z M653 510 L665 531 L657 531 L670 552 L659 552 L675 573 L661 573 L681 594 L624 594 L645 573 L630 573 L646 552 L635 552 L648 531 L640 531 Z M651 594 h3 v8 h-3 Z M1405 444 L1417 463 L1409 463 L1422 483 L1411 483 L1427 502 L1413 502 L1432 522 L1379 522 L1398 502 L1384 502 L1400 483 L1389 483 L1402 463 L1394 463 Z M1404 522 h3 v8 h-3 Z M543 509 L556 532 L547 532 L562 554 L549 554 L567 576 L551 576 L573 599 L513 599 L534 576 L518 576 L536 554 L524 554 L538 532 L530 532 Z M541 599 h3 v8 h-3 Z M392 507 L404 528 L396 528 L410 550 L398 550 L415 571 L400 571 L421 592 L364 592 L384 571 L369 571 L386 550 L374 550 L388 528 L380 528 Z M391 592 h3 v8 h-3 Z M520 518 L532 538 L524 538 L537 558 L526 558 L542 578 L528 578 L547 598 L493 598 L513 578 L499 578 L514 558 L504 558 L516 538 L509 538 Z M519 598 h3 v8 h-3 Z M699 516 L710 535 L703 535 L715 554 L705 554 L720 573 L707 573 L725 592 L674 592 L692 573 L679 573 L694 554 L684 554 L696 535 L689 535 Z M698 592 h3 v8 h-3 Z" fill="#0b1017"/>
+      </svg>
+    </div>
+    <div class="hero__top"><span class="kicker">Traverse · Hut-to-hut guides</span><span class="kicker">DEOS recipe · layered-parallax</span></div>
+    <div class="hero__meta">
+      <div>
+        <span class="kicker">Six planes · one light</span>
+        <p>Every plane is lit by the same low sun, at 63% across. Scroll drifts them at different rates, and on desktop the pointer tilts the stack.</p>
+      </div>
+      <a class="cta" href="#journal">Plan a traverse</a>
+    </div>
+  </section>
+
+  <section class="journal" id="journal" aria-labelledby="journal-title">
+    <div class="lp-scene" id="journal-scene">
+      <div class="journal__copy">
+        <span class="kicker">Mid-page depth · cover range</span>
+        <h2 id="journal-title">The map, the light, the height.</h2>
+        <p>Three planes drift through the section as it passes: the contour plate lags, the photograph leads, and the altitude chip leads furthest. They sit on one grid and share one shadow direction, so the overlap reads as deliberate.</p>
+      </div>
+      <div class="stack" aria-hidden="true">
+        <div class="lp-plane" style="--lp-depth: -0.4">
+          <div class="map">
+            <svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice">
+              <g fill="none" stroke="#a5532f" stroke-opacity="0.55" stroke-width="1"><path d="M275.4 230.0 L274.2 232.0 L272.4 233.8 L270.2 235.3 L267.8 236.3 L265.5 237.2 L263.5 237.8 L261.9 238.6 L260.7 239.5 L259.7 240.7 L258.8 242.2 L257.8 243.9 L256.4 245.7 L254.6 247.2 L252.4 248.4 L250.0 249.2 L247.4 249.5 L244.8 249.4 L242.3 249.0 L239.8 248.3 L237.4 247.5 L235.0 246.5 L232.8 245.3 L230.8 243.8 L229.1 242.1 L228.0 240.2 L227.3 238.1 L227.2 235.9 L227.6 233.8 L228.1 231.8 L228.7 230.0 L229.3 228.3 L229.7 226.6 L230.0 224.8 L230.4 223.0 L231.0 221.2 L232.0 219.6 L233.5 218.1 L235.3 217.0 L237.5 216.2 L239.8 215.8 L242.0 215.7 L244.1 215.6 L246.1 215.4 L248.0 215.1 L250.0 214.5 L252.1 213.8 L254.5 213.2 L257.0 212.6 L259.8 212.5 L262.5 212.7 L265.1 213.4 L267.4 214.5 L269.5 215.9 L271.3 217.6 L272.9 219.4 L274.2 221.4 L275.2 223.4 L275.8 225.6 L275.9 227.8Z"/><path d="M300.3 230.0 L297.9 234.0 L294.3 237.5 L289.9 240.4 L285.2 242.5 L280.7 244.2 L276.8 245.6 L273.8 247.1 L271.5 249.1 L269.7 251.6 L267.9 254.8 L265.7 258.3 L262.9 261.8 L259.3 264.9 L254.9 267.2 L250.0 268.7 L244.9 269.1 L239.7 268.8 L234.6 267.8 L229.7 266.4 L225.0 264.7 L220.4 262.6 L216.0 260.2 L212.0 257.4 L208.7 254.0 L206.2 250.2 L204.8 246.1 L204.4 241.8 L204.9 237.7 L205.9 233.7 L207.0 230.0 L208.0 226.5 L208.8 223.0 L209.6 219.5 L210.4 215.9 L211.8 212.4 L214.0 209.0 L217.0 206.2 L220.8 204.1 L225.2 202.7 L229.8 202.0 L234.3 201.8 L238.5 201.6 L242.4 201.3 L246.1 200.6 L250.0 199.3 L254.2 197.8 L259.0 196.3 L264.2 195.1 L269.7 194.7 L275.2 195.1 L280.5 196.4 L285.3 198.7 L289.5 201.6 L293.1 205.0 L296.1 208.7 L298.6 212.7 L300.4 216.9 L301.5 221.2 L301.5 225.7Z"/><path d="M324.6 230.0 L320.9 236.0 L315.5 241.1 L309.1 245.4 L302.2 248.6 L295.7 251.1 L290.2 253.3 L285.8 255.8 L282.5 258.9 L279.9 262.9 L277.2 267.8 L274.0 273.1 L269.6 278.4 L264.1 283.0 L257.4 286.4 L250.0 288.3 L242.3 288.8 L234.6 288.0 L227.1 286.4 L219.9 284.1 L212.9 281.4 L206.1 278.4 L199.5 274.8 L193.6 270.7 L188.5 265.8 L184.7 260.2 L182.3 254.1 L181.5 247.8 L181.9 241.6 L183.1 235.6 L184.6 230.0 L186.1 224.6 L187.4 219.4 L188.6 214.0 L190.1 208.7 L192.4 203.4 L195.8 198.5 L200.6 194.4 L206.5 191.4 L213.2 189.5 L220.1 188.6 L226.8 188.3 L233.0 188.1 L238.7 187.6 L244.3 186.3 L250.0 184.3 L256.3 181.8 L263.5 179.3 L271.4 177.3 L279.8 176.5 L288.2 177.0 L296.3 179.1 L303.5 182.5 L309.8 186.9 L315.1 192.2 L319.5 197.9 L323.0 204.0 L325.5 210.4 L326.8 216.9 L326.6 223.6Z"/><path d="M348.4 230.0 L343.3 237.8 L336.3 244.7 L327.9 250.2 L319.0 254.6 L310.7 258.0 L303.6 261.1 L298.0 264.6 L293.9 269.0 L290.4 274.5 L286.9 281.1 L282.5 288.3 L276.5 295.3 L269.0 301.3 L259.9 305.7 L250.0 308.0 L239.7 308.4 L229.5 307.1 L219.7 304.6 L210.3 301.4 L201.1 297.8 L192.1 293.7 L183.5 289.1 L175.5 283.7 L168.5 277.4 L163.1 270.1 L159.7 262.2 L158.2 253.9 L158.5 245.6 L159.8 237.6 L161.7 230.0 L163.6 222.7 L165.4 215.6 L167.2 208.5 L169.5 201.3 L172.9 194.4 L177.8 188.1 L184.5 182.8 L192.5 178.9 L201.5 176.6 L210.7 175.6 L219.5 175.3 L227.7 175.0 L235.2 174.2 L242.4 172.3 L250.0 169.3 L258.4 165.7 L268.1 162.1 L278.7 159.2 L290.1 157.9 L301.6 158.6 L312.4 161.3 L322.1 165.9 L330.4 172.1 L337.4 179.2 L342.9 187.1 L347.3 195.4 L350.2 203.9 L351.6 212.7 L351.1 221.5Z"/><path d="M371.4 230.0 L365.2 239.7 L356.5 248.1 L346.4 255.0 L335.7 260.5 L325.7 265.0 L317.2 269.1 L310.6 273.6 L305.6 279.4 L301.3 286.5 L296.9 295.0 L291.2 304.0 L283.6 312.7 L273.9 320.0 L262.5 325.1 L250.0 327.7 L237.2 327.7 L224.6 325.8 L212.5 322.4 L200.9 318.3 L189.6 313.7 L178.5 308.7 L167.7 303.1 L157.6 296.6 L148.7 288.9 L141.6 280.1 L136.9 270.3 L134.6 260.0 L134.5 249.6 L135.9 239.6 L138.1 230.0 L140.5 220.8 L142.9 211.8 L145.5 202.8 L148.8 194.0 L153.5 185.4 L160.0 177.7 L168.6 171.4 L178.9 166.8 L190.2 164.1 L201.6 163.0 L212.5 162.7 L222.5 162.3 L231.7 161.0 L240.6 158.4 L250.0 154.3 L260.6 149.4 L272.7 144.5 L286.3 140.7 L300.7 138.9 L315.2 139.7 L328.9 143.2 L341.0 149.1 L351.3 157.0 L359.7 166.2 L366.3 176.3 L371.3 186.8 L374.6 197.6 L376.0 208.6 L375.0 219.5Z"/><path d="M393.9 230.0 L386.5 241.5 L376.4 251.5 L364.6 259.8 L352.4 266.5 L340.9 272.0 L331.1 277.2 L323.5 283.0 L317.7 290.1 L312.6 299.0 L307.2 309.2 L300.1 320.1 L290.8 330.3 L278.9 338.8 L265.0 344.5 L250.0 347.1 L234.7 346.8 L219.7 344.0 L205.4 339.7 L191.8 334.6 L178.5 329.1 L165.3 323.3 L152.3 316.8 L139.9 309.3 L128.8 300.4 L119.9 290.1 L113.7 278.5 L110.5 266.3 L109.9 253.8 L111.3 241.7 L113.9 230.0 L116.9 218.8 L120.1 207.9 L123.6 197.2 L128.1 186.6 L134.2 176.5 L142.5 167.5 L153.2 160.2 L165.7 155.1 L179.2 152.1 L192.9 150.9 L205.7 150.5 L217.5 149.9 L228.2 148.1 L238.8 144.5 L250.0 139.2 L262.8 132.8 L277.5 126.5 L294.0 121.7 L311.6 119.4 L329.1 120.3 L345.6 124.7 L360.2 132.1 L372.4 141.9 L382.1 153.2 L389.6 165.5 L395.0 178.4 L398.5 191.4 L399.7 204.5 L398.3 217.5Z"/><path d="M415.8 230.0 L407.4 243.2 L396.1 254.8 L382.9 264.5 L369.2 272.4 L356.3 279.1 L345.5 285.5 L336.9 292.6 L330.2 301.3 L324.3 311.8 L317.8 323.9 L309.2 336.5 L298.0 348.2 L283.9 357.7 L267.6 363.9 L250.0 366.4 L232.2 365.4 L215.0 361.8 L198.6 356.6 L182.9 350.5 L167.6 344.2 L152.2 337.6 L137.0 330.4 L122.2 322.1 L108.8 312.1 L97.9 300.3 L90.1 287.0 L85.8 272.7 L84.7 258.1 L86.1 243.8 L89.1 230.0 L92.9 216.8 L97.0 204.0 L101.7 191.5 L107.5 179.3 L115.3 167.8 L125.4 157.6 L138.2 149.4 L152.9 143.7 L168.7 140.5 L184.4 139.1 L199.1 138.6 L212.5 137.6 L224.8 135.1 L236.9 130.4 L250.0 123.7 L265.0 115.8 L282.4 108.1 L301.9 102.2 L322.7 99.4 L343.4 100.6 L362.7 105.9 L379.5 114.9 L393.4 126.7 L404.3 140.3 L412.5 155.0 L418.3 170.1 L421.7 185.4 L422.8 200.6 L420.9 215.6Z"/><path d="M437.2 230.0 L427.9 245.0 L415.6 258.2 L401.2 269.3 L386.2 278.5 L372.2 286.4 L360.3 294.1 L350.8 302.6 L343.2 312.8 L336.4 325.1 L328.6 338.9 L318.5 353.1 L305.3 366.1 L288.9 376.5 L270.1 383.0 L250.0 385.2 L229.8 383.6 L210.4 379.1 L192.0 372.9 L174.3 366.0 L156.9 358.9 L139.4 351.8 L121.7 344.0 L104.5 334.8 L88.6 323.8 L75.4 310.6 L65.9 295.6 L60.4 279.3 L58.8 262.5 L60.3 245.9 L63.9 230.0 L68.5 214.7 L73.8 200.0 L79.8 185.8 L87.2 172.0 L96.7 159.2 L108.8 147.9 L123.7 139.0 L140.6 132.8 L158.5 129.3 L176.2 127.7 L192.6 126.9 L207.6 125.5 L221.3 122.1 L235.0 116.2 L250.0 107.9 L267.3 98.3 L287.4 89.1 L310.0 82.1 L334.1 79.0 L357.9 80.5 L379.9 86.9 L399.0 97.6 L414.5 111.5 L426.3 127.5 L435.0 144.5 L441.0 162.0 L444.4 179.5 L445.2 196.8 L442.9 213.8Z"/><path d="M458.2 230.0 L448.3 246.7 L435.1 261.5 L419.7 274.1 L403.6 284.7 L388.6 294.0 L375.7 303.0 L365.2 313.0 L356.7 324.8 L348.7 338.7 L339.6 354.2 L327.8 369.9 L312.6 384.1 L293.9 395.1 L272.6 401.7 L250.0 403.6 L227.5 401.3 L205.9 395.9 L185.5 388.7 L166.0 381.0 L146.5 373.4 L126.7 365.7 L106.5 357.5 L86.6 347.7 L68.1 335.7 L52.5 321.2 L41.1 304.4 L34.4 286.0 L32.3 267.0 L33.9 248.2 L38.2 230.0 L43.9 212.7 L50.6 196.1 L58.2 180.1 L67.3 164.9 L78.6 150.8 L92.7 138.6 L109.7 128.9 L128.7 122.2 L148.7 118.4 L168.2 116.6 L186.3 115.5 L202.6 113.4 L217.8 109.0 L233.1 101.6 L250.0 91.6 L269.7 80.3 L292.6 69.6 L318.4 61.6 L345.7 58.1 L372.6 60.2 L397.3 67.8 L418.4 80.4 L435.3 96.5 L448.0 114.9 L457.1 134.4 L463.1 154.1 L466.4 173.8 L466.9 193.1 L464.3 212.0Z"/><path d="M478.9 230.0 L468.5 248.4 L454.7 264.8 L438.5 279.0 L421.6 291.1 L405.5 301.8 L391.6 312.3 L380.2 323.8 L370.6 337.1 L361.4 352.7 L350.8 369.7 L337.2 386.7 L319.8 401.9 L298.7 413.4 L275.0 420.1 L250.0 421.5 L225.3 418.4 L201.6 412.0 L179.3 404.0 L157.8 395.7 L136.3 387.6 L114.1 379.7 L91.2 371.1 L68.4 360.8 L47.1 347.9 L29.1 332.0 L15.6 313.5 L7.7 293.0 L5.1 271.6 L7.0 250.4 L12.2 230.0 L19.2 210.6 L27.5 192.2 L36.9 174.6 L47.8 158.0 L61.1 142.8 L77.3 129.6 L96.2 119.2 L117.3 112.1 L139.1 107.9 L160.3 105.7 L179.9 104.0 L197.7 101.1 L214.3 95.5 L231.2 86.6 L250.0 74.8 L272.1 61.7 L298.0 49.5 L326.9 40.6 L357.5 36.9 L387.4 39.6 L414.7 48.6 L437.8 63.2 L455.9 81.7 L469.3 102.6 L478.5 124.4 L484.5 146.5 L487.7 168.2 L488.1 189.5 L485.3 210.2Z"/><path d="M499.4 230.0 L488.9 250.1 L474.7 268.2 L457.9 284.0 L440.1 297.7 L423.1 309.9 L408.2 321.9 L395.6 334.9 L384.9 349.8 L374.3 366.9 L362.1 385.3 L346.6 403.5 L327.0 419.5 L303.5 431.4 L277.3 437.9 L250.0 438.8 L223.1 434.8 L197.5 427.6 L173.3 418.9 L149.8 410.1 L126.1 401.7 L101.4 393.6 L75.7 384.9 L49.9 374.1 L25.7 360.4 L4.9 343.2 L-10.5 322.8 L-19.7 300.1 L-22.6 276.4 L-20.2 252.7 L-14.0 230.0 L-5.4 208.5 L4.7 188.3 L16.0 169.2 L29.0 151.3 L44.2 135.0 L62.4 120.9 L83.3 109.9 L106.2 102.2 L129.8 97.6 L152.5 94.9 L173.5 92.6 L192.6 88.6 L210.6 81.7 L229.1 71.1 L250.0 57.4 L274.6 42.6 L303.4 28.9 L335.6 19.1 L369.4 15.4 L402.3 18.9 L432.1 29.5 L456.9 46.2 L476.1 67.1 L490.0 90.5 L499.3 114.8 L505.2 139.1 L508.3 162.9 L508.6 186.0 L505.9 208.5Z"/><path d="M536.8 140.0 L537.3 141.5 L537.6 143.0 L537.6 144.6 L537.3 146.2 L536.7 147.7 L535.6 149.1 L534.3 150.3 L532.9 151.4 L531.3 152.4 L529.6 153.3 L527.9 154.2 L526.1 155.0 L524.1 155.5 L522.1 155.8 L520.0 155.7 L518.0 155.2 L516.2 154.2 L514.7 152.9 L513.6 151.5 L512.8 150.0 L512.1 148.7 L511.5 147.6 L510.7 146.7 L509.7 146.0 L508.3 145.4 L506.8 144.7 L505.2 143.8 L503.7 142.8 L502.5 141.5 L501.6 140.0 L501.1 138.4 L500.9 136.8 L501.0 135.1 L501.4 133.4 L502.0 131.7 L503.0 130.1 L504.2 128.6 L505.7 127.3 L507.6 126.4 L509.8 125.8 L512.0 125.7 L514.3 126.0 L516.4 126.5 L518.3 127.2 L520.0 127.9 L521.5 128.4 L523.0 128.8 L524.5 128.9 L526.1 129.0 L527.8 129.2 L529.5 129.5 L531.2 130.1 L532.6 130.9 L533.7 132.0 L534.5 133.3 L535.1 134.6 L535.5 136.0 L535.9 137.3 L536.4 138.6Z"/><path d="M553.2 140.0 L554.1 142.9 L554.8 145.9 L555.1 149.1 L554.6 152.3 L553.4 155.4 L551.5 158.3 L548.9 160.8 L546.0 163.1 L542.8 165.1 L539.5 167.0 L536.0 168.7 L532.2 170.1 L528.3 171.2 L524.2 171.7 L520.0 171.3 L516.0 170.2 L512.5 168.1 L509.6 165.5 L507.4 162.6 L505.8 159.7 L504.5 157.1 L503.2 154.9 L501.5 153.3 L499.3 152.0 L496.6 150.8 L493.4 149.5 L490.1 147.8 L487.0 145.6 L484.5 143.0 L482.7 140.0 L481.8 136.8 L481.5 133.5 L481.9 130.1 L482.8 126.7 L484.2 123.5 L486.1 120.3 L488.6 117.4 L491.8 114.9 L495.5 113.0 L499.8 111.9 L504.2 111.7 L508.7 112.2 L512.9 113.2 L516.6 114.5 L520.0 115.7 L523.1 116.7 L526.0 117.3 L529.1 117.5 L532.4 117.7 L535.9 118.0 L539.3 118.7 L542.6 120.0 L545.3 121.8 L547.5 124.0 L549.0 126.6 L550.0 129.3 L550.8 132.0 L551.5 134.7 L552.3 137.3Z"/><path d="M569.1 140.0 L570.7 144.3 L571.9 148.8 L572.4 153.6 L572.0 158.5 L570.3 163.3 L567.6 167.6 L563.9 171.6 L559.5 175.1 L554.7 178.2 L549.6 181.0 L544.2 183.4 L538.5 185.5 L532.5 186.9 L526.2 187.4 L520.0 186.8 L514.1 184.9 L508.9 181.8 L504.7 177.8 L501.4 173.3 L499.0 169.0 L497.1 165.2 L495.0 162.2 L492.4 159.9 L488.9 158.0 L484.6 156.3 L479.7 154.4 L474.6 151.8 L469.9 148.5 L466.1 144.5 L463.5 140.0 L462.1 135.1 L461.9 130.1 L462.7 125.1 L464.2 120.1 L466.5 115.3 L469.5 110.7 L473.4 106.4 L478.1 102.8 L483.7 100.0 L490.0 98.4 L496.6 97.9 L503.1 98.5 L509.3 99.9 L515.0 101.6 L520.0 103.3 L524.6 104.6 L529.2 105.4 L533.9 105.8 L538.9 106.1 L544.1 106.6 L549.3 107.7 L554.1 109.7 L558.1 112.6 L561.2 116.1 L563.2 120.0 L564.6 124.1 L565.6 128.2 L566.5 132.1 L567.7 136.0Z"/><path d="M584.7 140.0 L586.9 145.6 L588.8 151.7 L589.9 158.2 L589.5 164.8 L587.5 171.2 L584.0 177.2 L579.1 182.6 L573.3 187.3 L566.8 191.5 L559.8 195.2 L552.5 198.4 L544.7 200.9 L536.6 202.6 L528.3 203.1 L520.0 202.0 L512.2 199.3 L505.4 195.0 L499.8 189.6 L495.6 183.8 L492.5 178.1 L489.8 173.2 L487.0 169.4 L483.3 166.4 L478.4 164.2 L472.4 162.0 L465.6 159.4 L458.6 156.0 L452.3 151.5 L447.2 146.1 L443.8 140.0 L442.2 133.5 L442.2 126.8 L443.5 120.1 L445.9 113.6 L449.1 107.3 L453.3 101.2 L458.5 95.7 L464.8 90.9 L472.1 87.3 L480.3 85.1 L489.0 84.3 L497.6 85.0 L505.8 86.6 L513.3 88.7 L520.0 90.7 L526.3 92.3 L532.4 93.2 L538.8 93.7 L545.6 94.1 L552.6 94.9 L559.4 96.6 L565.7 99.4 L570.9 103.4 L574.7 108.2 L577.2 113.6 L578.8 119.1 L579.9 124.4 L581.1 129.6 L582.7 134.7Z"/><path d="M600.0 140.0 L603.0 147.0 L605.8 154.6 L607.4 162.7 L607.3 171.1 L605.1 179.3 L600.8 187.0 L594.8 193.9 L587.4 199.9 L579.1 205.1 L570.2 209.6 L560.9 213.4 L551.0 216.4 L540.8 218.2 L530.3 218.5 L520.0 216.9 L510.4 213.3 L502.0 207.8 L495.2 201.1 L490.0 193.9 L486.0 187.1 L482.6 181.1 L478.9 176.5 L474.1 173.1 L467.7 170.4 L459.8 167.8 L451.0 164.6 L442.2 160.2 L434.2 154.6 L427.9 147.7 L423.9 140.0 L422.1 131.8 L422.4 123.4 L424.4 115.2 L427.7 107.1 L432.1 99.4 L437.4 92.0 L443.9 85.2 L451.7 79.4 L460.8 74.8 L470.9 72.0 L481.5 70.9 L492.1 71.4 L502.2 73.2 L511.5 75.5 L520.0 77.8 L527.9 79.5 L535.8 80.6 L543.9 81.2 L552.4 81.8 L561.1 83.0 L569.7 85.3 L577.3 89.1 L583.5 94.2 L588.0 100.5 L590.9 107.3 L592.6 114.1 L593.8 120.8 L595.2 127.2 L597.3 133.5Z"/><path d="M615.0 140.0 L619.1 148.3 L622.8 157.5 L625.1 167.3 L625.4 177.5 L623.0 187.6 L618.0 197.0 L610.8 205.4 L601.8 212.7 L591.7 218.9 L580.7 224.2 L569.3 228.5 L557.3 231.8 L544.9 233.6 L532.3 233.6 L520.0 231.4 L508.6 226.9 L498.7 220.3 L490.6 212.3 L484.5 203.8 L479.7 195.8 L475.5 189.0 L470.8 183.7 L464.6 179.9 L456.6 176.8 L446.9 173.8 L436.1 169.9 L425.2 164.6 L415.6 157.7 L408.3 149.4 L403.7 140.0 L402.0 130.1 L402.8 120.1 L405.6 110.3 L409.9 100.8 L415.4 91.7 L422.0 83.0 L429.8 75.0 L439.0 68.1 L449.7 62.6 L461.5 59.0 L474.1 57.5 L486.6 57.8 L498.6 59.6 L509.8 62.1 L520.0 64.5 L529.7 66.4 L539.2 67.6 L549.1 68.4 L559.4 69.3 L569.8 70.9 L579.9 74.0 L588.8 78.8 L596.0 85.3 L601.0 92.9 L604.2 101.1 L605.9 109.4 L607.2 117.3 L608.9 124.9 L611.5 132.3Z"/><path d="M630.0 140.0 L635.2 149.7 L640.0 160.4 L643.2 172.0 L643.9 184.1 L641.4 196.1 L635.6 207.2 L627.1 217.2 L616.5 225.7 L604.3 232.9 L591.3 238.8 L577.6 243.6 L563.5 247.0 L548.9 248.8 L534.2 248.4 L520.0 245.6 L506.8 240.1 L495.4 232.4 L486.2 223.2 L479.1 213.5 L473.5 204.5 L468.3 196.9 L462.5 191.1 L455.0 186.8 L445.2 183.4 L433.5 180.0 L420.6 175.4 L407.9 169.1 L396.7 161.0 L388.4 151.1 L383.4 140.0 L381.9 128.4 L383.3 116.8 L387.1 105.5 L392.5 94.6 L399.1 84.2 L406.9 74.3 L416.0 65.1 L426.6 57.0 L438.7 50.5 L452.3 46.1 L466.6 44.0 L481.0 44.1 L495.0 45.7 L507.9 48.2 L520.0 50.8 L531.4 52.9 L542.8 54.3 L554.4 55.3 L566.5 56.5 L578.6 58.8 L590.2 62.7 L600.3 68.7 L608.2 76.4 L613.7 85.5 L617.0 95.2 L618.8 104.8 L620.2 114.0 L622.2 122.6 L625.5 131.1Z"/></g>
+              <path d="M40 360 C 140 300, 180 260, 250 230 S 420 190, 520 140" fill="none" stroke="#1c2230" stroke-width="1.6" stroke-dasharray="5 6"/>
+              <circle cx="250" cy="230" r="4.5" fill="#1c2230"/><circle cx="520" cy="140" r="4.5" fill="#1c2230"/>
+            </svg>
+          </div>
+        </div>
+        <div class="lp-plane" style="--lp-depth: 0.35">
+          <div class="photo">
+            <svg viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice"><path d="M0 3000 L0 414 L11 417 L22 423 L34 424 L45 429 L56 426 L68 429 L79 430 L90 429 L101 426 L112 427 L124 428 L135 428 L146 429 L158 429 L169 422 L180 419 L191 419 L202 416 L214 407 L225 401 L236 397 L248 389 L259 377 L270 368 L281 359 L292 351 L304 338 L315 327 L326 316 L338 307 L349 301 L360 289 L371 274 L382 257 L394 243 L405 232 L416 225 L428 216 L439 210 L450 209 L461 205 L472 204 L484 210 L495 214 L506 221 L518 229 L529 234 L540 244 L551 255 L562 260 L574 267 L585 278 L596 289 L608 302 L619 310 L630 314 L641 318 L652 323 L664 325 L675 328 L686 330 L698 337 L709 335 L720 338 L731 338 L742 338 L754 336 L765 338 L776 342 L788 346 L799 357 L810 369 L821 374 L832 379 L844 390 L855 395 L866 407 L878 418 L889 425 L900 430 L911 438 L922 441 L934 444 L945 449 L956 452 L968 459 L979 461 L990 458 L1001 458 L1012 455 L1024 453 L1035 454 L1046 449 L1058 448 L1069 450 L1080 450 L1091 452 L1102 450 L1114 447 L1125 448 L1136 449 L1148 444 L1159 442 L1170 435 L1181 436 L1192 435 L1204 437 L1215 440 L1226 437 L1238 438 L1249 439 L1260 444 L1271 447 L1282 445 L1294 445 L1305 448 L1316 452 L1328 453 L1339 449 L1350 448 L1361 449 L1372 445 L1384 442 L1395 438 L1406 432 L1418 429 L1429 426 L1440 427 L1440 3000 Z" fill="#1a2130"/><path d="M0 3000 L0 545 L22 550 L45 553 L68 556 L90 558 L112 561 L135 564 L158 567 L180 570 L202 570 L225 572 L248 574 L270 577 L292 579 L315 582 L338 584 L360 584 L382 586 L405 588 L428 589 L450 591 L472 591 L495 593 L518 592 L540 593 L562 591 L585 591 L608 589 L630 587 L652 588 L675 588 L698 586 L720 584 L742 579 L765 573 L788 568 L810 563 L832 559 L855 556 L878 552 L900 547 L922 544 L945 542 L968 539 L990 537 L1012 534 L1035 532 L1058 530 L1080 527 L1102 525 L1125 521 L1148 519 L1170 516 L1192 513 L1215 511 L1238 510 L1260 510 L1282 510 L1305 509 L1328 511 L1350 513 L1372 515 L1395 516 L1418 517 L1440 520 L1440 3000 Z" fill="#0b1017"/></svg>
+          </div>
+        </div>
+        <div class="lp-plane" style="--lp-depth: 0.8">
+          <div class="chip"><span>Col de la Lune</span><strong>2,947 m</strong><span>Day 4 · 6 h 20</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><span class="kicker">recipes/layered-parallax</span><span class="mode" id="mode">—</span></footer>
+
+<script type="module">
+/* @inline layered-parallax.js */
+// layered-parallax.js — DEOS recipe: JS fallback + optional pointer tilt for layered-parallax.css.
+// Where `animation-timeline: view()` is supported, the CSS does the scroll work and this module only
+// adds pointer tilt. Elsewhere it writes --lp-progress from an IntersectionObserver-gated rAF loop.
+
+/**
+ * @typedef {object} ParallaxOptions
+ * @property {'auto' | 'css' | 'js'} [mode]  'auto' (default) picks CSS when scroll-driven animations are supported.
+ * @property {boolean} [pointer]   Pointer tilt on hover-capable fine pointers. Default true.
+ * @property {number} [ease]       Pointer smoothing per frame, 0–1. Default 0.08.
+ */
+
+/**
+ * @param {HTMLElement} scene  The .lp-scene element.
+ * @param {ParallaxOptions} [options]
+ * @returns {{ mode: 'css' | 'js' | 'static', destroy: () => void }}
+ */
+export function mountLayeredParallax(scene, options = {}) {
+  const { mode = 'auto', pointer = true, ease = 0.08 } = options;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return { mode: 'static', destroy() {} };
+
+  const css = mode === 'css' || (mode === 'auto' && CSS.supports('animation-timeline: view()'));
+  const cleanups = [];
+  let raf = 0, visible = false;
+
+  if (!css) {
+    scene.dataset.lpMode = 'js';
+    const update = () => {
+      raf = 0;
+      const r = scene.getBoundingClientRect();
+      // Same as the CSS `cover` range: 0 when the top enters at the bottom, 1 when the bottom leaves at the top.
+      const p = (innerHeight - r.top) / (innerHeight + r.height);
+      scene.style.setProperty('--lp-progress', Math.min(1, Math.max(0, p)).toFixed(4));
+    };
+    const onScroll = () => { if (visible && !raf) raf = requestAnimationFrame(update); };
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) onScroll(); });
+    io.observe(scene);
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll, { passive: true });
+    update();
+    cleanups.push(() => { io.disconnect(); removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); });
+  }
+
+  if (pointer && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let tx = 0, ty = 0, x = 0, y = 0, tilt = 0;
+    const loop = () => {
+      x += (tx - x) * ease;
+      y += (ty - y) * ease;
+      if (Math.abs(tx - x) < 0.001 && Math.abs(ty - y) < 0.001) { x = tx; y = ty; tilt = 0; }
+      else tilt = requestAnimationFrame(loop);
+      scene.style.setProperty('--lp-px', x.toFixed(4));
+      scene.style.setProperty('--lp-py', y.toFixed(4));
+    };
+    const kick = () => { if (!tilt) tilt = requestAnimationFrame(loop); };
+    const onMove = (/** @type {PointerEvent} */ e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = scene.getBoundingClientRect();
+      tx = (e.clientX - r.left) / r.width - 0.5;   // −0.5 … 0.5
+      ty = (e.clientY - r.top) / r.height - 0.5;
+      kick();
+    };
+    const onLeave = () => { tx = 0; ty = 0; kick(); };
+    scene.addEventListener('pointermove', onMove, { passive: true });
+    scene.addEventListener('pointerleave', onLeave);
+    cleanups.push(() => {
+      cancelAnimationFrame(tilt);
+      scene.removeEventListener('pointermove', onMove);
+      scene.removeEventListener('pointerleave', onLeave);
+      scene.style.removeProperty('--lp-px');
+      scene.style.removeProperty('--lp-py');
+    });
+  }
+
+  return {
+    mode: css ? 'css' : 'js',
+    destroy() {
+      cancelAnimationFrame(raf);
+      cleanups.forEach((fn) => fn());
+      delete scene.dataset.lpMode;
+      scene.style.removeProperty('--lp-progress');
+    },
+  };
+}
+/* @end-inline */
+
+// ?fallback forces the IntersectionObserver + rAF path, to check it in browsers that support view().
+const mode = new URLSearchParams(location.search).has('fallback') ? 'js' : 'auto';
+const hero = mountLayeredParallax(document.getElementById('hero'), { mode });
+mountLayeredParallax(document.getElementById('journal-scene'), { mode, pointer: false });
+document.getElementById('mode').textContent = `Scroll engine: ${hero.mode === 'css' ? 'CSS view timeline' : hero.mode === 'js' ? 'JS fallback (IO + rAF)' : 'static (reduced motion)'}`;
+</script>
+</body>
+</html>

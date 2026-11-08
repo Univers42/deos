@@ -27,7 +27,7 @@ test('defects fixture: every planted defect is detected', { timeout: 120_000 }, 
   const m = await run('defects');
   const f = deriveFindings(m);
   const checks = new Set(f.map((x) => x.check));
-  for (const expected of ['console-errors', 'page-errors', 'horizontal-overflow', 'hidden-content', 'placeholder-text', 'broken-images', 'placeholder-images', 'missing-alt', 'missing-lang', 'missing-viewport-meta', 'h1-count', 'main-landmark', 'fake-controls', 'sticky-obstruction', 'long-lines', 'tap-targets', 'axe:color-contrast', 'tell:indigo-violet-gradient', 'tell:default-typography', 'tell:eyebrow-labels', 'tell:repetitive-grid', 'tell:emoji-icons', 'tell:centered-everything', 'off-token-colors']) {
+  for (const expected of ['console-errors', 'page-errors', 'horizontal-overflow', 'hidden-content', 'placeholder-text', 'broken-images', 'placeholder-images', 'missing-alt', 'missing-lang', 'missing-viewport-meta', 'h1-count', 'main-landmark', 'fake-controls', 'sticky-obstruction', 'long-lines', 'tap-targets', 'axe:color-contrast', 'tell:indigo-violet-gradient', 'tell:default-typography', 'tell:eyebrow-labels', 'tell:repetitive-grid', 'tell:emoji-icons', 'tell:centered-everything', 'tell:weak-scale-contrast', 'off-token-colors']) {
     assert.ok(checks.has(expected), `expected check "${expected}" to fire; got: ${[...checks].join(', ')}`);
   }
   const floors = deterministicFloors(f);
@@ -54,4 +54,50 @@ test('good fixture: no blockers, floors met, focus + nav + forms + reduced motio
   assert.ok(!f.some((x) => x.check.startsWith('tell:')), 'good page should show no template tells: ' + f.filter((x) => x.check.startsWith('tell:')).map((x) => x.check).join(','));
   const sections = m.viewports.find((v) => v.name === 'desktop')!.shots.sections;
   assert.ok(sections.length >= 3, `expected ≥3 section crops, got ${sections.length}`);
+});
+
+test('bot walls are detected and fail the floors (a challenge page is never evidence)', { timeout: 60_000 }, async () => {
+  const m = await run('botwall', { viewports: pickViewports(['desktop']), sections: false });
+  assert.match(String(m.viewports[0].blocked), /challenge page/);
+  const f = deriveFindings(m);
+  assert.ok(f.some((x) => x.check === 'page-blocked' && x.severity === 'blocker'));
+  assert.ok(deterministicFloors(f).some((x) => /bot protection/.test(x)));
+});
+
+test('a resource that never finishes loading does not abort the capture (slow networks, stuck third parties)', { timeout: 60_000 }, async () => {
+  const http = await import('node:http');
+  const stuck = http.createServer((req, res) => {
+    if (req.url === '/') { res.writeHead(200, { 'content-type': 'text/html' }); res.end('<!doctype html><html lang="en"><head><title>Slow</title><meta name="viewport" content="width=device-width"></head><body><main><h1>Slow page</h1><img src="/never.jpg" alt="never arrives" width="400" height="300"></main></body></html>'); return; }
+    // never respond: the browser's "load" event cannot fire while this request is pending
+  });
+  await new Promise<void>((r) => stuck.listen(0, '127.0.0.1', () => r()));
+  const port = (stuck.address() as import('node:net').AddressInfo).port;
+  try {
+    const m = await run('stuck', { url: `http://127.0.0.1:${port}/`, viewports: pickViewports(['desktop']), sections: false, loadTimeoutMs: 1_500 });
+    assert.equal(m.viewports[0].shots.folds.length, 1);
+    assert.equal(m.viewports[0].loadTimedOut, true);
+    assert.ok(deriveFindings(m).some((x) => x.check === 'load-timeout' && x.severity === 'major'));
+  } finally {
+    stuck.closeAllConnections();
+    await new Promise<void>((r) => stuck.close(() => r()));
+  }
+});
+
+test('reference captures hide cookie-consent overlays without clicking them (the page, not the dialog, is the evidence)', { timeout: 90_000 }, async () => {
+  const { PNG } = await import('pngjs');
+  const pixel = (file: string, x: number, y: number) => { const p = PNG.sync.read(fs.readFileSync(file)); const i = (y * p.width + x) * 4; return p.data[i] + p.data[i + 1] + p.data[i + 2]; };
+  const opts = { viewports: pickViewports(['desktop']), sections: false, audit: false };
+  const covered = await run('consent', { ...opts, outDir: path.join(tmp, 'consent-covered') });
+  assert.ok(pixel(path.join(tmp, 'consent-covered', covered.viewports[0].shots.folds[0]), 40, 450) < 300, 'fixture must really cover the page');
+  const m = await run('consent', { ...opts, hideConsent: true });
+  const v = m.viewports[0];
+  assert.ok(v.consentHidden.includes('#cmp-dialog') && v.consentHidden.includes('#cmp-backdrop'), JSON.stringify(v.consentHidden));
+  assert.ok(pixel(path.join(tmp, 'consent', v.shots.folds[0]), 40, 450) > 600, 'page background should be visible once the overlay is hidden');
+  assert.ok(v.shots.folds.length >= 2, 'the scroll lock should be released');
+});
+
+test('scale contrast reads rendered display text, not only heading tags', { timeout: 60_000 }, async () => {
+  const m = await run('scale-display', { viewports: pickViewports(['desktop']), sections: false });
+  const tells = m.viewports[0].measure!.tells.map((t) => t.id);
+  assert.ok(!tells.includes('weak-scale-contrast'), `72px statement over 18px body is a 4× scale: ${JSON.stringify(m.viewports[0].measure!.tells)}`);
 });

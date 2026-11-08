@@ -28,6 +28,8 @@ export function deriveFindings(m: Manifest, interact?: InteractResult | null): F
   };
   for (const v of m.viewports) {
     const vp = v.name;
+    if ((v as any).blocked) add('page-blocked', 'runtime_health', 'blocker', vp, `capture shows a bot wall, not the site: ${(v as any).blocked}`);
+    if ((v as any).loadTimedOut) add('load-timeout', 'performance', 'major', vp, 'the load event did not fire in time (a request never finished); capture continued from DOM ready');
     const errs = v.console.filter((c) => c.type === 'error');
     if (errs.length) add('console-errors', 'runtime_health', 'blocker', vp, `${errs.length} console error(s)`, errs.map((e) => e.text));
     if (v.pageErrors.length) add('page-errors', 'runtime_health', 'blocker', vp, `${v.pageErrors.length} uncaught page error(s)`, v.pageErrors);
@@ -87,6 +89,7 @@ export function deriveFindings(m: Manifest, interact?: InteractResult | null): F
 export function deterministicFloors(findings: Finding[]): string[] {
   const failed: string[] = [];
   const has = (c: string) => findings.some((f) => f.check === c);
+  if (has('page-blocked')) failed.push('page blocked by bot protection — capture is not evidence');
   if (has('console-errors') || has('interaction-errors')) failed.push('console errors present');
   if (has('page-errors')) failed.push('uncaught page errors');
   if (has('horizontal-overflow')) failed.push('horizontal overflow');

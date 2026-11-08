@@ -7,7 +7,7 @@ sources: [~/.claude/plugins/cache/ui-ux-pro-max-skill/ui-ux-pro-max/2.6.2/src/ui
 ---
 # Typography as Brand Voice
 
-"MWG" = modern-web-guidance guides under `~/.claude/plugins/cache/claude-plugins-official/modern-web-guidance/0.0.194/skills/modern-web-guidance/guides/visual-design/` (Apache-2.0). "CSV" = the Google Fonts CSV in `sources`. "Pop #" = that CSV's Popularity Rank (1 = most used). Written 2026-11-08.
+"MWG" = modern-web-guidance guides under `~/.claude/plugins/cache/claude-plugins-official/modern-web-guidance/0.0.194/skills/modern-web-guidance/guides/visual-design/` (Apache-2.0). "CSV" = the Google Fonts CSV in `sources`. "Pop #" = that CSV's Popularity Rank (1 = most used). Written 2026-11-08; the CSS recipes were parsed and their computed values checked in headless Chromium 158 (Playwright 1.65) that day (`hanging-punctuation` is ignored there: Safari only).
 
 ## Why it matters
 - Type is the first brand signal a visitor reads and the cheapest to get right. Anthropic's skill: "Typography carries the personality of the page" (frontend-design SKILL.md).
@@ -55,7 +55,7 @@ Licence: **GF** = Google Fonts, every family below sits in google/fonts `ofl/` =
 **Editorial serif**
 | Family | Src | Axes | Voice / best use | Watch |
 |---|---|---|---|---|
-| Fraunces | GF | opsz 9–144, wght 100–900, SOFT 0–100, WONK 0–1 | warm "soft old-style"; hospitality, food, craft display | pop #215 and rising; SOFT 100 + WONK reads cute, use one |
+| Fraunces | GF | opsz 9–144, wght 100–900, SOFT 0–100, WONK 0–1 | warm "soft old-style"; hospitality, food, craft display | pop #215; SOFT 100 + WONK 1 together reads cute, use one |
 | Newsreader | GF | opsz 6–72, wght 200–800 | news/long-read serif (Production Type); one-family editorial | needs real italics loaded |
 | Source Serif 4 | GF | opsz 8–60, wght 200–900 | sober transitional; docs, research, institutions | neutral: put the voice in scale |
 | Literata | GF | opsz 7–72, wght 200–900 | book serif; long-form reading body | heavy for UI labels |
@@ -72,7 +72,7 @@ Licence: **GF** = Google Fonts, every family below sits in google/fonts `ofl/` =
 | Schibsted Grotesk | GF | wght 400–900 | newsroom grotesk (Henrik Kongsvoll); editorial UI | pop #88 |
 | Hanken Grotesk | GF | wght 100–900 + italics | warm-neutral Inter replacement for UI and body | quiet: needs a display partner |
 | Familjen Grotesk | GF | wght 400–700 | idiosyncratic Scandinavian grotesk; studios, culture | quirks show at body size |
-| Bricolage Grotesque | GF | opsz 12–96, wdth 75–100, wght 200–800 | ink-trap character at display opsz, calm at text | pop #81, trending: becoming a default |
+| Bricolage Grotesque | GF | opsz 12–96, wdth 75–100, wght 200–800 | ink-trap character at display opsz, calm at text | pop #81, trend #370: becoming a default |
 | Mona Sans (+ Hubot Sans) | GF | wdth 75–125, wght 200–900 | one-family width contrast; tech with personality | GitHub association |
 | Instrument Sans | GF | wdth 75–100, wght 400–700 | crisp product sans; pairs with Instrument Serif | the pair is a 2024–25 startup look (UNVERIFIED trend) |
 | Switzer | FS | wght | rational neo-grotesk; architecture, finance | neutral by design |
@@ -192,7 +192,7 @@ Popular alternatives that now read as a look of their own: Space Grotesk (#93), 
   }
 }
 ```
-Emits `--text-h1`, `--text-h1--line-height`, `--text-h1--letter-spacing`, `--text-h1--font-weight` (design-tokens.md).
+Emits `--text-h1`, `--text-h1--line-height`, `--text-h1--letter-spacing`, `--text-h1--font-weight` (design-tokens.md). The engine's type-scale span check skips `clamp()` sizes, so a fully fluid scale triggers its span warning: expected; verify the span in the screenshot instead (critic `weak-scale-contrast`).
 
 ### 2. Fluid scale: body 16→18px, ratio 1.2→1.333, viewport 360→1440px (computed 2026-11-08)
 ```css

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consent overlay fixture</title>
+<style>
+  html { overflow: hidden; } /* the scroll lock consent platforms apply */
+  body { margin: 0; background: #f4f1ea; color: #1b1a17; font: 18px/1.5 Georgia, serif; }
+  main { padding: 10vh 8vw; min-height: 260vh; }
+  #cmp-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.62); z-index: 2147483000; }
+  #cmp-dialog { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, 90vw); background: #fff; padding: 24px; z-index: 2147483001; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The page behind the consent dialog</h1>
+  <p>Reference captures must show this page, not a cookie dialog that covers every fold.</p>
+</main>
+<div id="cmp-backdrop"></div>
+<div id="cmp-dialog" role="dialog" aria-modal="true" aria-label="Cookie consent">
+  <h2>This website uses cookies</h2>
+  <p>We use cookies to personalise content and to analyse our traffic.</p>
+  <button type="button">Allow all cookies</button>
+  <button type="button">Customize</button>
+</div>
+</body>
+</html>

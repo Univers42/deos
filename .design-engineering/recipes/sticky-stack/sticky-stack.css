@@ -1,0 +1,79 @@
+/* sticky-stack.css — DEOS recipe: sticky stacked cards that recede as the next one covers them.
+   Baseline (every browser): opaque cards stick at stepped offsets and overlap cleanly.
+   Enhancement (scroll-driven animations): covered cards scale down and dim, deeper = smaller.
+   Pattern after Bramus' pure-CSS stacking cards (research 06 §5.4, [U3]).
+   NEVER put overflow: hidden/auto on an ancestor: it kills sticky and hijacks the view timeline. */
+
+.stack {
+  --stack-top: clamp(1rem, 7vh, 4.5rem);   /* where the first card sticks */
+  --stack-step: 1rem;                      /* visible lip of each covered card */
+  --stack-n: 4;                            /* number of cards (set inline) */
+  --stack-shrink: 0.045;                   /* scale lost per card stacked in front */
+  --stack-dim: 0.14;                       /* shade opacity gained per card stacked in front */
+  --stack-gap: 8vh;
+  display: grid;
+  gap: var(--stack-gap);
+  margin: 0;
+  padding: 0 0 var(--stack-gap);
+  list-style: none;
+  view-timeline: --stack block;
+}
+
+.stack__item {
+  position: sticky;
+  top: calc(var(--stack-top) + var(--i) * var(--stack-step));
+}
+
+.stack__card {
+  position: relative;
+  transform-origin: 50% 0;
+  background: var(--card-bg, Canvas);     /* opaque: covered content must never show through */
+  /* A shadow cast upward onto the card behind, so each arrival reads even without the enhancement.
+     Map it to the site's elevation token; the fallback is neutral. */
+  box-shadow: var(--shadow-stack-edge, 0 -1px 0 rgb(0 0 0 / 0.04), 0 -18px 40px -24px rgb(0 0 0 / 0.35));
+}
+.stack__card::after {                      /* the dim layer: opacity animates, not filter */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-stack-shade, black); /* tint toward the page's shadow hue on warm themes */
+  opacity: 0;
+  pointer-events: none;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stack__card,
+    .stack__card::after {
+      animation-duration: 1ms;             /* some engines need a non-zero duration */
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --stack;
+      /* Card i starts receding as it sticks (≈ i/n through the list) and keeps going while later cards stack. */
+      animation-range: exit-crossing calc(var(--i) / var(--stack-n) * 100%) exit-crossing 100%;
+    }
+    .stack__card { animation-name: stack-recede; }
+    .stack__card::after { animation-name: stack-dim; }
+  }
+}
+
+@keyframes stack-recede { to { scale: calc(1 - var(--stack-shrink) * (var(--stack-n) - 1 - var(--i))); } }
+@keyframes stack-dim    { to { opacity: calc(var(--stack-dim) * (var(--stack-n) - 1 - var(--i))); } }
+
+/* JS fallback (sticky-stack.js): the same curve from --stack-p (0 → 1 over the card's range). */
+@media (prefers-reduced-motion: no-preference) {
+  .stack[data-stack-mode="js"] .stack__card,
+  .stack[data-stack-mode="js"] .stack__card::after { animation: none; } /* never compound with the CSS path */
+  .stack[data-stack-mode="js"] .stack__card {
+    scale: calc(1 - var(--stack-shrink) * (var(--stack-n) - 1 - var(--i)) * var(--stack-p, 0));
+  }
+  .stack[data-stack-mode="js"] .stack__card::after {
+    opacity: calc(var(--stack-dim) * (var(--stack-n) - 1 - var(--i)) * var(--stack-p, 0));
+  }
+}
+
+/* A card taller than the space left for it would hide its own bottom while stuck: flatten the stack. */
+.stack[data-stack-flat] .stack__item { position: static; }
+.stack[data-stack-flat] .stack__card { animation: none; scale: none; }
+.stack[data-stack-flat] .stack__card::after { animation: none; opacity: 0; }

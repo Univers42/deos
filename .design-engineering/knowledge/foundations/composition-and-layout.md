@@ -66,7 +66,7 @@ Whitespace budget per fold (DEOS defaults): airy register ≤ 5 distinct element
 - Write a **pacing map** in PAGE_SPECIFICATIONS.md before building: one row per section with its archetype, density (1 airy, 2 editorial, 3 compact), intensity (quiet or loud), approximate height in viewports, and its motion.
 - **Alternate density.** Dense sections sit between sparse ones, and two dense sections never sit side by side. A sudden dense block after airy bands reads as bolted on, unless a full-width band marks the change.
 - **No two adjacent sections share both column structure and alignment** (taste docs, "Variance Mandate"). Section archetypes to rotate through: full-bleed statement, asymmetric split (7/5, 8/4), modular or bento, editorial stack, offset or overlap, full-width band (colour, media or marquee), and index or list.
-- **The intensity curve** has peaks: a loud hero, one signature moment around 40–70 % of the page, and a decisive close. A flat line (all loud or all quiet) is the failure. Equal section heights and identical entrances are the pacing tell (research/06 §7).
+- **The intensity curve** has peaks: a loud hero, one signature moment around 40–70 % of the page, and a decisive close. A flat line (all loud or all quiet) is the failure. Equal section heights and identical entrances are the pacing tell (research/06 §7). The post-edit lint flags 3 or more `opacity: 0` + translate entrances in one file (`fade-up-everywhere`, `scripts/lib/lint.ts:62`).
 - Section heights vary. In a page of 6 or more sections, no more than 2 consecutive sections should sit within ±10 % of each other's height (DEOS default; read it from the full-page capture).
 
 Example pacing map (restaurant, editorial register):
@@ -80,7 +80,7 @@ Example pacing map (restaurant, editorial register):
 
 ### Z-depth and layering
 - Three planes at most: atmosphere (background texture or gradient), content, and one foreground element (a cut-out, an overlapping card, sticky UI).
-- One ladder couples z-index, shadow, surface lightness and blur (research/06 §5.1). Tokens by role: `--z-base`, `--z-raised`, `--z-overlay`, `--z-modal`, `--z-toast`. Never write a raw `z-index: 9999`.
+- One ladder couples z-index, shadow, surface lightness and blur (research/06 §5.1). Tokens by role: `--z-base`, `--z-raised`, `--z-overlay`, `--z-modal`, `--z-toast`. Never write a raw `z-index: 9999`; the post-edit lint flags 3-digit z-indexes that bypass `var(--z-…)` (`z-index-magic`, `scripts/lib/lint.ts:54`).
 - Wrap each overlapping section in `isolation: isolate` so its z-index stays local.
 - Shadows on layered elements share one light direction (`foundations/art-mathematics`, "Light"; recipe `light-and-depth`).
 
@@ -185,10 +185,10 @@ Native masonry ("grid lanes") has Limited availability (Safari 26.4 only, css-la
 </picture>
 ```
 
-### 7. Squint test for the critic (sharp is a DEOS devDependency, package.json)
+### 7. Squint test for the critic (run from the repo root; sharp is a DEOS devDependency, package.json; tested 2026-11-08)
 ```bash
 node --input-type=module -e "import sharp from 'sharp'; await sharp(process.argv[1]).blur(12).toFile(process.argv[2]);" \
-  design/captures/<run>/fold-1440.png /tmp/fold-1440-blur.png
+  sites/<site>/design/runs/<run>/desktop/fold-01.png /tmp/fold-01-blur.png
 ```
 Look at the blurred fold. The first readable mass should be the intended focal point, and the 2–3 masses after it should follow the intended reading order.
 

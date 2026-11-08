@@ -5,8 +5,8 @@
 
 /**
  * @typedef {object} VideoScrubOptions
- * @property {{ src: string, type: string }[]} sources  Ordered candidates; the first one the browser can play wins.
- *           Ship WebM/VP9 and MP4/H.264: open-source Chromium builds have no H.264 decoder.
+ * @property {{ src: string, type: string }[]} sources  Ordered candidates; the first one canPlayType() accepts wins.
+ *           Ship MP4/H.264 and WebM/VP9: H.264 support varies across Chromium builds and Linux distros.
  * @property {{ src: string, type: string }[]} [mobileSources]  Portrait or lighter encode for small screens.
  * @property {string} [mobileQuery]   Default '(max-width: 767px)'.
  * @property {number} [ease]          Smoothing per animation frame, 0–1. Default 0.18.

@@ -1,0 +1,225 @@
+{
+  "url": "https://vipp.com/",
+  "capturedAt": "2026-11-08T19:46:09.444Z",
+  "census": {
+    "fontFamilies": [
+      {
+        "value": "__vippneue_cb73ae",
+        "count": 94
+      },
+      {
+        "value": "ivypresto-headline",
+        "count": 12
+      },
+      {
+        "value": "ivypresto-text",
+        "count": 3
+      },
+      {
+        "value": "arial",
+        "count": 2
+      }
+    ],
+    "fontSizes": [
+      {
+        "value": "14px",
+        "count": 59
+      },
+      {
+        "value": "18px",
+        "count": 17
+      },
+      {
+        "value": "16px",
+        "count": 10
+      },
+      {
+        "value": "30px",
+        "count": 10
+      },
+      {
+        "value": "13px",
+        "count": 6
+      },
+      {
+        "value": "42px",
+        "count": 5
+      },
+      {
+        "value": "17px",
+        "count": 1
+      },
+      {
+        "value": "22px",
+        "count": 1
+      },
+      {
+        "value": "43px",
+        "count": 1
+      },
+      {
+        "value": "12px",
+        "count": 1
+      }
+    ],
+    "fontWeights": [
+      {
+        "value": "400",
+        "count": 106
+      },
+      {
+        "value": "700",
+        "count": 4
+      },
+      {
+        "value": "600",
+        "count": 1
+      }
+    ],
+    "textColors": [
+      {
+        "value": "#000000",
+        "count": 36
+      },
+      {
+        "value": "#000000b3",
+        "count": 25
+      },
+      {
+        "value": "#ffffff",
+        "count": 22
+      },
+      {
+        "value": "#222325",
+        "count": 14
+      },
+      {
+        "value": "#0d0d0d",
+        "count": 10
+      },
+      {
+        "value": "#f4f3ec",
+        "count": 4
+      }
+    ],
+    "bgColors": [
+      {
+        "value": "#ffffff",
+        "count": 29
+      },
+      {
+        "value": "#000000",
+        "count": 5
+      },
+      {
+        "value": "#f4f3ec",
+        "count": 5
+      },
+      {
+        "value": "#804a2e",
+        "count": 5
+      },
+      {
+        "value": "#222325",
+        "count": 4
+      },
+      {
+        "value": "#bab2a8",
+        "count": 4
+      }
+    ],
+    "radii": [],
+    "shadows": [],
+    "spacing": [
+      {
+        "value": "22px",
+        "count": 159
+      },
+      {
+        "value": "16px",
+        "count": 32
+      },
+      {
+        "value": "12px",
+        "count": 30
+      },
+      {
+        "value": "20px",
+        "count": 24
+      },
+      {
+        "value": "32px",
+        "count": 20
+      },
+      {
+        "value": "9px",
+        "count": 12
+      },
+      {
+        "value": "18px",
+        "count": 10
+      },
+      {
+        "value": "10px",
+        "count": 9
+      },
+      {
+        "value": "24px",
+        "count": 7
+      },
+      {
+        "value": "45px",
+        "count": 4
+      },
+      {
+        "value": "15px",
+        "count": 4
+      },
+      {
+        "value": "50px",
+        "count": 2
+      },
+      {
+        "value": "40px",
+        "count": 1
+      },
+      {
+        "value": "8px",
+        "count": 1
+      }
+    ],
+    "unique": {
+      "fontFamilies": 4,
+      "fontSizes": 10,
+      "textColors": 6,
+      "bgColors": 6,
+      "radii": 0,
+      "shadows": 0,
+      "spacing": 14
+    },
+    "bodySize": 16,
+    "maxHeading": 18,
+    "tokenAdherence": {
+      "colorUses": 0,
+      "offTokenUses": 0,
+      "offTokenRatio": null,
+      "offTokenColors": [],
+      "radiusUses": 0,
+      "offRadiusUses": 0
+    }
+  },
+  "tells": [
+    {
+      "id": "weak-scale-contrast",
+      "detail": "largest heading 18px is only 1.1× body 16px"
+    },
+    {
+      "id": "repetitive-grid",
+      "detail": "9 identical-size <li> items in div.footer_footerGroups__HAKkj:nth-of-type(1) > div.footer_footerColumnSection__FcLOO:nth-of-type(1) > div.footer_desktopListView__7_t1l > ul"
+    },
+    {
+      "id": "repetitive-grid",
+      "detail": "9 identical-size <li> items in div.footer_footerGroups__HAKkj:nth-of-type(1) > div.footer_footerColumnSection__FcLOO:nth-of-type(1) > details.footer_mobileAccordion__vzNjM.accordion_accordion__8qVfO > ul.accordion_list__nZzov"
+    }
+  ]
+}

@@ -83,8 +83,8 @@ Bracketed IDs ([T7], [A6], [B1]…) resolve to source URLs in research/06 §9.
 ```
 
 ### 3. "Frames of images" has two meanings; ask which (research/06 §1.2.6)
-- **A. Framed editorial photography.** Real photos are presented as objects: a passe-partout mat, a gallery wall, masked shapes, a museum-label caption. **Default for hospitality, food, art, heritage and architecture.** The quality sources favour it for those venues (research/06 §1.2.6). Recipes R4 and R5.
-- **B. Scroll-scrubbed sequences.** A pinned canvas, where the scroll position selects a frame (research/06 §2.1). Use it only when **one physical object or space whose transformation is the story** exists: an exploding product, a building assembling, a fly-through, a signature dish (research/06 §2.2). Use at most one per site. Never use it where it replaces the menu, prices, booking or hours.
+- **A. Framed editorial photography.** Real photos are presented as objects: a passe-partout mat, a gallery wall, masked shapes, a museum-label caption. **Default for hospitality, food, art, heritage and architecture.** The quality sources favour it for those venues (research/06 §1.2.6). Recipes R4 and R5. The matching heroes are layout/hero-compositions #6 framed image (passe-partout), #16 gallery wall and #14 collage / scattered frames.
+- **B. Scroll-scrubbed sequences.** A pinned canvas, where the scroll position selects a frame (research/06 §2.1). This is layout/hero-compositions #11. Use it only when **one physical object or space whose transformation is the story** exists: an exploding product, a building assembling, a fly-through, a signature dish (research/06 §2.2). Use at most one per site. Never use it where it replaces the menu, prices, booking or hours.
 - **Both together:** the framed photos carry the content, and one sequence is the signature moment.
 - **Sequence budget** (research/06 §2.6, DERIVED and unmeasured):
 

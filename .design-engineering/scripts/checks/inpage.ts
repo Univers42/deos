@@ -204,6 +204,7 @@ export function inpageMeasure(opts: InpageOptions) {
   const saturatedBoxes: number[] = [];
   let textEls = 0, centered = 0, pureBlack = 0;
   const bodySizes: number[] = [];
+  let maxText = 0; // largest rendered text with real letters: display statements are often <p>, not <h1>
   const eyebrowCandidates: Element[] = [];
   for (const el of rendered) {
     const s = cs(el);
@@ -216,6 +217,7 @@ export function inpageMeasure(opts: InpageOptions) {
       const tc = norm(s.color); if (tc) { tally(textColors, hex(tc)); if (tc[0] === 0 && tc[1] === 0 && tc[2] === 0 && tc[3] === 1) pureBlack++; }
       if (el.matches('h1, h2, h3, h4, p, li') && t.length > 2) { if (s.textAlign === 'center') centered++; }
       if (el.matches('p') && t.length > 60) bodySizes.push(parseFloat(s.fontSize));
+      if ((t.match(/\p{L}/gu) ?? []).length >= 3) maxText = Math.max(maxText, parseFloat(s.fontSize));
       const caps = s.textTransform === 'uppercase' || (t.length > 2 && t === t.toUpperCase() && /[A-Z]/.test(t));
       if (caps && t.length <= 32 && parseFloat(s.fontSize) <= 14 && parseFloat(s.letterSpacing || '0') > 0.04 * parseFloat(s.fontSize)) eyebrowCandidates.push(el);
     }
@@ -269,7 +271,8 @@ export function inpageMeasure(opts: InpageOptions) {
   if (textEls && pureBlack / textEls > 0.5) tells.push({ id: 'pure-black-text', detail: `${Math.round((pureBlack / textEls) * 100)}% of text is #000000` });
   const bodySize = bodySizes.length ? bodySizes.sort((a, b) => a - b)[Math.floor(bodySizes.length / 2)] : 16;
   const maxHeading = Math.max(0, ...headings.map((h) => h.size));
-  if (!opts.mobile && maxHeading && maxHeading / bodySize < 2.5) tells.push({ id: 'weak-scale-contrast', detail: `largest heading ${maxHeading}px is only ${(maxHeading / bodySize).toFixed(1)}× body ${bodySize}px` });
+  const maxDisplay = Math.max(maxHeading, maxText);
+  if (!opts.mobile && maxDisplay && maxDisplay / bodySize < 2.5) tells.push({ id: 'weak-scale-contrast', detail: `largest text ${maxDisplay}px is only ${(maxDisplay / bodySize).toFixed(1)}× body ${bodySize}px` });
   const centeredShare = textEls ? centered / Math.max(1, rendered.filter((e) => e.matches('h1, h2, h3, h4, p, li') && ownText(e).length > 2).length) : 0;
   if (!opts.mobile && centeredShare >= 0.7) tells.push({ id: 'centered-everything', detail: `${Math.round(centeredShare * 100)}% of headings/paragraphs are centre-aligned` });
   const eyebrows = eyebrowCandidates.filter((el) => { const n = el.nextElementSibling; return !!n && /^H[1-4]$/.test(n.tagName); });
@@ -299,7 +302,7 @@ export function inpageMeasure(opts: InpageOptions) {
     census: {
       fontFamilies: top(families), fontSizes: top(sizes, 20), fontWeights: top(weights), textColors: top(textColors), bgColors: top(bgColors), radii: top(radii), shadows: top(shadows, 6), spacing: top(spacing, 20),
       unique: { fontFamilies: families.size, fontSizes: sizes.size, textColors: textColors.size, bgColors: bgColors.size, radii: radii.size, shadows: shadows.size, spacing: spacing.size },
-      bodySize, maxHeading,
+      bodySize, maxHeading, maxDisplay,
       tokenAdherence: { colorUses, offTokenUses, offTokenRatio: colorUses ? Math.round((offTokenUses / colorUses) * 1000) / 1000 : null, offTokenColors: [...offTokenColors.entries()].sort((a, b) => b[1] - a[1]).slice(0, MAX).map(([value, count]) => ({ value, count })), radiusUses, offRadiusUses },
     },
     tells,

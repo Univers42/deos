@@ -1,0 +1,983 @@
+{
+  "runId": "norm-architects",
+  "site": null,
+  "url": "https://normcph.com/",
+  "label": "reference",
+  "createdAt": "2026-11-08T19:23:37.429Z",
+  "browser": {
+    "version": "158.0.8127.18",
+    "executable": "playwright default"
+  },
+  "options": {
+    "viewports": [
+      "desktop",
+      "mobile"
+    ],
+    "freeze": false,
+    "reducedMotion": false,
+    "audit": true,
+    "axe": "none",
+    "motion": false
+  },
+  "contactSheet": "contact-sheet.png",
+  "motionSheets": {},
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "mobile": false,
+      "docHeight": 9464,
+      "blocked": null,
+      "shots": {
+        "folds": [
+          "desktop/fold-01.png",
+          "desktop/fold-02.png",
+          "desktop/fold-03.png",
+          "desktop/fold-04.png",
+          "desktop/fold-05.png"
+        ],
+        "full": null,
+        "sections": [],
+        "motion": []
+      },
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 454 ()"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_TIMED_OUT"
+        }
+      ],
+      "pageErrors": [
+        "Cannot set properties of null (setting 'src')"
+      ],
+      "failedRequests": [
+        {
+          "url": "https://splash.simply.com/errorpage.css",
+          "failure": "net::ERR_TIMED_OUT"
+        }
+      ],
+      "httpErrors": [
+        {
+          "url": "https://normcph.com/",
+          "status": 454
+        }
+      ],
+      "measure": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "width": 1440,
+          "height": 9463
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [
+            {
+              "selector": "div.et_pb_slides > div.et_pb_slide.et_pb_slide_34 > span.et_pb_section_video_bg > span.mejs-offscreen",
+              "text": "Video Player"
+            }
+          ],
+          "tapTargets": [],
+          "tapAdvisory": 0,
+          "stickyObstruction": [],
+          "longLines": [
+            {
+              "selector": "div.section > div.layoutArea > div.column > p.p1",
+              "chars": 118
+            },
+            {
+              "selector": "div#cases-two > div.cases-item:nth-of-type(2) > div.cases-excerpt:nth-of-type(2) > p",
+              "chars": 97
+            }
+          ],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [
+            {
+              "selector": "div.cases-item.post:nth-of-type(1) > div.image-wrapper:nth-of-type(1) > a.case-link > p",
+              "text": "View",
+              "opacity": 0
+            },
+            {
+              "selector": "div.cases-item.post:nth-of-type(2) > div.image-wrapper:nth-of-type(1) > a.case-link > p",
+              "text": "View",
+              "opacity": 0
+            },
+            {
+              "selector": "div.cases-item.post:nth-of-type(3) > div.image-wrapper:nth-of-type(1) > a.case-link > p",
+              "text": "View",
+              "opacity": 0
+            },
+            {
+              "selector": "div.cases-item.post:nth-of-type(4) > div.image-wrapper:nth-of-type(1) > a.case-link > p",
+              "text": "View",
+              "opacity": 0
+            },
+            {
+              "selector": "div.cases-item.post:nth-of-type(5) > div.image-wrapper:nth-of-type(1) > a.case-link > p",
+              "text": "View",
+              "opacity": 0
+            },
+            {
+              "selector": "div.cases-item.post:nth-of-type(6) > div.image-wrapper:nth-of-type(1) > a.case-link > p",
+              "text": "View",
+              "opacity": 0
+            },
+            {
+              "selector": "div.cases-item:nth-of-type(1) > div.image-wrapper:nth-of-type(1) > a.case-link > p",
+              "text": "View",
+              "opacity": 0
+            },
+            {
+              "selector": "div.cases-item:nth-of-type(2) > div.image-wrapper:nth-of-type(1) > a.case-link > p",
+              "text": "View",
+              "opacity": 0
+            },
+            {
+              "selector": "div.cases-item:nth-of-type(1) > div.image-wrapper:nth-of-type(1) > a.case-link > p",
+              "text": "View",
+              "opacity": 0
+            },
+            {
+              "selector": "div.cases-item:nth-of-type(2) > div.image-wrapper:nth-of-type(1) > a.case-link > p",
+              "text": "View",
+              "opacity": 0
+            },
+            {
+              "selector": "div.cases-item:nth-of-type(3) > div.image-wrapper:nth-of-type(1) > a.case-link > p",
+              "text": "View",
+              "opacity": 0
+            },
+            {
+              "selector": "div.cases-item:nth-of-type(4) > div.image-wrapper:nth-of-type(1) > a.case-link > p",
+              "text": "View",
+              "opacity": 0
+            }
+          ],
+          "placeholderText": [],
+          "images": {
+            "broken": [],
+            "missingAlt": [
+              "/wp-content/uploads/2026/10/Norm-Architects_Dynaudio-x-Karimoku-Case_A-Moving-Presence_Kar",
+              "/wp-content/uploads/2026/10/Forside-2.jpg",
+              "/wp-content/uploads/2026/09/Norm-Architects_Amaliegade-Office_Jonas-Bjerre-Poulsen_60_2.jp",
+              "/wp-content/uploads/2026/10/NormArchitects_NormResidence_2026_JPB9-2.jpg",
+              "/wp-content/uploads/2026/09/Norm-Architects_262-Fifth-Ave_2026_JBP_06.jpg",
+              "/wp-content/uploads/2026/06/Norm-Architects_Composed-Matter_3daysofdesign-2026_JBP_KTK_32-",
+              "/wp-content/uploads/2024/01/Norm-Architects_TRUNK-HOTEL_2023_JBP_49-scaled.jpg",
+              "/wp-content/uploads/2024/02/Restaurant-Ang.jpg",
+              "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5v",
+              "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5v",
+              "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5v",
+              "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5v"
+            ],
+            "upscaled": [
+              {
+                "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5v",
+                "natural": 1,
+                "needed": 242
+              },
+              {
+                "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5v",
+                "natural": 1,
+                "needed": 242
+              },
+              {
+                "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5v",
+                "natural": 1,
+                "needed": 242
+              },
+              {
+                "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5v",
+                "natural": 1,
+                "needed": 242
+              },
+              {
+                "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5v",
+                "natural": 1,
+                "needed": 242
+              },
+              {
+                "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5v",
+                "natural": 1,
+                "needed": 307
+              },
+              {
+                "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5v",
+                "natural": 1,
+                "needed": 307
+              },
+              {
+                "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5v",
+                "natural": 1,
+                "needed": 307
+              },
+              {
+                "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5v",
+                "natural": 1,
+                "needed": 307
+              }
+            ],
+            "oversized": [
+              {
+                "src": "/wp-content/uploads/2024/01/Norm-Architects_TRUNK-HOTEL_2023_JBP_49-scaled.jpg",
+                "natural": 2560,
+                "needed": 634
+              },
+              {
+                "src": "/wp-content/uploads/2024/01/Norm-Architects_EMI-TRAY_BonniBonne_JBP_02_thumb1.jpg",
+                "natural": 2400,
+                "needed": 634
+              },
+              {
+                "src": "/wp-content/uploads/2024/10/Brandt-Collective-X-Norm-Architects.jpg",
+                "natural": 2400,
+                "needed": 634
+              }
+            ],
+            "noDimensions": [],
+            "placeholder": []
+          },
+          "imageCount": 21
+        },
+        "semantics": {
+          "title": "Norm Architects | Designing architecture, interiors and products",
+          "description": "Norm Architects is designing architecture, interiors and products from a holistic and human-centric perspective.",
+          "lang": "en-US",
+          "viewportMeta": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0",
+          "ogImage": "https://normcph.com/wp-content/uploads/2024/02/Norm-Architects_HEATHERHILL-BEACH-HOUSE_2023_JBP_01-scaled.jpg",
+          "canonical": "https://normcph.com/",
+          "favicon": true,
+          "h1Count": 0,
+          "headingSkips": [
+            "h2 → h4 (\"Work\")"
+          ],
+          "landmarks": {
+            "main": 0,
+            "header": 1,
+            "nav": 1,
+            "footer": 1
+          },
+          "fakeButtons": [
+            "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-slider-arrows:nth-of-type(2) > a.et-pb-arrow-prev:nth-of-type(1)",
+            "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-slider-arrows:nth-of-type(2) > a.et-pb-arrow-next:nth-of-type(2)",
+            "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a:nth-of-type(1)",
+            "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a.et-pb-active-control:nth-of-type(2)",
+            "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a:nth-of-type(3)",
+            "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a:nth-of-type(4)",
+            "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a:nth-of-type(5)",
+            "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a:nth-of-type(6)",
+            "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a:nth-of-type(7)",
+            "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a:nth-of-type(8)",
+            "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a:nth-of-type(9)",
+            "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a:nth-of-type(10)"
+          ]
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "euclid",
+              "count": 180
+            },
+            {
+              "value": "adobe-caslon-pro",
+              "count": 44
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "11px",
+              "count": 171
+            },
+            {
+              "value": "13px",
+              "count": 28
+            },
+            {
+              "value": "18px",
+              "count": 19
+            },
+            {
+              "value": "30px",
+              "count": 6
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "500",
+              "count": 183
+            },
+            {
+              "value": "800",
+              "count": 28
+            },
+            {
+              "value": "400",
+              "count": 13
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#666666",
+              "count": 98
+            },
+            {
+              "value": "#383839",
+              "count": 83
+            },
+            {
+              "value": "#ffffff",
+              "count": 23
+            },
+            {
+              "value": "#f6f0de",
+              "count": 11
+            },
+            {
+              "value": "#000000",
+              "count": 9
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#ffffff80",
+              "count": 31
+            },
+            {
+              "value": "#f5f1e5",
+              "count": 13
+            },
+            {
+              "value": "#00000033",
+              "count": 1
+            },
+            {
+              "value": "#ffffff",
+              "count": 1
+            },
+            {
+              "value": "#222222",
+              "count": 1
+            }
+          ],
+          "radii": [
+            {
+              "value": "7px",
+              "count": 32
+            }
+          ],
+          "shadows": [],
+          "spacing": [
+            {
+              "value": "10px",
+              "count": 59
+            },
+            {
+              "value": "20px",
+              "count": 25
+            },
+            {
+              "value": "27px",
+              "count": 20
+            },
+            {
+              "value": "50px",
+              "count": 19
+            },
+            {
+              "value": "30px",
+              "count": 19
+            },
+            {
+              "value": "11px",
+              "count": 19
+            },
+            {
+              "value": "6px",
+              "count": 12
+            },
+            {
+              "value": "19px",
+              "count": 10
+            },
+            {
+              "value": "86px",
+              "count": 8
+            },
+            {
+              "value": "101px",
+              "count": 8
+            },
+            {
+              "value": "100px",
+              "count": 8
+            },
+            {
+              "value": "61px",
+              "count": 7
+            },
+            {
+              "value": "15px",
+              "count": 7
+            },
+            {
+              "value": "22px",
+              "count": 5
+            },
+            {
+              "value": "144px",
+              "count": 4
+            },
+            {
+              "value": "80px",
+              "count": 4
+            },
+            {
+              "value": "71px",
+              "count": 4
+            },
+            {
+              "value": "1px",
+              "count": 2
+            },
+            {
+              "value": "2px",
+              "count": 2
+            },
+            {
+              "value": "70px",
+              "count": 1
+            }
+          ],
+          "unique": {
+            "fontFamilies": 2,
+            "fontSizes": 4,
+            "textColors": 5,
+            "bgColors": 5,
+            "radii": 1,
+            "shadows": 0,
+            "spacing": 22
+          },
+          "bodySize": 11,
+          "maxHeading": 13,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "weak-scale-contrast",
+            "detail": "largest heading 13px is only 1.2× body 11px"
+          },
+          {
+            "id": "repetitive-grid",
+            "detail": "6 identical-size <li> items in ul#menu-mobile-menu"
+          }
+        ],
+        "perf": {
+          "lcp": 14044,
+          "cls": 0.05,
+          "lcpElement": "img"
+        }
+      },
+      "axe": null,
+      "ms": 68782
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "docHeight": 9600,
+      "blocked": null,
+      "shots": {
+        "folds": [
+          "mobile/fold-01.png",
+          "mobile/fold-02.png",
+          "mobile/fold-03.png",
+          "mobile/fold-04.png",
+          "mobile/fold-05.png"
+        ],
+        "full": null,
+        "sections": [],
+        "motion": []
+      },
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 454 ()"
+        }
+      ],
+      "pageErrors": [
+        "Cannot set properties of null (setting 'src')"
+      ],
+      "failedRequests": [],
+      "httpErrors": [
+        {
+          "url": "https://normcph.com/",
+          "status": 454
+        }
+      ],
+      "measure": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 9600
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [
+            {
+              "selector": "div.et_pb_slides > div.et_pb_slide.et_pb_slide_34 > span.et_pb_section_video_bg > span.mejs-offscreen",
+              "text": "Video Player"
+            }
+          ],
+          "tapTargets": [
+            {
+              "selector": "header#main-header > div.container.clearfix:nth-of-type(1) > div.logo_container:nth-of-type(1) > a",
+              "w": 185,
+              "h": 11,
+              "text": ""
+            },
+            {
+              "selector": "div.small-menu:nth-of-type(2) > ul > li:nth-of-type(1) > a",
+              "w": 82,
+              "h": 11,
+              "text": "Instagram"
+            },
+            {
+              "selector": "div.small-menu:nth-of-type(2) > ul > li:nth-of-type(2) > a",
+              "w": 42,
+              "h": 11,
+              "text": "Press"
+            },
+            {
+              "selector": "div.small-menu:nth-of-type(2) > ul > li:nth-of-type(3) > a",
+              "w": 68,
+              "h": 11,
+              "text": "Contact"
+            },
+            {
+              "selector": "div.et_search_outer:nth-of-type(2) > div.container.et_search_form_container > form.et-search-form > input.et-search-field",
+              "w": 339,
+              "h": 2,
+              "text": ""
+            },
+            {
+              "selector": "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a:nth-of-type(1)",
+              "w": 7,
+              "h": 7,
+              "text": "1"
+            },
+            {
+              "selector": "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a:nth-of-type(2)",
+              "w": 7,
+              "h": 7,
+              "text": "2"
+            },
+            {
+              "selector": "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a.et-pb-active-control:nth-of-type(3)",
+              "w": 7,
+              "h": 7,
+              "text": "3"
+            },
+            {
+              "selector": "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a:nth-of-type(4)",
+              "w": 7,
+              "h": 7,
+              "text": "4"
+            },
+            {
+              "selector": "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a:nth-of-type(5)",
+              "w": 7,
+              "h": 7,
+              "text": "5"
+            },
+            {
+              "selector": "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a:nth-of-type(6)",
+              "w": 7,
+              "h": 7,
+              "text": "6"
+            },
+            {
+              "selector": "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a:nth-of-type(7)",
+              "w": 7,
+              "h": 7,
+              "text": "7"
+            }
+          ],
+          "tapAdvisory": 8,
+          "stickyObstruction": [],
+          "longLines": [],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [
+            {
+              "selector": "div.cases-item.post:nth-of-type(1) > div.image-wrapper:nth-of-type(1) > a.case-link > p",
+              "text": "View",
+              "opacity": 0
+            },
+            {
+              "selector": "div.cases-item.post:nth-of-type(2) > div.image-wrapper:nth-of-type(1) > a.case-link > p",
+              "text": "View",
+              "opacity": 0
+            },
+            {
+              "selector": "div.cases-item.post:nth-of-type(3) > div.image-wrapper:nth-of-type(1) > a.case-link > p",
+              "text": "View",
+              "opacity": 0
+            },
+            {
+              "selector": "div.cases-item.post:nth-of-type(4) > div.image-wrapper:nth-of-type(1) > a.case-link > p",
+              "text": "View",
+              "opacity": 0
+            },
+            {
+              "selector": "div.cases-item.post:nth-of-type(5) > div.image-wrapper:nth-of-type(1) > a.case-link > p",
+              "text": "View",
+              "opacity": 0
+            },
+            {
+              "selector": "div.cases-item.post:nth-of-type(6) > div.image-wrapper:nth-of-type(1) > a.case-link > p",
+              "text": "View",
+              "opacity": 0
+            },
+            {
+              "selector": "div.cases-item:nth-of-type(1) > div.image-wrapper:nth-of-type(1) > a.case-link > p",
+              "text": "View",
+              "opacity": 0
+            },
+            {
+              "selector": "div.cases-item:nth-of-type(2) > div.image-wrapper:nth-of-type(1) > a.case-link > p",
+              "text": "View",
+              "opacity": 0
+            },
+            {
+              "selector": "div.cases-item:nth-of-type(1) > div.image-wrapper:nth-of-type(1) > a.case-link > p",
+              "text": "View",
+              "opacity": 0
+            },
+            {
+              "selector": "div.cases-item:nth-of-type(2) > div.image-wrapper:nth-of-type(1) > a.case-link > p",
+              "text": "View",
+              "opacity": 0
+            },
+            {
+              "selector": "div.cases-item:nth-of-type(3) > div.image-wrapper:nth-of-type(1) > a.case-link > p",
+              "text": "View",
+              "opacity": 0
+            },
+            {
+              "selector": "div.cases-item:nth-of-type(4) > div.image-wrapper:nth-of-type(1) > a.case-link > p",
+              "text": "View",
+              "opacity": 0
+            }
+          ],
+          "placeholderText": [],
+          "images": {
+            "broken": [],
+            "missingAlt": [
+              "/wp-content/uploads/2026/10/Norm-Architects_Dynaudio-x-Karimoku-Case_A-Moving-Presence_Kar",
+              "/wp-content/uploads/2026/10/Forside-2.jpg",
+              "/wp-content/uploads/2026/09/Norm-Architects_Amaliegade-Office_Jonas-Bjerre-Poulsen_60_2.jp",
+              "/wp-content/uploads/2026/10/NormArchitects_NormResidence_2026_JPB9-2.jpg",
+              "/wp-content/uploads/2026/09/Norm-Architects_262-Fifth-Ave_2026_JBP_06.jpg",
+              "/wp-content/uploads/2026/06/Norm-Architects_Composed-Matter_3daysofdesign-2026_JBP_KTK_32-",
+              "/wp-content/uploads/2024/01/Norm-Architects_TRUNK-HOTEL_2023_JBP_49-scaled.jpg",
+              "/wp-content/uploads/2024/02/Restaurant-Ang.jpg",
+              "/wp-content/uploads/2024/06/20240403-Norm-310-kopier-2.jpg",
+              "/wp-content/uploads/2024/10/Norm-Architects_KENT-AVENUE_JBP_63.jpg",
+              "/wp-content/uploads/2023/09/NORM_ARCHITECTS_FJORD_BOAT_HOUSE_Low-res_38.jpg",
+              "/wp-content/uploads/2023/06/NORM_ARCHITECTS_ARCHIPELAGO_HOUSE_lowres_13.jpg"
+            ],
+            "upscaled": [],
+            "oversized": [
+              {
+                "src": "/wp-content/uploads/2024/01/Norm-Architects_TRUNK-HOTEL_2023_JBP_49-scaled.jpg",
+                "natural": 2560,
+                "needed": 702
+              },
+              {
+                "src": "/wp-content/uploads/2024/01/Norm-Architects_EMI-TRAY_BonniBonne_JBP_02_thumb1.jpg",
+                "natural": 2400,
+                "needed": 702
+              },
+              {
+                "src": "/wp-content/uploads/2024/10/Brandt-Collective-X-Norm-Architects.jpg",
+                "natural": 2400,
+                "needed": 702
+              }
+            ],
+            "noDimensions": [],
+            "placeholder": []
+          },
+          "imageCount": 21
+        },
+        "semantics": {
+          "title": "Norm Architects | Designing architecture, interiors and products",
+          "description": "Norm Architects is designing architecture, interiors and products from a holistic and human-centric perspective.",
+          "lang": "en-US",
+          "viewportMeta": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0",
+          "ogImage": "https://normcph.com/wp-content/uploads/2024/02/Norm-Architects_HEATHERHILL-BEACH-HOUSE_2023_JBP_01-scaled.jpg",
+          "canonical": "https://normcph.com/",
+          "favicon": true,
+          "h1Count": 0,
+          "headingSkips": [
+            "h2 → h4 (\"Work\")"
+          ],
+          "landmarks": {
+            "main": 0,
+            "header": 1,
+            "nav": 1,
+            "footer": 1
+          },
+          "fakeButtons": [
+            "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-slider-arrows:nth-of-type(2) > a.et-pb-arrow-prev:nth-of-type(1)",
+            "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-slider-arrows:nth-of-type(2) > a.et-pb-arrow-next:nth-of-type(2)",
+            "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a:nth-of-type(1)",
+            "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a:nth-of-type(2)",
+            "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a.et-pb-active-control:nth-of-type(3)",
+            "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a:nth-of-type(4)",
+            "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a:nth-of-type(5)",
+            "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a:nth-of-type(6)",
+            "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a:nth-of-type(7)",
+            "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a:nth-of-type(8)",
+            "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a:nth-of-type(9)",
+            "div.et_pb_column.et_pb_column_4_4 > div.et_pb_module.et_pb_slider > div.et-pb-controllers:nth-of-type(3) > a:nth-of-type(10)"
+          ]
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "euclid",
+              "count": 141
+            },
+            {
+              "value": "adobe-caslon-pro",
+              "count": 33
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "9px",
+              "count": 54
+            },
+            {
+              "value": "11px",
+              "count": 49
+            },
+            {
+              "value": "13px",
+              "count": 30
+            },
+            {
+              "value": "18px",
+              "count": 18
+            },
+            {
+              "value": "10px",
+              "count": 17
+            },
+            {
+              "value": "24px",
+              "count": 6
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "500",
+              "count": 140
+            },
+            {
+              "value": "800",
+              "count": 27
+            },
+            {
+              "value": "400",
+              "count": 7
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#383839",
+              "count": 71
+            },
+            {
+              "value": "#666666",
+              "count": 67
+            },
+            {
+              "value": "#ffffff",
+              "count": 22
+            },
+            {
+              "value": "#000000",
+              "count": 9
+            },
+            {
+              "value": "#f6f0de",
+              "count": 5
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#ffffff80",
+              "count": 31
+            },
+            {
+              "value": "#f5f1e5",
+              "count": 13
+            },
+            {
+              "value": "#0000001a",
+              "count": 1
+            },
+            {
+              "value": "#ffffff",
+              "count": 1
+            },
+            {
+              "value": "#222222",
+              "count": 1
+            }
+          ],
+          "radii": [
+            {
+              "value": "7px",
+              "count": 32
+            }
+          ],
+          "shadows": [],
+          "spacing": [
+            {
+              "value": "10px",
+              "count": 63
+            },
+            {
+              "value": "30px",
+              "count": 34
+            },
+            {
+              "value": "50px",
+              "count": 23
+            },
+            {
+              "value": "20px",
+              "count": 22
+            },
+            {
+              "value": "9px",
+              "count": 18
+            },
+            {
+              "value": "6px",
+              "count": 12
+            },
+            {
+              "value": "23px",
+              "count": 8
+            },
+            {
+              "value": "4px",
+              "count": 8
+            },
+            {
+              "value": "70px",
+              "count": 7
+            },
+            {
+              "value": "15px",
+              "count": 7
+            },
+            {
+              "value": "40px",
+              "count": 4
+            },
+            {
+              "value": "39px",
+              "count": 3
+            },
+            {
+              "value": "100px",
+              "count": 3
+            },
+            {
+              "value": "1px",
+              "count": 2
+            },
+            {
+              "value": "2px",
+              "count": 2
+            },
+            {
+              "value": "24px",
+              "count": 1
+            },
+            {
+              "value": "28px",
+              "count": 1
+            },
+            {
+              "value": "5px",
+              "count": 1
+            }
+          ],
+          "unique": {
+            "fontFamilies": 2,
+            "fontSizes": 6,
+            "textColors": 5,
+            "bgColors": 5,
+            "radii": 1,
+            "shadows": 0,
+            "spacing": 18
+          },
+          "bodySize": 10,
+          "maxHeading": 13,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "repetitive-grid",
+            "detail": "6 identical-size <li> items in ul#menu-mobile-menu"
+          }
+        ],
+        "perf": {
+          "lcp": 3632,
+          "cls": 0.186,
+          "lcpElement": "div"
+        }
+      },
+      "axe": null,
+      "ms": 32414
+    }
+  ]
+}

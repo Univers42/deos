@@ -1,0 +1,218 @@
+{
+  "url": "https://www.kinfolk.com/",
+  "capturedAt": "2026-11-08T19:27:39.222Z",
+  "census": {
+    "fontFamilies": [
+      {
+        "value": "kinfolk-sans",
+        "count": 165
+      },
+      {
+        "value": "kinfolk-serif-deck",
+        "count": 76
+      },
+      {
+        "value": "kinfolk-serif-text",
+        "count": 31
+      },
+      {
+        "value": "kinfolk-serif-display",
+        "count": 1
+      }
+    ],
+    "fontSizes": [
+      {
+        "value": "15px",
+        "count": 130
+      },
+      {
+        "value": "32px",
+        "count": 57
+      },
+      {
+        "value": "13px",
+        "count": 50
+      },
+      {
+        "value": "20px",
+        "count": 14
+      },
+      {
+        "value": "25px",
+        "count": 10
+      },
+      {
+        "value": "60px",
+        "count": 8
+      },
+      {
+        "value": "50px",
+        "count": 4
+      }
+    ],
+    "fontWeights": [
+      {
+        "value": "400",
+        "count": 273
+      }
+    ],
+    "textColors": [
+      {
+        "value": "#000000",
+        "count": 199
+      },
+      {
+        "value": "#ffffff",
+        "count": 73
+      },
+      {
+        "value": "#898989",
+        "count": 1
+      }
+    ],
+    "bgColors": [
+      {
+        "value": "#dbded5",
+        "count": 42
+      },
+      {
+        "value": "#ffffff",
+        "count": 16
+      },
+      {
+        "value": "#000000",
+        "count": 7
+      },
+      {
+        "value": "#ffffffbf",
+        "count": 4
+      }
+    ],
+    "radii": [
+      {
+        "value": "2px",
+        "count": 3
+      }
+    ],
+    "shadows": [],
+    "spacing": [
+      {
+        "value": "20px",
+        "count": 65
+      },
+      {
+        "value": "2px",
+        "count": 34
+      },
+      {
+        "value": "15px",
+        "count": 30
+      },
+      {
+        "value": "5px",
+        "count": 21
+      },
+      {
+        "value": "1px",
+        "count": 16
+      },
+      {
+        "value": "25px",
+        "count": 15
+      },
+      {
+        "value": "10px",
+        "count": 14
+      },
+      {
+        "value": "6px",
+        "count": 13
+      },
+      {
+        "value": "30px",
+        "count": 13
+      },
+      {
+        "value": "170px",
+        "count": 13
+      },
+      {
+        "value": "35px",
+        "count": 8
+      },
+      {
+        "value": "60px",
+        "count": 7
+      },
+      {
+        "value": "4px",
+        "count": 6
+      },
+      {
+        "value": "8px",
+        "count": 6
+      },
+      {
+        "value": "40px",
+        "count": 5
+      },
+      {
+        "value": "90px",
+        "count": 4
+      },
+      {
+        "value": "80px",
+        "count": 4
+      },
+      {
+        "value": "70px",
+        "count": 3
+      },
+      {
+        "value": "110px",
+        "count": 3
+      },
+      {
+        "value": "24px",
+        "count": 2
+      }
+    ],
+    "unique": {
+      "fontFamilies": 4,
+      "fontSizes": 7,
+      "textColors": 3,
+      "bgColors": 4,
+      "radii": 1,
+      "shadows": 0,
+      "spacing": 31
+    },
+    "bodySize": 15,
+    "maxHeading": 60,
+    "tokenAdherence": {
+      "colorUses": 0,
+      "offTokenUses": 0,
+      "offTokenRatio": null,
+      "offTokenColors": [],
+      "radiusUses": 0,
+      "offRadiusUses": 0
+    }
+  },
+  "tells": [
+    {
+      "id": "pure-black-text",
+      "detail": "73% of text is #000000"
+    },
+    {
+      "id": "repetitive-grid",
+      "detail": "10 identical-size <div> items in div.[.ProductHero__gallery > section.[.Carousel > div.flickity-viewport:nth-of-type(2) > div.flickity-slider"
+    },
+    {
+      "id": "pure-black-text",
+      "detail": "73% of text is #000000"
+    },
+    {
+      "id": "repetitive-grid",
+      "detail": "10 identical-size <div> items in div.[.ProductHero__gallery > section.[.Carousel > div.flickity-viewport:nth-of-type(2) > div.flickity-slider"
+    }
+  ]
+}

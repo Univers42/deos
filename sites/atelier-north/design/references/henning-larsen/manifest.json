@@ -1,0 +1,973 @@
+{
+  "runId": "henning-larsen",
+  "site": null,
+  "url": "https://henninglarsen.com/",
+  "label": "reference",
+  "createdAt": "2026-11-08T19:45:00.475Z",
+  "browser": {
+    "version": "158.0.8127.18",
+    "executable": "playwright default"
+  },
+  "options": {
+    "viewports": [
+      "desktop",
+      "mobile"
+    ],
+    "freeze": false,
+    "reducedMotion": false,
+    "audit": true,
+    "axe": "none",
+    "motion": false
+  },
+  "contactSheet": "contact-sheet.png",
+  "motionSheets": {},
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "mobile": false,
+      "docHeight": 6578,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [
+        "#CybotCookiebotDialog",
+        "#CybotCookiebotDialogBodyUnderlay"
+      ],
+      "shots": {
+        "folds": [
+          "desktop/fold-01.png",
+          "desktop/fold-02.png",
+          "desktop/fold-03.png",
+          "desktop/fold-04.png",
+          "desktop/fold-05.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-chakra-container",
+            "file": "desktop/sections/01-chakra-container.png",
+            "y": 0,
+            "h": 1063
+          },
+          {
+            "name": "02-chakra-container-2",
+            "file": "desktop/sections/02-chakra-container-2.png",
+            "y": 1063,
+            "h": 3899
+          },
+          {
+            "name": "03-chakra-container-3",
+            "file": "desktop/sections/03-chakra-container-3.png",
+            "y": 4962,
+            "h": 985
+          }
+        ],
+        "motion": []
+      },
+      "console": [
+        {
+          "type": "warning",
+          "text": "[zustand devtools middleware] Please install/enable Redux devtools extension"
+        },
+        {
+          "type": "warning",
+          "text": "[zustand devtools middleware] Please install/enable Redux devtools extension"
+        },
+        {
+          "type": "warning",
+          "text": "Hotjar not launching due to suspicious userAgent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+        }
+      ],
+      "pageErrors": [
+        "Minified React error #425; visit https://reactjs.org/docs/error-decoder.html?invariant=425 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #423; visit https://reactjs.org/docs/error-decoder.html?invariant=423 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      ],
+      "failedRequests": [],
+      "httpErrors": [],
+      "measure": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "width": 1440,
+          "height": 6578
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [],
+          "tapTargets": [],
+          "tapAdvisory": 0,
+          "stickyObstruction": [
+            {
+              "selector": "div#__next > div > div:nth-of-type(2)",
+              "heightPct": 22
+            }
+          ],
+          "longLines": [],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [],
+          "placeholderText": [],
+          "images": {
+            "broken": [],
+            "missingAlt": [],
+            "upscaled": [
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYA",
+                "natural": 1,
+                "needed": 1440
+              },
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYA",
+                "natural": 1,
+                "needed": 1440
+              },
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYA",
+                "natural": 1,
+                "needed": 1440
+              },
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYA",
+                "natural": 1,
+                "needed": 1440
+              },
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYA",
+                "natural": 1,
+                "needed": 1440
+              },
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYA",
+                "natural": 1,
+                "needed": 1440
+              },
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYA",
+                "natural": 1,
+                "needed": 424
+              },
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYA",
+                "natural": 1,
+                "needed": 206
+              },
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYA",
+                "natural": 1,
+                "needed": 206
+              },
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYA",
+                "natural": 1,
+                "needed": 206
+              },
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYA",
+                "natural": 1,
+                "needed": 206
+              },
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYA",
+                "natural": 1,
+                "needed": 206
+              }
+            ],
+            "oversized": [],
+            "noDimensions": [
+              "https://cdn-assets-eu.frontify.com/s3/frontify-enterprise-files-eu/eyJvYXV0aCI6eyJjbGllbnR",
+              "https://cdn-assets-eu.frontify.com/s3/frontify-enterprise-files-eu/eyJvYXV0aCI6eyJjbGllbnR",
+              "https://media.ffycdn.net/eu/ramboll/RXog7Yesy87ALvGuRD2P.png?width=1440&quality=75&format=",
+              "https://cdn-assets-eu.frontify.com/s3/frontify-enterprise-files-eu/eyJvYXV0aCI6eyJjbGllbnR",
+              "https://cdn-assets-eu.frontify.com/s3/frontify-enterprise-files-eu/eyJvYXV0aCI6eyJjbGllbnR",
+              "https://cdn-assets-eu.frontify.com/s3/frontify-enterprise-files-eu/eyJvYXV0aCI6eyJjbGllbnR",
+              "https://cdn-assets-eu.frontify.com/s3/frontify-enterprise-files-eu/eyJvYXV0aCI6eyJjbGllbnR",
+              "https://cdn-assets-eu.frontify.com/s3/frontify-enterprise-files-eu/eyJvYXV0aCI6eyJjbGllbnR",
+              "https://media.ffycdn.net/eu/ramboll/rX3mrFXQHuycp2CdKRNZ.jpg?width=768&quality=75&format=w",
+              "https://media.ffycdn.net/eu/ramboll/9LToAtN2a3RPD5x6wJpG.jpg?width=768&quality=75&format=w",
+              "https://media.ffycdn.net/eu/ramboll/NxNaWdcPriUnYGJsb7sn.png?width=768&quality=75&format=w",
+              "https://media.ffycdn.net/eu/ramboll/1MTRqhx3RKAs7jQwDLCm.png?width=768&quality=75&format=w"
+            ],
+            "placeholder": []
+          },
+          "imageCount": 86
+        },
+        "semantics": {
+          "title": "Home | Henning Larsen",
+          "description": "Working across architecture, landscape, and urbanism, we co-create and innovate – cultivating desirable futures through our designs.",
+          "lang": "en",
+          "viewportMeta": "width=device-width",
+          "ogImage": "https://cdn-assets-eu.frontify.com/s3/frontify-enterprise-files-eu/eyJvYXV0aCI6eyJjbGllbnRfaWQiOiJjbGllbnQtdWtjYnZ6Nmxnc21ibXZ4ayJ9LCJwYXRoIjoicmFtYm9sbFwvZmlsZVwvNVRmRm9MMW01NzdjRFVQZzhZVGsucG5nIn0:ramboll:bfOKmAkneb7DWfNYczfGhjFBdNreK3BQJAwqtcLA2Gc",
+          "canonical": null,
+          "favicon": true,
+          "h1Count": 1,
+          "headingSkips": [],
+          "landmarks": {
+            "main": 1,
+            "header": 0,
+            "nav": 2,
+            "footer": 1
+          },
+          "fakeButtons": []
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "circularxxmonoweb-regular",
+              "count": 43
+            },
+            {
+              "value": "circularxxweb-regular",
+              "count": 36
+            },
+            {
+              "value": "circularpro-medium",
+              "count": 24
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "15px",
+              "count": 48
+            },
+            {
+              "value": "13px",
+              "count": 46
+            },
+            {
+              "value": "32px",
+              "count": 4
+            },
+            {
+              "value": "24px",
+              "count": 2
+            },
+            {
+              "value": "20px",
+              "count": 2
+            },
+            {
+              "value": "40px",
+              "count": 1
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "450",
+              "count": 90
+            },
+            {
+              "value": "500",
+              "count": 7
+            },
+            {
+              "value": "400",
+              "count": 6
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#0a0a0a",
+              "count": 71
+            },
+            {
+              "value": "#7a6f67",
+              "count": 28
+            },
+            {
+              "value": "#ffffff",
+              "count": 4
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#ffffff",
+              "count": 6
+            }
+          ],
+          "radii": [],
+          "shadows": [
+            {
+              "value": "#7a6f67 0px 0px 10px 0px, #7a6f67 0px 0px 5px 0px",
+              "count": 1
+            }
+          ],
+          "spacing": [
+            {
+              "value": "16px",
+              "count": 92
+            },
+            {
+              "value": "2px",
+              "count": 65
+            },
+            {
+              "value": "5px",
+              "count": 22
+            },
+            {
+              "value": "12px",
+              "count": 19
+            },
+            {
+              "value": "66px",
+              "count": 16
+            },
+            {
+              "value": "8px",
+              "count": 11
+            },
+            {
+              "value": "9px",
+              "count": 10
+            },
+            {
+              "value": "32px",
+              "count": 10
+            },
+            {
+              "value": "20px",
+              "count": 8
+            },
+            {
+              "value": "4px",
+              "count": 4
+            },
+            {
+              "value": "48px",
+              "count": 3
+            },
+            {
+              "value": "28px",
+              "count": 2
+            },
+            {
+              "value": "6px",
+              "count": 2
+            },
+            {
+              "value": "40px",
+              "count": 2
+            },
+            {
+              "value": "24px",
+              "count": 2
+            },
+            {
+              "value": "80px",
+              "count": 2
+            },
+            {
+              "value": "23px",
+              "count": 1
+            },
+            {
+              "value": "21px",
+              "count": 1
+            },
+            {
+              "value": "11px",
+              "count": 1
+            },
+            {
+              "value": "96px",
+              "count": 1
+            }
+          ],
+          "unique": {
+            "fontFamilies": 3,
+            "fontSizes": 6,
+            "textColors": 3,
+            "bgColors": 1,
+            "radii": 0,
+            "shadows": 1,
+            "spacing": 26
+          },
+          "bodySize": 20,
+          "maxHeading": 40,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "weak-scale-contrast",
+            "detail": "largest heading 40px is only 2.0× body 20px"
+          },
+          {
+            "id": "repetitive-grid",
+            "detail": "6 identical-size <div> items in div#ID-217f4a81-0bda-43ac-a6c2-70259bf6fc03-swiper-carousel > div.swiper-wrapper:nth-of-type(1)"
+          }
+        ],
+        "perf": {
+          "lcp": 39092,
+          "cls": 0.166,
+          "lcpElement": "img#eyJpZGVudGlmaWVyIjo3NDEyNiwidHlwZSI6ImFzc2V0In0="
+        }
+      },
+      "axe": null,
+      "ms": 44434
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "docHeight": 7954,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [
+        "#CybotCookiebotDialog",
+        "#CybotCookiebotDialogBodyUnderlay"
+      ],
+      "shots": {
+        "folds": [
+          "mobile/fold-01.png",
+          "mobile/fold-02.png",
+          "mobile/fold-03.png",
+          "mobile/fold-04.png",
+          "mobile/fold-05.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-chakra-container",
+            "file": "mobile/sections/01-chakra-container.png",
+            "y": 0,
+            "h": 890
+          },
+          {
+            "name": "02-css-0",
+            "file": "mobile/sections/02-css-0.png",
+            "y": 890,
+            "h": 5666
+          },
+          {
+            "name": "03-chakra-container-2",
+            "file": "mobile/sections/03-chakra-container-2.png",
+            "y": 6556,
+            "h": 362
+          },
+          {
+            "name": "04-chakra-container-3",
+            "file": "mobile/sections/04-chakra-container-3.png",
+            "y": 6918,
+            "h": 353
+          }
+        ],
+        "motion": []
+      },
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_HTTP2_PING_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_HTTP2_PING_FAILED"
+        },
+        {
+          "type": "warning",
+          "text": "[zustand devtools middleware] Please install/enable Redux devtools extension"
+        },
+        {
+          "type": "warning",
+          "text": "[zustand devtools middleware] Please install/enable Redux devtools extension"
+        },
+        {
+          "type": "warning",
+          "text": "Hotjar not launching due to suspicious userAgent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+        }
+      ],
+      "pageErrors": [
+        "Minified React error #425; visit https://reactjs.org/docs/error-decoder.html?invariant=425 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #418; visit https://reactjs.org/docs/error-decoder.html?invariant=418 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Minified React error #423; visit https://reactjs.org/docs/error-decoder.html?invariant=423 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      ],
+      "failedRequests": [
+        {
+          "url": "https://cdn-assets-eu.frontify.com/s3/frontify-enterprise-files-eu/eyJvYXV0aCI6eyJjbGllbnRfaWQiOiJjbGllbnQtdWtjYnZ6Nmxnc21ibXZ4ayJ9LCJwYXRoIjoicmFtYm9sbFwvZmlsZVwvWlVGalZqTFRDdVFRZzNYZGo1WnIucG5nIn0:r",
+          "failure": "net::ERR_HTTP2_PING_FAILED"
+        },
+        {
+          "url": "https://cdn-assets-eu.frontify.com/s3/frontify-enterprise-files-eu/eyJvYXV0aCI6eyJjbGllbnRfaWQiOiJjbGllbnQtdWtjYnZ6Nmxnc21ibXZ4ayJ9LCJwYXRoIjoicmFtYm9sbFwvZmlsZVwvVmRvR1hyM2VZa0VIQnpCRlN1MjUuUE5HIn0:r",
+          "failure": "net::ERR_HTTP2_PING_FAILED"
+        }
+      ],
+      "httpErrors": [],
+      "measure": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 7954
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [],
+          "tapTargets": [
+            {
+              "selector": "article:nth-of-type(1) > div:nth-of-type(2) > h2.chakra-heading > a.chakra-link",
+              "w": 96,
+              "h": 17,
+              "text": "World of Volvo"
+            },
+            {
+              "selector": "div:nth-of-type(1) > article > div:nth-of-type(2) > a.chakra-link",
+              "w": 121,
+              "h": 23,
+              "text": "OpenDetail is live"
+            },
+            {
+              "selector": "article:nth-of-type(2) > div:nth-of-type(2) > h2.chakra-heading > a.chakra-link",
+              "w": 101,
+              "h": 17,
+              "text": "Smyril Line HQ"
+            },
+            {
+              "selector": "article:nth-of-type(3) > div:nth-of-type(2) > h2.chakra-heading > a.chakra-link",
+              "w": 77,
+              "h": 17,
+              "text": "KlimaKover"
+            },
+            {
+              "selector": "article:nth-of-type(4) > div:nth-of-type(2) > h2.chakra-heading > a.chakra-link",
+              "w": 177,
+              "h": 17,
+              "text": "Lighthouse at Darling Park"
+            },
+            {
+              "selector": "article:nth-of-type(5) > div:nth-of-type(2) > h2.chakra-heading > a.chakra-link",
+              "w": 144,
+              "h": 17,
+              "text": "Jurong Lake Gardens"
+            },
+            {
+              "selector": "article:nth-of-type(6) > div:nth-of-type(2) > h2.chakra-heading > a.chakra-link",
+              "w": 62,
+              "h": 17,
+              "text": "Fælledby"
+            },
+            {
+              "selector": "article:nth-of-type(7) > div:nth-of-type(2) > h2.chakra-heading > a.chakra-link",
+              "w": 119,
+              "h": 17,
+              "text": "Nordø and Porten"
+            },
+            {
+              "selector": "div.chakra-container:nth-of-type(2) > div > div:nth-of-type(3) > a.chakra-button",
+              "w": 94,
+              "h": 20,
+              "text": "Read more"
+            },
+            {
+              "selector": "div:nth-of-type(1) > div:nth-of-type(4) > div > button.chakra-button",
+              "w": 95,
+              "h": 20,
+              "text": "Back to top"
+            },
+            {
+              "selector": "div:nth-of-type(1) > div:nth-of-type(5) > div > a.chakra-button:nth-of-type(1)",
+              "w": 169,
+              "h": 20,
+              "text": "Home"
+            },
+            {
+              "selector": "div:nth-of-type(1) > div:nth-of-type(5) > div > a.chakra-button:nth-of-type(2)",
+              "w": 169,
+              "h": 20,
+              "text": "Contact"
+            }
+          ],
+          "tapAdvisory": 7,
+          "stickyObstruction": [],
+          "longLines": [],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [],
+          "placeholderText": [],
+          "images": {
+            "broken": [],
+            "missingAlt": [],
+            "upscaled": [
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYA",
+                "natural": 1,
+                "needed": 780
+              },
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYA",
+                "natural": 1,
+                "needed": 780
+              },
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYA",
+                "natural": 1,
+                "needed": 780
+              },
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYA",
+                "natural": 1,
+                "needed": 780
+              },
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYA",
+                "natural": 1,
+                "needed": 780
+              },
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYA",
+                "natural": 1,
+                "needed": 780
+              },
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYA",
+                "natural": 1,
+                "needed": 700
+              },
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYA",
+                "natural": 1,
+                "needed": 700
+              },
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYA",
+                "natural": 1,
+                "needed": 700
+              },
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYA",
+                "natural": 1,
+                "needed": 700
+              },
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYA",
+                "natural": 1,
+                "needed": 700
+              },
+              {
+                "src": "https://cdn-assets-eu.frontify.com/s3/frontify-enterprise-files-eu/eyJvYXV0aCI6eyJjbGllbnR",
+                "natural": 495,
+                "needed": 700
+              }
+            ],
+            "oversized": [],
+            "noDimensions": [
+              "https://cdn-assets-eu.frontify.com/s3/frontify-enterprise-files-eu/eyJvYXV0aCI6eyJjbGllbnR",
+              "https://cdn-assets-eu.frontify.com/s3/frontify-enterprise-files-eu/eyJvYXV0aCI6eyJjbGllbnR",
+              "https://media.ffycdn.net/eu/ramboll/RXog7Yesy87ALvGuRD2P.png?width=1920&quality=75&format=",
+              "https://cdn-assets-eu.frontify.com/s3/frontify-enterprise-files-eu/eyJvYXV0aCI6eyJjbGllbnR",
+              "https://cdn-assets-eu.frontify.com/s3/frontify-enterprise-files-eu/eyJvYXV0aCI6eyJjbGllbnR",
+              "https://cdn-assets-eu.frontify.com/s3/frontify-enterprise-files-eu/eyJvYXV0aCI6eyJjbGllbnR",
+              "https://cdn-assets-eu.frontify.com/s3/frontify-enterprise-files-eu/eyJvYXV0aCI6eyJjbGllbnR",
+              "https://cdn-assets-eu.frontify.com/s3/frontify-enterprise-files-eu/eyJvYXV0aCI6eyJjbGllbnR",
+              "https://media.ffycdn.net/eu/ramboll/rX3mrFXQHuycp2CdKRNZ.jpg?width=1024&quality=75&format=",
+              "https://media.ffycdn.net/eu/ramboll/9LToAtN2a3RPD5x6wJpG.jpg?width=1024&quality=75&format=",
+              "https://media.ffycdn.net/eu/ramboll/NxNaWdcPriUnYGJsb7sn.png?width=1024&quality=75&format=",
+              "https://media.ffycdn.net/eu/ramboll/1MTRqhx3RKAs7jQwDLCm.png?width=1024&quality=75&format="
+            ],
+            "placeholder": []
+          },
+          "imageCount": 84
+        },
+        "semantics": {
+          "title": "Home | Henning Larsen",
+          "description": "Working across architecture, landscape, and urbanism, we co-create and innovate – cultivating desirable futures through our designs.",
+          "lang": "en",
+          "viewportMeta": "width=device-width",
+          "ogImage": "https://cdn-assets-eu.frontify.com/s3/frontify-enterprise-files-eu/eyJvYXV0aCI6eyJjbGllbnRfaWQiOiJjbGllbnQtdWtjYnZ6Nmxnc21ibXZ4ayJ9LCJwYXRoIjoicmFtYm9sbFwvZmlsZVwvNVRmRm9MMW01NzdjRFVQZzhZVGsucG5nIn0:ramboll:bfOKmAkneb7DWfNYczfGhjFBdNreK3BQJAwqtcLA2Gc",
+          "canonical": null,
+          "favicon": true,
+          "h1Count": 1,
+          "headingSkips": [],
+          "landmarks": {
+            "main": 1,
+            "header": 0,
+            "nav": 2,
+            "footer": 1
+          },
+          "fakeButtons": []
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "circularxxmonoweb-regular",
+              "count": 43
+            },
+            {
+              "value": "circularxxweb-regular",
+              "count": 30
+            },
+            {
+              "value": "circularpro-medium",
+              "count": 24
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "13px",
+              "count": 44
+            },
+            {
+              "value": "15px",
+              "count": 44
+            },
+            {
+              "value": "24px",
+              "count": 4
+            },
+            {
+              "value": "20px",
+              "count": 2
+            },
+            {
+              "value": "17px",
+              "count": 2
+            },
+            {
+              "value": "32px",
+              "count": 1
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "450",
+              "count": 85
+            },
+            {
+              "value": "500",
+              "count": 7
+            },
+            {
+              "value": "400",
+              "count": 5
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#0a0a0a",
+              "count": 67
+            },
+            {
+              "value": "#7a6f67",
+              "count": 28
+            },
+            {
+              "value": "#ffffff",
+              "count": 2
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#ffffff",
+              "count": 6
+            }
+          ],
+          "radii": [],
+          "shadows": [
+            {
+              "value": "#7a6f67 0px 0px 10px 0px, #7a6f67 0px 0px 5px 0px",
+              "count": 1
+            }
+          ],
+          "spacing": [
+            {
+              "value": "16px",
+              "count": 79
+            },
+            {
+              "value": "2px",
+              "count": 67
+            },
+            {
+              "value": "20px",
+              "count": 58
+            },
+            {
+              "value": "8px",
+              "count": 29
+            },
+            {
+              "value": "5px",
+              "count": 22
+            },
+            {
+              "value": "10px",
+              "count": 22
+            },
+            {
+              "value": "9px",
+              "count": 9
+            },
+            {
+              "value": "13px",
+              "count": 4
+            },
+            {
+              "value": "4px",
+              "count": 4
+            },
+            {
+              "value": "12px",
+              "count": 4
+            },
+            {
+              "value": "24px",
+              "count": 4
+            },
+            {
+              "value": "40px",
+              "count": 4
+            },
+            {
+              "value": "32px",
+              "count": 4
+            },
+            {
+              "value": "11px",
+              "count": 3
+            },
+            {
+              "value": "80px",
+              "count": 3
+            },
+            {
+              "value": "6px",
+              "count": 2
+            },
+            {
+              "value": "64px",
+              "count": 1
+            },
+            {
+              "value": "22px",
+              "count": 1
+            },
+            {
+              "value": "99px",
+              "count": 1
+            },
+            {
+              "value": "48px",
+              "count": 1
+            }
+          ],
+          "unique": {
+            "fontFamilies": 3,
+            "fontSizes": 6,
+            "textColors": 3,
+            "bgColors": 1,
+            "radii": 0,
+            "shadows": 1,
+            "spacing": 20
+          },
+          "bodySize": 17,
+          "maxHeading": 32,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "repetitive-grid",
+            "detail": "6 identical-size <div> items in div#ID-217f4a81-0bda-43ac-a6c2-70259bf6fc03-swiper-carousel > div.swiper-wrapper:nth-of-type(1)"
+          }
+        ],
+        "perf": {
+          "lcp": 55428,
+          "cls": 0.024,
+          "lcpElement": "img#eyJpZGVudGlmaWVyIjo3NDEyNiwidHlwZSI6ImFzc2V0In0="
+        }
+      },
+      "axe": null,
+      "ms": 87995
+    }
+  ]
+}

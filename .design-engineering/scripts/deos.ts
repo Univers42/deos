@@ -32,6 +32,7 @@ Approvals     approve <site> <DOC.md…> --by <name>   ·   gate <site> ${GATES.
 Tokens        tokens build <site>   ·   tokens check <site>
 Render        capture <site> | --url <url> [--viewports desktop,mobile] [--folds 10] [--motion] [--full] [--freeze]
                        [--reduced-motion] [--no-sections] [--no-audit] [--axe key|all|none] [--label x] [--out dir]
+                       [--hide-consent]  (third-party URLs only: hide cookie dialogs, never click them)
               interact <site>|--url <url>   ·   perf <site>|--url <url> [--modes mobile,desktop]
               verify <site> [--build] [--perf] [--motion]      (capture+audit+interact → receipt; exit 2 on floor failure)
               diff <site> <runA> <runB> [--target <section>]
@@ -281,6 +282,7 @@ const commands: Record<string, (a: Args) => Promise<number> | number> = {
       url, outDir, runId, site, label: str(a.label), viewports: pickViewports(list(a.viewports)), screenshots: a.screenshots !== false,
       maxFolds: num(a.folds, 10), sections: a.sections !== false, full: a.full === true, motion: a.motion === true, audit: a.audit !== false,
       axe: (str(a.axe, 'key') as any), freeze: a.freeze === true, reducedMotion: a['reduced-motion'] === true, tokenColors: hints.colors, tokenRadii: hints.radii,
+      hideConsent: a['hide-consent'] === true,
     });
     const findings = deriveFindings(m);
     const floors = deterministicFloors(findings);
@@ -431,10 +433,17 @@ const commands: Record<string, (a: Args) => Promise<number> | number> = {
     const site = str(a.site);
     const outDir = site ? path.join(designDir(assertSiteName(site)), 'references', name) : path.join(REFERENCES_DIR, name);
     const { capture } = await import('./lib/capture.ts');
-    const m = await capture({ url, outDir, runId: name, label: 'reference', viewports: pickViewports(list(a.viewports, ['desktop', 'mobile'])), screenshots: true, maxFolds: num(a.folds, 8), sections: true, full: false, motion: a.motion === true, audit: true, axe: 'none', freeze: false, reducedMotion: false, tokenColors: [], tokenRadii: [] });
+    const m = await capture({ url, outDir, runId: name, label: 'reference', viewports: pickViewports(list(a.viewports, ['desktop', 'mobile'])), screenshots: true, maxFolds: num(a.folds, 8), sections: true, full: false, motion: a.motion === true, audit: true, axe: 'none', freeze: false, reducedMotion: false, tokenColors: [], tokenRadii: [], hideConsent: true });
+    const blocked = m.viewports.filter((v) => v.blocked).map((v) => `${v.name}: ${v.blocked}`);
+    if (blocked.length) {
+      fs.renameSync(outDir, `${outDir}.BLOCKED-${Date.now()}`);
+      console.log(`${mark.fail} reference "${name}" NOT captured — ${blocked.join('; ')}. The folds show a challenge page, not the site; moved aside. Try another reference or capture it manually from a normal browser.`);
+      return 1;
+    }
     const census = m.viewports.find((v) => v.name === 'desktop')?.measure?.census;
     writeJson(path.join(outDir, 'census.json'), { url, capturedAt: m.createdAt, census, tells: m.viewports.flatMap((v) => v.measure?.tells ?? []) });
     console.log(`${mark.pass} reference "${name}" → ${path.relative(ROOT, outDir)} (folds + sections + style census). Analyse it on the 10 dimensions in .design-engineering/templates/reference-analysis.md`);
+    for (const v of m.viewports) if (v.consentHidden.length) console.log(`  ${mark.info} ${v.name}: consent overlay hidden (not clicked): ${v.consentHidden.join(', ')}`);
     return 0;
   },
 

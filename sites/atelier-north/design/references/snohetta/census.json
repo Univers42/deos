@@ -1,0 +1,186 @@
+{
+  "url": "https://www.snohetta.com/",
+  "capturedAt": "2026-11-08T19:19:32.692Z",
+  "census": {
+    "fontFamilies": [
+      {
+        "value": "dovre",
+        "count": 140
+      }
+    ],
+    "fontSizes": [
+      {
+        "value": "18px",
+        "count": 50
+      },
+      {
+        "value": "16px",
+        "count": 34
+      },
+      {
+        "value": "22px",
+        "count": 33
+      },
+      {
+        "value": "48px",
+        "count": 22
+      },
+      {
+        "value": "60px",
+        "count": 1
+      }
+    ],
+    "fontWeights": [
+      {
+        "value": "300",
+        "count": 140
+      }
+    ],
+    "textColors": [
+      {
+        "value": "#000000",
+        "count": 57
+      },
+      {
+        "value": "#757575",
+        "count": 45
+      },
+      {
+        "value": "#949494",
+        "count": 35
+      },
+      {
+        "value": "#ffffff",
+        "count": 3
+      }
+    ],
+    "bgColors": [
+      {
+        "value": "#ffffff",
+        "count": 18
+      },
+      {
+        "value": "#757575",
+        "count": 2
+      },
+      {
+        "value": "#f3f3f3a6",
+        "count": 1
+      }
+    ],
+    "radii": [
+      {
+        "value": "16px",
+        "count": 1
+      }
+    ],
+    "shadows": [],
+    "spacing": [
+      {
+        "value": "40px",
+        "count": 38
+      },
+      {
+        "value": "8px",
+        "count": 27
+      },
+      {
+        "value": "4px",
+        "count": 22
+      },
+      {
+        "value": "24px",
+        "count": 21
+      },
+      {
+        "value": "80px",
+        "count": 13
+      },
+      {
+        "value": "20px",
+        "count": 12
+      },
+      {
+        "value": "16px",
+        "count": 11
+      },
+      {
+        "value": "154px",
+        "count": 5
+      },
+      {
+        "value": "440px",
+        "count": 5
+      },
+      {
+        "value": "285px",
+        "count": 3
+      },
+      {
+        "value": "31px",
+        "count": 2
+      },
+      {
+        "value": "160px",
+        "count": 1
+      },
+      {
+        "value": "64px",
+        "count": 1
+      },
+      {
+        "value": "230px",
+        "count": 1
+      },
+      {
+        "value": "345px",
+        "count": 1
+      },
+      {
+        "value": "231px",
+        "count": 1
+      },
+      {
+        "value": "284px",
+        "count": 1
+      },
+      {
+        "value": "256px",
+        "count": 1
+      },
+      {
+        "value": "210px",
+        "count": 1
+      }
+    ],
+    "unique": {
+      "fontFamilies": 1,
+      "fontSizes": 5,
+      "textColors": 4,
+      "bgColors": 3,
+      "radii": 1,
+      "shadows": 0,
+      "spacing": 19
+    },
+    "bodySize": 22,
+    "maxHeading": 60,
+    "tokenAdherence": {
+      "colorUses": 0,
+      "offTokenUses": 0,
+      "offTokenRatio": null,
+      "offTokenColors": [],
+      "radiusUses": 0,
+      "offRadiusUses": 0
+    }
+  },
+  "tells": [
+    {
+      "id": "repetitive-grid",
+      "detail": "8 identical-size <div> items in div.overflow-hidden > div.relative.mb-40:nth-of-type(1) > div.relative > div.absolute.z-2:nth-of-type(2)"
+    },
+    {
+      "id": "repetitive-grid",
+      "detail": "8 identical-size <div> items in div.overflow-hidden > div.relative.mb-40:nth-of-type(1) > div.relative > div.absolute.z-2:nth-of-type(2)"
+    }
+  ]
+}

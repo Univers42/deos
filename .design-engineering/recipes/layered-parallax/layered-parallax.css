@@ -1,0 +1,64 @@
+/* layered-parallax.css — DEOS recipe: multi-plane depth on scroll.
+   Primary path: CSS scroll-driven animation on a named view timeline (compositor, no JS).
+   Fallback: layered-parallax.js writes --lp-progress (IntersectionObserver + rAF).
+   Optional: pointer tilt via --lp-px/--lp-py, composed through `transform` while scroll uses `translate`.
+
+   Depth convention: --lp-depth from -1 (far, lags behind the scroll) to +1 (near, leads it). 0 moves with the page. */
+
+.lp-scene {
+  --lp-drift: 18vh;             /* max travel of a depth ±1 plane, each way */
+  --lp-tilt-x: 26px;            /* pointer travel of a depth ±1 plane */
+  --lp-tilt-y: 14px;
+  position: relative;
+  overflow: clip;               /* clip the over-scan; `clip` does not create a scroll container */
+  isolation: isolate;           /* keeps plane z-indexes local to the scene */
+  view-timeline: --lp-scene block;
+}
+
+.lp-plane {
+  --lp-depth: 0;
+  position: absolute;
+  /* Over-scan by the drift distance so no edge is ever exposed while drifting. */
+  inset: calc(var(--lp-drift) * -1) calc(var(--lp-tilt-x) * -1);
+  pointer-events: none;
+  transform: translate3d(
+    calc(var(--lp-px, 0) * var(--lp-depth) * var(--lp-tilt-x) * -1),
+    calc(var(--lp-py, 0) * var(--lp-depth) * var(--lp-tilt-y) * -1),
+    0
+  );
+}
+.lp-plane--content { pointer-events: auto; } /* a plane holding links or buttons */
+
+@media (max-width: 767px) {
+  .lp-scene { --lp-drift: 9vh; --lp-tilt-x: 0px; --lp-tilt-y: 0px; } /* half the drift on phones */
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lp-plane {
+      will-change: transform;
+      animation: lp-drift 1ms linear both;   /* 1ms: some engines need a non-zero duration */
+      animation-timeline: --lp-scene;        /* must come after the shorthand, which resets it */
+      animation-range: cover;
+    }
+  }
+}
+
+@keyframes lp-drift {
+  from { translate: 0 calc(var(--lp-depth) * var(--lp-drift)); }
+  to   { translate: 0 calc(var(--lp-depth) * var(--lp-drift) * -1); }
+}
+
+/* JS fallback: same curve, driven by --lp-progress (0 → 1 over the cover range). */
+@media (prefers-reduced-motion: no-preference) {
+  .lp-scene[data-lp-mode="js"] .lp-plane {
+    animation: none;
+    will-change: transform;
+    translate: 0 calc(var(--lp-depth) * var(--lp-drift) * (1 - 2 * var(--lp-progress, 0.5)));
+  }
+}
+
+/* Reduced motion: the static composition is the design. No drift, no tilt. */
+@media (prefers-reduced-motion: reduce) {
+  .lp-plane { transform: none; translate: none; animation: none; }
+}

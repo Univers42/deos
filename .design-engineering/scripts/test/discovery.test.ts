@@ -50,3 +50,9 @@ test('rejects unknown questions and empty answers', () => {
   assert.throws(() => D.record('demo', bank, 9999, 'x', 'user'), /no question/);
   assert.throws(() => D.record('demo', bank, 1, '  ', 'user'), /empty/);
 });
+
+test('vague-term detection ignores hyphenated compounds but keeps hyphenated terms', () => {
+  const { protocol } = D.loadBank();
+  assert.deepEqual(D.vagueTermsIn('renders are licence-clean and pixel-perfect', protocol), []);
+  assert.deepEqual(D.vagueTermsIn('a clean, high-end look', protocol), ['clean', 'high-end']);
+});

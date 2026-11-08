@@ -1,0 +1,26 @@
+{
+  "site": "example-site",
+  "runId": "20261108-200000Z-verify",
+  "critic": "visual-critic",
+  "rubricVersion": 1,
+  "scores": {
+    "art_direction": { "score": 6, "evidence": [{ "shot": "desktop/fold-01.png", "region": "hero", "observation": "Warm stone palette and serif display match the direction, but the hero photo is graded cool and breaks the mood." }] },
+    "originality": { "score": 5, "evidence": [{ "shot": "desktop/sections/03-services.png", "region": "services grid", "observation": "Six identical rounded cards with icon, title and two lines — the default services template." }] },
+    "typography": { "score": 7, "evidence": [{ "shot": "desktop/fold-01.png", "region": "headline", "observation": "Display at roughly 5x body with tight tracking; balanced two-line wrap." }] },
+    "composition": { "score": 6, "evidence": [{ "shot": "contact-sheet.png", "region": "all sections", "observation": "Every section uses the same centred stack and equal padding; no change of pace." }] },
+    "color_light": { "score": 6, "evidence": [{ "shot": "desktop/fold-02.png", "region": "cards", "observation": "Shadows point down-right on cards but down-left on the image frame." }] },
+    "imagery": { "score": 7, "evidence": [{ "shot": "desktop/fold-01.png", "region": "hero image", "observation": "Sharp, specific render of the pavilion; crop leaves the subject centred and static." }] },
+    "message_ia": { "score": 7, "evidence": [{ "shot": "mobile/fold-01.png", "region": "hero", "observation": "Headline states what the studio does and for whom within the first screen." }] },
+    "interaction": { "score": 5, "evidence": [{ "shot": "desktop/fold-03.png", "region": "project list", "observation": "Hover state on project rows only changes cursor; no visual feedback seen in live check." }] },
+    "conversion": { "score": 6, "evidence": [{ "shot": "desktop/fold-05.png", "region": "contact band", "observation": "Single clear enquiry CTA, but it appears only at the very end of the page." }] }
+  },
+  "findings": [
+    { "id": "F1", "severity": "P1", "criterion": "originality", "title": "Services grid reads as a template", "observed": "Six identical rounded cards in a 3x2 grid.", "expected": "An editorial index that matches the architectural voice in ART_DIRECTION.md.", "evidence": [{ "shot": "desktop/sections/03-services.png", "region": "grid" }], "recommendation": "Replace with a numbered two-column index list: large serif service names, one-line scope, hairline rules.", "effort": "M" },
+    { "id": "F2", "severity": "P2", "criterion": "composition", "title": "Pacing is uniform", "observed": "Every section has the same 120px padding and centred stack.", "expected": "Dense/calm alternation with one full-bleed moment.", "evidence": [{ "shot": "contact-sheet.png", "region": "column 1" }], "recommendation": "Make the philosophy section full-bleed with a dark surface and halve padding on the services index.", "effort": "S" },
+    { "id": "F3", "severity": "P2", "criterion": "color_light", "title": "Inconsistent light direction", "observed": "Card shadows fall down-right; image frame shadow falls down-left.", "expected": "One light source (top-left) as defined by the elevation tokens.", "evidence": [{ "shot": "desktop/fold-02.png", "region": "cards and frame" }], "recommendation": "Use --shadow-raised for the frame instead of its custom shadow.", "effort": "S" }
+  ],
+  "preserve": ["Hero type lockup and its scale contrast", "Stone/charcoal palette"],
+  "templateTells": [{ "id": "repetitive-grid", "verdict": "defect", "note": "Services grid; see F1." }],
+  "verdict": "refine",
+  "summary": "Right direction, generic execution in the middle of the page."
+}
