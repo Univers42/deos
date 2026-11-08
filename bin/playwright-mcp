@@ -1,0 +1,6 @@
+#!/bin/sh
+# Project-pinned Playwright MCP, launched against the same Chromium build the deos engine uses.
+# Keeps the critic/QA live browser and the deterministic captures on one browser revision.
+here="$(cd "$(dirname "$0")/.." && pwd)"
+exe="$(cd "$here" && node -e "import('playwright').then(m=>process.stdout.write(m.chromium.executablePath()))")"
+exec node "$here/node_modules/@playwright/mcp/cli.js" --headless --isolated --no-sandbox --browser chromium --executable-path "$exe" --viewport-size 1440x900 --output-dir "$here/.design-engineering/reports/mcp" "$@"

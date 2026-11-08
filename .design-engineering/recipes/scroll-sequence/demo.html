@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scroll sequence · DEOS recipe</title>
+<meta name="color-scheme" content="dark">
+<style>
+/* @inline scroll-sequence.css */
+/* scroll-sequence.css — DEOS recipe. Layout for mountSequence() (scroll-sequence.js).
+   Sticky, not hijacked: the page scrolls natively; the stage pins inside a tall section.
+   Never put overflow: hidden/auto or a transform on an ancestor of [data-seq]: it breaks sticky. */
+
+[data-seq] {
+  --seq-frames: 60;              /* set by the engine from the manifest */
+  --seq-px-per-frame: 40px;      /* pacing: 25–50px per frame; below 25 flicks skip, above 50 it feels stalled */
+  position: relative;
+  height: calc(100svh + var(--seq-frames) * var(--seq-px-per-frame));
+  background: var(--seq-bg, #0e0d0c); /* must equal the frames' edge colour */
+}
+
+[data-seq-stage] {
+  position: sticky;
+  top: 0;
+  height: 100svh;                /* svh: the URL bar does not resize it */
+  overflow: clip;
+}
+
+[data-seq-poster],
+[data-seq-canvas] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--seq-focus, 50% 50%);
+}
+
+[data-seq-canvas] {
+  opacity: 0;
+  transition: opacity 0.5s ease-out;
+}
+[data-seq].is-ready [data-seq-canvas] { opacity: 1; }
+
+/* Captions are real HTML. The engine toggles [data-active] from data-seq-from/to. */
+[data-seq-from] {
+  opacity: 0;
+  translate: 0 0.75rem;
+  transition: opacity 0.45s ease-out, translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+[data-seq-from][data-active] { opacity: 1; translate: 0 0; }
+
+/* Before the frames are ready (and without JS), the opening caption shows over the poster. */
+[data-seq]:not(.is-ready) [data-seq-from="0"] { opacity: 1; translate: 0 0; }
+
+/* Reduced motion: no pin, no tall track, one still. Works before JS (CSS) and after (.is-reduced). */
+@media (prefers-reduced-motion: reduce) {
+  [data-seq] { height: auto; }
+  [data-seq-stage] { position: relative; height: auto; min-height: 70svh; }
+  [data-seq-canvas] { display: none; }
+  [data-seq-from] { opacity: 1; translate: none; transition: none; }
+}
+/* @end-inline */
+</style>
+<style>
+  :root {
+    --bg: #0e0d0c;
+    --ink: #ece6dc;
+    --muted: #a39a8f;
+    --line: rgb(236 230 220 / 0.14);
+    --accent: #b9cfc1;
+    --ember: #e08a4f;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, P052, "URW Palladio L", "Book Antiqua", Georgia, serif;
+    --sans: "Avenir Next", "Helvetica Neue", "Ubuntu Sans", "Segoe UI", "Noto Sans", sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, "Ubuntu Mono", "DejaVu Sans Mono", monospace;
+    --pad: clamp(1.25rem, 4vw, 3.5rem);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color: var(--ink); }
+  body { margin: 0; font: 400 1rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .kicker { font: 500 0.72rem/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+
+  .intro { min-height: 92svh; display: grid; align-content: end; gap: 2rem; padding: var(--pad); padding-bottom: clamp(3rem, 9vh, 6rem); }
+  .intro__top { position: absolute; top: var(--pad); left: var(--pad); right: var(--pad); display: flex; justify-content: space-between; gap: 1rem; }
+  .intro h1 { margin: 0; font: 400 clamp(3.2rem, 9.5vw, 8.5rem)/0.92 var(--serif); letter-spacing: -0.025em; max-width: 11ch; }
+  .intro h1 em { font-style: italic; color: var(--accent); }
+  .intro p { margin: 0; max-width: 40ch; color: var(--muted); font-size: 1.05rem; }
+  .cue { display: inline-flex; align-items: center; gap: 0.75rem; }
+  .cue::after { content: ""; width: 3.5rem; height: 1px; background: var(--line); }
+
+  /* The sequence */
+  .seq__skip { position: absolute; z-index: 3; top: var(--pad); left: var(--pad); padding: 0.6rem 0.9rem; background: var(--ink); color: var(--bg);
+               font: 500 0.8rem/1 var(--sans); text-decoration: none; border-radius: 2px; opacity: 0; pointer-events: none; }
+  .seq__skip:focus-visible { opacity: 1; pointer-events: auto; }
+  .seq__poster-wrap { position: absolute; inset: 0; background: radial-gradient(70% 50% at 64% 50%, #231e1a, var(--bg)); }
+  .chapter { position: absolute; z-index: 2; left: var(--pad); top: 50%; margin-top: -7rem; width: min(30ch, 40vw); }
+  .chapter .kicker { display: block; margin-bottom: 1.1rem; }
+  .chapter h2 { margin: 0 0 1rem; font: 400 clamp(2.4rem, 5vw, 4.4rem)/1 var(--serif); letter-spacing: -0.02em; }
+  .chapter p { margin: 0; color: var(--muted); font-size: 1.02rem; }
+  .chapter[data-step="fire"] h2 { color: var(--ember); }
+  .chapter[data-step="glaze"] h2 { color: var(--accent); }
+
+  .hud { position: absolute; z-index: 2; right: var(--pad); bottom: var(--pad); display: grid; gap: 0.6rem; justify-items: end; font: 500 0.72rem/1 var(--mono); letter-spacing: 0.12em; color: var(--muted); }
+  .hud__count { font-variant-numeric: tabular-nums; color: var(--ink); }
+  .hud__rail { width: 9rem; height: 1px; background: var(--line); position: relative; overflow: hidden; }
+  .hud__rail::after { content: ""; position: absolute; inset: 0; background: var(--ink); transform-origin: 0 50%; transform: scaleX(var(--seq-progress, 0)); }
+
+  /* After */
+  .spec { padding: clamp(5rem, 14vh, 9rem) var(--pad); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(2rem, 6vw, 6rem); border-top: 1px solid var(--line); }
+  .spec h2 { margin: 0.9rem 0 0; font: 400 clamp(2rem, 4vw, 3.2rem)/1.05 var(--serif); letter-spacing: -0.015em; }
+  .spec dl { margin: 0; display: grid; grid-template-columns: auto 1fr; border-top: 1px solid var(--line); }
+  .spec dt, .spec dd { margin: 0; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+  .spec dt { color: var(--muted); padding-right: 2rem; font: 500 0.75rem/1.9 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
+  .spec dd { font-variant-numeric: tabular-nums; }
+  .spec .note { grid-column: 2; margin: 0; color: var(--muted); max-width: 60ch; }
+  footer { padding: 2rem var(--pad) 3rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 1px solid var(--line); }
+
+  @media (max-width: 767px) {
+    [data-seq] { --seq-px-per-frame: 70px; } /* half the frames, same scroll distance */
+    .seq__poster-wrap { background: radial-gradient(90% 36% at 50% 36%, #231e1a, var(--bg)); }
+    .chapter { top: auto; bottom: 5.5rem; margin-top: 0; width: auto; right: var(--pad); }
+    .chapter h2 { font-size: 2.3rem; margin-bottom: 0.6rem; }
+    .chapter p { font-size: 0.95rem; }
+    .hud { left: var(--pad); right: var(--pad); bottom: 1.75rem; grid-template-columns: auto 1fr; gap: 1rem; align-items: center; justify-items: stretch; }
+    .hud__rail { width: auto; }
+    #status { display: none; }
+    .spec { grid-template-columns: 1fr; }
+    .spec .note { grid-column: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-seq-stage] { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem 3rem; padding: 0 var(--pad) clamp(3rem, 10vh, 6rem); }
+    .seq__poster-wrap { position: relative; inset: auto; grid-column: 1 / -1; aspect-ratio: 16 / 9; margin-inline: calc(var(--pad) * -1); }
+    .chapter { position: relative; inset: auto; margin: 0; width: auto; }
+    .chapter h2 { font-size: clamp(2rem, 3.2vw, 3rem); }
+    .hud { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) and (max-width: 767px) {
+    .seq__poster-wrap { aspect-ratio: 3 / 4; }
+    [data-seq-poster] { object-position: 50% 0%; }
+  }
+</style>
+</head>
+<body>
+<header class="intro">
+  <div class="intro__top"><span class="kicker">Atelier Kiln · Vessel no. 7</span><span class="kicker">DEOS recipe · scroll-sequence</span></div>
+  <h1>Form, fire, <em>glaze.</em></h1>
+  <p>One object, one continuous camera move. Scroll scrubs a canvas image sequence: rendered frames, not live 3D, drawn on demand from a decoded cache.</p>
+  <span class="kicker cue">Scroll</span>
+</header>
+
+<main>
+  <section data-seq id="vessel" aria-label="The vessel, from raw clay to glazed piece">
+    <div data-seq-stage>
+      <a class="seq__skip" href="#after">Skip the sequence</a>
+      <div class="seq__poster-wrap">
+        <img data-seq-poster id="poster" alt="A trefoil-knot ceramic vessel in pale celadon glaze, lit from the upper left" width="1280" height="720">
+      </div>
+      <canvas data-seq-canvas aria-hidden="true"></canvas>
+      <div class="chapter" data-step="form" data-seq-from="0" data-seq-to="0.31">
+        <span class="kicker">01 — Form</span>
+        <h2>One line, closed on itself.</h2>
+        <p>Thrown as a single continuous gesture. No seams, no joins: the loop is the whole object.</p>
+      </div>
+      <div class="chapter" data-step="fire" data-seq-from="0.35" data-seq-to="0.64">
+        <span class="kicker">02 — Fire</span>
+        <h2>Twelve hours at 1,280 °C.</h2>
+        <p>The clay tightens and darkens, and keeps the memory of the hand that made it.</p>
+      </div>
+      <div class="chapter" data-step="glaze" data-seq-from="0.68" data-seq-to="1">
+        <span class="kicker">03 — Glaze</span>
+        <h2>Celadon, pooled thin.</h2>
+        <p>Thin on the ridges, deep in the hollows, so the light can find the form.</p>
+      </div>
+      <div class="hud" aria-hidden="true">
+        <span class="hud__count" id="count">000 / 000</span>
+        <span class="hud__rail"></span>
+        <span id="status">Preparing frames</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="spec" id="after" tabindex="-1" aria-labelledby="spec-title">
+    <div>
+      <span class="kicker">Engine readout</span>
+      <h2 id="spec-title">What the canvas is doing.</h2>
+    </div>
+    <dl id="stats">
+      <dt>Tier</dt><dd data-k="tier">—</dd>
+      <dt>Frames</dt><dd data-k="frames">—</dd>
+      <dt>Decoded at</dt><dd data-k="decode">—</dd>
+      <dt>Bitmap cache</dt><dd data-k="cache">—</dd>
+      <dt>Motion</dt><dd data-k="motion">—</dd>
+    </dl>
+    <p class="note">Frames here are generated in a worker and encoded to WebP blobs, so the engine runs the same fetch → Blob → createImageBitmap path it uses with real files. On a site, point <code>manifest</code> at <code>manifest.json</code> instead.</p>
+  </section>
+</main>
+<footer><span class="kicker">recipes/scroll-sequence</span><span class="kicker">Procedural frames · no network</span></footer>
+
+<!-- Procedural frame renderer: a lit torus knot, clay → fire → glaze. Runs in a Blob-URL worker. -->
+<script type="text/plain" id="frame-worker">
+  const P = 2, Q = 3, TUB = 520, RAD = 40, TUBE = 0.34;
+  const NV = TUB * RAD;
+  const pos = new Float32Array(NV * 3), nor = new Float32Array(NV * 3);
+  const knot = (u, o) => { const qu = (Q / P) * u, cs = Math.cos(qu);
+    o[0] = (2 + cs) * 0.5 * Math.cos(u); o[1] = (2 + cs) * 0.5 * Math.sin(u); o[2] = Math.sin(qu) * 0.5; };
+  const norm = (v) => { const l = Math.hypot(v[0], v[1], v[2]) || 1; v[0] /= l; v[1] /= l; v[2] /= l; return v; };
+  { const p1 = [0, 0, 0], p2 = [0, 0, 0];
+    for (let i = 0; i < TUB; i++) {
+      const u = (i / TUB) * P * Math.PI * 2; knot(u, p1); knot(u + 0.01, p2);
+      const T = [p2[0] - p1[0], p2[1] - p1[1], p2[2] - p1[2]], N0 = [p2[0] + p1[0], p2[1] + p1[1], p2[2] + p1[2]];
+      const B = norm([T[1] * N0[2] - T[2] * N0[1], T[2] * N0[0] - T[0] * N0[2], T[0] * N0[1] - T[1] * N0[0]]);
+      const N = norm([B[1] * T[2] - B[2] * T[1], B[2] * T[0] - B[0] * T[2], B[0] * T[1] - B[1] * T[0]]);
+      for (let j = 0; j < RAD; j++) {
+        const v = (j / RAD) * Math.PI * 2, cx = -TUBE * Math.cos(v), cy = TUBE * Math.sin(v), k = (i * RAD + j) * 3;
+        for (let a = 0; a < 3; a++) { pos[k + a] = p1[a] + cx * N[a] + cy * B[a]; nor[k + a] = cx * N[a] + cy * B[a]; }
+        const n = norm([nor[k], nor[k + 1], nor[k + 2]]); nor[k] = n[0]; nor[k + 1] = n[1]; nor[k + 2] = n[2];
+      }
+    }
+  }
+  const vp = new Float32Array(NV * 3), vn = new Float32Array(NV * 3), sx = new Float32Array(NV), sy = new Float32Array(NV), col = new Float32Array(NV * 3);
+  const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const mix = (a, b, t) => a + (b - a) * t;
+  const aces = (x) => Math.min(1, Math.max(0, (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14)));
+  const toSRGB = (x) => Math.round(255 * Math.pow(aces(x), 1 / 2.2));
+  const KEY = norm([-0.55, 0.75, 0.6]), RIM = norm([0.85, 0.2, -0.5]), BOX = norm([-0.45, 0.75, 0.5]);
+
+  function render(t, w, h, layout) {
+    const c = new OffscreenCanvas(w, h), g = c.getContext('2d', { alpha: false });
+    const heat = Math.exp(-(((t - 0.5) / 0.13) ** 2));
+    const glaze = smooth(0.58, 0.9, t);
+    const cx = w * layout.x, cy = h * layout.y;
+    const size = Math.min(w * layout.k, h * 0.37) * mix(0.9, 1.04, smooth(0, 1, t));
+    // Backdrop: edges are exactly the page background, so no rectangle ever shows.
+    const bg = g.createRadialGradient(cx, cy, 0, cx, cy, Math.max(w, h) * 0.75);
+    bg.addColorStop(0, `rgb(${mix(35, 70, heat) | 0},${mix(30, 34, heat) | 0},${mix(26, 22, heat) | 0})`);
+    bg.addColorStop(1, '#0e0d0c');
+    g.fillStyle = bg; g.fillRect(0, 0, w, h);
+    for (const [y0, y1] of [[0, h * 0.2], [h, h * 0.8]]) { // top/bottom edges fade to exactly #0e0d0c
+      const fade = g.createLinearGradient(0, y0, 0, y1);
+      fade.addColorStop(0, 'rgba(14,13,12,1)'); fade.addColorStop(1, 'rgba(14,13,12,0)');
+      g.fillStyle = fade; g.fillRect(0, Math.min(y0, y1), w, h * 0.2);
+    }
+    const sh = g.createRadialGradient(cx, cy + size * 1.12, 0, cx, cy + size * 1.12, size * 1.0);
+    sh.addColorStop(0, 'rgba(0,0,0,0.55)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+    g.save(); g.translate(cx, cy + size * 1.12); g.scale(1, 0.16); g.translate(-cx, -(cy + size * 1.12));
+    g.fillStyle = sh; g.beginPath(); g.arc(cx, cy + size * 1.12, size, 0, Math.PI * 2); g.fill(); g.restore();
+
+    const ry = -0.7 + t * Math.PI * 1.35, rx = 0.55 - 0.3 * t, rz = 0.18 * Math.sin(t * Math.PI);
+    const [cyy, syy, cxx, sxx, czz, szz] = [Math.cos(ry), Math.sin(ry), Math.cos(rx), Math.sin(rx), Math.cos(rz), Math.sin(rz)];
+    const D = 6, f = (size * D) / 1.85;
+    const rot = (src, k, out) => {
+      let x = src[k], y = src[k + 1], z = src[k + 2];
+      let x1 = x * cyy + z * syy, z1 = -x * syy + z * cyy;           // Y
+      let y2 = y * cxx - z1 * sxx, z2 = y * sxx + z1 * cxx;          // X
+      out[k] = x1 * czz - y2 * szz; out[k + 1] = x1 * szz + y2 * czz; out[k + 2] = z2; // Z
+    };
+    const dark = 1 - 0.8 * heat; // in the kiln the body darkens and glows
+    const albedo = [mix(0.46 * dark, 0.36, glaze), mix(0.17 * dark, 0.5, glaze), mix(0.08 * dark, 0.42, glaze)];
+    const specK = mix(0.05, 1.1, glaze), shin = mix(8, 110, glaze);
+    for (let v = 0; v < NV; v++) {
+      const k = v * 3; rot(pos, k, vp); rot(nor, k, vn);
+      const px = vp[k], py = vp[k + 1], pz = vp[k + 2], nx = vn[k], ny = vn[k + 1], nz = vn[k + 2];
+      const zc = D - pz; sx[v] = cx + (f * px) / zc; sy[v] = cy - (f * py) / zc;
+      const ex = -px, ey = -py, ez = D - pz, el = Math.hypot(ex, ey, ez), Vx = ex / el, Vy = ey / el, Vz = ez / el;
+      const ndv = Math.max(0, nx * Vx + ny * Vy + nz * Vz);
+      const dk = Math.max(0, nx * KEY[0] + ny * KEY[1] + nz * KEY[2]);
+      const dr = Math.max(0, nx * RIM[0] + ny * RIM[1] + nz * RIM[2]);
+      const hx = KEY[0] + Vx, hy = KEY[1] + Vy, hz = KEY[2] + Vz, hl = Math.hypot(hx, hy, hz);
+      const spec = Math.pow(Math.max(0, (nx * hx + ny * hy + nz * hz) / hl), shin) * specK;
+      const rdv = 2 * ndv, Rx = rdv * nx - Vx, Ry = rdv * ny - Vy, Rz = rdv * nz - Vz;
+      const box = smooth(0.82, 0.97, Rx * BOX[0] + Ry * BOX[1] + Rz * BOX[2]) * 2.2 + smooth(-0.2, 1, Ry) * 0.12;
+      const fres = 0.04 + 0.96 * Math.pow(1 - ndv, 5);
+      const refl = glaze * (0.12 + fres) * box;
+      const amb = mix(0.05, 0.13, ny * 0.5 + 0.5);
+      const rimF = Math.pow(1 - ndv, 3);
+      const em = heat * (0.25 + 0.75 * Math.pow(ndv, 1.5)) * 0.62;
+      const light = [amb + dk * 1.35 + dr * 0.25, amb + dk * 1.2 + dr * 0.32, amb + dk * 1.0 + dr * 0.42];
+      const rimC = [0.5, 0.62, 0.85], emC = [1.0, 0.2, 0.035];
+      for (let a = 0; a < 3; a++) col[k + a] = albedo[a] * light[a] + spec * [1, 0.94, 0.86][a] + refl + rimF * rimC[a] * 0.22 * (1 - heat) + em * emC[a];
+    }
+    const quads = [];
+    for (let i = 0; i < TUB; i++) for (let j = 0; j < RAD; j++) {
+      const a = i * RAD + j, b = ((i + 1) % TUB) * RAD + j, d = i * RAD + ((j + 1) % RAD), e = ((i + 1) % TUB) * RAD + ((j + 1) % RAD);
+      const nx = vn[a * 3] + vn[b * 3] + vn[d * 3] + vn[e * 3], ny = vn[a * 3 + 1] + vn[b * 3 + 1] + vn[d * 3 + 1] + vn[e * 3 + 1], nz = vn[a * 3 + 2] + vn[b * 3 + 2] + vn[d * 3 + 2] + vn[e * 3 + 2];
+      const mx = (vp[a * 3] + vp[e * 3]) / 2, my = (vp[a * 3 + 1] + vp[e * 3 + 1]) / 2, mz = (vp[a * 3 + 2] + vp[e * 3 + 2]) / 2;
+      if (nx * -mx + ny * -my + nz * (D - mz) < 0) continue; // back-facing
+      quads.push([D - mz, a, b, e, d]);
+    }
+    quads.sort((p, q) => q[0] - p[0]); // painter's algorithm: far first
+    g.lineJoin = 'round'; g.lineWidth = Math.max(1, w / 1100);
+    const css = (v1, v2) => `rgb(${toSRGB((col[v1 * 3] + col[v2 * 3]) / 2)},${toSRGB((col[v1 * 3 + 1] + col[v2 * 3 + 1]) / 2)},${toSRGB((col[v1 * 3 + 2] + col[v2 * 3 + 2]) / 2)})`;
+    for (const [, a, b, e, d] of quads) {
+      const gr = g.createLinearGradient((sx[a] + sx[b]) / 2, (sy[a] + sy[b]) / 2, (sx[d] + sx[e]) / 2, (sy[d] + sy[e]) / 2);
+      gr.addColorStop(0, css(a, b)); gr.addColorStop(1, css(d, e));
+      g.fillStyle = gr; g.strokeStyle = gr;
+      g.beginPath(); g.moveTo(sx[a], sy[a]); g.lineTo(sx[b], sy[b]); g.lineTo(sx[e], sy[e]); g.lineTo(sx[d], sy[d]); g.closePath();
+      g.fill(); g.stroke();
+    }
+    return c.convertToBlob({ type: 'image/webp', quality: 0.86 });
+  }
+  onmessage = async ({ data }) => {
+    const blob = await render(data.t, data.w, data.h, data.layout);
+    postMessage({ id: data.id, blob });
+  };
+</script>
+
+<script type="module">
+/* @inline scroll-sequence.js */
+// scroll-sequence.js — DEOS recipe: a canvas image sequence scrubbed by scroll.
+// Zero dependencies, ES module, JSDoc-typed (import it from TS with allowJs).
+// Markup contract (see README.md):
+//   <section data-seq>                         tall wrapper; height = 100svh + frames × px-per-frame
+//     <div data-seq-stage>                     position: sticky; height: 100svh
+//       <img data-seq-poster alt="…">          LCP + reduced-motion still; stays until frames are ready
+//       <canvas data-seq-canvas aria-hidden>   frames are drawn here
+//       <p data-seq-from="0" data-seq-to=".3"> optional captions, toggled by progress (real HTML, never baked in)
+
+/**
+ * @typedef {object} SequenceTier
+ * @property {string[]} frames   Frame URLs, relative to the manifest URL.
+ * @property {number} width      Intrinsic frame width in px (all frames share it).
+ * @property {number} height     Intrinsic frame height in px.
+ * @property {string} [poster]   Optional still for this tier.
+ *
+ * @typedef {SequenceTier & { mobile?: SequenceTier }} SequenceManifest
+ *
+ * @typedef {(index: number, tier: SequenceTier, init: { signal: AbortSignal, priority: 'high' | 'low', baseURL: string }) => Promise<Blob>} FrameLoader
+ *
+ * @typedef {object} SequenceOptions
+ * @property {SequenceManifest | string} manifest  Manifest object, or the URL of a manifest.json.
+ * @property {FrameLoader} [loader]     Custom frame loader returning an encoded image Blob. Default: fetch().
+ * @property {string} [mobileQuery]     Selects manifest.mobile once, at start. Default '(max-width: 767px)'.
+ * @property {number} [stride]          Priority pass loads every Nth frame first. Default 8.
+ * @property {number} [concurrency]     Parallel frame requests. Default 6.
+ * @property {number} [ease]            Smoothing toward the scroll target per animation frame, 0–1 (1 = none). Default 0.2.
+ * @property {number} [dprCap]          Canvas device-pixel-ratio ceiling. Default 2.
+ * @property {number} [memoryMB]        Budget for decoded bitmaps; frames outside it are re-decoded on demand. Default 192.
+ * @property {{ x: number, y: number }} [focus]  Cover-fit anchor, like object-position. Default { x: .5, y: .5 }.
+ * @property {string} [rootMargin]      Start loading when the section is this close to the viewport. Default '150% 0px'.
+ * @property {(loaded: number, total: number) => void} [onLoad]
+ * @property {(frame: number, progress: number) => void} [onFrame]
+ *
+ * @typedef {object} SequenceController
+ * @property {() => void} destroy
+ * @property {Promise<void>} ready     Resolves after the priority pass is drawn (immediately under reduced motion).
+ * @property {() => SequenceStats} stats
+ *
+ * @typedef {{ tier: 'desktop' | 'mobile' | 'none', count: number, loaded: number, decoded: number,
+ *             capacity: number, decodeWidth: number, decodeHeight: number, frame: number }} SequenceStats
+ */
+
+const REDUCED = '(prefers-reduced-motion: reduce)';
+
+/** @type {FrameLoader} */
+async function fetchFrame(index, tier, { signal, priority, baseURL }) {
+  const url = new URL(tier.frames[index], baseURL);
+  // `priority` is a fetch Priority Hint; browsers without it ignore the field.
+  const res = await fetch(url, /** @type {RequestInit} */ ({ signal, priority }));
+  if (!res.ok) throw new Error(`frame ${index}: HTTP ${res.status}`);
+  return res.blob();
+}
+
+/**
+ * @param {HTMLElement} section
+ * @param {SequenceOptions} options
+ * @returns {SequenceController}
+ */
+export function mountSequence(section, options) {
+  const o = {
+    loader: fetchFrame, mobileQuery: '(max-width: 767px)', stride: 8, concurrency: 6, ease: 0.2,
+    dprCap: 2, memoryMB: 192, focus: { x: 0.5, y: 0.5 }, rootMargin: '150% 0px', ...options,
+  };
+  const canvas = /** @type {HTMLCanvasElement} */ (section.querySelector('[data-seq-canvas]'));
+  const stage = /** @type {HTMLElement} */ (section.querySelector('[data-seq-stage]') ?? canvas.parentElement);
+  const captions = /** @type {HTMLElement[]} */ ([...section.querySelectorAll('[data-seq-from]')]);
+
+  /** @type {SequenceStats} */
+  const stats = { tier: 'none', count: 0, loaded: 0, decoded: 0, capacity: 0, decodeWidth: 0, decodeHeight: 0, frame: -1 };
+  /** @type {() => void} */ let resolveReady = () => {};
+  /** @type {SequenceController} */
+  const controller = {
+    destroy,
+    ready: new Promise((r) => { resolveReady = r; }),
+    stats: () => ({ ...stats, decoded: bitmaps.size }),
+  };
+
+  /** @type {Map<number, ImageBitmap>} */
+  const bitmaps = new Map();
+  if (matchMedia(REDUCED).matches) {
+    // Poster only: no pin (CSS drops it), no preload, no canvas.
+    section.classList.add('is-reduced');
+    captions.forEach((c) => c.setAttribute('data-active', ''));
+    resolveReady();
+    return controller;
+  }
+
+  const ctx = /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d', { alpha: false }));
+  const ac = new AbortController();
+  const { signal } = ac;
+  /** @type {SequenceTier} */ let tier;
+  let baseURL = document.baseURI;
+  let count = 0;
+  /** @type {(Blob | undefined)[]} */ let blobs = [];
+  const pending = new Set();
+  const failed = new Set();
+  let decodeW = 0, decodeH = 0, decodeGen = 0, capacity = 0, decoding = 0;
+  let target = 0, current = 0, drawn = -1, raf = 0, dir = 1, started = false, destroyed = false;
+
+  const io = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !started) { started = true; start().finally(resolveReady); }
+  }, { rootMargin: o.rootMargin });
+  io.observe(section);
+
+  // ResizeObserver catches real stage size changes. 100svh does not change when the mobile
+  // URL bar moves, so no height-only resize storm reaches the canvas.
+  const ro = new ResizeObserver(() => { if (count) { sizeCanvas(); schedule(); } });
+
+  const onScroll = () => schedule();
+  addEventListener('scroll', onScroll, { passive: true });
+
+  async function start() {
+    try {
+      let m = o.manifest;
+      if (typeof m === 'string') {
+        baseURL = new URL(m, document.baseURI).href;
+        const res = await fetch(baseURL, { signal });
+        if (!res.ok) throw new Error(`manifest: HTTP ${res.status}`);
+        m = /** @type {SequenceManifest} */ (await res.json());
+      }
+      const mobile = Boolean(m.mobile) && matchMedia(o.mobileQuery).matches;
+      tier = mobile && m.mobile ? m.mobile : m;
+      stats.tier = mobile ? 'mobile' : 'desktop';
+      count = stats.count = tier.frames.length;
+      blobs = new Array(count);
+      section.style.setProperty('--seq-frames', String(count));
+      sizeCanvas();
+      ro.observe(stage);
+
+      // 1) Priority pass: every `stride`-th frame plus the last, so any scroll position has a near frame.
+      const first = [];
+      for (let i = 0; i < count; i += o.stride) first.push(i);
+      if (first[first.length - 1] !== count - 1) first.push(count - 1);
+      await loadAll(first, 'high');
+      await Promise.all(first.filter((i) => blobs[i]).slice(0, capacity).map(decode));
+      if (destroyed) return;
+      if (!bitmaps.size) throw new Error('no frame could be loaded');
+      section.classList.add('is-ready');
+      measure();
+      current = target;
+      tick();
+
+      // 2) Fill the gaps at low priority; decoding follows the scroll position.
+      const rest = [];
+      for (let i = 0; i < count; i++) if (!blobs[i]) rest.push(i);
+      loadAll(rest, 'low');
+    } catch (err) {
+      if (signal.aborted) return;
+      section.classList.add('is-error'); // the poster stays; the page is never gated on the sequence
+      console.warn('[scroll-sequence]', err);
+    }
+  }
+
+  /** @param {number[]} indices @param {'high' | 'low'} priority */
+  async function loadAll(indices, priority) {
+    let k = 0;
+    const worker = async () => {
+      while (k < indices.length && !signal.aborted) {
+        const i = indices[k++];
+        try {
+          blobs[i] = await o.loader(i, tier, { signal, priority, baseURL });
+          stats.loaded++;
+          o.onLoad?.(stats.loaded, count);
+          pump();
+        } catch (err) {
+          if (signal.aborted) return;
+          failed.add(i);
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(o.concurrency, indices.length) }, worker));
+  }
+
+  function sizeCanvas() {
+    const r = stage.getBoundingClientRect();
+    const dpr = Math.min(devicePixelRatio || 1, o.dprCap);
+    const cw = Math.max(1, Math.round(r.width * dpr));
+    const ch = Math.max(1, Math.round(r.height * dpr));
+    if (cw !== canvas.width || ch !== canvas.height) {
+      canvas.width = cw; // resizing clears the bitmap and resets context state
+      canvas.height = ch;
+      ctx.imageSmoothingQuality = 'high';
+      drawn = -1;
+    }
+    // Decode at drawn size, never above intrinsic size: cover scale = max(cw/iw, ch/ih).
+    const s = Math.min(1, Math.max(cw / tier.width, ch / tier.height));
+    const w = Math.round(tier.width * s), h = Math.round(tier.height * s);
+    if (Math.abs(w - decodeW) / Math.max(1, decodeW) > 0.1) {
+      decodeW = stats.decodeWidth = w;
+      decodeH = stats.decodeHeight = h;
+      decodeGen++;
+      bitmaps.forEach((b) => b.close());
+      bitmaps.clear();
+      capacity = stats.capacity = Math.max(Math.min(8, count),
+        Math.min(count, Math.floor((o.memoryMB * 1048576) / (w * h * 4))));
+      pump();
+    }
+  }
+
+  /** @param {number} i */
+  async function decode(i) {
+    const blob = blobs[i];
+    if (!blob || bitmaps.has(i) || pending.has(i)) return;
+    const gen = decodeGen;
+    pending.add(i);
+    decoding++;
+    try {
+      const bmp = await createImageBitmap(blob, { resizeWidth: decodeW, resizeHeight: decodeH, resizeQuality: 'high' });
+      if (destroyed || gen !== decodeGen) { bmp.close(); return; }
+      bitmaps.set(i, bmp);
+      evict();
+      if (Math.abs(i - target) < Math.abs(drawn - target)) schedule();
+    } catch {
+      failed.add(i);
+    } finally {
+      pending.delete(i);
+      decoding--;
+    }
+  }
+
+  // Keep at most `capacity` bitmaps; drop the ones farthest from the scroll target.
+  function evict() {
+    while (bitmaps.size > capacity) {
+      let far = -1, farD = -1;
+      for (const k of bitmaps.keys()) {
+        const d = Math.abs(k - target);
+        if (d > farD) { farD = d; far = k; }
+      }
+      bitmaps.get(far)?.close();
+      bitmaps.delete(far);
+    }
+  }
+
+  // Decode the nearest undecoded frames around the target, travel direction first, 2 at a time.
+  function pump() {
+    if (destroyed || !decodeW) return;
+    const c = Math.round(target);
+    const radius = capacity >= count ? count : Math.floor((capacity - 1) / 2);
+    for (let d = 0; d <= radius && decoding < 2; d++) {
+      for (const i of d ? [c + d * dir, c - d * dir] : [c]) {
+        if (decoding >= 2) break;
+        if (i >= 0 && i < count && blobs[i] && !bitmaps.has(i) && !pending.has(i) && !failed.has(i)) {
+          decode(i).then(pump);
+        }
+      }
+    }
+  }
+
+  function measure() {
+    const r = section.getBoundingClientRect();
+    const span = r.height - stage.offsetHeight;
+    const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+    const next = p * (count - 1);
+    if (next !== target) dir = next > target ? 1 : -1;
+    target = next;
+  }
+
+  function schedule() {
+    if (!raf && count && !destroyed) raf = requestAnimationFrame(tick);
+  }
+
+  function tick() {
+    raf = 0;
+    measure();
+    current += (target - current) * o.ease;
+    if (Math.abs(target - current) < 0.01) current = target;
+    const i = Math.round(current);
+    draw(i);
+    const progress = count > 1 ? current / (count - 1) : 0;
+    section.style.setProperty('--seq-progress', progress.toFixed(4));
+    for (const c of captions) {
+      const on = progress >= Number(c.dataset.seqFrom) && progress <= Number(c.dataset.seqTo ?? 1);
+      c.toggleAttribute('data-active', on);
+    }
+    stats.frame = i;
+    o.onFrame?.(i, progress);
+    pump();
+    if (current !== target) raf = requestAnimationFrame(tick);
+  }
+
+  /** Nearest decoded frame to i: never draws a gap. @param {number} i */
+  function nearest(i) {
+    for (let d = 0; d < count; d++) {
+      if (bitmaps.has(i - d)) return i - d;
+      if (bitmaps.has(i + d)) return i + d;
+    }
+    return -1;
+  }
+
+  /** @param {number} i */
+  function draw(i) {
+    const k = nearest(i);
+    if (k < 0 || k === drawn) return; // unchanged frame: skip the redraw
+    const bmp = /** @type {ImageBitmap} */ (bitmaps.get(k));
+    const cw = canvas.width, ch = canvas.height;
+    const s = Math.max(cw / bmp.width, ch / bmp.height); // cover-fit
+    const dw = bmp.width * s, dh = bmp.height * s;
+    ctx.drawImage(bmp, (cw - dw) * o.focus.x, (ch - dh) * o.focus.y, dw, dh);
+    drawn = k;
+  }
+
+  function destroy() {
+    destroyed = true;
+    ac.abort();
+    io.disconnect();
+    ro.disconnect();
+    removeEventListener('scroll', onScroll);
+    cancelAnimationFrame(raf);
+    bitmaps.forEach((b) => b.close());
+    bitmaps.clear();
+    blobs = [];
+    section.classList.remove('is-ready', 'is-error', 'is-reduced');
+  }
+
+  return controller;
+}
+/* @end-inline */
+
+// ── Demo wiring ───────────────────────────────────────────────────────────────
+// A two-worker "network": frames are rendered + WebP-encoded off the main thread on demand.
+const DESKTOP = { width: 1280, height: 720, count: 60, layout: { x: 0.64, y: 0.5, k: 0.3 } };
+const MOBILE = { width: 720, height: 1440, count: 30, layout: { x: 0.5, y: 0.36, k: 0.37 } };
+const workerURL = URL.createObjectURL(new Blob([document.getElementById('frame-worker').textContent], { type: 'text/javascript' }));
+const workers = [new Worker(workerURL), new Worker(workerURL)];
+const waiting = new Map();
+let nextId = 0, rr = 0;
+for (const w of workers) w.onmessage = ({ data }) => { waiting.get(data.id)?.(data.blob); waiting.delete(data.id); };
+const renderFrame = (t, spec) => new Promise((resolve) => {
+  const id = nextId++;
+  waiting.set(id, resolve);
+  workers[rr++ % workers.length].postMessage({ id, t, w: spec.width, h: spec.height, layout: spec.layout });
+});
+
+const tierSpec = (spec) => ({ width: spec.width, height: spec.height, frames: Array.from({ length: spec.count }, (_, i) => `vessel/${String(i).padStart(4, '0')}.webp`) });
+/** @type {SequenceManifest} */
+const manifest = { ...tierSpec(DESKTOP), mobile: tierSpec(MOBILE) };
+const mobile = matchMedia('(max-width: 767px)').matches;
+
+// Poster = the hero end state (glazed), as on a real site where it is the LCP image.
+const poster = document.getElementById('poster');
+renderFrame(1, mobile ? MOBILE : DESKTOP).then((blob) => { poster.src = URL.createObjectURL(blob); });
+
+const section = document.getElementById('vessel');
+const count = document.getElementById('count');
+const status = document.getElementById('status');
+const pad = (n) => String(n).padStart(3, '0');
+
+const seq = mountSequence(section, {
+  manifest,
+  loader: (i, tier) => renderFrame(i / (tier.frames.length - 1), tier.width === MOBILE.width ? MOBILE : DESKTOP),
+  onLoad: (loaded, total) => { status.textContent = loaded < total ? `Loading ${loaded}/${total}` : 'All frames cached'; },
+  onFrame: (frame, progress) => { count.textContent = `${pad(frame + 1)} / ${pad(seq.stats().count)}`; },
+});
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const statsEl = document.getElementById('stats');
+const put = (k, v) => { statsEl.querySelector(`[data-k="${k}"]`).textContent = v; };
+put('motion', reduced ? 'Reduced: one poster frame, no pin, no preload' : 'Full: sticky stage, eased scrub (ease 0.2)');
+function readout() {
+  const s = seq.stats();
+  put('tier', s.tier === 'none' ? 'Poster only' : s.tier === 'mobile' ? 'Mobile · portrait art' : 'Desktop');
+  put('frames', s.count ? `${s.loaded} of ${s.count} loaded` : '—');
+  put('decode', s.decodeWidth ? `${s.decodeWidth} × ${s.decodeHeight} px (drawn size, ≤ intrinsic)` : '—');
+  put('cache', s.capacity ? `${s.decoded} of ${s.capacity} bitmaps · ≈ ${Math.round((s.decoded * s.decodeWidth * s.decodeHeight * 4) / 1048576)} MB` : '—');
+}
+seq.ready.then(readout);
+setInterval(readout, 1000);
+window.__seq = seq; // for the recipe test
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture Atelier — calm, measured, accessible</title>
+<meta name="description" content="A clean fixture page used by the DEOS test-suite: semantic structure, contrast, focus states, responsive navigation and reduced motion.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/%3E">
+<style>
+  :root { --color-ink: #1b1a17; --color-paper: #f4f1ea; --color-accent: #8a3b12; --font-display: Georgia, "Times New Roman", serif; --font-body: "DejaVu Sans", Verdana, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 17px/1.6 var(--font-body); }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 20px 6vw; }
+  nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+  a { color: var(--color-ink); }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  .menu-toggle { display: none; min-width: 44px; min-height: 44px; background: none; border: 1px solid var(--color-ink); color: var(--color-ink); font: inherit; }
+  main { padding: 0 6vw; }
+  h1 { font-family: var(--font-display); font-size: clamp(48px, 8vw, 112px); line-height: 1; margin: 12vh 0 24px; max-width: 12ch; }
+  h2 { font-family: var(--font-display); font-size: 40px; margin: 80px 0 16px; }
+  p { max-width: 62ch; }
+  figure { margin: 48px 0; }
+  img { display: block; width: 100%; max-width: 720px; height: auto; }
+  form { display: grid; gap: 12px; max-width: 420px; margin-bottom: 80px; }
+  input, button[type=submit] { font: inherit; padding: 12px 14px; min-height: 48px; border: 1px solid var(--color-ink); background: #fff; color: var(--color-ink); }
+  footer { padding: 40px 6vw; border-top: 1px solid var(--color-ink); }
+  @keyframes rise { from { transform: translateY(12px); } to { transform: none; } }
+  h1 { animation: rise 600ms cubic-bezier(.16, 1, .3, 1) both; }
+  @media (prefers-reduced-motion: reduce) { h1 { animation: none; } }
+  @media (max-width: 700px) {
+    .menu-toggle { display: inline-block; }
+    nav ul { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; padding: 20px 6vw; background: var(--color-paper); }
+    nav ul.open { display: flex; }
+    nav ul a { display: inline-block; padding: 12px 0; min-height: 44px; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <a href="/" aria-label="Fixture Atelier home">Fixture Atelier</a>
+    <nav aria-label="Primary">
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button>
+      <ul id="nav-list">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#studio">Studio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <h1>Rooms shaped by northern light</h1>
+    <p>We design quiet buildings for long winters: thick walls, deep windows, and spaces that change with the hour.</p>
+    <section id="work" aria-labelledby="work-h">
+      <h2 id="work-h">Selected work</h2>
+      <figure>
+        <img width="720" height="405" alt="Abstract diagram of a courtyard house in plan" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='810'%3E%3Crect width='1440' height='810' fill='%23d9d2c3'/%3E%3Crect x='360' y='180' width='720' height='450' fill='none' stroke='%231b1a17' stroke-width='6'/%3E%3C/svg%3E">
+        <figcaption>Courtyard house, plan study.</figcaption>
+      </figure>
+    </section>
+    <section id="studio" aria-labelledby="studio-h">
+      <h2 id="studio-h">Studio</h2>
+      <p>Six architects, one long table, and a habit of building models before drawings.</p>
+    </section>
+    <section id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact</h2>
+      <form action="/contact" method="post">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required autocomplete="email">
+        <button type="submit">Send enquiry</button>
+      </form>
+    </section>
+  </main>
+  <footer><p>© Fixture Atelier. Built to test DEOS.</p></footer>
+  <script>
+    const t = document.querySelector('.menu-toggle'), l = document.getElementById('nav-list');
+    const set = (open) => { t.setAttribute('aria-expanded', String(open)); l.classList.toggle('open', open); };
+    t.addEventListener('click', () => set(t.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { set(false); } });
+  </script>
+</body>
+</html>

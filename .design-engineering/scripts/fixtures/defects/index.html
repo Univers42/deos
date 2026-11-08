@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Defects fixture</title>
+<style>
+  body { font-family: Inter, Arial, sans-serif; margin: 0; text-align: center; color: #000; }
+  .hero { background: linear-gradient(135deg, #6366f1, #8b5cf6); padding: 40px; }
+  .wide { width: 1600px; height: 20px; background: #ddd; }
+  .banner { position: fixed; bottom: 0; left: 0; right: 0; height: 32vh; background: #222; color: #fff; z-index: 9999; }
+  .faint { color: #c9c9c9; background: #ffffff; }
+  .reveal { opacity: 0; transform: translateY(24px); }
+  .grid { display: grid; grid-template-columns: repeat(4, 200px); gap: 16px; justify-content: center; }
+  .card { width: 200px; height: 140px; border-radius: 16px; background: #f3f4f6; }
+  .tiny { display: inline-block; width: 14px; height: 14px; font-size: 10px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.2em; font-size: 11px; }
+  p.long { max-width: none; font-size: 14px; text-align: left; }
+</style>
+</head>
+<body>
+  <div class="hero"><h1>🚀 Welcome to the future</h1><h1>Second headline</h1></div>
+  <div class="wide"></div>
+  <p class="faint">This text has insufficient contrast against its background.</p>
+  <p class="reveal">This paragraph waits for a reveal animation that never runs.</p>
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+  <img src="/missing-image.png">
+  <img src="https://placehold.co/600x400" alt="placeholder">
+  <div onclick="void 0">Click me (div)</div>
+  <a href="#">Dead link</a>
+  <button class="tiny">x</button>
+  <span class="eyebrow">Feature</span><h3>One</h3>
+  <span class="eyebrow">Feature</span><h3>✨ Two</h3>
+  <span class="eyebrow">Feature</span><h3>Three</h3>
+  <span class="eyebrow">Feature</span><h3>Four</h3>
+  <div class="grid">
+    <div class="card"></div><div class="card"></div><div class="card"></div><div class="card"></div>
+    <div class="card"></div><div class="card"></div><div class="card"></div><div class="card"></div>
+  </div>
+  <p class="long">Measure matters: this deliberately long paragraph runs across the full width of a very wide desktop viewport without any max-width constraint, so every line carries far more than ninety-five characters, which tires the eye and makes the return sweep to the next line unreliable for readers, especially on large monitors where the line can stretch to well over a hundred and fifty characters per line in a single run of text that just keeps going.</p>
+  <div class="banner">Cookie banner covering a third of the screen</div>
+  <script>console.error('fixture: deliberate console error'); setTimeout(() => { throw new Error('fixture: deliberate uncaught error'); }, 10);</script>
+</body>
+</html>

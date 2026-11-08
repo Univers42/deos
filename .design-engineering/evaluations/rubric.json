@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "about": "DEOS 100-point quality model. 'critic' criteria are scored 0-10 by the visual-critic agent from screenshots plus the live page, with evidence. 'deterministic' criteria are computed by `deos score` from measurements. A criterion with no data is SKIP, never pass. Wording deliberately avoids style words (Anthropic: criteria wording steers aesthetics).",
+  "categories": [
+    { "id": "visual", "name": "Visual quality", "weight": 35 },
+    { "id": "ux", "name": "UX & usability", "weight": 25 },
+    { "id": "engineering", "name": "Engineering quality", "weight": 20 },
+    { "id": "a11y", "name": "Accessibility", "weight": 10 },
+    { "id": "perf", "name": "Performance", "weight": 10 }
+  ],
+  "criteria": [
+    {
+      "id": "art_direction", "category": "visual", "weight": 8, "source": "critic", "floor": 6,
+      "question": "Do colour, type, layout, imagery, light and motion form one coherent whole with a distinct mood that matches ART_DIRECTION.md?",
+      "anchors": {
+        "2": "No discernible direction; parts look sourced from different kits.",
+        "4": "A direction is named in the docs but the render only gestures at it; several sections contradict it.",
+        "6": "Coherent and on-brief across most sections; mood is recognisable but safe; one or two sections drift.",
+        "8": "Every section reinforces one mood; decisions are visibly connected (light, palette, type voice, imagery treatment); a signature moment exists.",
+        "10": "Unmistakable, self-consistent world; nothing could be swapped in from another brand; the signature moment is memorable and serves the message."
+      }
+    },
+    {
+      "id": "originality", "category": "visual", "weight": 7, "source": "critic", "floor": 6,
+      "question": "Is there evidence of custom decisions rather than template layouts, library defaults, or recognisable AI-generated patterns?",
+      "anchors": {
+        "2": "Recognisable template or AI-default page (default fonts, indigo gradient, identical card grids, centred everything).",
+        "4": "Some custom choices but the structure and components read as defaults; several template tells present.",
+        "6": "Structure and type are deliberate; at most one or two defaults remain; feels made for this brand.",
+        "8": "Compositions, type treatment and imagery are specific to this brand; template tells absent or clearly intentional.",
+        "10": "Distinctive enough to be identified from a thumbnail; inventive without harming usability."
+      }
+    },
+    {
+      "id": "typography", "category": "visual", "weight": 6, "source": "critic", "floor": 6,
+      "question": "Is typography expressive, hierarchical and crafted (pairing, scale contrast, measure, spacing, wrapping, details)?",
+      "anchors": {
+        "2": "Default face, flat scale, broken wraps, cramped or loose leading.",
+        "4": "Reasonable faces but weak scale contrast; widows/orphans and uneven tracking.",
+        "6": "Clear hierarchy, sensible pairing, readable measure; few craft details.",
+        "8": "Voice-appropriate pairing, strong scale contrast, tuned tracking/leading per size, balanced headline wraps.",
+        "10": "Type alone carries the brand; impeccable details (optical sizes, numerals, punctuation, rag)."
+      }
+    },
+    {
+      "id": "composition", "category": "visual", "weight": 7, "source": "critic", "floor": 5,
+      "question": "Are layout, hierarchy, spacing and rhythm deliberate across sections and viewports (focal points, grid, whitespace, pacing)?",
+      "anchors": {
+        "2": "Stacked blocks with no focal point; uneven gaps; no grid.",
+        "4": "Grid exists but every section has the same rhythm; hierarchy unclear in places.",
+        "6": "Clear focal points and consistent spacing; pacing varies a little.",
+        "8": "Strong focal points, intentional grid breaks, dense/calm pacing across sections; mobile recomposed rather than shrunk.",
+        "10": "Every viewport feels composed; tension and balance used precisely."
+      }
+    },
+    {
+      "id": "color_light", "category": "visual", "weight": 4, "source": "critic",
+      "question": "Is colour purposeful and is light/depth consistent (one light logic, elevation, materials, contrast)?",
+      "anchors": {
+        "2": "Arbitrary colours; inconsistent shadows; muddy contrast.",
+        "4": "Palette consistent but flat; shadows generic or contradictory.",
+        "6": "Palette supports hierarchy; light/elevation mostly consistent.",
+        "8": "Palette derived from brand imagery; one light logic; depth and material read clearly.",
+        "10": "Colour and light create atmosphere and guide attention with precision."
+      }
+    },
+    {
+      "id": "imagery", "category": "visual", "weight": 3, "source": "critic",
+      "question": "Are images/3D/frames art-directed, consistent, sharp and specific to the business (no placeholders, no clichés)?",
+      "anchors": {
+        "2": "Placeholders, gradient blobs or obvious stock clichés.",
+        "4": "Real images but inconsistent grade/crop or generic.",
+        "6": "Consistent, relevant imagery; adequate resolution.",
+        "8": "Art-directed set (grade, crop, framing) that carries the brand.",
+        "10": "Imagery is the experience; sequences/renders are seamless and specific."
+      }
+    },
+    {
+      "id": "message_ia", "category": "ux", "weight": 7, "source": "critic",
+      "question": "Does the five-second message land, and do information architecture and navigation make the next step obvious?",
+      "anchors": {
+        "2": "Unclear what the business is; navigation confusing.",
+        "4": "Message present but buried; IA has dead ends.",
+        "6": "Message clear above the fold; navigation predictable.",
+        "8": "Message is specific and memorable; IA follows the user journey; wayfinding is effortless.",
+        "10": "Every section answers the visitor's next question in order."
+      }
+    },
+    {
+      "id": "readability", "category": "ux", "weight": 4, "source": "deterministic",
+      "question": "Body size, measure, contrast and clipping (measured)."
+    },
+    {
+      "id": "interaction", "category": "ux", "weight": 6, "source": "critic",
+      "question": "Are interactions clear and purposeful (states, feedback, motion that explains rather than decorates, reduced-motion respected)?",
+      "anchors": {
+        "2": "Missing states; motion distracts or blocks.",
+        "4": "States exist but are inconsistent; generic fade-ins everywhere.",
+        "6": "Consistent states; motion is restrained and harmless.",
+        "8": "Motion has a language (easing, choreography) and supports meaning; one signature interaction.",
+        "10": "Interaction design is a highlight and remains accessible."
+      }
+    },
+    {
+      "id": "responsive", "category": "ux", "weight": 5, "source": "deterministic",
+      "question": "Overflow, tap targets, sticky obstruction and clipping across the 5 viewports (measured)."
+    },
+    {
+      "id": "conversion", "category": "ux", "weight": 3, "source": "critic",
+      "question": "Is the primary action obvious, credible (real proof only) and reachable at the right moments?",
+      "anchors": {
+        "2": "No clear action.",
+        "4": "Action present but competes with others or lacks reassurance.",
+        "6": "Clear primary action with reasonable placement.",
+        "8": "Action appears at decision points with real reassurance.",
+        "10": "The journey makes acting feel inevitable without pressure."
+      }
+    },
+    { "id": "semantics", "category": "engineering", "weight": 4, "source": "deterministic", "question": "Landmarks, headings, lang, title, real buttons/links (measured)." },
+    { "id": "token_adherence", "category": "engineering", "weight": 5, "source": "deterministic", "question": "Rendered colours/radii match design tokens; style census is disciplined (measured)." },
+    { "id": "runtime_health", "category": "engineering", "weight": 5, "source": "deterministic", "floor": 3, "question": "Console/page errors, failed requests, broken images, content stuck hidden, placeholders (measured)." },
+    { "id": "build_quality", "category": "engineering", "weight": 6, "source": "deterministic", "question": "The site's own build and lint commands pass (measured by `deos verify --build`)." },
+    { "id": "accessibility", "category": "a11y", "weight": 10, "source": "deterministic", "question": "axe WCAG 2.2 AA (impact-weighted, per rule), keyboard focus visibility, reduced-motion support (measured)." },
+    { "id": "performance", "category": "perf", "weight": 10, "source": "deterministic", "question": "Lighthouse performance (mobile + desktop) and Core Web Vitals (measured by `deos perf`)." }
+  ],
+  "hardFloors": {
+    "about": "Any floor failure fails the round regardless of total (Anthropic: hard per-criterion thresholds).",
+    "deterministic": ["no console errors", "no uncaught page errors", "no horizontal overflow", "no content stuck hidden", "no critical/serious axe violations"]
+  },
+  "bands": [
+    { "min": 93, "label": "Exceptional candidate — requires human sign-off" },
+    { "min": 85, "label": "Excellent — human review recommended" },
+    { "min": 75, "label": "Strong" },
+    { "min": 60, "label": "Competent — not yet premium" },
+    { "min": 0, "label": "Not shippable" }
+  ],
+  "bandNote": "Bands describe observable quality, never commercial value. A score cannot certify a site as premium; human visual judgement is required above 85."
+}

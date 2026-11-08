@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "about": "Deterministic interview protocol. The bank is parsed from questionnaire.md; this file decides stage order, depth tiers, and the gate's requirements.",
+  "batch": { "min": 5, "max": 8 },
+  "depths": {
+    "express": ["core"],
+    "standard": ["core", "standard"],
+    "deep": ["core", "standard", "deep"]
+  },
+  "stages": [
+    { "id": 1, "name": "Project discovery", "sections": ["A", "B"], "outputs": ["PROJECT_BRIEF.md"] },
+    { "id": 2, "name": "Audience & strategy", "sections": ["C"], "outputs": ["USER_PERSONAS.md"] },
+    { "id": 3, "name": "Brand & art direction", "sections": ["D", "E", "Q"], "outputs": ["BRAND_DIRECTION.md", "ART_DIRECTION.md"] },
+    { "id": 4, "name": "UX & architecture", "sections": ["F", "G", "H", "R"], "outputs": ["SITEMAP.md", "USER_FLOWS.md", "PAGE_SPECIFICATIONS.md"] },
+    { "id": 5, "name": "UI & interactions", "sections": ["I", "J", "K", "L"], "outputs": ["DESIGN_SYSTEM.md", "INTERACTIONS.md"] },
+    { "id": 6, "name": "Frontend & implementation", "sections": ["M", "N", "O", "P", "S"], "outputs": ["TECHNICAL_SPEC.md", "IMPLEMENTATION_PLAN.md", "ACCEPTANCE_CRITERIA.md"] }
+  ],
+  "core": [1, 5, 6, 7, 9, 13, 15, 16, 26, 30, 35, 36, 41, 42, 50, 53, 56, 58, 62, 64, 238, 240, 244, 66, 81, 97, 124, 141, 142, 158, 171, 213],
+  "standard": [
+    2, 3, 8, 10, 14, 17, 20, 21, 22, 25,
+    27, 28, 29, 33, 34, 37, 40,
+    43, 44, 47, 48, 51, 52, 54, 55, 57, 59, 60, 61, 63, 65, 235, 236, 237, 239, 241,
+    67, 68, 70, 72, 80, 82, 86, 88, 90, 98, 99, 100, 101, 103, 105, 106, 242, 243, 245, 246, 247,
+    111, 112, 119, 121, 126, 127, 131, 134, 135, 137, 143, 145, 146, 152, 153, 155, 157, 159, 161, 166,
+    169, 175, 188, 190, 196, 200, 206, 208, 210, 212, 214, 216, 220, 221, 231, 232, 233, 253, 255
+  ],
+  "inferableFromRepo": [169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 190, 191, 194],
+  "vagueTerms": ["modern", "premium", "minimal", "minimalist", "clean", "beautiful", "interactive", "sleek", "elegant", "professional", "luxury", "luxurious", "bold", "fun", "simple", "dynamic", "creative", "unique", "high-end", "high end", "10k", "wow", "amazing", "nice", "cool", "fresh", "innovative", "sophisticated", "immersive"],
+  "gate": {
+    "confirmedStagesBeforeDirection": [1, 2, 3],
+    "confirmedStagesBeforeBuild": [1, 2, 3, 4, 5, 6]
+  }
+}

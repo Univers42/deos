@@ -1,0 +1,16 @@
+node_modules/
+# capture runs are large and reproducible; reviews/reports/scorecards are tracked
+sites/*/design/runs/
+sites/*/node_modules/
+sites/*/.next/
+sites/*/out/
+sites/*/design/assets/raw/
+.design-engineering/reports/captures/
+.design-engineering/reports/mcp/
+.design-engineering/references/*/desktop/
+.design-engineering/references/*/mobile/
+*.tmp
+.env
+.env.*
+!.env.example
+.claude/cache/

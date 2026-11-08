@@ -1,0 +1,28 @@
+{
+  "name": "design-engineering-os",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DEOS — an agent-agnostic design engineering harness for producing premium websites.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "bin": {
+    "deos": "bin/deos"
+  },
+  "scripts": {
+    "deos": "node .design-engineering/scripts/deos.ts",
+    "test": "node --test \".design-engineering/scripts/test/**/*.test.ts\"",
+    "doctor": "node .design-engineering/scripts/deos.ts doctor"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/mcp": "0.0.84",
+    "axe-core": "4.14.0",
+    "lighthouse": "13.6.0",
+    "pixelmatch": "8.0.0",
+    "playwright": "1.65.0",
+    "pngjs": "7.0.0",
+    "sharp": "0.35.5"
+  }
+}

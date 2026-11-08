@@ -1,0 +1,4 @@
+#!/bin/sh
+# DEOS CLI shim — resolves the engine relative to this file so it works from any cwd.
+here="$(cd "$(dirname "$0")" && pwd)"
+exec node "$here/../.design-engineering/scripts/deos.ts" "$@"
