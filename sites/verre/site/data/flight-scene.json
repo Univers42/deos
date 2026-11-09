@@ -343,7 +343,7 @@
   ],
   "path_m": 0.0711,
   "path_note": "light path across a 12 cl pour through the middle of its depth (facts.json glass.path_12cl_mm, the path the readout's candle_through_12cl uses): three.js thickness",
-  "absorption": "Beer-Lambert, T = exp(-sigma_per_m * d) per channel (linear RGB); three.js: attenuationColor = exp(-sigma_per_m), attenuationDistance = 1"
+  "absorption": "Beer-Lambert, T = exp(-sigma_per_m * d) per channel (linear RGB). three.js: attenuationColor = exp(-sigma_per_m * path_m) with attenuationDistance = path_m (exp(-sigma) per metre underflows to 0 for the dark wines)"
  },
  "counter": {
   "top_y": 1.05,
@@ -802,11 +802,6 @@
     1.21,
     5.945
    ],
-   "attenuation_color_linear": [
-    0.464404,
-    0.298197,
-    0.002619
-   ],
    "candle_through_12cl": 0.9341,
    "readout_percent": 93
   },
@@ -818,11 +813,6 @@
     1.681,
     5.895,
     19.868
-   ],
-   "attenuation_color_linear": [
-    0.186188,
-    0.002753,
-    0.0
    ],
    "candle_through_12cl": 0.7869,
    "readout_percent": 79
@@ -836,11 +826,6 @@
     10.571,
     29.845
    ],
-   "attenuation_color_linear": [
-    0.08552,
-    2.6e-05,
-    0.0
-   ],
    "candle_through_12cl": 0.6788,
    "readout_percent": 68
   },
@@ -852,11 +837,6 @@
     2.191,
     13.895,
     20.389
-   ],
-   "attenuation_color_linear": [
-    0.111805,
-    1e-06,
-    0.0
    ],
    "candle_through_12cl": 0.6445,
    "readout_percent": 64
@@ -870,11 +850,6 @@
     38.0,
     40.134
    ],
-   "attenuation_color_linear": [
-    0.000915,
-    0.0,
-    0.0
-   ],
    "candle_through_12cl": 0.3717,
    "readout_percent": 37
   },
@@ -886,11 +861,6 @@
     26.824,
     85.267,
     65.2
-   ],
-   "attenuation_color_linear": [
-    0.0,
-    0.0,
-    0.0
    ],
    "candle_through_12cl": 0.0846,
    "readout_percent": 8

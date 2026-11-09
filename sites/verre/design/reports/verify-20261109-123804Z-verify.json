@@ -1,0 +1,151 @@
+{
+  "site": "verre",
+  "runId": "20261109-123804Z-verify",
+  "url": "http://localhost:3001",
+  "pages": [
+    "/",
+    "/list/",
+    "/visit/",
+    "/story/"
+  ],
+  "at": "2026-11-09T12:39:44.831Z",
+  "floorsFailed": [],
+  "findings": [
+    {
+      "check": "upscaled-images",
+      "criterion": "readability",
+      "severity": "major",
+      "viewports": [
+        "tablet"
+      ],
+      "message": "1 image(s) rendered larger than their pixels (blurry)",
+      "details": [
+        {
+          "src": "/img/counter-wide-1920.avif",
+          "natural": 1920,
+          "needed": 3277
+        }
+      ]
+    },
+    {
+      "check": "tell:repetitive-grid",
+      "criterion": "originality",
+      "severity": "advisory",
+      "viewports": [
+        "desktop",
+        "laptop",
+        "tablet",
+        "mobile",
+        "mobile-sm"
+      ],
+      "message": "6 identical-size <li> items in div.flight__stage > div.flight__band:nth-of-type(2) > div.grid:nth-of-type(2) > ol.flight__captions",
+      "details": []
+    },
+    {
+      "check": "tell:repetitive-grid",
+      "criterion": "originality",
+      "severity": "advisory",
+      "viewports": [
+        "/list/ desktop",
+        "/list/ mobile"
+      ],
+      "message": "/list/ — 8 identical-size <li> items in section#kitchen > div.grid.index > div.index__body:nth-of-type(2) > ul.dishes:nth-of-type(1)",
+      "details": []
+    }
+  ],
+  "interact": {
+    "links": {
+      "checked": 4,
+      "broken": []
+    },
+    "anchors": {
+      "missing": []
+    },
+    "focus": {
+      "checked": 20,
+      "invisible": [],
+      "hiddenFocus": []
+    },
+    "mobileNav": {
+      "found": true,
+      "opens": true,
+      "closesOnEscape": true,
+      "note": ""
+    },
+    "forms": [],
+    "consoleErrors": [],
+    "reducedMotion": {
+      "animated": true,
+      "respects": true,
+      "note": "running animations 0 → 0 with reduce (infinite: 0 → 0); reduced-motion media rule present"
+    }
+  },
+  "perf": {
+    "mobile": {
+      "score": 0.99,
+      "lcp": 2255.933,
+      "cls": 0,
+      "tbt": 0
+    },
+    "desktop": {
+      "score": 1,
+      "lcp": 243.784,
+      "cls": 0,
+      "tbt": 0
+    },
+    "details": {
+      "mobile": {
+        "score": 0.99,
+        "lcp": 2255.933,
+        "cls": 0,
+        "tbt": 0,
+        "fcp": 903.955,
+        "si": 903.955,
+        "bytes": 218830,
+        "categories": {
+          "performance": 0.99,
+          "accessibility": 1,
+          "best-practices": 1,
+          "seo": 1
+        },
+        "opportunities": [],
+        "lcpElement": "main#main > section.hero > picture.hero__media > img · <img src=\"http://localhost:3001/img/counter-tall-1080.avif\" width=\"1440\" height=\"2160\" fetchpriority=\"high\" alt=\"Three glasses of wine on a glass",
+        "lcpSubparts": {
+          "timeToFirstByte": 5,
+          "resourceLoadDelay": 51,
+          "resourceLoadDuration": 12,
+          "elementRenderDelay": 67
+        }
+      },
+      "desktop": {
+        "score": 1,
+        "lcp": 243.784,
+        "cls": 0,
+        "tbt": 0,
+        "fcp": 243.784,
+        "si": 243.784,
+        "bytes": 218199,
+        "categories": {
+          "performance": 1,
+          "accessibility": 1,
+          "best-practices": 1,
+          "seo": 1
+        },
+        "opportunities": [],
+        "lcpElement": "main#main > section.hero > div.hero__copy > h1#hero-title · <h1 class=\"hero__title\" id=\"hero-title\">",
+        "lcpSubparts": {
+          "timeToFirstByte": 4,
+          "elementRenderDelay": 111
+        }
+      }
+    }
+  },
+  "build": {
+    "build": "skip",
+    "lint": "pass",
+    "notes": []
+  },
+  "tells": [
+    "repetitive-grid"
+  ]
+}

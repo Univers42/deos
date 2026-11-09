@@ -3,8 +3,10 @@
 // along the render's own path as the reader scrolls. Each wine's colour is the light that passes through it
 // (Beer–Lambert with its sigma_per_m), so the order pale to dark is computed, not painted.
 // Every number comes from /data/flight-scene.json (written by design/assets/generative/flight_scene.py from
-// blender/verre.py and facts.json). three.js 0.187.0, self-hosted; its URL comes from the section (data-three).
+// blender/verre.py and facts.json). three.js 0.187.0, self-hosted (sites/verre/tools/vendor-three.mjs); this module is
+// only ever loaded by the gate in flight.js, so three.js is never in the first load.
 // Rendering is on demand: while the camera moves or the flames settle (1.5 s after the last scroll), never idle.
+import * as THREE from '../vendor/three.module.min.js';
 import { nearestGlass, readoutText } from './readout.js';
 
 const PHONE = '(max-width: 767px)'; // INTERACTIONS: read once at mount
@@ -41,16 +43,12 @@ const wobble = (t, seed) => (Math.sin(t * 1.7 + seed * 3.1) * 0.6 + Math.sin(t *
 
 /**
  * @param {HTMLElement} section  the [data-seq] element
- * @param {{ scene: string, three: string }} urls
+ * @param {string} sceneUrl  the scene data (the section's data-scene)
  */
-export async function mountFlight(section, urls) {
-  const [THREE, data] = await Promise.all([
-    import(urls.three),
-    fetch(urls.scene).then((r) => {
-      if (!r.ok) throw new Error(`${urls.scene}: HTTP ${r.status}`);
-      return r.json();
-    }),
-  ]);
+export async function mountFlight(section, sceneUrl) {
+  const response = await fetch(sceneUrl);
+  if (!response.ok) throw new Error(`${sceneUrl}: HTTP ${response.status}`);
+  const data = await response.json();
   const frame = /** @type {HTMLElement} */ (section.querySelector('[data-seq-frame]'));
   const stage = /** @type {HTMLElement} */ (section.querySelector('[data-seq-stage]'));
   const captions = /** @type {HTMLElement[]} */ ([...section.querySelectorAll('[data-seq-from]')]);
@@ -92,8 +90,10 @@ export async function mountFlight(section, urls) {
   scene.background = deep;
 
   // ------------------------------------------------------------------ the backdrop plate (bottle wall, baked blur)
-  const plateUrl = phone ? data.backdrop.image.replace(/-\d+\.webp$/, '-1080.webp') : data.backdrop.image;
-  const plate = await new THREE.TextureLoader().loadAsync(plateUrl).catch(() => new THREE.TextureLoader().loadAsync(data.backdrop.image));
+  // AVIF first (half the bytes), WebP if it does not decode; the 1080 variant on phones
+  const sized = (url) => (phone ? url.replace(/-\d+\.(avif|webp)$/, '-1080.$1') : url);
+  const loader = new THREE.TextureLoader();
+  const plate = await loader.loadAsync(sized(data.backdrop.image_avif)).catch(() => loader.loadAsync(sized(data.backdrop.image)));
   plate.colorSpace = THREE.SRGBColorSpace;
   plate.anisotropy = 4;
   const plateMesh = () => {
@@ -128,7 +128,7 @@ export async function mountFlight(section, urls) {
 
   // ------------------------------------------------------------------ the counter: float glass over oak
   const ct = data.counter;
-  const oak = ct.oak_rgb_linear ? linear(ct.oak_rgb_linear) : deep;
+  const oak = linear(ct.oak_rgb_linear);
   const slab = new THREE.Mesh(
     new THREE.BoxGeometry(ct.length, ct.slab_thickness, ct.depth),
     new THREE.MeshPhysicalMaterial({ color: oak, roughness: 0.06, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04, ior: ct.slab_ior, envMap: env, envMapIntensity: LOOK.slabEnv }),
@@ -171,7 +171,7 @@ export async function mountFlight(section, urls) {
     // the pool of coloured light the wine throws on the counter, in front of the glass: candle × exp(−σ·path)
     const t = w.sigma_per_m.map((s) => Math.exp(-s * path));
     const pool = new THREE.Mesh(new THREE.CircleGeometry(0.06, 40), new THREE.MeshBasicMaterial({
-      map: glowTexture(THREE), color: new THREE.Color(candleLight.r * t[0], candleLight.g * t[1], candleLight.b * t[2])
+      map: glowTexture(), color: new THREE.Color(candleLight.r * t[0], candleLight.g * t[1], candleLight.b * t[2])
       .multiplyScalar(LOOK.pool),
       transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
     }));
@@ -204,7 +204,7 @@ export async function mountFlight(section, urls) {
     const flame = new THREE.Mesh(new THREE.SphereGeometry(f.max_radius, 16, 12), new THREE.MeshBasicMaterial({ color: balanced(f.rgb_linear).multiplyScalar(6) }));
     flame.scale.set(1, f.height / (2 * f.max_radius), 1);
     flame.position.set(c.base[0], c.base[1] + c.height + f.base_above_wax + f.height / 2, c.base[2]);
-    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(THREE), color: candleLight.clone().multiplyScalar(0.9), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), color: candleLight.clone().multiplyScalar(0.9), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
     halo.scale.setScalar(LOOK.halo);
     halo.position.copy(flame.position);
     // the candle mirrored in the slab (no reflection pass: a dimmer halo below the surface)
@@ -330,8 +330,8 @@ export async function mountFlight(section, urls) {
   return { destroy };
 }
 
-/** A soft round glow (radial falloff), drawn once on a canvas and shared. @param {any} THREE */
-function glowTexture(THREE) {
+/** A soft round glow (radial falloff), drawn once on a canvas and shared. */
+function glowTexture() {
   if (glowTexture.cache) return glowTexture.cache;
   const size = 64;
   const c = document.createElement('canvas');

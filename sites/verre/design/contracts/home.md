@@ -67,12 +67,12 @@
 3. **Readout:** updates one `aria-live="off"` line only when the nearest glass k changes. Values 93, 79, 68, 64, 37, 8 (ACCEPTANCE_CRITERIA C2).
 4. **Progress line:** 1 px `--color-border-counter` along the stage bottom, `scaleX(var(--seq-progress))`.
 5. **The live scene** (INTERACTIONS.md § Home 3; `motion/flight-3d.js`, three.js self-hosted under `site/vendor/`):
-   - six glasses from `verre.py`'s profile at x = −0.60 + 0.24k m, each with 12 cl of wine coloured by Beer–Lambert (`attenuationColor = exp(−sigma_per_m)`, `attenuationDistance = 1`), one candle (emissive flame and a 1 850 K point light) behind each, and the `flight-backdrop` plate behind;
+   - six glasses from `verre.py`'s profile at x = −0.60 + 0.24k m, each with 12 cl of wine coloured by Beer–Lambert (`attenuationColor = exp(−sigma_per_m · path)`, `attenuationDistance = path`, path = `wine.path_m` (0.0711 m); the per-metre form exp(−σ) underflows for the dark wines (σ up to 85/m)), one candle (emissive flame and a 1 850 K point light) behind each, and the `flight-backdrop` plate behind;
    - the camera follows the render's path and lens, damped λ 4. At u = 0.5 the live frame overlaps the frame-30 poster (same glasses within ± 2% of the stage width);
    - per-glass light pool on the counter tinted by the transmitted colour; flame intensity ±6% from scroll-position noise plus a 1.5 s settle;
    - on-demand rendering; 0 draw calls 2 s after scrolling stops.
 6. **Gate:** no 3D under `prefers-reduced-motion: reduce`, with Save-Data, without WebGL2, or after a WebGL error (the poster stays and the section falls back to the reduced layout). The module loads only when the section is within 150% of the viewport. The canvas crossfades over the poster (`--duration-slow`) after its first frame.
-7. **Phones:** the stage is full width and 62svh, with the caption and readout under it inside the pin; the camera is 30% closer.
+7. **Phones:** the stage is full width and 62svh, with the caption and readout under it inside the pin; the camera is the tall flight camera as rendered (22.5% closer than the wide one), so the live frame registers with the tall poster.
 8. **Reduced motion, no JS and no WebGL:** no pin, no canvas, no 3D fetch. The frame-30 poster and all six captions with readouts show as an ordered list in normal flow.
 9. **No console errors.** No `overflow` or `transform` on any ancestor of `[data-seq]`. Caption "Render — six glasses from the sample list, 12 cl each · live" under the stage.
 

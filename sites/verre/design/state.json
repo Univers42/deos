@@ -60,19 +60,19 @@
       "by": "claude as visual-designer (delegated by dlesieur, 2026-11-09)"
     },
     "INTERACTIONS.md": {
-      "sha": "d6cb11fae87328b10bdeb26b25359e55d28c503349a5632fca14d46ef3634bf8",
-      "at": "2026-11-09T10:19:36.882Z",
-      "by": "claude as motion-designer (direction chosen by dlesieur: VERRE 3D glass moment, 2026-11-09)"
+      "sha": "3911eaa2544a75446066bc1acbde8ebcd7b5a02df737f7b712f7b5d40514186f",
+      "at": "2026-11-09T12:56:26.256Z",
+      "by": "claude as motion-designer (live 3D glasses, delegated by dlesieur, 2026-11-09)"
     },
     "TECHNICAL_SPEC.md": {
-      "sha": "2849021e718ebb54a21065b1d01cd427f690eeca9bb37d0a9cd9cfa0d38010d7",
-      "at": "2026-11-09T02:30:59.768Z",
-      "by": "claude as design-engineer (delegated by dlesieur, 2026-11-09)"
+      "sha": "e2cd952146bff364d819b4f65cb0420a6343ee28ec66ff5b1e8eda27445e17f8",
+      "at": "2026-11-09T12:56:26.936Z",
+      "by": "claude as design-engineer (live 3D glasses, delegated by dlesieur, 2026-11-09)"
     },
     "ASSET_PLAN.md": {
-      "sha": "316ee28b41d250794ae240f4c2fbfa31d8dcf2c635ee6f65fc7acb8fa028fbc9",
-      "at": "2026-11-09T02:34:29.585Z",
-      "by": "claude as asset-director (delegated by dlesieur, 2026-11-09)"
+      "sha": "2d82d3e8fd9ae032daec015374732771ec909f2d225127db5b7a636b89f15f73",
+      "at": "2026-11-09T12:56:26.601Z",
+      "by": "claude as asset-director (live 3D glasses, delegated by dlesieur, 2026-11-09)"
     }
   },
   "lastSourceEdit": {
@@ -85,9 +85,9 @@
     "/story/"
   ],
   "lastVerify": {
-    "runId": "20261109-121206Z-verify",
-    "at": "2026-11-09T12:14:28.489Z",
+    "runId": "20261109-123804Z-verify",
+    "at": "2026-11-09T12:39:44.832Z",
     "ok": true,
-    "receipt": "reports/verify-20261109-121206Z-verify.json"
+    "receipt": "reports/verify-20261109-123804Z-verify.json"
   }
 }

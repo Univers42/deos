@@ -1,6 +1,6 @@
 // The gate for the signature "Pale to dark" (contracts/home.md §03.6; INTERACTIONS "Reduced-motion plan").
 // The section ships in its still layout. The live 3D scene loads only when all of these hold:
-//   the section names its scene data and three.js (data-scene, data-three: set once those files exist);
+//   the section names its scene data (data-scene);
 //   no prefers-reduced-motion: reduce; no Save-Data; WebGL2 on a GPU (not a software rasteriser);
 //   the section is within 150% of the viewport (INTERACTIONS "Performance budget"), and the page has loaded,
 //   so the scene never competes with the hero image (the LCP).
@@ -8,7 +8,6 @@
 
 const section = /** @type {HTMLElement | null} */ (document.querySelector('[data-seq]'));
 const scene = section?.dataset.scene;
-const three = section?.dataset.three;
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Network Information API: Chromium only; elsewhere `connection` is undefined and the check passes.
@@ -35,7 +34,7 @@ const loaded = new Promise((resolve) => {
   else addEventListener('load', () => resolve(undefined), { once: true });
 });
 
-if (section && scene && three && !reduced && !saveData) {
+if (section && scene && !reduced && !saveData) {
   const io = new IntersectionObserver(async ([entry]) => {
     if (!entry.isIntersecting) return;
     io.disconnect();
@@ -44,7 +43,7 @@ if (section && scene && three && !reduced && !saveData) {
     try {
       const { mountFlight } = await import('./flight-3d.js');
       section.classList.add('is-live');
-      await mountFlight(section, { scene, three });
+      await mountFlight(section, scene);
     } catch (err) {
       section.classList.remove('is-live', 'is-ready');
       section.classList.add('is-error');

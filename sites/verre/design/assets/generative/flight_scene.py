@@ -84,8 +84,9 @@ out = {
         "path_m": r6(facts["glass"]["path_12cl_mm"] / 1000.0),
         "path_note": "light path across a 12 cl pour through the middle of its depth (facts.json glass.path_12cl_mm, "
                      "the path the readout's candle_through_12cl uses): three.js thickness",
-        "absorption": "Beer-Lambert, T = exp(-sigma_per_m * d) per channel (linear RGB); three.js: attenuationColor = "
-                      "exp(-sigma_per_m), attenuationDistance = 1",
+        "absorption": "Beer-Lambert, T = exp(-sigma_per_m * d) per channel (linear RGB). three.js: attenuationColor = "
+                      "exp(-sigma_per_m * path_m) with attenuationDistance = path_m (exp(-sigma) per metre underflows "
+                      "to 0 for the dark wines)",
     },
     "counter": {
         "top_y": TOP, "slab_thickness": v["SLAB"], "depth": v["COUNTER_DEPTH"], "front_z": r6(v["COUNTER_DEPTH"] / 2),
@@ -129,7 +130,6 @@ out = {
     },
     "wines": [{
         "no": n, "grape": wines[n]["grape"], "place": wines[n]["place"], "sigma_per_m": wines[n]["sigma_per_m"],
-        "attenuation_color_linear": [r6(math.exp(-s)) for s in wines[n]["sigma_per_m"]],
         "candle_through_12cl": wines[n]["candle_through_12cl"],
         "readout_percent": round(100 * wines[n]["candle_through_12cl"]),
     } for n in v["FLIGHT"]],
