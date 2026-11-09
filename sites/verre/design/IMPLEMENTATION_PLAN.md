@@ -4,17 +4,17 @@
 
 | # | Section | Contract | Status | Last capture |
 |---|---|---|---|---|
-| 1 | Shell: tokens link, fonts, header, status, menu sheet, footer, skip link | `contracts/home.md` §00 | built | VERIFY_RUN |
-| 2 | Home 01 Hero | `contracts/home.md` §01 | built | VERIFY_RUN |
-| 3 | Home 02 Tonight | `contracts/home.md` §02 | built | VERIFY_RUN |
-| 4 | Home 04 List teaser | `contracts/home.md` §04 | built | VERIFY_RUN |
-| 5 | Home 05 Kitchen | `contracts/home.md` §05 | built | VERIFY_RUN |
-| 6 | Home 06 The room | `contracts/home.md` §06 | built (window-wide on phones: window-tall not delivered) | VERIFY_RUN |
-| 7 | Home 07 Closing + bottom booking bar | `contracts/home.md` §07, §00 | built | VERIFY_RUN |
-| 8 | Home 03 Signature: Pale to dark, live 3D (`motion/flight.js` gate, `motion/flight-3d.js`, `vendor/three*`, `data/flight-scene.json`) | `contracts/home.md` §03 | built. Still layout in the engine's captures (SwiftShader is gated out); live checked on the GPU with scratch captures | VERIFY_RUN (still) |
-| 9 | The list 01–06 | `contracts/list.md` | built | VERIFY_RUN |
-| 10 | Visit 01–05 (form and states) | `contracts/visit.md` | built (01 and 02 merged, see below) | VERIFY_RUN |
-| 11 | Story 01–06 | `contracts/story.md` | built (hero deviation, see below) | VERIFY_RUN |
+| 1 | Shell: tokens link, fonts, header, status, menu sheet, footer, skip link | `contracts/home.md` §00 | built | `20261109-121206Z-verify` |
+| 2 | Home 01 Hero | `contracts/home.md` §01 | built | `20261109-121206Z-verify` |
+| 3 | Home 02 Tonight | `contracts/home.md` §02 | built | `20261109-121206Z-verify` |
+| 4 | Home 04 List teaser | `contracts/home.md` §04 | built | `20261109-121206Z-verify` |
+| 5 | Home 05 Kitchen | `contracts/home.md` §05 | built | `20261109-121206Z-verify` |
+| 6 | Home 06 The room | `contracts/home.md` §06 | built (window-wide on phones: window-tall not delivered) | `20261109-121206Z-verify` |
+| 7 | Home 07 Closing + bottom booking bar | `contracts/home.md` §07, §00 | built | `20261109-121206Z-verify` |
+| 8 | Home 03 Signature: Pale to dark, live 3D (`motion/flight.js` gate, `motion/flight-3d.js`, `vendor/three*`, `data/flight-scene.json`) | `contracts/home.md` §03 | built. Still layout in the engine's captures (SwiftShader is gated out); live checked on the GPU with scratch captures | `20261109-121206Z-verify` (still) |
+| 9 | The list 01–06 | `contracts/list.md` | built | `20261109-121206Z-verify` |
+| 10 | Visit 01–05 (form and states) | `contracts/visit.md` | built (01 and 02 merged, see below) | `20261109-121206Z-verify` |
+| 11 | Story 01–06 | `contracts/story.md` | built (hero deviation, see below) | `20261109-121206Z-verify` |
 | 12 | 404 | `contracts/404.md` | built | /tmp capture only (verify does not visit it) |
 
 ## Gates the site runs itself
@@ -33,4 +33,5 @@
 - **[confirmed]** ***Verre*** in Story's sign is a synthesized italic of Commissioner: there is no Commissioner italic file.
 - **[confirmed] The status short label** on phones is "Open" / "Closed".
 - **[confirmed] Signature, live:** the wine in the middle of the flight reads lighter than in frame 30 (TECHNICAL_SPEC "Constraints"). Software WebGL gets the still.
+- **[open] Home 01 on a portrait tablet** (768×1024, DPR 2; verify MAJOR `upscaled-images`): `counter-wide`, cover-fitted to 100svh as the contract says, needs 3277 px and the largest variant is 1920. The crop also cuts the glass at the right edge. `counter-tall` would fit (1440 ≥ 0.9 × 1536), but glass 01 sits lower left in it, under the ≥ 768 copy block. This needs an art-direction ruling (a portrait layout, or a larger or 3:4 asset), so the contract stands as written.
 - **[open] ACCEPTANCE_CRITERIA C1 and C3 still describe frames** (60 frames, a manifest, frames covering the stage). They need restating for the live scene by their owner; this plan does not edit them.
