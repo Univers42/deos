@@ -1,0 +1,366 @@
+{
+ "latitude": 56.1,
+ "declination": 0.0,
+ "frames": [
+  {
+   "frame": 0,
+   "elevation": 6.0,
+   "azimuth": 98.998674
+  },
+  {
+   "frame": 1,
+   "elevation": 7.295059,
+   "azimuth": 100.982366
+  },
+  {
+   "frame": 2,
+   "elevation": 8.581418,
+   "azimuth": 102.977532
+  },
+  {
+   "frame": 3,
+   "elevation": 9.857459,
+   "azimuth": 104.986208
+  },
+  {
+   "frame": 4,
+   "elevation": 11.12153,
+   "azimuth": 107.010417
+  },
+  {
+   "frame": 5,
+   "elevation": 12.37195,
+   "azimuth": 109.052165
+  },
+  {
+   "frame": 6,
+   "elevation": 13.606999,
+   "azimuth": 111.113432
+  },
+  {
+   "frame": 7,
+   "elevation": 14.824916,
+   "azimuth": 113.196169
+  },
+  {
+   "frame": 8,
+   "elevation": 16.023898,
+   "azimuth": 115.302289
+  },
+  {
+   "frame": 9,
+   "elevation": 17.202095,
+   "azimuth": 117.433653
+  },
+  {
+   "frame": 10,
+   "elevation": 18.357609,
+   "azimuth": 119.592061
+  },
+  {
+   "frame": 11,
+   "elevation": 19.488496,
+   "azimuth": 121.779238
+  },
+  {
+   "frame": 12,
+   "elevation": 20.59276,
+   "azimuth": 123.996817
+  },
+  {
+   "frame": 13,
+   "elevation": 21.668359,
+   "azimuth": 126.24632
+  },
+  {
+   "frame": 14,
+   "elevation": 22.713204,
+   "azimuth": 128.529139
+  },
+  {
+   "frame": 15,
+   "elevation": 23.725164,
+   "azimuth": 130.846515
+  },
+  {
+   "frame": 16,
+   "elevation": 24.702069,
+   "azimuth": 133.199509
+  },
+  {
+   "frame": 17,
+   "elevation": 25.641718,
+   "azimuth": 135.588982
+  },
+  {
+   "frame": 18,
+   "elevation": 26.541886,
+   "azimuth": 138.015564
+  },
+  {
+   "frame": 19,
+   "elevation": 27.400335,
+   "azimuth": 140.479628
+  },
+  {
+   "frame": 20,
+   "elevation": 28.214826,
+   "azimuth": 142.98126
+  },
+  {
+   "frame": 21,
+   "elevation": 28.983131,
+   "azimuth": 145.520238
+  },
+  {
+   "frame": 22,
+   "elevation": 29.703051,
+   "azimuth": 148.096001
+  },
+  {
+   "frame": 23,
+   "elevation": 30.372436,
+   "azimuth": 150.707631
+  },
+  {
+   "frame": 24,
+   "elevation": 30.989199,
+   "azimuth": 153.353835
+  },
+  {
+   "frame": 25,
+   "elevation": 31.551342,
+   "azimuth": 156.032933
+  },
+  {
+   "frame": 26,
+   "elevation": 32.056976,
+   "azimuth": 158.742854
+  },
+  {
+   "frame": 27,
+   "elevation": 32.504343,
+   "azimuth": 161.481141
+  },
+  {
+   "frame": 28,
+   "elevation": 32.891841,
+   "azimuth": 164.24496
+  },
+  {
+   "frame": 29,
+   "elevation": 33.218044,
+   "azimuth": 167.031126
+  },
+  {
+   "frame": 30,
+   "elevation": 33.481723,
+   "azimuth": 169.836131
+  },
+  {
+   "frame": 31,
+   "elevation": 33.681866,
+   "azimuth": 172.65619
+  },
+  {
+   "frame": 32,
+   "elevation": 33.817693,
+   "azimuth": 175.487287
+  },
+  {
+   "frame": 33,
+   "elevation": 33.888668,
+   "azimuth": 178.325235
+  },
+  {
+   "frame": 34,
+   "elevation": 33.89451,
+   "azimuth": 181.165738
+  },
+  {
+   "frame": 35,
+   "elevation": 33.835195,
+   "azimuth": 184.004462
+  },
+  {
+   "frame": 36,
+   "elevation": 33.710959,
+   "azimuth": 186.837099
+  },
+  {
+   "frame": 37,
+   "elevation": 33.522292,
+   "azimuth": 189.659437
+  },
+  {
+   "frame": 38,
+   "elevation": 33.269933,
+   "azimuth": 192.467427
+  },
+  {
+   "frame": 39,
+   "elevation": 32.954851,
+   "azimuth": 195.257236
+  },
+  {
+   "frame": 40,
+   "elevation": 32.57824,
+   "azimuth": 198.025304
+  },
+  {
+   "frame": 41,
+   "elevation": 32.14149,
+   "azimuth": 200.768386
+  },
+  {
+   "frame": 42,
+   "elevation": 31.646174,
+   "azimuth": 203.483583
+  },
+  {
+   "frame": 43,
+   "elevation": 31.094023,
+   "azimuth": 206.168368
+  },
+  {
+   "frame": 44,
+   "elevation": 30.486905,
+   "azimuth": 208.820602
+  },
+  {
+   "frame": 45,
+   "elevation": 29.8268,
+   "azimuth": 211.438535
+  },
+  {
+   "frame": 46,
+   "elevation": 29.11578,
+   "azimuth": 214.020804
+  },
+  {
+   "frame": 47,
+   "elevation": 28.355986,
+   "azimuth": 216.566426
+  },
+  {
+   "frame": 48,
+   "elevation": 27.54961,
+   "azimuth": 219.074778
+  },
+  {
+   "frame": 49,
+   "elevation": 26.698875,
+   "azimuth": 221.545577
+  },
+  {
+   "frame": 50,
+   "elevation": 25.806019,
+   "azimuth": 223.978857
+  },
+  {
+   "frame": 51,
+   "elevation": 24.873282,
+   "azimuth": 226.374942
+  },
+  {
+   "frame": 52,
+   "elevation": 23.902892,
+   "azimuth": 228.734417
+  },
+  {
+   "frame": 53,
+   "elevation": 22.897054,
+   "azimuth": 231.058104
+  },
+  {
+   "frame": 54,
+   "elevation": 21.857945,
+   "azimuth": 233.34703
+  },
+  {
+   "frame": 55,
+   "elevation": 20.787703,
+   "azimuth": 235.602406
+  },
+  {
+   "frame": 56,
+   "elevation": 19.688425,
+   "azimuth": 237.825598
+  },
+  {
+   "frame": 57,
+   "elevation": 18.562161,
+   "azimuth": 240.018106
+  },
+  {
+   "frame": 58,
+   "elevation": 17.410916,
+   "azimuth": 242.181546
+  },
+  {
+   "frame": 59,
+   "elevation": 16.236644,
+   "azimuth": 244.317627
+  },
+  {
+   "frame": 60,
+   "elevation": 15.04125,
+   "azimuth": 246.428136
+  },
+  {
+   "frame": 61,
+   "elevation": 13.826592,
+   "azimuth": 248.514925
+  },
+  {
+   "frame": 62,
+   "elevation": 12.594483,
+   "azimuth": 250.579897
+  },
+  {
+   "frame": 63,
+   "elevation": 11.34669,
+   "azimuth": 252.624998
+  },
+  {
+   "frame": 64,
+   "elevation": 10.084941,
+   "azimuth": 254.652203
+  },
+  {
+   "frame": 65,
+   "elevation": 8.810923,
+   "azimuth": 256.663515
+  },
+  {
+   "frame": 66,
+   "elevation": 7.526293,
+   "azimuth": 258.660953
+  },
+  {
+   "frame": 67,
+   "elevation": 6.232675,
+   "azimuth": 260.646551
+  },
+  {
+   "frame": 68,
+   "elevation": 4.931669,
+   "azimuth": 262.622354
+  },
+  {
+   "frame": 69,
+   "elevation": 3.62485,
+   "azimuth": 264.590413
+  },
+  {
+   "frame": 70,
+   "elevation": 2.313778,
+   "azimuth": 266.552783
+  },
+  {
+   "frame": 71,
+   "elevation": 1.0,
+   "azimuth": 268.511524
+  }
+ ]
+}

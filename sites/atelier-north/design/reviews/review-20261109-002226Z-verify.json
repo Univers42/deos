@@ -1,0 +1,225 @@
+{
+  "site": "atelier-north",
+  "runId": "20261109-002226Z-verify",
+  "critic": "visual-critic",
+  "rubricVersion": 1,
+  "scores": {
+    "art_direction": {
+      "score": 7,
+      "evidence": [
+        { "shot": "desktop/fold-01.png", "region": "hero", "observation": "Blue-hour pavilion with a lit room inside a paper mat; Cormorant 300 headline sits on sky only; mono 'Study —' caption on the mat's bottom edge. This is the approved a-hours tile, built faithfully." },
+        { "shot": "desktop/sections/05-spread-2.png", "region": "Lysø spread image", "observation": "Dusk render with amber horizon glow and lit tower slots; the clearest image of the 'Lit' mood on the page." },
+        { "shot": "desktop/fold-03.png", "region": "sequence stage, morning", "observation": "The 'Morning' frame (readout sun 30.5° · SE) is flat, shadowless daylight; no low sun is visible sliding under the roof. Fold-04 (noon) looks the same apart from the caption." },
+        { "shot": "desktop/sections/06-spread-3.png", "region": "chapel image", "observation": "The headline says 'One slot, one blade of sun', but the render shows two cool skylit strips and no sunlit patch anywhere in the room." }
+      ]
+    },
+    "originality": {
+      "score": 7,
+      "evidence": [
+        { "shot": "desktop/fold-04.png", "region": "sequence caption card", "observation": "A live mono readout 'sun 33.7° · SSW' and a lamp progress line under the stage. Brand-specific: it computes the sun rather than decorating." },
+        { "shot": "desktop/fold-10.png", "region": "approach diagram", "observation": "Computed sun-path chart for 56.1° N with equinox and solstice apex labels. No template ships this." },
+        { "shot": "desktop/fold-09.png", "region": "All work index", "observation": "A typographic list with 1 px rules, a serif name and mono meta columns. No card grid anywhere on the page." },
+        { "shot": "desktop/sections/10-closing.png", "region": "closing band", "observation": "Left-aligned headline, a single line of copy and a dark button on a tinted band: the stock closing-CTA pattern, with 60% of the band left empty." }
+      ]
+    },
+    "typography": {
+      "score": 7.5,
+      "evidence": [
+        { "shot": "desktop/fold-01.png", "region": "hero headline", "observation": "Cormorant Garamond 300 at 106.56 px against 18.8 px body (5.67×, from the manifest census), in a balanced two-line wrap with one italic 'before'." },
+        { "shot": "desktop/fold-07.png", "region": "Hald spread h2", "observation": "The 54.7 px h2 wraps 'A roof, a pool, / and the evening / arriving twice.' into even lines. The mono eyebrow and caption at 12 px are crisp." },
+        { "shot": "desktop/fold-10.png", "region": "approach h2", "observation": "'Sun first. Then / the plan. Then / the material.' Each line ends on 'Then', which breaks the three-sentence rhythm the copy depends on." },
+        { "shot": "mobile/fold-01.png", "region": "mobile hero", "observation": "The h1 is 52 px against 17 px body (3.06×) on three lines, all on sky. It meets the ≥2.8 mobile rule." }
+      ]
+    },
+    "composition": {
+      "score": 6.5,
+      "evidence": [
+        { "shot": "desktop/fold-07.png", "region": "Hald spread", "observation": "The image spans x=58–820 (7 columns) and the text starts at x=957 (column 9). The text block ends level with the image bottom. Spreads alternate left/right/left (fold-08, fold-09)." },
+        { "shot": "contact-sheet.png", "region": "desktop column, folds 1 and 3", "observation": "The hero and the sequence stage are the same framed rectangle (both 1354×758 at x=43, measured live) showing the same pavilion from the same side. The intended change of pace from framed hero to full-bleed sequence does not happen." },
+        { "shot": "mobile/fold-07.png", "region": "mobile Hald spread", "observation": "The identical pavilion-tall render used in the mobile hero (mobile/fold-01.png) returns as the spread image. The spread itself is image-over-text, stacked." },
+        { "shot": "mobile/fold-03.png", "region": "mobile sequence", "observation": "On mobile the sequence caption moves below the tall stage instead of overlaying it. This is a real recomposition, not a shrink." }
+      ]
+    },
+    "color_light": {
+      "score": 7,
+      "evidence": [
+        { "shot": "desktop/fold-10.png", "region": "diagram and readout", "observation": "The curves use lamp amber as non-text marks, and the labels and readout use lamp-ink (computed lab(43.9 23.1 44.7) ≈ #965719, checked live). Rule 7 holds. The census shows 0 shadows and a single 2 px radius." },
+        { "shot": "desktop/fold-01.png", "region": "hero image", "observation": "Paper ground #f4f0e7 sits against a blue-hour sky and a warm lit room. The UI is paper and ink, and the saturated colour is the light." },
+        { "shot": "mobile/sections/09-studio.png", "region": "studio image", "observation": "A saturated mid-blue daytime sky over a board-marked wall in even shade. It does not follow the stills' low-sun/blue-hour light logic." }
+      ]
+    },
+    "imagery": {
+      "score": 6,
+      "evidence": [
+        { "shot": "desktop/sections/05-spread-2.png", "region": "Lysø render", "observation": "A sharp, consistent AgX grade, a dusk horizon and lit slots doubled in the lake. It is specific to the project and captioned 'Study — … dusk, sun 2° above the horizon'." },
+        { "shot": "desktop/fold-04.png", "region": "treeline", "observation": "Each spruce is 4–5 stacked flat-shaded cones of identical form. In daylight frames they read as low-poly game assets beside the precise architecture." },
+        { "shot": "mobile/fold-09.png", "region": "chapel render", "observation": "The cool slot and skylight strips show no blade of sun on the pews or walls, yet the caption on the project page reads 'morning, one slot of sun' (live: /tmp/critic-an/m-chapel-top.png)." },
+        { "shot": "mobile/sections/09-studio.png", "region": "studio render", "observation": "The caption claims 'raking light', but the boards are evenly shaded with no relief shadows; the board marks read as drawn lines, like siding." }
+      ]
+    },
+    "message_ia": {
+      "score": 8,
+      "ceiling": "The 2,200 px pinned sequence sits between the message and the first project. Hald is then shown three times before a second building appears, so proof of range arrives late. Approach and Studio exist only as home anchors.",
+      "evidence": [
+        { "shot": "desktop/fold-01.png", "region": "hero", "observation": "'We draw the sun before the walls.' plus 'designs houses, small cultural buildings and places to stay in Northern Europe' says what, where and how within the first screen." },
+        { "shot": "desktop/fold-09.png", "region": "index", "observation": "All three projects sit in one ruled list with place, year and programme, followed by 'View all work →'. Live, /work/ adds 'the hour' per row and every project page ends with 'Next: …'." },
+        { "shot": "desktop/fold-02.png", "region": "statement", "observation": "Three numbered claims (Light first, Built not rendered for show, Small on purpose) answer 'why this studio' straight after the hero." }
+      ]
+    },
+    "interaction": {
+      "score": 7,
+      "evidence": [
+        { "shot": "motion-desktop.jpg", "region": "rows 2–4", "observation": "The pinned stage scrubs 72 frames and the readout changes per frame. Frames from morning to noon are near-identical, though, and the visible light change only starts in the dusk third." },
+        { "shot": "desktop/fold-05.png", "region": "sequence caption card", "observation": "The Dusk caption fades in over the still-visible Noon caption. Both paragraphs overlap at partial opacity in the same box (also laptop/fold-04.png, mobile/fold-04.png)." },
+        { "shot": "desktop/fold-07.png", "region": "'Read the project →'", "observation": "Live: the link moves from ink to lamp-ink with a 1→2 px underline, the CTA fill goes ink→lamp-ink, focus is a 2 px lamp-ink outline offset 4 px (/tmp/critic-an/d-focus-nav.png), and the first Tab lands on 'Skip to content'." },
+        { "shot": "mobile/fold-01.png", "region": "Menu", "observation": "Live: the full-screen sheet shows 52 px serif links, focus moves to 'Work', and Escape returns focus to the toggle (/tmp/critic-an/m-menu-open.png). Under reduced motion the sequence unpins to the dusk poster with all three captions and 'sun 1.0° · NW' (/tmp/critic-an/rm-seq-2.png)." }
+      ]
+    },
+    "conversion": {
+      "score": 7,
+      "evidence": [
+        { "shot": "desktop/fold-01.png", "region": "nav", "observation": "'Start a project' is the only underlined nav item. It is present on every fold through the sticky header." },
+        { "shot": "desktop/sections/10-closing.png", "region": "closing band", "observation": "'Tell us about your site.' with a single 'Start a project conversation' button. Live, the band also ends /work/ and every project page." },
+        { "shot": "desktop/fold-02.png", "region": "statement 03", "observation": "Real reassurance appears before the ask: 'The partner who draws your building answers your email.' Live, the contact form validates inline, moves focus to the first invalid field and replaces itself with an honest demo notice (/tmp/critic-an/d-contact-invalid.png, d-contact-success.png)." }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "F1", "severity": "P1", "criterion": "art_direction",
+      "title": "The signature loses its morning: no visible light change for the first 60% of the sequence",
+      "observed": "Frames f_0000–f_0043 (u 0–0.61) have mean luma 159–164/255 and mean RGB within ±5 of each other (measured from public/seq/hald/desktop). The morning frame starts at 25.0° ESE in flat, shadowless daylight, and no sun reaches under the roof or across the plinth. Desktop fold-03 (Morning) and fold-04 (Noon) differ only in the caption. All visible change happens at u 0.70–1.0. The copy says 'Low sun' at 25–30°, which the 'Exact' trait does not allow.",
+      "expected": "ART_DIRECTION thesis: 'the home page walks one pavilion from morning to dusk'. Concept C was rejected precisely because it 'loses the morning half of the signature'. Mood 'Lit' requires exteriors lit by a low sun (≤ 12°).",
+      "evidence": [ { "shot": "desktop/fold-03.png", "region": "stage, Morning" }, { "shot": "desktop/fold-04.png", "region": "stage, Noon" }, { "shot": "motion-desktop.jpg", "region": "rows 2–3" }, { "shot": "mobile/fold-03.png", "region": "tall stage, Morning" } ],
+      "recommendation": "Re-render both 72-frame sets with a sun path whose morning really is low: u=0 at ≤ 8° from ESE, rising to about 35° at noon and falling to 1° at dusk. Use a warmer sun colour (≈ 3500–4500 K) at low elevations, so the column shadows rake across the plinth and floor in the first third. Update the readout formula in the component, scenes.py and ART_DIRECTION together. Accept the result only when f_0000, f_0035 and f_0071 differ visibly in shadow direction, length and colour temperature.",
+      "effort": "M"
+    },
+    {
+      "id": "F2", "severity": "P1", "criterion": "imagery",
+      "title": "Chapel and studio renders don't show the light their captions name",
+      "observed": "Chapel: the headline is 'One slot, one blade of sun' and the project hero caption reads 'morning, one slot of sun', but the render shows a cool roof skylight and a wall slot as two pale strips, with no sunlit blade on any pew or wall (live: /tmp/critic-an/m-chapel-top.png). Studio: the caption reads 'board-marked concrete under raking light', but the board wall is in even shade, the boards are flat lines with no relief shadow, and the sky is a saturated mid-blue daytime.",
+      "expected": "ASSET_PLAN/ART_DIRECTION shot list: 'chapel: a blade of sun through a slot'; 'study: board-marked concrete under raking light'. 'Exact' requires every caption to be true to the image, and 'Light-literate' means the imagery is chosen for its light first.",
+      "evidence": [ { "shot": "desktop/sections/06-spread-3.png", "region": "chapel image" }, { "shot": "mobile/fold-09.png", "region": "chapel image" }, { "shot": "mobile/sections/09-studio.png", "region": "studio image" } ],
+      "recommendation": "Chapel: add a hard sun lamp (angle ≤ 0.5°) at about 110° azimuth and 15–25° elevation through the 0.6 m east slot, so a sharp blade crosses at least 3 pews and climbs the west wall. Halve the skylight's contribution so the blade is the brightest thing in frame. Studio: put the sun at ≤ 8° grazing along the board wall, add 4–6 mm relief between the 120 mm boards so every board casts a line, and use blue-hour or low-sun sky. If a re-render isn't possible, rewrite the captions and the headline to describe what is visible.",
+      "effort": "M"
+    },
+    {
+      "id": "F3", "severity": "P1", "criterion": "composition",
+      "title": "The same pavilion view repeats: hero, sequence and first spread, and both images on project pages",
+      "observed": "The hero and the sequence stage are identical framed rectangles (both 1354×758 at x=43, measured live) showing the pavilion from the same side and angle, so fold-01 and fold-03 read as the same picture. Spread 1 then shows the blue-hour hero render a third time. On mobile the same pavilion-tall file serves the hero and spread 1. Live, every project page uses the same render for the hero and the 'second image', and on mobile both are the identical *-tall file (/tmp/critic-an/d-work_hald-pavilion-full.png).",
+      "expected": "ART_DIRECTION pacing: '1. framed hero; 2. statement; 3. full-bleed sequence', with the sequence as the page's one full-bleed change of pace. PAGE_SPECIFICATIONS gives the project 'Second image' an 'Atmosphere' job, which a repeat cannot do.",
+      "evidence": [ { "shot": "contact-sheet.png", "region": "desktop folds 1 and 3" }, { "shot": "desktop/fold-07.png", "region": "Hald spread image" }, { "shot": "mobile/fold-01.png", "region": "hero image" }, { "shot": "mobile/fold-07.png", "region": "spread image" } ],
+      "recommendation": "(a) Make the sequence stage full-bleed (edge to edge, no 43 px mat) so it is the page's one change of pace. (b) Give spread 1 a new Hald camera: from inside the glass room toward the pool at dusk, or a low detail of the 380 mm roof edge and a column. (c) Give each project page's second image a different camera (interior or material detail), and never serve the same file twice on one page at any viewport.",
+      "effort": "M"
+    },
+    {
+      "id": "F4", "severity": "P2", "criterion": "interaction",
+      "title": "Sequence captions double-expose during the cross-fade",
+      "observed": "During each 1100 ms cross-fade the outgoing and incoming paragraphs sit in the same box at partial opacity and both are legible: 'Noon. At 35° the sun…' over 'Morning. Low sun from…'. Live, they resolve to opacity 0/1 at rest, but every transition passes through an unreadable second.",
+      "expected": "INTERACTIONS: 'Motion explains light; it never decorates.' The rubric asks for motion that explains, and two overlapping sentences explain nothing.",
+      "evidence": [ { "shot": "desktop/fold-04.png", "region": "caption card" }, { "shot": "desktop/fold-05.png", "region": "caption card" }, { "shot": "mobile/fold-04.png", "region": "caption block" } ],
+      "recommendation": "Make it a sequential cross-fade. The outgoing caption fades out over 350 ms; the incoming one starts at 350 ms and fades in over 750 ms (same ease, total still 1100 ms). Alternatively, clip the outgoing caption upward (clip-path inset) while the incoming one fades in.",
+      "effort": "S"
+    },
+    {
+      "id": "F5", "severity": "P2", "criterion": "typography",
+      "title": "Approach headline breaks its own three-beat rhythm",
+      "observed": "'Sun first. Then / the plan. Then / the material.' renders at 54.7 px in a 468 px box at 1440, and the same wrap appears at 390.",
+      "expected": "Balanced headline wraps (rubric typography 8). The copy is three sentences, so each should own a line.",
+      "evidence": [ { "shot": "desktop/fold-10.png", "region": "approach h2" }, { "shot": "mobile/sections/08-approach.png", "region": "approach h2" } ],
+      "recommendation": "Set each sentence as a display:block span: 'Sun first. / Then the plan. / Then the material.' 'Then the material.' fits 468 px at 54.7 px.",
+      "effort": "S"
+    },
+    {
+      "id": "F6", "severity": "P2", "criterion": "imagery",
+      "title": "Low-poly spruce undermines the renders",
+      "observed": "Every tree is 4–5 identical stacked flat-shaded cones. In daylight sequence frames the treeline fills the right half of the stage and reads as a game asset next to the precise architecture.",
+      "expected": "An art-directed render set (imagery 8) whose craft matches the 'Exact' trait. Nothing in the frame should look like a placeholder.",
+      "evidence": [ { "shot": "desktop/fold-04.png", "region": "right half treeline" }, { "shot": "laptop/fold-04.png", "region": "treeline and reflection" } ],
+      "recommendation": "In scenes.py, build the spruce with at least 10 tiers, jittered tier radius and rotation, and noise displacement on the tier edges. Use 3 variants with random scale 0.7–1.3, and add faint volumetric haze (Principled Volume density ≈ 0.002) so the far trees fall back. Alternatively, crop the stage so the trees are a band behind the roof, not half the frame.",
+      "effort": "M"
+    },
+    {
+      "id": "F7", "severity": "P2", "criterion": "composition",
+      "title": "The sequence caption card covers the building",
+      "observed": "The 448×280 paper card at the stage's lower left covers the pavilion's west columns and plinth, the same plinth the Morning caption describes. The 'One day at Hald.' heading sits over the building.",
+      "expected": "ART_DIRECTION crop rule: 'a headline over an image must sit entirely on sky or on a flat wall, never across the building.'",
+      "evidence": [ { "shot": "desktop/fold-03.png", "region": "lower-left card" }, { "shot": "desktop/fold-05.png", "region": "lower-left card" } ],
+      "recommendation": "Move the card into the sky at columns 9–12, top 8–35% of the stage (the dusk sky stays dark enough behind a paper card). Alternatively, dock the captions below the stage on desktop as mobile already does.",
+      "effort": "S"
+    },
+    {
+      "id": "F8", "severity": "P3", "criterion": "typography",
+      "title": "Sun-diagram labels collide with gridlines and curves",
+      "observed": "'21 June · 57.3°' sits on the 60° gridline at 1440. At 390 the June curve runs through '21 March · 33.9°'.",
+      "expected": "Exact: computed numbers must read cleanly.",
+      "evidence": [ { "shot": "desktop/fold-10.png", "region": "diagram apex labels" }, { "shot": "mobile/sections/08-approach.png", "region": "diagram labels" } ],
+      "recommendation": "Give the SVG labels a paper-coloured halo (stroke #f4f0e7, 4 px, paint-order: stroke) and anchor the March label left of its apex on narrow widths.",
+      "effort": "S"
+    },
+    {
+      "id": "F9", "severity": "P3", "criterion": "typography",
+      "title": "'Read the project →' underline is split in two",
+      "observed": "The text and the arrow each carry their own underline, with a gap between them, on every spread and on 'View all work →'.",
+      "expected": "One link, one rule (craft detail at typography 8).",
+      "evidence": [ { "shot": "desktop/fold-07.png", "region": "'Read the project →'" }, { "shot": "mobile/fold-10.png", "region": "'View all work →'" } ],
+      "recommendation": "Underline only the text span and leave the arrow undecorated, or draw one border-bottom on the anchor across both.",
+      "effort": "S"
+    },
+    {
+      "id": "F10", "severity": "P3", "criterion": "composition",
+      "title": "Project-page h1 is off the grid edge",
+      "observed": "Inner page, not in this run. Live, the h1 'Hald Pavilion' starts at x=101 while the facts list and every other block start at x=58 (1440 wide); on mobile the offset is about 19 px (/tmp/critic-an/d-hald-top.png, m-chapel-top.png).",
+      "expected": "One left edge on the 12-column grid (outer margin clamp(20px, 4vw, 64px)).",
+      "evidence": [ { "shot": "contact-sheet.png", "region": "not captured: inner page, see /tmp/critic-an/d-hald-top.png" } ],
+      "recommendation": "Remove the extra inset on .project-head h1 so it starts at the grid margin. Add the inner pages to the verify capture so this is checked every run.",
+      "effort": "S"
+    },
+    {
+      "id": "F11", "severity": "P3", "criterion": "interaction",
+      "title": "The studio image has an undocumented reveal, and the capture caught it empty",
+      "observed": "The section crop shows the studio caption under a blank paper area where the image should be. Live, the figure carries class 'reveal is-in', but INTERACTIONS lists studio motion as 'none'.",
+      "expected": "INTERACTIONS: clip reveals only on the three spreads, and content is never hidden waiting for motion.",
+      "evidence": [ { "shot": "desktop/sections/09-studio.png", "region": "left half" } ],
+      "recommendation": "Remove .reveal from the studio figure, or add it to INTERACTIONS.md and make capture wait for .is-in before cropping.",
+      "effort": "S"
+    },
+    {
+      "id": "F12", "severity": "P3", "criterion": "composition",
+      "title": "Mobile index rows stack meta into three lines",
+      "observed": "Each row puts place, year and programme on separate mono lines, so the three rows take about 430 px of a 844 px screen.",
+      "expected": "A dense index that recomposes for mobile (composition 8).",
+      "evidence": [ { "shot": "mobile/fold-10.png", "region": "All work rows" } ],
+      "recommendation": "On mobile, set the meta as one inline line, 'Jutland · 2025 · retreat and gathering room', as /work/ already does.",
+      "effort": "S"
+    },
+    {
+      "id": "F13", "severity": "P3", "criterion": "composition",
+      "title": "The hero headline spans columns 5–12, not 7–12",
+      "observed": "The h1 starts at x=585 (about column 5/6) and is 764 px wide. It still sits entirely on sky in two balanced lines.",
+      "expected": "ART_DIRECTION: 'the headline sits on the sky in columns 7–12'.",
+      "evidence": [ { "shot": "desktop/fold-01.png", "region": "hero headline" } ],
+      "recommendation": "Keep the two-line lockup, which is better than a three-line wrap in columns 7–12. Update ART_DIRECTION to say columns 6–12 so the doc matches the render.",
+      "effort": "S"
+    }
+  ],
+  "preserve": [
+    "Hero lockup: Cormorant 300 at 106.56 px (5.67× body), italic 'before', two lines on sky, a lead underneath and a mono caption on the mat edge, with the tall render on mobile",
+    "Paper/ink UI with no shadows, one 2 px radius, lamp-ink for text accents and lamp amber only for non-text light marks",
+    "Live computed sun readout and the 1 px lamp progress line on the sequence",
+    "Computed sun-path diagram with latitude caption on home and project pages",
+    "Mono 'Study —' caption layer with place · year · material on every image",
+    "Spreads: 7 + 4 columns, alternating sides, text bottom-aligned to the image",
+    "Typographic 'All work' index with 1 px rules and the /work/ rows naming 'the hour'",
+    "Reduced-motion fallback: dusk poster, three captions in flow, readout 'sun 1.0° · NW'",
+    "The blue-hour hero render and the Lysø dusk render",
+    "Contact form behaviour: inline errors, focus to the first invalid field, success replaces the form with honest demo copy",
+    "Full-screen mobile menu sheet with serif links and correct focus handling"
+  ],
+  "templateTells": [
+    { "id": "warm-offwhite-ground", "verdict": "intentional", "note": "The receipt's tells list is empty. The paper #f4f0e7 is sampled from the renders, and there is no terracotta; it serves 'Warm, reserved'." },
+    { "id": "serif-display-grotesque-body", "verdict": "intentional", "note": "Mandated by brief #42. It is made distinct by the 5.67× scale, the 300 weight and the mono caption layer." }
+  ],
+  "verdict": "refine",
+  "summary": "The direction is right and the system is disciplined: the paper/ink palette, the 5.67× serif lockup, the mono caption layer, computed readouts and diagrams, real spreads, and correct reduced-motion and focus behaviour. What holds it back is the imagery, not the UI. The signature sequence shows no light change from morning to noon, two renders don't show the light their captions name, and the same pavilion view repeats from hero to sequence to spread and on every project page."
+}

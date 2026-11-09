@@ -1,0 +1,76 @@
+{
+  "site": "atelier-north",
+  "runId": "20261109-000624Z-verify",
+  "url": "http://localhost:3000",
+  "at": "2026-11-09T00:08:03.419Z",
+  "floorsFailed": [
+    "content stuck hidden"
+  ],
+  "findings": [
+    {
+      "check": "images-never-loaded",
+      "criterion": "runtime_health",
+      "severity": "blocker",
+      "viewports": [
+        "desktop",
+        "laptop",
+        "tablet",
+        "mobile",
+        "mobile-sm"
+      ],
+      "message": "4 lazy image(s) never loaded after a full scroll (hidden by a reveal that never ran?)",
+      "details": [
+        "/img/pavilion-tall-1080.webp",
+        "/img/terraces-wide-1440.webp",
+        "/img/chapel-tall-1080.webp",
+        "/img/study-wide-1440.webp",
+        "/img/pavilion-tall-1080.webp",
+        "/img/terraces-wide-1440.webp",
+        "/img/chapel-tall-1080.webp",
+        "/img/terraces-wide-1440.webp",
+        "/img/chapel-tall-1080.webp",
+        "/img/study-wide-1440.webp",
+        "/img/terraces-wide-1440.webp",
+        "/img/chapel-tall-1080.webp",
+        "/img/study-wide-1440.webp",
+        "/img/terraces-wide-1440.webp",
+        "/img/chapel-tall-1080.webp",
+        "/img/study-wide-1440.webp"
+      ]
+    }
+  ],
+  "interact": {
+    "links": {
+      "checked": 6,
+      "broken": []
+    },
+    "anchors": {
+      "missing": []
+    },
+    "focus": {
+      "checked": 19,
+      "invisible": [],
+      "hiddenFocus": []
+    },
+    "mobileNav": {
+      "found": true,
+      "opens": true,
+      "closesOnEscape": true,
+      "note": ""
+    },
+    "forms": [],
+    "consoleErrors": [],
+    "reducedMotion": {
+      "animated": true,
+      "respects": true,
+      "note": "running animations 1 → 0 with reduce (infinite: 0 → 0); reduced-motion media rule present"
+    }
+  },
+  "perf": null,
+  "build": {
+    "build": "pass",
+    "lint": "skip",
+    "notes": []
+  },
+  "tells": []
+}

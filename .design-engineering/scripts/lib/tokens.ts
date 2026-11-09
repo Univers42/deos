@@ -122,6 +122,12 @@ const toPx = (v: unknown): number | null => {
   if (!m) return null;
   return m[2] === 'rem' || m[2] === 'em' ? parseFloat(m[1]) * 16 : parseFloat(m[1]);
 };
+/** Type-scale size: a fluid clamp(min, preferred, max) counts at its maximum. */
+const scalePx = (v: unknown): number | null => {
+  const s = dim(v).trim();
+  const c = s.match(/^clamp\((.*)\)$/);
+  return c ? toPx(c[1].split(',').pop()!.trim()) : toPx(s);
+};
 
 export type ContrastResult = { fg: string; bg: string; ratio: number; min: number; use?: string; pass: boolean };
 
@@ -140,7 +146,7 @@ export function checkTokens(tree: Record<string, any>): { issues: TokenIssue[]; 
 
   // Type scale must be monotonic in declaration order within the text group.
   const sizes = tokens.filter((t) => (GROUP_ALIASES[t.path[0]] ?? t.path[0]) === 'text')
-    .map((t) => ({ t, px: toPx(t.type === 'typography' ? (t.value as any)?.fontSize : t.value) }))
+    .map((t) => ({ t, px: scalePx(t.type === 'typography' ? (t.value as any)?.fontSize : t.value) }))
     .filter((x) => x.px !== null) as Array<{ t: Token; px: number }>;
   if (sizes.length >= 3) {
     const sorted = [...sizes].sort((a, b) => a.px - b.px);

@@ -28,14 +28,20 @@ export function lintSource(file: string, src: string): LintIssue[] {
   const hasFocusVisible = /focus-visible/.test(src);
   const hasReducedMotion = /prefers-reduced-motion|useReducedMotion|reducedMotion|motion-reduce/.test(src);
   let animates = false, fadeUps = 0;
+  let inStyleBlock = false;
+  // Markup: only the places where a colour is *applied* count (visible text may document a hex value).
+  const STYLED = /(?:style|class|className|fill|stroke|color)=(?:"[^"]*"|'[^']*'|\{\{?[^}]*\}?\})|(?:bg|text|border|from|via|to|fill|stroke|ring|outline|shadow)-\[[^\]]*\]|(?:^|[\s{;,])(?:color|background(?:-color)?|border(?:-[a-z]+)?-color|border|fill|stroke|box-shadow|outline-color|caret-color|accent-color)\s*:\s*[^;]+/g;
 
   lines.forEach((raw, i) => {
     const n = i + 1;
     const line = raw.replace(/\/\/.*$/, '');
     if (/^\s*(\*|\/\*|<!--)/.test(raw)) return;
+    if (!isStyle && /<style[\s>]/i.test(raw)) inStyleBlock = true;
     if (!tokenFile) {
-      const colorLits = line.match(/#[0-9a-fA-F]{3,8}\b|(?:rgba?|hsla?|oklch|oklab)\([^)]*\)/g)?.filter((m) => !/^#\d{1,3}$/.test(m) || m.length > 4) ?? [];
-      const inCssValue = isStyle ? /:\s*[^;]*$|;/.test(line) && !/var\(--/.test(line.split(':')[1] ?? '') : /className|class=|style=|bg-\[|text-\[|border-\[|fill=|stroke=|color:|background/.test(line);
+      const cssLike = isStyle || inStyleBlock;
+      const scope = cssLike ? line.replace(/--[\w-]+\s*:\s*[^;]+;?/g, '') : (line.match(STYLED) ?? []).join(' ');
+      const colorLits = scope.match(/#[0-9a-fA-F]{3,8}\b|(?:rgba?|hsla?|oklch|oklab)\([^)]*\)/g)?.filter((m) => !/^#\d{1,3}$/.test(m) || m.length > 4) ?? [];
+      const inCssValue = cssLike ? /:\s*[^;]*$|;/.test(line) && !/var\(--/.test(line.split(':')[1] ?? '') : colorLits.length > 0;
       if (colorLits.length && inCssValue && !/url\(|href=|src=|@import|sourceMappingURL/.test(line)) add('hardcoded-color', 'warn', n, `raw colour ${colorLits.slice(0, 2).join(', ')} — use a design token (var(--color-…) or its utility)`);
       if (isStyle && /font-size\s*:\s*\d+(\.\d+)?px/.test(line)) add('raw-font-size', 'info', n, 'raw px font-size — use a type token (var(--text-…))');
     }
@@ -58,6 +64,7 @@ export function lintSource(file: string, src: string): LintIssue[] {
       const hues = stops.map((s) => parseColor(s)).filter(Boolean).map((c) => hueSat(c!)).filter((h) => h.s > 0.35);
       if (hues.length >= 2 && hues.every((h) => h.h >= 220 && h.h <= 300)) add('ai-gradient', 'warn', n, 'indigo→violet gradient: the most recognisable AI-template tell — derive colour from the brand');
     }
+    if (/<\/style>/i.test(raw)) inStyleBlock = false;
   });
   if (fadeUps >= 3) add('fade-up-everywhere', 'info', 1, `${fadeUps} opacity:0 + translateY entrances — vary motion by meaning; one signature moment beats uniform fade-ups`);
   if (animates && !hasReducedMotion && !tokenFile) add('reduced-motion', 'info', 1, 'motion without a prefers-reduced-motion path in this file (fine only if handled globally)');

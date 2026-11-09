@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visit and book — VERRE</title>
+<meta name="description" content="Walk in for the counter, or book a table for two to six (demonstration site).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Visit and book — VERRE">
+<meta property="og:description" content="Walk in for the counter, or book a table for two to six (demonstration site).">
+<meta property="og:image" content="/img/counter-wide-1080.webp">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/commissioner-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles/tokens.css">
+<link rel="stylesheet" href="/styles/base.css">
+<link rel="stylesheet" href="/styles/layout.css">
+<link rel="stylesheet" href="/styles/components.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/ui/status.js"></script>
+<script type="module" src="/ui/header.js"></script>
+<script type="module" src="/ui/menu.js"></script>
+<script type="module" src="/ui/book.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- shell:header -->
+<header class="site-header" data-header>
+  <div class="site-header__bar">
+    <a class="wordmark" href="/">VERRE</a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="/list/">The list</a></li>
+        <li><a class="site-nav__link" href="/visit/" aria-current="page">Visit</a></li>
+        <li><a class="site-nav__link" href="/story/">Story</a></li>
+      </ul>
+    </nav>
+    <p class="status" data-status>
+      <span class="status__dot" aria-hidden="true"></span>
+      <span class="status__full" data-status-full>Tuesday to Saturday, 18:00–00:30</span>
+      <span class="status__short" data-status-short></span>
+    </p>
+    <a class="button button--primary site-header__book" href="/visit/#book">Book a table</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>Menu</button>
+  </div>
+</header>
+<div class="menu-sheet" id="menu" data-menu hidden>
+  <nav aria-label="Menu">
+    <ul class="menu-sheet__list">
+      <li><a class="menu-sheet__link" href="/list/">The list</a></li>
+      <li><a class="menu-sheet__link" href="/visit/" aria-current="page">Visit</a></li>
+      <li><a class="menu-sheet__link" href="/story/">Story</a></li>
+    </ul>
+  </nav>
+  <p class="status" data-status>
+    <span class="status__dot" aria-hidden="true"></span>
+    <span class="status__full" data-status-full>Tuesday to Saturday, 18:00–00:30</span>
+  </p>
+  <a class="button button--primary button--block" href="/visit/#book">Book a table</a>
+</div>
+<!-- /shell:header -->
+
+<main id="main" tabindex="-1">
+
+  <!-- 01 Intro and 02 Hours and address, one section with one counter line (contracts/visit.md §01–02): the facts sit
+       in the first fold instead of two section paddings below the h1 -->
+  <section class="section section--first" data-section="intro" aria-labelledby="visit-title">
+    <div class="grid">
+      <div class="c1-7 stack">
+        <h1 id="visit-title">Visit</h1>
+        <p class="lead">Walk in for the counter, or book a table for two to six.</p>
+        <p><a class="link link--action" href="#book">Book a table</a></p>
+      </div>
+    </div>
+    <div class="grid split split--reversed section-gap visit-facts">
+      <figure class="c8-12 figure figure--wide split__text">
+        <picture>
+          <source type="image/avif" srcset="/img/window-wide-640.avif 640w, /img/window-wide-1080.avif 1080w, /img/window-wide-1440.avif 1440w" sizes="(min-width: 1200px) 40vw, (min-width: 768px) 46vw, 100vw" width="1920" height="1200">
+          <source type="image/webp" srcset="/img/window-wide-640.webp 640w, /img/window-wide-1080.webp 1080w, /img/window-wide-1440.webp 1440w" sizes="(min-width: 1200px) 40vw, (min-width: 768px) 46vw, 100vw" width="1920" height="1200">
+          <img src="/img/window-wide-1080.webp" width="1920" height="1200" loading="lazy" decoding="async"
+            alt="A shopfront at night with the word VERRE in silvered letters on the window, and inside, a candlelit counter with glasses of wine and shelves of bottles.">
+        </picture>
+      </figure>
+      <dl class="c1-6 hours hours--facts split__rows">
+        <div><dt>Open</dt><dd>Tuesday to Saturday, 18:00–00:30</dd></div>
+        <div><dt>Kitchen</dt><dd>18:30–23:00</dd></div>
+        <div><dt>Closed</dt><dd>Sunday and Monday</dd></div>
+        <div><dt>Address</dt><dd><mark class="placeholder">[PLACEHOLDER: street address, Marseille; owner: client]</mark></dd></div>
+        <div><dt>Phone</dt><dd><mark class="placeholder">[PLACEHOLDER: phone number; owner: client]</mark></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:bonsoir@verre.example">bonsoir@verre.example</a></dd></div>
+        <div><dt>Getting here</dt><dd><mark class="placeholder">[PLACEHOLDER: nearest metro stop and walking time; owner: client]</mark></dd></div>
+      </dl>
+      <div class="counter"></div>
+      <p class="meta below-counter c1-6">Sample hours.</p>
+      <p class="caption below-counter c8-12">Render — look for the silvered letters on the window</p>
+    </div>
+  </section>
+
+  <!-- 03 Book a table: §24 contact form; 04 its states (contracts/visit.md §03–04) -->
+  <section class="section" id="book" data-section="book" aria-labelledby="book-title">
+    <div class="grid">
+      <div class="c1-7">
+        <h2 id="book-title">Book a table</h2>
+        <p class="form__required section-gap-sm">Fields marked * are required.</p>
+        <form class="form section-gap-sm" data-book novalidate aria-labelledby="book-title">
+          <div class="form__row form__row--pair">
+            <div class="field">
+              <label for="date">Date <span aria-hidden="true">*</span></label>
+              <input id="date" name="date" type="date" required aria-describedby="date-help">
+              <p class="field__help" id="date-help">Tuesday to Saturday.</p>
+              <p class="field__error" id="date-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="time">Time <span aria-hidden="true">*</span></label>
+              <select id="time" name="time" required>
+                <option value="">Choose a time</option>
+                <option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option>
+                <option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option>
+              </select>
+              <p class="field__error" id="time-error" hidden></p>
+            </div>
+          </div>
+          <div class="field field--short">
+            <label for="party">Party <span aria-hidden="true">*</span></label>
+            <select id="party" name="party" required aria-describedby="party-help">
+              <option value="">Choose</option>
+              <option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+            </select>
+            <p class="field__help" id="party-help">More than six? <mark class="placeholder">[PLACEHOLDER: group bookings contact; owner: client]</mark></p>
+            <p class="field__error" id="party-error" hidden></p>
+          </div>
+          <div class="form__row form__row--pair">
+            <div class="field">
+              <label for="name">Name <span aria-hidden="true">*</span></label>
+              <input id="name" name="name" type="text" autocomplete="name" required>
+              <p class="field__error" id="name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="email">Email <span aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+              <p class="field__error" id="email-error" hidden></p>
+            </div>
+          </div>
+          <div class="field field--short">
+            <label for="phone">Phone <span class="field__optional">(optional)</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="note">Note <span class="field__optional">(optional)</span></label>
+            <textarea id="note" name="note" rows="3" aria-describedby="note-help"></textarea>
+            <p class="field__help" id="note-help">Allergies, a birthday, a high chair.</p>
+          </div>
+          <div class="form__actions">
+            <button class="button button--primary" type="submit">Request the table</button>
+          </div>
+        </form>
+      </div>
+      <div class="counter"></div>
+      <p class="meta below-counter">Demonstration site: nothing is sent.</p>
+    </div>
+  </section>
+
+  <!-- 05 Good to know: §5 index list, 3 rows (contracts/visit.md §05) -->
+  <section class="section" data-section="good-to-know" aria-labelledby="rules-title">
+    <div class="grid index">
+      <div class="index__head">
+        <h2 id="rules-title">Good to know</h2>
+      </div>
+      <ul class="index__body rules">
+        <li>The counter is never booked: walk in from 18:00.</li>
+        <li>Tables are for two to six. More than six: <mark class="placeholder">[PLACEHOLDER: group bookings contact; owner: client]</mark>.</li>
+        <li>Allergies: tell us in the note, and again at the counter.</li>
+      </ul>
+      <div class="counter"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- shell:footer -->
+<footer class="site-footer">
+  <div class="grid">
+    <div class="site-footer__brand">
+      <a class="wordmark" href="/">VERRE</a>
+      <p>Wine by the glass, from pale to dark.</p>
+    </div>
+    <div class="site-footer__hours">
+      <h2 class="site-footer__title">Hours (sample)</h2>
+      <p class="num">Tuesday to Saturday, 18:00–00:30<br>Kitchen 18:30–23:00<br>Closed Sunday and Monday</p>
+    </div>
+    <div class="site-footer__address">
+      <h2 class="site-footer__title">Address</h2>
+      <p><mark class="placeholder">[PLACEHOLDER: street address, Marseille; owner: client]</mark><br><mark class="placeholder">[PLACEHOLDER: phone number; owner: client]</mark><br><a href="mailto:bonsoir@verre.example">bonsoir@verre.example</a></p>
+    </div>
+    <nav class="site-footer__nav" aria-label="Footer">
+      <ul class="site-footer__links">
+        <li><a href="/list/">The list</a></li>
+        <li><a href="/list/#kitchen">Kitchen</a></li>
+        <li><a href="/visit/">Visit</a></li>
+        <li><a href="/visit/#book">Book a table</a></li>
+        <li><a href="/story/">Story</a></li>
+      </ul>
+    </nav>
+    <div class="site-footer__legal">
+      <p>VERRE is a fictional wine bar, made to demonstrate DEOS. The list, prices and hours are a sample, nothing can be booked, and every image is a Blender render or a computed graphic.</p>
+      <p>© 2026 VERRE (demo).</p>
+    </div>
+  </div>
+</footer>
+<!-- /shell:footer -->
+</body>
+</html>

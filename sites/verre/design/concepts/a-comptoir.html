@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept A — Comptoir de nuit · VERRE style tile</title>
+<meta name="description" content="Style tile for VERRE concept A: the view from a stool at nine in the evening. Bodoni Moda over Commissioner, a tinted room-dark ground, the float-glass counter line, and a dolly along a flight of six glasses.">
+<style>
+  @font-face { font-family: "Bodoni Moda"; src: url(fonts/bodoni-moda-latin-standard-normal.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+  @font-face { font-family: "Bodoni Moda"; src: url(fonts/bodoni-moda-latin-standard-italic.woff2) format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Commissioner"; src: url(fonts/commissioner-latin-standard-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+  :root {
+    /* sampled from raw/draft/counter-wide.png (R3: wall cluster oklch .23 .06 46 → chroma halved for a large surface) */
+    --room: oklch(0.17 0.024 50); --room-raised: oklch(0.21 0.026 50); --room-deep: oklch(0.13 0.02 50);
+    --ivory: oklch(0.93 0.022 85); --muted: oklch(0.72 0.03 70); --hair: oklch(0.34 0.03 55);
+    /* the counter's float-glass edge: T = exp(-sigma·0.68 m), sigma = (2.2, 0.55, 1.6)/m in verre.py → oklch(.813 .119 153); used as a hairline only */
+    --edge: oklch(0.70 0.07 158);
+    --display: "Bodoni Moda", "Didot", Georgia, serif; --text: "Commissioner", system-ui, sans-serif;
+    --pad: clamp(20px, 4vw, 64px);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--room); }
+  body { margin: 0; background: var(--room); color: var(--ivory); font: 400 17px/1.6 var(--text); }
+  .board { display: flex; justify-content: space-between; gap: 24px; padding: 22px var(--pad); border-bottom: 1px solid var(--hair); font-size: 13px; letter-spacing: .02em; color: var(--muted); }
+  .board b { color: var(--ivory); font-weight: 500; }
+  /* hero: #5 full-bleed render, headline on the dark wall, the counter line across the bottom third */
+  .hero { position: relative; min-height: min(92vh, 860px); overflow: hidden; isolation: isolate; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; z-index: -1; }
+  .hero .nav { display: flex; justify-content: space-between; align-items: center; padding: 22px var(--pad); font-size: 15px; }
+  .hero .word { font: 500 22px/1 var(--display); letter-spacing: .32em; }
+  .hero .nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; align-items: center; }
+  .open { display: inline-flex; gap: 10px; align-items: center; color: var(--ivory); font-variant-numeric: tabular-nums; }
+  .open i { width: 7px; height: 7px; border-radius: 50%; background: oklch(0.78 0.14 60); box-shadow: 0 0 10px oklch(0.78 0.14 60 / .8); }
+  .hero .copy { position: absolute; left: var(--pad); top: 21%; max-width: 42rem; }
+  .hero h1 { margin: 0 0 22px; font: 400 clamp(56px, 8.4vw, 136px)/.94 var(--display); letter-spacing: -0.02em; font-variation-settings: "opsz" 96; text-wrap: balance; }
+  .hero h1 em { font-style: italic; }
+  .hero p { margin: 0 0 30px; max-width: 34ch; font-size: 19px; color: var(--ivory); }
+  .counter-line { position: absolute; left: 0; right: 0; bottom: 14%; border-top: 1px solid var(--edge); }
+  .counter-line span { position: absolute; right: var(--pad); top: 8px; font-size: 12px; letter-spacing: .04em; color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; font: 500 16px/1 var(--text); text-decoration: none; border: 1px solid var(--ivory); }
+  .btn.primary { background: var(--ivory); color: var(--room); }
+  .btn.ghost { color: var(--ivory); }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .wrap { padding: clamp(56px, 8vw, 128px) var(--pad); display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; border-top: 1px solid var(--hair); }
+  .spec { grid-column: 1 / span 7; }
+  .spec .d1 { font: 400 clamp(52px, 6.4vw, 104px)/1 var(--display); margin: 0 0 6px; letter-spacing: -0.015em; font-variation-settings: "opsz" 96; }
+  .spec .d2 { font: 400 italic clamp(28px, 3vw, 44px)/1.15 var(--display); margin: 0 0 28px; color: var(--ivory); }
+  .spec p { max-width: 60ch; margin: 0 0 14px; }
+  .spec .meta { font-size: 13px; color: var(--muted); letter-spacing: .02em; }
+  .swatches { grid-column: 9 / span 4; display: grid; gap: 10px; align-content: start; font-size: 13px; }
+  .sw { display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: center; }
+  .sw i { height: 44px; border: 1px solid var(--hair); }
+  .sw span { color: var(--muted); display: block; }
+  /* the list on the counter line: wines stand on one rule like glasses on the counter */
+  .list { grid-column: 1 / -1; margin-top: 40px; }
+  .list h2 { font: 400 clamp(40px, 4.4vw, 68px)/1 var(--display); margin: 0 0 8px; font-variation-settings: "opsz" 72; }
+  .list .lede { color: var(--muted); margin: 0 0 40px; }
+  .row { display: grid; grid-template-columns: 64px 28px minmax(0, 1.4fr) minmax(0, 1.2fr) 90px 90px; gap: 18px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--hair); }
+  .row:first-of-type { border-top: 1px solid var(--edge); }
+  .row .no { font: 400 italic 26px/1 var(--display); color: var(--muted); }
+  .row .drop { width: 18px; height: 18px; border-radius: 50%; align-self: center; box-shadow: inset 0 0 0 1px oklch(1 0 0 / .12); }
+  .row .name { font: 400 italic 28px/1.1 var(--display); }
+  .row .how { color: var(--muted); font-size: 15px; }
+  .row .p { text-align: right; font-variant-numeric: tabular-nums; }
+  .row .p small { display: block; color: var(--muted); font-size: 12px; }
+  .states { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-top: 48px; font-size: 13px; color: var(--muted); }
+  .states .hover { background: oklch(0.86 0.03 80); color: var(--room); }
+  .states .focus { outline: 2px solid var(--ivory); outline-offset: 4px; }
+  .states .disabled { opacity: 1; background: transparent; color: var(--muted); border-color: var(--hair); }
+  .seq { grid-column: 1 / -1; display: grid; grid-template-columns: 7fr 5fr; gap: 24px; align-items: end; margin-top: 64px; }
+  .seq img { width: 100%; display: block; }
+  .seq .cap { font-size: 13px; color: var(--muted); }
+  .seq .read { font: 400 italic 30px/1.2 var(--display); color: var(--ivory); margin: 0 0 8px; }
+  @media (max-width: 760px) {
+    .hero .nav ul li:not(.keep) { display: none; }
+    .hero .copy { top: auto; bottom: 22%; }
+    .spec, .swatches { grid-column: 1 / -1; }
+    .row { grid-template-columns: 40px 18px 1fr 70px; }
+    .row .how, .row .p.t { display: none; }
+    .seq { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="board"><span><b>VERRE · Concept A — Comptoir de nuit</b> · the view from a stool at nine in the evening</span><span>Bodoni Moda + Commissioner · room-dark ground · counter line · signature: dolly along a flight of six</span></div>
+
+<header class="hero">
+  <img src="img/counter-wide.jpg" alt="Three glasses on a glass-topped counter at night, a pale white sharp in front, a rosé and a dark red behind, candles and shelves of bottles out of focus." width="960" height="600">
+  <div class="nav"><span class="word">VERRE</span>
+    <ul><li>The list</li><li>Visit</li><li>Story</li><li class="keep"><span class="open"><i></i>Open tonight · 18:00–00:30</span></li></ul></div>
+  <div class="copy">
+    <h1>Pale to dark, <em>by the glass.</em></h1>
+    <p>A wine bar and kitchen in an old glazier’s shop in Marseille. Eighteen natural wines, poured from the palest to the darkest.</p>
+    <div class="actions"><a class="btn primary" href="#">Book a table</a><a class="btn ghost" href="#">See the list</a></div>
+  </div>
+  <div class="counter-line"><span>Render — the counter, 21:00 · float glass 19 mm over oak · candles 1 850 K</span></div>
+</header>
+
+<section class="wrap">
+  <div class="spec">
+    <p class="d1">Mourvèdre, Bandol</p>
+    <p class="d2">two years in large casks, and the end of the list</p>
+    <p>Commissioner 400 for reading, 17–19 px, warm ivory on the room colour. A 12 cl glass fills our bowl 37 mm deep; a 6 cl taste, 25 mm. We pour you a taste before you choose.</p>
+    <p class="meta">Display: Bodoni Moda 400, opsz 96, 104–136 px, tracking −2% · Italic for names of wines and dishes · Body: Commissioner 400/500 · scale 136 ÷ 17 = 8×</p>
+  </div>
+  <div class="swatches">
+    <div class="sw"><i style="background:var(--room)"></i><div>Room <span>oklch .17 .024 50 · page</span></div></div>
+    <div class="sw"><i style="background:var(--room-raised)"></i><div>Room, raised <span>panels, menu sheet</span></div></div>
+    <div class="sw"><i style="background:var(--ivory)"></i><div>Ivory <span>text 15.7:1 on room</span></div></div>
+    <div class="sw"><i style="background:var(--muted)"></i><div>Muted <span>meta 7.8:1 on room</span></div></div>
+    <div class="sw"><i style="background:var(--edge)"></i><div>Float-glass edge <span>the counter line, hairline only</span></div></div>
+    <div class="sw"><i style="background:linear-gradient(90deg,#faf7da,#efc172,#f1b094,#d45a55,#7c1227)"></i><div>The wines <span>content colour, computed per wine</span></div></div>
+  </div>
+
+  <div class="list">
+    <h2>Tonight’s list, pale to dark</h2>
+    <p class="lede">Sample list · 6 cl taste / 12 cl glass</p>
+    <div class="row"><span class="no">01</span><i class="drop" style="background:#faf7da"></i><span class="name">Clairette, Languedoc</span><span class="how">pressed straight off the skins</span><span class="p t">3.5 €<small>6 cl</small></span><span class="p">7 €<small>12 cl</small></span></div>
+    <div class="row"><span class="no">08</span><i class="drop" style="background:#efc172"></i><span class="name">Grenache gris, Roussillon</span><span class="how">four weeks on the skins</span><span class="p t">5 €<small>6 cl</small></span><span class="p">9 €<small>12 cl</small></span></div>
+    <div class="row"><span class="no">10</span><i class="drop" style="background:#f1b094"></i><span class="name">Cinsault, Provence</span><span class="how">rosé, pressed at once</span><span class="p t">4 €<small>6 cl</small></span><span class="p">7 €<small>12 cl</small></span></div>
+    <div class="row"><span class="no">18</span><i class="drop" style="background:#7c1227"></i><span class="name">Mourvèdre, Bandol</span><span class="how">two years in large casks</span><span class="p t">6.5 €<small>6 cl</small></span><span class="p">12 €<small>12 cl</small></span></div>
+  </div>
+
+  <div class="seq">
+    <img src="img/flight-wide-055.jpg" alt="" width="960" height="600">
+    <div><p class="read">No. 10 · Cinsault, Provence</p><p class="cap">Signature: the camera tracks along six glasses as you scroll, pale to dark. The readout names the glass in front of you and how much of the candle comes through it: 64%.</p></div>
+  </div>
+
+  <div class="states">
+    <a class="btn primary" href="#">Book a table</a><span>default</span>
+    <a class="btn primary hover" href="#">Book a table</a><span>hover</span>
+    <a class="btn primary focus" href="#">Book a table</a><span>focus-visible</span>
+    <a class="btn ghost" href="#">See the list</a><span>secondary</span>
+    <a class="btn disabled" href="#" aria-disabled="true">Fully booked</a><span>disabled</span>
+  </div>
+</section>
+</body>
+</html>

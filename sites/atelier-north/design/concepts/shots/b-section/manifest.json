@@ -1,0 +1,125 @@
+{
+  "runId": "20261108-205511Z",
+  "site": null,
+  "url": "file://<repo>/sites/atelier-north/design/concepts/b-section.html",
+  "label": null,
+  "createdAt": "2026-11-08T20:55:20.824Z",
+  "browser": {
+    "version": "158.0.8127.18",
+    "executable": "playwright default"
+  },
+  "options": {
+    "viewports": [
+      "desktop",
+      "mobile"
+    ],
+    "freeze": false,
+    "reducedMotion": false,
+    "audit": false,
+    "axe": "key",
+    "motion": false
+  },
+  "contactSheet": "contact-sheet.png",
+  "motionSheets": {},
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "mobile": false,
+      "docHeight": 1663,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "shots": {
+        "folds": [
+          "desktop/fold-01.png",
+          "desktop/fold-02.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-hero-composition",
+            "file": "desktop/sections/01-hero-composition.png",
+            "y": 66,
+            "h": 620
+          },
+          {
+            "name": "02-drawings-generated-from-the-site-latitud",
+            "file": "desktop/sections/02-drawings-generated-from-the-site-latitud.png",
+            "y": 686,
+            "h": 464
+          },
+          {
+            "name": "03-type-palette-and-controls",
+            "file": "desktop/sections/03-type-palette-and-controls.png",
+            "y": 1150,
+            "h": 513
+          }
+        ],
+        "motion": []
+      },
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "measure": null,
+      "axe": null,
+      "ms": 3906
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "docHeight": 2168,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "shots": {
+        "folds": [
+          "mobile/fold-01.png",
+          "mobile/fold-02.png",
+          "mobile/fold-03.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-board-head",
+            "file": "mobile/sections/01-board-head.png",
+            "y": 0,
+            "h": 99
+          },
+          {
+            "name": "02-hero-composition",
+            "file": "mobile/sections/02-hero-composition.png",
+            "y": 99,
+            "h": 625
+          },
+          {
+            "name": "03-drawings-generated-from-the-site-latitud",
+            "file": "mobile/sections/03-drawings-generated-from-the-site-latitud.png",
+            "y": 725,
+            "h": 522
+          },
+          {
+            "name": "04-type-palette-and-controls",
+            "file": "mobile/sections/04-type-palette-and-controls.png",
+            "y": 1246,
+            "h": 921
+          }
+        ],
+        "motion": []
+      },
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "measure": null,
+      "axe": null,
+      "ms": 4970
+    }
+  ]
+}

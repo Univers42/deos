@@ -53,6 +53,7 @@ Load on demand. Each module follows the same shape: *Why it matters → Principl
 |---|---|
 | `motion-principles.md` | easing, duration, choreography, one signature moment, reduced motion |
 | `scroll-and-3d.md` | choosing between CSS scroll timelines, GSAP, frame sequences, video scrub, Three.js; budgets |
+| `3d-scroll-sites.md` | frame sequence vs live 3D vs white model; one source of truth for renders and live geometry; scroll-film camera rules, framing clear of text, budgets, verifying 3D, three.js r186+ gotchas |
 
 ### engineering/
 | Module | Covers |

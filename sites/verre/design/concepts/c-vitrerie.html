@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept C — Vitrerie · VERRE style tile</title>
+<meta name="description" content="Style tile for VERRE concept C: meet the bar from the street, through the glazier's old window. Big Shoulders sign capitals over Newsreader, a page built in window panes, and silvered lettering that slides over the lit room.">
+<style>
+  @font-face { font-family: "Big Shoulders"; src: url(fonts/big-shoulders-latin-standard-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: "Newsreader"; src: url(fonts/newsreader-latin-standard-normal.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: "Newsreader"; src: url(fonts/newsreader-latin-standard-italic.woff2) format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
+  :root {
+    /* the shopfront's painted timber (render material "frame") and the warm room seen through it */
+    --frame: oklch(0.21 0.022 165); --frame-deep: oklch(0.16 0.018 165); --room: oklch(0.24 0.04 50);
+    --sign: oklch(0.90 0.01 95); --text: oklch(0.92 0.02 88); --muted: oklch(0.74 0.02 120);
+    --display: "Big Shoulders", "Arial Narrow", sans-serif; --serif: "Newsreader", Georgia, serif;
+    --bar: 14px; --pad: clamp(20px, 4vw, 64px);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--frame); color: var(--text); font: 400 19px/1.55 var(--serif); }
+  .board { display: flex; justify-content: space-between; gap: 24px; padding: 18px var(--pad); font: 600 13px/1.4 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .board b { color: var(--sign); }
+  /* transom: the painted band above the old shop window */
+  .transom { display: flex; justify-content: space-between; align-items: center; padding: 14px var(--pad); border-top: var(--bar) solid var(--frame-deep); border-bottom: var(--bar) solid var(--frame-deep); font: 700 15px/1 var(--display); letter-spacing: .22em; text-transform: uppercase; }
+  .transom .word { font-size: 30px; letter-spacing: .5em; color: var(--sign); }
+  /* hero: #12 portal: the window, full width, in its frame */
+  .window { position: relative; margin: 0 var(--pad); border: var(--bar) solid var(--frame-deep); border-top: 0; min-height: min(78vh, 760px); overflow: hidden; isolation: isolate; }
+  .window img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; z-index: -1; }
+  .window .copy { position: absolute; left: clamp(20px, 4vw, 56px); bottom: clamp(24px, 6vh, 64px); max-width: 38rem; padding: 28px 30px; background: oklch(0.16 0.018 165 / .86); }
+  .window h1 { margin: 0 0 14px; font: 800 clamp(48px, 6.6vw, 112px)/.9 var(--display); text-transform: uppercase; letter-spacing: .01em; color: var(--sign); }
+  .window p { margin: 0 0 22px; max-width: 38ch; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; font: 700 16px/1 var(--display); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; color: var(--frame-deep); background: var(--sign); border: 2px solid var(--sign); }
+  .btn.ghost { background: transparent; color: var(--sign); }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  /* panes: the page is divided by frame bars like the shopfront */
+  .panes { display: grid; grid-template-columns: 7fr 5fr; gap: var(--bar); margin: var(--bar) var(--pad) 0; background: var(--frame-deep); border: var(--bar) solid var(--frame-deep); }
+  .pane { background: var(--room); padding: clamp(32px, 4vw, 64px); }
+  .pane.dark { background: var(--frame); }
+  .d1 { font: 800 clamp(56px, 6vw, 104px)/.9 var(--display); text-transform: uppercase; margin: 0 0 10px; color: var(--sign); }
+  .d2 { font: 400 italic clamp(26px, 2.6vw, 38px)/1.2 var(--serif); margin: 0 0 20px; }
+  .meta { font: 600 13px/1.5 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .sw { display: grid; gap: 10px; }
+  .sw div { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: center; font: 600 14px/1.3 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+  .sw i { height: 42px; border: 1px solid oklch(1 0 0 / .1); }
+  .sw span { display: block; color: var(--muted); font: 400 14px/1.3 var(--serif); letter-spacing: 0; text-transform: none; }
+  .list .row { display: grid; grid-template-columns: 1fr auto auto; gap: 18px; padding: 12px 0; border-bottom: 1px solid oklch(1 0 0 / .14); align-items: baseline; }
+  .list .row b { font: 700 22px/1.1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--sign); }
+  .list .row em { color: var(--muted); }
+  .list .row span { font-variant-numeric: tabular-nums; }
+  .states { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; padding: 40px var(--pad) 64px; font: 600 12px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .states .hover { background: oklch(0.80 0.012 95); }
+  .states .focus { outline: 2px solid var(--sign); outline-offset: 4px; }
+  .states .disabled { background: transparent; color: var(--muted); border-color: var(--muted); }
+  @media (max-width: 760px) {
+    .panes { grid-template-columns: 1fr; }
+    .transom span:not(.word) { display: none; }
+    .window { min-height: 86vh; }
+    .window .copy { left: 12px; right: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="board"><span><b>VERRE · Concept C — Vitrerie</b> · meet it from the street</span><span>Big Shoulders + Newsreader · window panes · signature: silvered letters slide over the lit room</span></div>
+<div class="transom"><span>Vins au verre</span><span class="word">VERRE</span><span>Ouvert ce soir 18h–00h30</span></div>
+<header class="window">
+  <img src="img/window-wide.jpg" alt="The old glazier's shop window at night from the street, VERRE in silvered letters on the glass, the lit bar inside." width="960" height="600">
+  <div class="copy">
+    <h1>The glazier left the sign.</h1>
+    <p>We kept it, and poured wine behind it. Eighteen natural wines by the glass, a small Marseille kitchen, open every evening.</p>
+    <div class="actions"><a class="btn" href="#">Book a table</a><a class="btn ghost" href="#">The list</a></div>
+  </div>
+</header>
+<div class="panes">
+  <div class="pane">
+    <p class="d1">Vins au verre</p>
+    <p class="d2">Newsreader italic for the voice, Big Shoulders 800 in capitals for the sign.</p>
+    <p>Newsreader 400, 19 px, for reading. Capitals only for the sign voice: the name, section heads, buttons, never sentences.</p>
+    <p class="meta">Display 112 ÷ 19 = 5.9× · tracking +1% (caps) · window bars 14 px</p>
+  </div>
+  <div class="pane dark sw">
+    <div><i style="background:var(--frame)"></i><div>Shopfront paint<span>page and bars</span></div></div>
+    <div><i style="background:var(--room)"></i><div>The room<span>panes with content</span></div></div>
+    <div><i style="background:var(--sign)"></i><div>Silvered sign<span>display, buttons</span></div></div>
+    <div><i style="background:var(--text)"></i><div>Ivory<span>reading text</span></div></div>
+    <div><i style="background:var(--muted)"></i><div>Muted<span>meta</span></div></div>
+  </div>
+  <div class="pane dark list">
+    <p class="meta">The list (sample) · 6 cl / 12 cl</p>
+    <div class="row"><b>01 Clairette</b><em>Languedoc</em><span>3.5 / 7 €</span></div>
+    <div class="row"><b>08 Grenache gris</b><em>Roussillon</em><span>5 / 9 €</span></div>
+    <div class="row"><b>13 Gamay</b><em>Beaujolais</em><span>4.5 / 8 €</span></div>
+    <div class="row"><b>18 Mourvèdre</b><em>Bandol</em><span>6.5 / 12 €</span></div>
+  </div>
+  <div class="pane"><p class="d2">“Verre” was painted for the trade: glass cut to size, mirrors silvered. Now it means the way we serve.</p></div>
+</div>
+<div class="states">
+  <a class="btn" href="#">Book a table</a><span>default</span>
+  <a class="btn hover" href="#">Book a table</a><span>hover</span>
+  <a class="btn focus" href="#">Book a table</a><span>focus</span>
+  <a class="btn disabled" href="#" aria-disabled="true">Fully booked</a><span>disabled</span>
+</div>
+</body>
+</html>

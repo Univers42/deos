@@ -1,0 +1,149 @@
+{
+  "runId": "20261109-023145Z",
+  "site": "verre",
+  "url": "file://<repo>/sites/verre/design/concepts/specimen.html",
+  "label": null,
+  "createdAt": "2026-11-09T02:32:00.856Z",
+  "browser": {
+    "version": "158.0.8127.18",
+    "executable": "playwright default"
+  },
+  "options": {
+    "viewports": [
+      "desktop",
+      "mobile"
+    ],
+    "freeze": false,
+    "reducedMotion": false,
+    "audit": false,
+    "axe": "key",
+    "motion": false
+  },
+  "contactSheet": "contact-sheet.png",
+  "motionSheets": {},
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "mobile": false,
+      "docHeight": 3814,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "shots": {
+        "folds": [
+          "desktop/fold-01.png",
+          "desktop/fold-02.png",
+          "desktop/fold-03.png",
+          "desktop/fold-04.png",
+          "desktop/fold-05.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-wrap",
+            "file": "desktop/sections/01-wrap.png",
+            "y": 0,
+            "h": 861
+          },
+          {
+            "name": "02-wrap-2",
+            "file": "desktop/sections/02-wrap-2.png",
+            "y": 861,
+            "h": 651
+          },
+          {
+            "name": "03-wrap-3",
+            "file": "desktop/sections/03-wrap-3.png",
+            "y": 1512,
+            "h": 611
+          },
+          {
+            "name": "04-wrap-4",
+            "file": "desktop/sections/04-wrap-4.png",
+            "y": 2122,
+            "h": 795
+          },
+          {
+            "name": "05-wrap-5",
+            "file": "desktop/sections/05-wrap-5.png",
+            "y": 2918,
+            "h": 896
+          }
+        ],
+        "motion": []
+      },
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "measure": null,
+      "axe": null,
+      "ms": 6892
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "docHeight": 4597,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "shots": {
+        "folds": [
+          "mobile/fold-01.png",
+          "mobile/fold-02.png",
+          "mobile/fold-03.png",
+          "mobile/fold-04.png",
+          "mobile/fold-05.png",
+          "mobile/fold-06.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-wrap",
+            "file": "mobile/sections/01-wrap.png",
+            "y": 0,
+            "h": 652
+          },
+          {
+            "name": "02-wrap-2",
+            "file": "mobile/sections/02-wrap-2.png",
+            "y": 652,
+            "h": 1041
+          },
+          {
+            "name": "03-wrap-3",
+            "file": "mobile/sections/03-wrap-3.png",
+            "y": 1693,
+            "h": 637
+          },
+          {
+            "name": "04-wrap-4",
+            "file": "mobile/sections/04-wrap-4.png",
+            "y": 2329,
+            "h": 1235
+          },
+          {
+            "name": "05-wrap-5",
+            "file": "mobile/sections/05-wrap-5.png",
+            "y": 3564,
+            "h": 1033
+          }
+        ],
+        "motion": []
+      },
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "measure": null,
+      "axe": null,
+      "ms": 7618
+    }
+  ]
+}

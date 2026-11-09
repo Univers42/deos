@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>View transitions · DEOS recipe</title>
+<meta name="color-scheme" content="light">
+<style>
+/* @inline view-transitions.css */
+/* view-transitions.css — DEOS recipe: timing and choreography for view-transitions.js morphs.
+   Shared elements get a morph; the rest of the page cross-fades with a short directional drift.
+   Directional types (`forward`, `back`) apply where ViewTransition types are supported; elsewhere the
+   default cross-fade runs. */
+
+:root {
+  --vt-duration: 560ms;
+  --vt-ease: cubic-bezier(0.22, 0.8, 0.18, 1);
+  --vt-drift: 14px;
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--vt-duration);
+  animation-timing-function: var(--vt-ease);
+}
+
+/* The page behind the morph: quick fade with a slight drift in the direction of travel. */
+::view-transition-old(root) { animation: var(--vt-duration) var(--vt-ease) both vt-out; }
+::view-transition-new(root) { animation: var(--vt-duration) var(--vt-ease) both vt-in; }
+:active-view-transition-type(back)::view-transition-old(root) { animation-name: vt-out-back; }
+:active-view-transition-type(back)::view-transition-new(root) { animation-name: vt-in-back; }
+
+@keyframes vt-out      { to   { opacity: 0; translate: 0 calc(var(--vt-drift) * -1); } }
+@keyframes vt-in       { from { opacity: 0; translate: 0 var(--vt-drift); } }
+@keyframes vt-out-back { to   { opacity: 0; translate: 0 var(--vt-drift); } }
+@keyframes vt-in-back  { from { opacity: 0; translate: 0 calc(var(--vt-drift) * -1); } }
+
+/* Shared artwork: same aspect ratio on both sides, so the snapshots scale without distortion. */
+::view-transition-old(vt-art),
+::view-transition-new(vt-art) {
+  height: 100%;
+  object-fit: cover;
+}
+/* Text morphs as a bitmap: keep it short and let the new crisp text win early. */
+::view-transition-group(vt-title) { animation-duration: calc(var(--vt-duration) * 0.85); }
+::view-transition-old(vt-title) { animation: calc(var(--vt-duration) * 0.35) ease-out both vt-fade-out; }
+::view-transition-new(vt-title) { animation: calc(var(--vt-duration) * 0.5) ease-out both vt-fade-in; }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in  { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+/* @end-inline */
+</style>
+<style>
+  :root {
+    --color-paper: #ece7df;
+    --color-ink: #22201d;
+    --color-muted: #6d675f;
+    --color-line: rgb(34 32 29 / 0.15);
+    --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, P052, "URW Palladio L", Georgia, serif;
+    --font-sans: "Avenir Next", "Helvetica Neue", "Ubuntu Sans", "Segoe UI", "Noto Sans", sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, "Ubuntu Mono", "DejaVu Sans Mono", monospace;
+    --pad: clamp(1.25rem, 4vw, 3.5rem);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--color-paper); color: var(--color-ink); }
+  body { margin: 0; font: 400 1rem/1.6 var(--font-sans); -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 4px; }
+  [hidden] { display: none !important; }
+  .kicker { font: 500 0.72rem/1 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-muted); }
+  .bar { display: flex; justify-content: space-between; gap: 1rem; padding: var(--pad); }
+
+  .intro { padding: 4vh var(--pad) clamp(2.5rem, 6vh, 4rem); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2rem; align-items: end; }
+  .intro h1 { margin: 0; font: 400 clamp(2.8rem, 7vw, 6.6rem)/0.95 var(--font-serif); letter-spacing: -0.03em; }
+  .intro p { margin: 0; color: var(--color-muted); max-width: 40ch; }
+
+  .grid { list-style: none; margin: 0; padding: 0 var(--pad) clamp(4rem, 10vh, 7rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.4vw, 2.2rem); }
+  .tile { display: grid; gap: 0.8rem; color: inherit; text-decoration: none; }
+  .art { display: block; aspect-ratio: 4 / 5; border-radius: 3px; overflow: hidden; background: var(--ground); }
+  .art svg { display: block; width: 100%; height: 100%; }
+  .tile .art { transition: scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .tile:hover .art { scale: 0.985; }
+  .tile__row { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+  .tile__name { font: 400 1.35rem/1.15 var(--font-serif); width: fit-content; }
+  .tile__meta { font: 500 0.7rem/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); white-space: nowrap; }
+
+  .detail { min-height: calc(100svh - 7rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: clamp(2rem, 5vw, 5rem); padding: 0 var(--pad) clamp(3rem, 8vh, 5rem); align-items: start; }
+  .detail .art { width: min(100%, calc((100svh - 9rem) * 0.8)); justify-self: center; } /* height follows the 4:5 aspect */
+  .detail__text { display: grid; gap: 1.25rem; padding-top: clamp(0rem, 4vh, 3rem); max-width: 34rem; }
+  .detail h2 { margin: 0; font: 400 clamp(2.6rem, 5.4vw, 5rem)/0.98 var(--font-serif); letter-spacing: -0.025em; width: fit-content; }
+  .detail h2:focus { outline: none; }
+  .detail p { margin: 0; color: var(--color-muted); max-width: 44ch; }
+  .specs { margin: 0; display: grid; grid-template-columns: auto 1fr; border-top: 1px solid var(--color-line); }
+  .specs dt, .specs dd { margin: 0; padding: 0.7rem 0; border-bottom: 1px solid var(--color-line); }
+  .specs dt { font: 500 0.7rem/1.9 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted); padding-right: 2rem; }
+  .detail__nav { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+  .btn { font: 600 0.88rem/1 var(--font-sans); padding: 0.85rem 1.2rem; border-radius: 999px; border: 1px solid var(--color-ink); background: transparent; color: inherit; cursor: pointer; text-decoration: none; }
+  .btn--solid { background: var(--color-ink); color: var(--color-paper); }
+  .btn:hover { background: var(--color-ink); color: var(--color-paper); }
+
+  footer { padding: 2rem var(--pad) 3rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 1px solid var(--color-line); }
+
+  @media (max-width: 767px) {
+    .intro, .detail { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tile__row { flex-direction: column; gap: 0.3rem; }
+    .tile { min-width: 0; }
+    .tile__name { font-size: 1.1rem; }
+    .tile__meta { white-space: normal; line-height: 1.4; }
+    .bar span + span { display: none; }
+    .detail .art { width: min(100%, calc(62svh * 0.8)); }
+  }
+</style>
+</head>
+<body>
+<header class="bar"><span class="kicker">Studio Ōse · Stoneware</span><span class="kicker">DEOS recipe · view-transitions</span></header>
+<main>
+  <section id="gallery" aria-labelledby="g-title">
+    <div class="intro">
+      <h1 id="g-title">Six glazes, autumn firing.</h1>
+      <p>Open a piece: the vessel morphs into the detail view with the View Transitions API, and the rest of the page cross-fades. Escape or Back returns to the exact tile, with focus.</p>
+    </div>
+    <ul class="grid" id="grid"></ul>
+  </section>
+
+  <article id="detail" class="detail" hidden aria-labelledby="d-title">
+    <div class="art" id="d-art"></div>
+    <div class="detail__text">
+      <span class="kicker" id="d-no"></span>
+      <h2 id="d-title" tabindex="-1"></h2>
+      <p id="d-text"></p>
+      <dl class="specs" id="d-specs"></dl>
+      <div class="detail__nav">
+        <button class="btn btn--solid" type="button" id="d-back">← All pieces</button>
+        <button class="btn" type="button" id="d-prev" aria-label="Previous piece">Previous</button>
+        <button class="btn" type="button" id="d-next" aria-label="Next piece">Next</button>
+      </div>
+    </div>
+  </article>
+</main>
+<footer><span class="kicker">recipes/view-transitions</span><span class="kicker" id="support">—</span></footer>
+
+<script type="module">
+/* @inline view-transitions.js */
+// view-transitions.js — DEOS recipe: same-document View Transitions with shared-element morphs.
+// Zero dependencies. Falls back to an instant update where the API is missing or motion is reduced.
+
+/**
+ * @typedef {object} SharedElement
+ * @property {string} name                       view-transition-name used for the morph (unique per snapshot).
+ * @property {Element | null} from               Element carrying the name in the OLD state.
+ * @property {() => Element | null} to           Element carrying the name in the NEW state (looked up after the update).
+ */
+
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const supportsTypes = typeof ViewTransition !== 'undefined' && 'types' in ViewTransition.prototype;
+
+/**
+ * Run `update` as a view transition. Shared elements are named only for the duration of the
+ * transition, so two elements never hold the same name at once (a duplicate name aborts the transition).
+ * @param {() => void | Promise<void>} update  Synchronous DOM change (or a promise that resolves once the DOM is final).
+ * @param {{ shared?: SharedElement[], types?: string[] }} [options]
+ * @returns {Promise<void>} Resolves when the transition (or the plain update) has finished.
+ */
+export async function morph(update, { shared = [], types = [] } = {}) {
+  if (!document.startViewTransition || reduced()) {
+    await update();
+    return;
+  }
+  /** @type {Element[]} */ const named = [];
+  const tag = (/** @type {Element | null} */ el, /** @type {string} */ name) => {
+    if (!(el instanceof HTMLElement || el instanceof SVGElement)) return;
+    el.style.viewTransitionName = name;
+    named.push(el);
+  };
+  const clear = () => { named.forEach((el) => /** @type {HTMLElement} */ (el).style.removeProperty('view-transition-name')); named.length = 0; };
+
+  shared.forEach((s) => tag(s.from, s.name));
+  const run = async () => {
+    clear();                         // old names off before the new state is captured
+    await update();
+    shared.forEach((s) => tag(s.to(), s.name));
+  };
+  const vt = supportsTypes && types.length
+    ? document.startViewTransition({ update: run, types })
+    : document.startViewTransition(run);
+  // An aborted transition (viewport resize such as the mobile URL bar, hidden tab, a newer transition)
+  // rejects `ready`; the update itself still runs. Handle it, or it surfaces as an unhandled rejection.
+  vt.ready.catch(() => {});
+  try {
+    await vt.finished;
+  } catch {
+    // Skipped transitions (tab hidden, another transition started) still ran the update.
+  } finally {
+    clear();
+  }
+}
+/* @end-inline */
+
+// ── Pieces: lathe profiles drawn as SVG, lit from the upper left ─────────────
+const pieces = [
+  { id: 'moon-jar', name: 'Moon jar', glaze: 'Celadon', g: ['#a9c0ad', '#6f8a75'], ground: '#d9d3c8', clay: '#b9a58e', h: '41 cm', firing: 'Reduction, cone 10',
+    text: 'Two thrown halves joined at the waist; the seam is left to show where the glaze pools.',
+    r: (t) => t < 0.05 ? 58 : 60 + 104 * Math.pow(Math.sin(Math.PI * (t - 0.05) / 0.95), 0.72), top: 92, H: 340 },
+  { id: 'tenmoku', name: 'Tenmoku bowl', glaze: 'Tenmoku', g: ['#4a2c1d', '#20140e'], ground: '#cfc6b8', clay: '#9c7a5c', h: '9 cm', firing: 'Oxidation, cone 10',
+    text: 'Iron-saturated black that breaks to rust at the rim, where the glaze runs thin.',
+    r: (t) => t > 0.9 ? 64 : 156 - 70 * Math.pow(t, 2.1), top: 236, H: 168 },
+  { id: 'shino', name: 'Shino vase', glaze: 'Carbon-trap shino', g: ['#efe3cf', '#c99572'], ground: '#d4cbbd', clay: '#c7a07e', h: '33 cm', firing: 'Reduction, cone 10',
+    text: 'A thick feldspar glaze that traps carbon early in the firing and blushes orange where it is thin.',
+    r: (t) => t < 0.05 ? 50 : t < 0.28 ? 38 + 6 * Math.sin(t * 20) : 40 + 74 * Math.sin(Math.PI * Math.min(1, (t - 0.28) / 0.86)), top: 70, H: 368 },
+  { id: 'ash-bottle', name: 'Ash bottle', glaze: 'Natural ash', g: ['#a19f6a', '#5a6239'], ground: '#d8d1c3', clay: '#a88c6a', h: '27 cm', firing: 'Wood, 4 days',
+    text: 'No glaze applied: four days of wood ash settled on the shoulder and melted into glass.',
+    r: (t) => t < 0.04 ? 26 : t < 0.32 ? 20 : 20 + 104 * Math.pow(Math.sin(Math.PI * Math.min(1, (t - 0.32) / 0.8)), 0.85), top: 82, H: 360 },
+  { id: 'kaki', name: 'Kaki jar', glaze: 'Kaki (persimmon)', g: ['#b85a30', '#6c2a14'], ground: '#d6cec2', clay: '#a07b5b', h: '24 cm', firing: 'Oxidation, cone 10',
+    text: 'Iron red that only develops on a slow cool; a faster kiln would have left it black.',
+    r: (t) => t < 0.04 ? 72 : 80 + 76 * Math.sin(Math.PI * Math.min(1, 0.5 + (t - 0.04) * 0.56)) * (1 - 0.1 * t), top: 140, H: 290 },
+  { id: 'oribe', name: 'Oribe cylinder', glaze: 'Oribe copper green', g: ['#3f7a63', '#1d3d31'], ground: '#d3cbbe', clay: '#b3936f', h: '18 cm', firing: 'Oxidation, cone 8',
+    text: 'Copper green poured over half the form; the bare half keeps the marks of the trimming tool.',
+    r: (t) => t < 0.03 ? 104 : 100 - 14 * Math.sin(Math.PI * t), top: 150, H: 262 },
+];
+
+const hex = (h) => h.match(/\w\w/g).map((x) => parseInt(x, 16));
+const shade = (h, k) => `rgb(${hex(h).map((c) => Math.round(Math.min(255, c * k))).join(',')})`;
+function vessel(p, uid) {
+  const N = 48, cx = 200, pts = [];
+  for (let i = 0; i <= N; i++) { const t = i / N; pts.push([p.r(t), p.top + t * p.H]); }
+  const right = pts.map(([r, y]) => `${(cx + r).toFixed(1)} ${y.toFixed(1)}`);
+  const left = pts.slice().reverse().map(([r, y]) => `${(cx - r).toFixed(1)} ${y.toFixed(1)}`);
+  const body = `M${cx - pts[0][0]} ${pts[0][1]} L${right.join(' L')} L${left.join(' L')} Z`;
+  const footY = p.top + p.H * 0.93, base = p.top + p.H, maxR = Math.max(...pts.map(([r]) => r));
+  return `<svg viewBox="0 0 400 500" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="b-${uid}" x1="0" x2="1"><stop offset="0" stop-color="${shade(p.g[1], 0.75)}"/><stop offset="0.28" stop-color="${shade(p.g[0], 1.08)}"/><stop offset="0.55" stop-color="${p.g[0]}"/><stop offset="1" stop-color="${shade(p.g[1], 0.6)}"/></linearGradient>
+      <linearGradient id="v-${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.08"/><stop offset="0.7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.28"/></linearGradient>
+      <radialGradient id="s-${uid}" gradientUnits="userSpaceOnUse" cx="${cx - maxR * 0.42}" cy="${p.top + Math.min(p.H * 0.3, 120)}" r="${Math.min(maxR, p.H) * 0.42}"><stop offset="0" stop-color="#fff" stop-opacity="0.5"/><stop offset="0.18" stop-color="#fff" stop-opacity="0.3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="c-${uid}"><stop offset="0" stop-color="#2a2016" stop-opacity="0.38"/><stop offset="1" stop-color="#2a2016" stop-opacity="0"/></radialGradient>
+      <clipPath id="k-${uid}"><path d="${body}"/></clipPath>
+    </defs>
+    <rect width="400" height="500" fill="${p.ground}"/>
+    <ellipse cx="${cx + 18}" cy="${base + 4}" rx="${maxR * 1.05}" ry="${Math.max(10, maxR * 0.13)}" fill="url(#c-${uid})"/>
+    <g clip-path="url(#k-${uid})">
+      <rect width="400" height="500" fill="url(#b-${uid})"/>
+      <rect y="${footY}" width="400" height="${base - footY}" fill="${p.clay}"/>
+      <rect width="400" height="500" fill="url(#v-${uid})"/>
+      <rect width="400" height="500" fill="url(#s-${uid})"/>
+    </g>
+  </svg>`;
+}
+
+// ── Gallery ───────────────────────────────────────────────────────────────────
+const grid = document.getElementById('grid');
+grid.innerHTML = pieces.map((p, i) => `
+  <li><a class="tile" href="#piece/${p.id}" data-vt-open="${i}">
+    <span class="art" style="--ground:${p.ground}">${vessel(p, 't' + i)}</span>
+    <span class="tile__row"><span class="tile__name">${p.name}</span><span class="tile__meta">${p.glaze} · ${p.h}</span></span>
+  </a></li>`).join('');
+
+const gallery = document.getElementById('gallery'), detail = document.getElementById('detail');
+const dArt = document.getElementById('d-art'), dTitle = document.getElementById('d-title');
+let current = -1, galleryScroll = 0;
+
+function renderDetail(i) {
+  const p = pieces[i];
+  dArt.style.setProperty('--ground', p.ground);
+  dArt.innerHTML = vessel(p, 'd' + i);
+  document.getElementById('d-no').textContent = `No. ${String(i + 1).padStart(2, '0')} of ${pieces.length}`;
+  dTitle.textContent = p.name;
+  document.getElementById('d-text').textContent = p.text;
+  document.getElementById('d-specs').innerHTML = `<dt>Glaze</dt><dd>${p.glaze}</dd><dt>Firing</dt><dd>${p.firing}</dd><dt>Height</dt><dd>${p.h}</dd>`;
+}
+
+const tileOf = (i) => grid.querySelector(`[data-vt-open="${i}"]`);
+const indexFromHash = () => pieces.findIndex((p) => location.hash === `#piece/${p.id}`);
+
+async function show(i, { direction = 'forward' } = {}) {
+  if (i === current) return;
+  const from = current;
+  const opening = from < 0 && i >= 0, closing = from >= 0 && i < 0;
+  const shared = opening
+    ? [{ name: 'vt-art', from: tileOf(i).querySelector('.art'), to: () => dArt },
+       { name: 'vt-title', from: tileOf(i).querySelector('.tile__name'), to: () => dTitle }]
+    : closing
+      ? [{ name: 'vt-art', from: dArt, to: () => tileOf(from).querySelector('.art') },
+         { name: 'vt-title', from: dTitle, to: () => tileOf(from).querySelector('.tile__name') }]
+      : [{ name: 'vt-art', from: dArt, to: () => dArt }, { name: 'vt-title', from: dTitle, to: () => dTitle }];
+  await morph(() => {
+    if (opening) galleryScroll = scrollY;
+    current = i;
+    if (i >= 0) { renderDetail(i); gallery.hidden = true; detail.hidden = false; scrollTo(0, 0); }
+    else { detail.hidden = true; gallery.hidden = false; scrollTo(0, galleryScroll); }
+    // Focus inside the update, so the new state is captured with focus already where it belongs.
+    if (i >= 0) dTitle.focus({ preventScroll: true }); else tileOf(from)?.focus({ preventScroll: true });
+  }, { shared, types: [closing ? 'back' : direction] });
+}
+
+grid.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-vt-open]');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  const i = Number(a.dataset.vtOpen);
+  history.pushState({ piece: i }, '', `#piece/${pieces[i].id}`);
+  show(i);
+});
+const close = () => (history.state && 'piece' in history.state ? history.back() : (history.replaceState(null, '', location.pathname), show(-1)));
+const step = (d) => { const i = (current + d + pieces.length) % pieces.length; history.replaceState({ piece: i }, '', `#piece/${pieces[i].id}`); show(i, { direction: d > 0 ? 'forward' : 'back' }); };
+document.getElementById('d-back').addEventListener('click', close);
+document.getElementById('d-prev').addEventListener('click', () => step(-1));
+document.getElementById('d-next').addEventListener('click', () => step(1));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && current >= 0) close(); });
+addEventListener('popstate', () => show(indexFromHash(), { direction: 'back' }));
+
+if (indexFromHash() >= 0) { current = -1; show(indexFromHash()); } // deep link
+document.getElementById('support').textContent = !document.startViewTransition ? 'No View Transitions: instant swap'
+  : matchMedia('(prefers-reduced-motion: reduce)').matches ? 'Reduced motion: instant swap' : 'View Transitions: on';
+</script>
+</body>
+</html>

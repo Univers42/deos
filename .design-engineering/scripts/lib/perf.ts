@@ -10,7 +10,7 @@ const freePort = () => new Promise<number>((res, rej) => {
   s.on('error', rej);
 });
 
-type LhSummary = { score: number; lcp: number; cls: number; tbt: number; fcp: number; si: number; bytes: number; categories: Record<string, number | null>; opportunities: Array<{ id: string; title: string; savingsMs?: number }> };
+type LhSummary = { score: number; lcp: number; cls: number; tbt: number; fcp: number; si: number; bytes: number; categories: Record<string, number | null>; opportunities: Array<{ id: string; title: string; savingsMs?: number }>; lcpElement?: string; lcpSubparts?: Record<string, number> };
 
 async function runOnce(url: string, mode: 'mobile' | 'desktop'): Promise<LhSummary> {
   const port = await freePort();
@@ -27,7 +27,18 @@ async function runOnce(url: string, mode: 'mobile' | 'desktop'): Promise<LhSumma
       .map((a: any) => ({ id: a.id, title: a.title, savingsMs: a.details?.overallSavingsMs ? Math.round(a.details.overallSavingsMs) : undefined }))
       .slice(0, 8);
     if (lhr.runtimeError) throw new Error(`lighthouse runtime error: ${lhr.runtimeError.message}`);
-    return { score: lhr.categories.performance?.score ?? 0, lcp: num('largest-contentful-paint'), cls: num('cumulative-layout-shift'), tbt: num('total-blocking-time'), fcp: num('first-contentful-paint'), si: num('speed-index'), bytes: num('total-byte-weight'), categories: cats, opportunities };
+    // What the LCP is and where its time goes (lcp-breakdown-insight: TTFB, load delay, load duration, render delay;
+    // observed trace timings, not the simulated LCP above), so a slow LCP names its cause.
+    let lcpElement: string | undefined;
+    const lcpSubparts: Record<string, number> = {};
+    const walk = (v: any) => {
+      if (!v || typeof v !== 'object') return;
+      if (v.type === 'node' && !lcpElement) lcpElement = [v.selector, v.snippet].filter(Boolean).join(' · ').slice(0, 200);
+      if (typeof v.subpart === 'string' && typeof v.duration === 'number') lcpSubparts[v.subpart] = Math.round(v.duration);
+      for (const x of Array.isArray(v) ? v : Object.values(v)) walk(x);
+    };
+    walk((lhr.audits['lcp-breakdown-insight'] as any)?.details);
+    return { score: lhr.categories.performance?.score ?? 0, lcp: num('largest-contentful-paint'), cls: num('cumulative-layout-shift'), tbt: num('total-blocking-time'), fcp: num('first-contentful-paint'), si: num('speed-index'), bytes: num('total-byte-weight'), categories: cats, opportunities, lcpElement, lcpSubparts };
   } finally {
     await browser.close();
   }

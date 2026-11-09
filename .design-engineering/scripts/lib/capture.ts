@@ -4,7 +4,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import AxeBuilder from '@axe-core/playwright';
 import { launch, newContext, resolveExecutable, type Viewport } from './browser.ts';
-import { inpageMeasure, inpageInit, inpageSections, inpageScrollThrough } from '../checks/inpage.ts';
+import { inpageMeasure, inpageInit, inpageSections, inpageScrollThrough, inpageSettle } from '../checks/inpage.ts';
 import { writeJson } from './fsx.ts';
 
 export type CaptureOptions = {
@@ -153,10 +153,12 @@ async function captureViewport(browser: Awaited<ReturnType<typeof launch>>, vp: 
     }
   }
 
-  let measure: ReturnType<typeof inpageMeasure> | null = null;
+  let measure: Awaited<ReturnType<typeof inpageMeasure>> | null = null;
   let axe: null | { violations: Array<{ id: string; impact: string | null; help: string; helpUrl: string; nodes: number; targets: string[] }>; passes: number; incomplete: number } = null;
   if (o.audit) {
-    // measure mid-scroll state is unreliable for fixed elements; measure at top after a full scroll-through
+    // measure mid-scroll state is unreliable for fixed elements; measure at top after a full scroll-through,
+    // once the transitions started by scrolling back up have finished (a mid-fade caption fails contrast)
+    await page.evaluate(inpageSettle, { capMs: 3_000 });
     measure = await page.evaluate(inpageMeasure, { mobile: vp.mobile, tokenColors: o.tokenColors, tokenRadii: o.tokenRadii });
     if (o.axe === 'all' || (o.axe === 'key' && (vp.name === 'desktop' || vp.name === 'mobile'))) {
       const r = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();

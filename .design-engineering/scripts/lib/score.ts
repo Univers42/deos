@@ -103,7 +103,7 @@ export function deterministicScore(id: string, weight: number, ctx: { findings: 
     }
     case 'runtime_health': {
       let p = weight;
-      for (const [c, v] of [['console-errors', 3], ['page-errors', 3], ['interaction-errors', 2], ['hidden-content', 2], ['placeholder-text', 2], ['placeholder-images', 2], ['failed-requests', 1], ['http-errors', 1], ['broken-images', 1], ['broken-links', 1]] as Array<[string, number]>) p -= pen(has(F, c), v, c);
+      for (const [c, v] of [['console-errors', 3], ['page-errors', 3], ['interaction-errors', 2], ['hidden-content', 2], ['images-never-loaded', 2], ['placeholder-text', 2], ['placeholder-images', 2], ['failed-requests', 1], ['http-errors', 1], ['broken-images', 1], ['broken-links', 1]] as Array<[string, number]>) p -= pen(has(F, c), v, c);
       return { points: clamp(p, 0, weight), notes };
     }
     case 'build_quality': {

@@ -8,7 +8,7 @@ export type InpageOptions = {
   tokenRadii: number[];  // px
 };
 
-export function inpageMeasure(opts: InpageOptions) {
+export async function inpageMeasure(opts: InpageOptions) {
   const vw = window.innerWidth, vh = window.innerHeight;
   const MAX = 12;
   const DEFAULT_FONTS = ['inter', 'roboto', 'arial', 'helvetica', 'helvetica neue', 'system-ui', '-apple-system', 'blinkmacsystemfont', 'segoe ui', 'open sans', 'poppins', 'montserrat', 'lato', 'sans-serif'];
@@ -144,8 +144,11 @@ export function inpageMeasure(opts: InpageOptions) {
     if (r.width <= 4 || r.height <= 4) continue;              // sr-only and collapsed content
     if (r.right < 0 || r.left > vw) continue;                 // off-canvas drawers
     if (insideClosed(el) || el.closest('nav, [role=dialog], [aria-modal="true"], [role=menu]')) continue;
+    // focus-revealed controls (skip links) belong to the interact Tab loop, which fails them if they stay invisible on focus
+    if (el.closest('a[href], button, summary, [tabindex]:not([tabindex="-1"])')) continue;
     const s = cs(el);
     if (s.display === 'none') continue;
+    if ((window as unknown as { __deosSeen?: WeakSet<Element> }).__deosSeen?.has(el)) continue; // shown at some scroll position
     const op = effectiveOpacity(el);
     if (op < 0.05 || s.visibility === 'hidden') hiddenContent.push({ selector: sel(el), text: t.slice(0, 50), opacity: Math.round(op * 100) / 100 });
   }
@@ -156,21 +159,47 @@ export function inpageMeasure(opts: InpageOptions) {
   const imgPlaceholderRe = /placehold|via\.placeholder|dummyimage|picsum\.photos|placekitten|loremflickr|fakeimg/i;
 
   const images = [...document.images];
-  const imgIssues = { broken: [] as string[], missingAlt: [] as string[], upscaled: [] as Array<{ src: string; natural: number; needed: number }>, oversized: [] as Array<{ src: string; natural: number; needed: number }>, noDimensions: [] as string[], placeholder: [] as string[] };
+  const imgIssues = { broken: [] as string[], missingAlt: [] as string[], upscaled: [] as Array<{ src: string; natural: number; needed: number }>, oversized: [] as Array<{ src: string; natural: number; needed: number }>, noDimensions: [] as string[], placeholder: [] as string[], neverLoaded: [] as string[], repeated: [] as string[] };
   const short = (s: string) => s.replace(location.origin, '').slice(0, 90);
+  // With a w-descriptor srcset, img.naturalWidth is density-corrected (CSS px); the file's own pixels come from
+  // decoding currentSrc on its own (from the cache).
+  const filePx = new Map<string, number>();
+  await Promise.all([...new Set(images.filter((i) => i.complete && i.naturalWidth && i.currentSrc).map((i) => i.currentSrc))].map(async (u) => {
+    const probe = new Image();
+    probe.src = u;
+    try { await Promise.race([probe.decode(), new Promise((_, no) => setTimeout(no, 3000))]); filePx.set(u, probe.naturalWidth); } catch { /* keep naturalWidth */ }
+  }));
   for (const img of images) {
     const src = img.currentSrc || img.src;
     if (imgPlaceholderRe.test(src)) imgIssues.placeholder.push(short(src));
     if (!img.hasAttribute('alt')) imgIssues.missingAlt.push(short(src) || sel(img));
     if (img.complete && img.naturalWidth === 0 && src) { imgIssues.broken.push(short(src)); continue; }
+    // After a full scroll-through every lazy image has been near the viewport; one still pending is hidden from the
+    // loader (a clip reveal or opacity that never ran keeps it at zero visible area), so the reader never sees it.
+    // display:none (on the image or an ancestor) means not rendered on purpose, e.g. a fallback still: no client rects.
+    if (!img.complete && img.loading === 'lazy' && img.getClientRects().length > 0) { imgIssues.neverLoaded.push(short(img.currentSrc || img.getAttribute('src') || '') || sel(img)); continue; }
     const r = img.getBoundingClientRect();
     if (r.width < 2) continue;
     const s = cs(img);
-    const needed = Math.round(r.width * devicePixelRatio);
-    if (img.naturalWidth && r.width > 200 && img.naturalWidth < needed * 0.9 && s.objectFit !== 'contain') imgIssues.upscaled.push({ src: short(src), natural: img.naturalWidth, needed });
-    if (img.naturalWidth > 1200 && img.naturalWidth > needed * 2.5) imgIssues.oversized.push({ src: short(src), natural: img.naturalWidth, needed });
+    const natural = filePx.get(src) ?? img.naturalWidth;
+    // object-fit: cover scales the image until it fills the box, so a tall box shows it wider than the box
+    const ratio = img.naturalHeight ? img.naturalWidth / img.naturalHeight : 0;
+    const shown = s.objectFit === 'cover' && ratio ? Math.max(r.width, r.height * ratio) : r.width;
+    const needed = Math.round(shown * devicePixelRatio);
+    if (natural && r.width > 200 && natural < needed * 0.9 && s.objectFit !== 'contain') imgIssues.upscaled.push({ src: short(src), natural, needed });
+    if (natural > 1200 && natural > needed * 2.5) imgIssues.oversized.push({ src: short(src), natural, needed });
     if (!img.getAttribute('width') && s.aspectRatio === 'auto' && !img.closest('picture[style], [style*="aspect-ratio"]')) imgIssues.noDimensions.push(short(src));
   }
+  // The same picture shown twice on one page (any width or format of one file family: name-640.avif = name-1440.webp).
+  const family = (u: string) => u.split('?')[0].replace(/^.*\//, '').replace(/[-_@]\d+(w|x)?(?=\.[a-z0-9]+$)/i, '').replace(/\.[a-z0-9]+$/i, '');
+  const seenFamilies = new Map<string, number>();
+  for (const img of images) {
+    const r = img.getBoundingClientRect();
+    if (r.width < 120 || r.height < 80 || !img.currentSrc || cs(img).display === 'none') continue;   // icons and thumbnails are fine
+    const f = family(img.currentSrc);
+    seenFamilies.set(f, (seenFamilies.get(f) ?? 0) + 1);
+  }
+  for (const [f, n] of seenFamilies) if (n > 1) imgIssues.repeated.push(`${f} ×${n}`);
   for (const k of Object.keys(imgIssues) as Array<keyof typeof imgIssues>) (imgIssues[k] as unknown[]).splice(MAX);
 
   // ---------- meta & semantics ----------
@@ -345,9 +374,40 @@ export function inpageSections() {
 }
 
 /** Scroll through the page to trigger lazy-loading and scroll-linked reveals, then return to top. */
+/**
+ * Wait (≤ capMs) until no finite CSS transition or animation has run for quietMs: audits read steady states, not
+ * mid-fade blends. The quiet window matters: scroll-driven JS (an eased sequence) flips classes a few frames after
+ * the scroll, so "nothing running right now" is not yet "settled".
+ */
+export async function inpageSettle({ capMs, quietMs = 300 }: { capMs: number; quietMs?: number }) {
+  const t0 = performance.now();
+  const busy = () => document.getAnimations().some((a) => a.playState === 'running' && Number.isFinite(a.effect?.getComputedTiming().endTime ?? Infinity));
+  let quietSince = t0;
+  while (performance.now() - t0 < capMs) {
+    await new Promise((r) => setTimeout(r, 50));
+    if (busy()) quietSince = performance.now();
+    else if (performance.now() - quietSince >= quietMs) break;
+  }
+  return Math.round(performance.now() - t0);
+}
+
 export async function inpageScrollThrough({ stepRatio, waitMs }: { stepRatio: number; waitMs: number }) {
   const step = Math.max(200, Math.floor(window.innerHeight * stepRatio));
   const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  // Remember text that was visible at some scroll position: a crossfading caption in a pinned sequence is
+  // hidden at the end of the scroll by design, but it is not stuck. inpageMeasure's hidden-content reads this.
+  // Text shown for less than one step (0.7 viewport of scroll) is still reported: too brief to read.
+  const w = window as unknown as { __deosSeen?: WeakSet<Element> };
+  const seen = (w.__deosSeen ??= new WeakSet<Element>());
+  const mark = () => {
+    for (const el of document.body.querySelectorAll('*')) {
+      if (seen.has(el) || !el.textContent?.trim()) continue;
+      let o = 1;
+      for (let p: Element | null = el; p && o >= 0.05; p = p.parentElement) o *= parseFloat(getComputedStyle(p).opacity || '1');
+      if (o >= 0.05 && getComputedStyle(el).visibility !== 'hidden') seen.add(el);
+    }
+  };
+  mark();
   let y = 0;
   for (let i = 0; i < 400; i++) {
     const h = document.documentElement.scrollHeight;
@@ -355,6 +415,10 @@ export async function inpageScrollThrough({ stepRatio, waitMs }: { stepRatio: nu
     y += step;
     window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
     await sleep(waitMs);
+    // Let finite transitions started by this scroll finish (capped), so a caption that fades in after a delay is
+    // read at its settled opacity, not mid-fade. Infinite animations (spinners, marquees) never hold the loop.
+    for (let t = 0; t < 800 && document.getAnimations().some((a) => a.playState === 'running' && Number.isFinite(a.effect?.getComputedTiming().endTime ?? Infinity)); t += 50) await sleep(50);
+    mark();
   }
   const imgs = [...document.images].filter((i) => !i.complete);
   await Promise.race([Promise.all(imgs.map((i) => new Promise((r) => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); }))), sleep(5000)]);

@@ -1,0 +1,588 @@
+{
+  "runId": "teenage-engineering",
+  "site": null,
+  "url": "https://teenage.engineering/",
+  "label": "reference",
+  "createdAt": "2026-11-09T00:46:02.157Z",
+  "browser": {
+    "version": "158.0.8127.18",
+    "executable": "playwright default"
+  },
+  "options": {
+    "viewports": [
+      "desktop",
+      "mobile"
+    ],
+    "freeze": false,
+    "reducedMotion": false,
+    "audit": true,
+    "axe": "none",
+    "motion": false
+  },
+  "contactSheet": "contact-sheet.png",
+  "motionSheets": {},
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "mobile": false,
+      "docHeight": 5856,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "shots": {
+        "folds": [
+          "desktop/fold-01.png",
+          "desktop/fold-02.png",
+          "desktop/fold-03.png",
+          "desktop/fold-04.png",
+          "desktop/fold-05.png",
+          "desktop/fold-06.png",
+          "desktop/fold-07.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-page",
+            "file": "desktop/sections/01-page.png",
+            "y": 0,
+            "h": 5760
+          }
+        ],
+        "motion": []
+      },
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [
+        {
+          "url": "https://cdn.fonts.net/t/trackingCode.js",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        }
+      ],
+      "httpErrors": [],
+      "measure": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "width": 1440,
+          "height": 5856
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [
+            {
+              "selector": "g#links > foreignobject:nth-of-type(1) > a > span.sr-only",
+              "text": "teenage engineering"
+            },
+            {
+              "selector": "g#links > foreignobject:nth-of-type(2) > a > span.sr-only",
+              "text": "product"
+            },
+            {
+              "selector": "g#links > foreignobject:nth-of-type(3) > a > span.sr-only",
+              "text": "instruments"
+            },
+            {
+              "selector": "g#links > foreignobject:nth-of-type(4) > a > span.sr-only",
+              "text": "audio"
+            },
+            {
+              "selector": "g#links > foreignobject:nth-of-type(5) > a > span.sr-only",
+              "text": "designs"
+            },
+            {
+              "selector": "g#links > foreignobject:nth-of-type(6) > a > span.sr-only",
+              "text": "store"
+            },
+            {
+              "selector": "g#links > foreignobject:nth-of-type(7) > a > span.sr-only",
+              "text": "checkout"
+            },
+            {
+              "selector": "g#links > foreignobject:nth-of-type(8) > a > span.sr-only",
+              "text": "deals"
+            },
+            {
+              "selector": "g#links > foreignobject:nth-of-type(9) > a > span.sr-only",
+              "text": "newsletter"
+            },
+            {
+              "selector": "g#links > foreignobject:nth-of-type(10) > a > span.sr-only",
+              "text": "instagram"
+            },
+            {
+              "selector": "g#links > foreignobject:nth-of-type(11) > a > span.sr-only",
+              "text": "now"
+            },
+            {
+              "selector": "g#links > foreignobject:nth-of-type(12) > a > span.sr-only",
+              "text": "guides"
+            }
+          ],
+          "tapTargets": [],
+          "tapAdvisory": 0,
+          "stickyObstruction": [],
+          "longLines": [],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [
+            {
+              "selector": "div#sign-up-btn > div.box.bxl > div.txt._txt_1718h_1 > span._l_1718h_129._ac_1718h_49",
+              "text": "subscribe",
+              "opacity": 0
+            },
+            {
+              "selector": "div#privacy-policy > div.txt._txt_1718h_1 > span._s_1718h_119._wb_1718h_228",
+              "text": "by signing up, you confirm you are 18+ and consent",
+              "opacity": 0
+            }
+          ],
+          "placeholderText": [],
+          "images": {
+            "broken": [],
+            "missingAlt": [],
+            "upscaled": [
+              {
+                "src": "https://assets.teenage.engineering/_img/6ada2eeb86dd0c795533d648_opt.svg",
+                "natural": 890,
+                "needed": 1308
+              }
+            ],
+            "oversized": [],
+            "noDimensions": [],
+            "placeholder": [],
+            "neverLoaded": [
+              "https://assets.teenage.engineering/_img/6ada22f71092e771c47a74fe_128.webp",
+              "https://assets.teenage.engineering/_img/6ada230506b0be71c5d64991_128.webp",
+              "https://assets.teenage.engineering/_img/6ada2312f3cc7171c56f5522_128.webp",
+              "https://assets.teenage.engineering/_img/6ada234cf663dc71c40afb6b_128.webp",
+              "https://assets.teenage.engineering/_img/6ada232143f2a971c4dd2a2a_128.webp",
+              "https://assets.teenage.engineering/_img/6ada232c03f2ae71c5475261_128.webp",
+              "https://assets.teenage.engineering/_img/6ada2f2357f1907ccd9cef75_opt.svg"
+            ]
+          },
+          "imageCount": 13
+        },
+        "semantics": {
+          "title": "teenage engineering",
+          "description": "teenage engineering creates high quality, well designed, electronic products for all people who love sound and music.",
+          "lang": "en",
+          "viewportMeta": "width=device-width,minimum-scale=1,maximum-scale=1,initial-scale=1,viewport-fit=cover",
+          "ogImage": "https://assets.teenage.engineering/_img/6ac7e2a34e770874f80da65c_1024.webp",
+          "canonical": "https://teenage.engineering/",
+          "favicon": true,
+          "h1Count": 0,
+          "headingSkips": [],
+          "landmarks": {
+            "main": 1,
+            "header": 0,
+            "nav": 1,
+            "footer": 2
+          },
+          "fakeButtons": []
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "te-20",
+              "count": 53
+            },
+            {
+              "value": "technotype",
+              "count": 3
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "16px",
+              "count": 27
+            },
+            {
+              "value": "9px",
+              "count": 12
+            },
+            {
+              "value": "19px",
+              "count": 8
+            },
+            {
+              "value": "19.5px",
+              "count": 6
+            },
+            {
+              "value": "39.5px",
+              "count": 3
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "100",
+              "count": 51
+            },
+            {
+              "value": "400",
+              "count": 2
+            },
+            {
+              "value": "300",
+              "count": 2
+            },
+            {
+              "value": "700",
+              "count": 1
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#f1f2f2",
+              "count": 46
+            },
+            {
+              "value": "#e5e5e5",
+              "count": 9
+            },
+            {
+              "value": "#000000",
+              "count": 1
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#000000",
+              "count": 1
+            }
+          ],
+          "radii": [],
+          "shadows": [],
+          "spacing": [
+            {
+              "value": "66px",
+              "count": 4
+            },
+            {
+              "value": "33px",
+              "count": 2
+            },
+            {
+              "value": "22px",
+              "count": 2
+            },
+            {
+              "value": "15px",
+              "count": 1
+            }
+          ],
+          "unique": {
+            "fontFamilies": 2,
+            "fontSizes": 5,
+            "textColors": 3,
+            "bgColors": 1,
+            "radii": 0,
+            "shadows": 0,
+            "spacing": 4
+          },
+          "bodySize": 16,
+          "maxHeading": 0,
+          "maxDisplay": 39.6735,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "weak-scale-contrast",
+            "detail": "largest text 39.6735px is only 2.5× body 16px"
+          }
+        ],
+        "perf": {
+          "lcp": 37416,
+          "cls": 0,
+          "lcpElement": "span"
+        }
+      },
+      "axe": null,
+      "ms": 38341
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "docHeight": 3201,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "shots": {
+        "folds": [
+          "mobile/fold-01.png",
+          "mobile/fold-02.png",
+          "mobile/fold-03.png",
+          "mobile/fold-04.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-page",
+            "file": "mobile/sections/01-page.png",
+            "y": 0,
+            "h": 2340
+          }
+        ],
+        "motion": []
+      },
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [
+        {
+          "url": "https://cdn.fonts.net/t/trackingCode.js",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        }
+      ],
+      "httpErrors": [],
+      "measure": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 3201
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [
+            {
+              "selector": "header.mobile-only._header-root_flvnk_1:nth-of-type(2) > div._menu-header_flvnk_60 > a._checkout-link_flvnk_34 > span.sr-only",
+              "text": "checkout"
+            },
+            {
+              "selector": "header.mobile-only._header-root_flvnk_1:nth-of-type(2) > div._menu-header_flvnk_60 > button._toggle-menu_flvnk_75._icon-alignment_flvnk_67 > span.sr-only",
+              "text": "menu"
+            },
+            {
+              "selector": "section._container_oxzah_1._info_1iqct_58:nth-of-type(5) > div._flex_kneuy_2._flex-direction-row_kneuy_7:nth-of-type(2) > label._country-select-label_11j21_11 > span.sr-only:nth-of-type(1)",
+              "text": "country or region"
+            }
+          ],
+          "tapTargets": [
+            {
+              "selector": "section._container_oxzah_1._info_1iqct_58:nth-of-type(5) > div._flex_kneuy_2._flex-direction-row_kneuy_7:nth-of-type(2) > label._country-select-label_11j21_11 > select._country-select_11j21_1",
+              "w": 354,
+              "h": 16,
+              "text": "albaniaandorraarmeniaaustralia"
+            }
+          ],
+          "tapAdvisory": 11,
+          "stickyObstruction": [],
+          "longLines": [],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [
+            {
+              "selector": "div#sign-up-btn > div.box.bxl > div.txt._txt_1718h_1 > span._l_1718h_129._ac_1718h_49",
+              "text": "subscribe",
+              "opacity": 0
+            },
+            {
+              "selector": "div#privacy-policy > div.txt._txt_1718h_1 > span._s_1718h_119._wb_1718h_228",
+              "text": "by signing up, you confirm you are 18+ and consent",
+              "opacity": 0
+            }
+          ],
+          "placeholderText": [],
+          "images": {
+            "broken": [],
+            "missingAlt": [],
+            "upscaled": [],
+            "oversized": [],
+            "noDimensions": [],
+            "placeholder": [],
+            "neverLoaded": [
+              "https://assets.teenage.engineering/_img/6ada1e511588cd68653a8ed9_128.webp",
+              "https://assets.teenage.engineering/_img/6ada1e5a153add6dc1ad8754_128.webp",
+              "https://assets.teenage.engineering/_img/6ada1e62bd7c5766c0fd2219_128.webp",
+              "https://assets.teenage.engineering/_img/6ada2eeb86dd0c795533d648_opt.svg"
+            ]
+          },
+          "imageCount": 13
+        },
+        "semantics": {
+          "title": "teenage engineering",
+          "description": "teenage engineering creates high quality, well designed, electronic products for all people who love sound and music.",
+          "lang": "en",
+          "viewportMeta": "width=device-width,minimum-scale=1,maximum-scale=1,initial-scale=1,viewport-fit=cover",
+          "ogImage": "https://assets.teenage.engineering/_img/6ac7e2a34e770874f80da65c_1024.webp",
+          "canonical": "https://teenage.engineering/",
+          "favicon": true,
+          "h1Count": 0,
+          "headingSkips": [],
+          "landmarks": {
+            "main": 1,
+            "header": 0,
+            "nav": 1,
+            "footer": 2
+          },
+          "fakeButtons": []
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "te-20",
+              "count": 24
+            },
+            {
+              "value": "technotype",
+              "count": 4
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "14.5px",
+              "count": 9
+            },
+            {
+              "value": "21.5px",
+              "count": 7
+            },
+            {
+              "value": "10.5px",
+              "count": 6
+            },
+            {
+              "value": "16px",
+              "count": 3
+            },
+            {
+              "value": "13.5px",
+              "count": 2
+            },
+            {
+              "value": "20px",
+              "count": 1
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "300",
+              "count": 20
+            },
+            {
+              "value": "100",
+              "count": 4
+            },
+            {
+              "value": "400",
+              "count": 4
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#f5f5f5",
+              "count": 21
+            },
+            {
+              "value": "#f1f2f2",
+              "count": 4
+            },
+            {
+              "value": "#000000",
+              "count": 1
+            },
+            {
+              "value": "#e5e5e5",
+              "count": 1
+            },
+            {
+              "value": "#0f0e12",
+              "count": 1
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#0f0e12",
+              "count": 1
+            },
+            {
+              "value": "#b2b2b2",
+              "count": 1
+            }
+          ],
+          "radii": [
+            {
+              "value": "8px",
+              "count": 1
+            }
+          ],
+          "shadows": [],
+          "spacing": [
+            {
+              "value": "18px",
+              "count": 18
+            },
+            {
+              "value": "36px",
+              "count": 5
+            },
+            {
+              "value": "8px",
+              "count": 2
+            },
+            {
+              "value": "21px",
+              "count": 2
+            }
+          ],
+          "unique": {
+            "fontFamilies": 2,
+            "fontSizes": 6,
+            "textColors": 5,
+            "bgColors": 2,
+            "radii": 1,
+            "shadows": 0,
+            "spacing": 4
+          },
+          "bodySize": 16,
+          "maxHeading": 0,
+          "maxDisplay": 21.4898,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "repetitive-grid",
+            "detail": "6 identical-size <div> items in div#background"
+          }
+        ],
+        "perf": {
+          "lcp": 3844,
+          "cls": 0,
+          "lcpElement": "img"
+        }
+      },
+      "axe": null,
+      "ms": 13609
+    }
+  ]
+}

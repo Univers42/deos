@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "site": "riser",
+  "createdAt": "2026-11-09T00:37:22.467Z",
+  "stack": "next",
+  "appUrl": "http://localhost:3002",
+  "appDir": ".",
+  "tokensOut": [
+    "src/styles"
+  ],
+  "enforce": {
+    "buildGate": true,
+    "stopVerify": true,
+    "writeScopes": true
+  },
+  "approvals": {
+    "PROJECT_BRIEF.md": {
+      "sha": "6d99e3ebc4b363763257a52c0f64c940f4ca1d9e6a5af0606bde0b4dd9b0ef4a",
+      "at": "2026-11-09T00:42:10.783Z",
+      "by": "claude as ux-architect (delegated by dlesieur, 2026-11-09)"
+    },
+    "USER_PERSONAS.md": {
+      "sha": "02dc778c1287685cf2b08e27861e6a23bce9587fd8529a1aa453e6833cefecd6",
+      "at": "2026-11-09T00:42:10.784Z",
+      "by": "claude as ux-architect (delegated by dlesieur, 2026-11-09)"
+    },
+    "ART_DIRECTION.md": {
+      "sha": "31dcc24cf64bb27d6ff98045067c059835792b75e450f931d3cd0bb8f3a13eed",
+      "at": "2026-11-09T10:13:16.963Z",
+      "by": "claude as creative-director (direction chosen by dlesieur: Riser as the 3D flagship, 2026-11-09)"
+    },
+    "BRAND_DIRECTION.md": {
+      "sha": "273b0c0307c607cdfbcd64463da1aa6d2f8fe58d0288c8bac316c86102637ad0",
+      "at": "2026-11-09T01:47:39.243Z",
+      "by": "claude as creative-director (delegated by dlesieur, 2026-11-09)"
+    },
+    "SITEMAP.md": {
+      "sha": "f392540cb46c3c431f734a913f90c2e55523214f41d2fcdfaaaf0c101828da67",
+      "at": "2026-11-09T02:15:48.305Z",
+      "by": "claude as ux-architect (delegated by dlesieur, 2026-11-09)"
+    },
+    "USER_FLOWS.md": {
+      "sha": "93a82089eff02f1472f065e9fcdf5da3f553d0c0790f51d8dc3fa382a973f24f",
+      "at": "2026-11-09T02:25:02.848Z",
+      "by": "claude as ux-architect (delegated by dlesieur, 2026-11-09)"
+    },
+    "PAGE_SPECIFICATIONS.md": {
+      "sha": "c49448213bf402bf4607c4d4040e476425c2865c4fe1c47cc3326e2bdb7d4c42",
+      "at": "2026-11-09T02:25:01.937Z",
+      "by": "claude as ux-architect (delegated by dlesieur, 2026-11-09)"
+    },
+    "DESIGN_SYSTEM.md": {
+      "sha": "21593e5f882d5594b81ddbb4c72ed1bde9ddf5b2976ea8664a4ca58bf3374ada",
+      "at": "2026-11-09T02:15:51.444Z",
+      "by": "claude as visual-designer (delegated by dlesieur, 2026-11-09)"
+    },
+    "ACCEPTANCE_CRITERIA.md": {
+      "sha": "0b57884d6b82d3bd077371e233711674513206c6de94242c4388eb780ce9a1bf",
+      "at": "2026-11-09T10:13:47.714Z",
+      "by": "claude as ux-architect (direction chosen by dlesieur: Riser as the 3D flagship, 2026-11-09)"
+    }
+  },
+  "lastSourceEdit": {
+    "at": "2026-11-09T11:49:50.129Z",
+    "file": "sites/riser/src/app/care/page.tsx"
+  },
+  "pages": [
+    "/brew/",
+    "/care/",
+    "/register/"
+  ]
+}

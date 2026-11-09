@@ -1,0 +1,148 @@
+{
+  "site": "atelier-north",
+  "runId": "20261109-113143Z-verify",
+  "url": "http://localhost:3000",
+  "pages": [
+    "/",
+    "/work/",
+    "/work/hald-pavilion/",
+    "/work/saltholm-chapel/",
+    "/contact/"
+  ],
+  "at": "2026-11-09T11:38:47.309Z",
+  "floorsFailed": [
+    "content stuck hidden"
+  ],
+  "findings": [
+    {
+      "check": "hidden-content",
+      "criterion": "runtime_health",
+      "severity": "blocker",
+      "viewports": [
+        "tablet",
+        "mobile",
+        "mobile-sm"
+      ],
+      "message": "2 text element(s) stuck invisible after scrolling (reveal animation never fired?)",
+      "details": [
+        {
+          "selector": "div > div.seq__plate:nth-of-type(2) > div.seq__captions > p.seq__caption:nth-of-type(2)",
+          "text": "At 33.9° the sun reaches 2.4 m past the glass, ont",
+          "opacity": 0
+        },
+        {
+          "selector": "div.seq__plate:nth-of-type(2) > div.seq__captions > p.seq__caption:nth-of-type(2) > strong",
+          "text": "Noon.",
+          "opacity": 0
+        },
+        {
+          "selector": "div > div.seq__plate:nth-of-type(2) > div.seq__captions > p.seq__caption:nth-of-type(2)",
+          "text": "At 33.9° the sun reaches 2.4 m past the glass, ont",
+          "opacity": 0
+        },
+        {
+          "selector": "div.seq__plate:nth-of-type(2) > div.seq__captions > p.seq__caption:nth-of-type(2) > strong",
+          "text": "Noon.",
+          "opacity": 0
+        },
+        {
+          "selector": "div > div.seq__plate:nth-of-type(2) > div.seq__captions > p.seq__caption:nth-of-type(2)",
+          "text": "At 33.9° the sun reaches 2.4 m past the glass, ont",
+          "opacity": 0
+        },
+        {
+          "selector": "div.seq__plate:nth-of-type(2) > div.seq__captions > p.seq__caption:nth-of-type(2) > strong",
+          "text": "Noon.",
+          "opacity": 0
+        }
+      ]
+    },
+    {
+      "check": "images-never-loaded",
+      "criterion": "runtime_health",
+      "severity": "blocker",
+      "viewports": [
+        "desktop",
+        "laptop",
+        "tablet",
+        "mobile",
+        "mobile-sm"
+      ],
+      "message": "2 lazy image(s) never loaded after a full scroll (hidden by a reveal that never ran?)",
+      "details": [
+        "/img/sunstudy-noon-wide-1080.webp",
+        "/img/sunstudy-dusk-wide-1080.webp",
+        "/img/sunstudy-noon-wide-1080.webp",
+        "/img/sunstudy-dusk-wide-1080.webp",
+        "/img/sunstudy-noon-wide-1080.webp",
+        "/img/sunstudy-dusk-wide-1080.webp",
+        "/img/sunstudy-noon-wide-1080.webp",
+        "/img/sunstudy-dusk-wide-1080.webp",
+        "/img/sunstudy-noon-wide-1080.webp",
+        "/img/sunstudy-dusk-wide-1080.webp"
+      ]
+    },
+    {
+      "check": "upscaled-images",
+      "criterion": "readability",
+      "severity": "major",
+      "viewports": [
+        "tablet",
+        "mobile",
+        "mobile-sm"
+      ],
+      "message": "1 image(s) rendered larger than their pixels (blurry)",
+      "details": [
+        {
+          "src": "/img/sunstudy-morning-wide-1600.avif",
+          "natural": 1600,
+          "needed": 3098
+        },
+        {
+          "src": "/img/sunstudy-morning-wide-1080.avif",
+          "natural": 1080,
+          "needed": 2529
+        },
+        {
+          "src": "/img/sunstudy-morning-wide-1080.avif",
+          "natural": 1080,
+          "needed": 2423
+        }
+      ]
+    }
+  ],
+  "interact": {
+    "links": {
+      "checked": 6,
+      "broken": []
+    },
+    "anchors": {
+      "missing": []
+    },
+    "focus": {
+      "checked": 19,
+      "invisible": [],
+      "hiddenFocus": []
+    },
+    "mobileNav": {
+      "found": true,
+      "opens": true,
+      "closesOnEscape": true,
+      "note": ""
+    },
+    "forms": [],
+    "consoleErrors": [],
+    "reducedMotion": {
+      "animated": true,
+      "respects": true,
+      "note": "running animations 0 → 0 with reduce (infinite: 0 → 0); reduced-motion media rule present"
+    }
+  },
+  "perf": null,
+  "build": {
+    "build": "pass",
+    "lint": "skip",
+    "notes": []
+  },
+  "tells": []
+}

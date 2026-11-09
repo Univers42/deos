@@ -1,0 +1,147 @@
+{
+  "runId": "20261109-011447Z",
+  "site": null,
+  "url": "file://<repo>/sites/verre/design/concepts/b-spectre.html",
+  "label": null,
+  "createdAt": "2026-11-09T01:14:58.894Z",
+  "browser": {
+    "version": "158.0.8127.18",
+    "executable": "playwright default"
+  },
+  "options": {
+    "viewports": [
+      "desktop",
+      "mobile"
+    ],
+    "freeze": false,
+    "reducedMotion": false,
+    "audit": false,
+    "axe": "key",
+    "motion": false
+  },
+  "contactSheet": "contact-sheet.png",
+  "motionSheets": {},
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "mobile": false,
+      "docHeight": 3186,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "shots": {
+        "folds": [
+          "desktop/fold-01.png",
+          "desktop/fold-02.png",
+          "desktop/fold-03.png",
+          "desktop/fold-04.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-hero",
+            "file": "desktop/sections/01-hero.png",
+            "y": 135,
+            "h": 771
+          },
+          {
+            "name": "02-s2",
+            "file": "desktop/sections/02-s2.png",
+            "y": 1060,
+            "h": 481
+          },
+          {
+            "name": "03-s3",
+            "file": "desktop/sections/03-s3.png",
+            "y": 1541,
+            "h": 594
+          },
+          {
+            "name": "04-s4",
+            "file": "desktop/sections/04-s4.png",
+            "y": 2135,
+            "h": 802
+          },
+          {
+            "name": "05-s5",
+            "file": "desktop/sections/05-s5.png",
+            "y": 2937,
+            "h": 250
+          }
+        ],
+        "motion": []
+      },
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "measure": null,
+      "axe": null,
+      "ms": 5339
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "docHeight": 3884,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "shots": {
+        "folds": [
+          "mobile/fold-01.png",
+          "mobile/fold-02.png",
+          "mobile/fold-03.png",
+          "mobile/fold-04.png",
+          "mobile/fold-05.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-hero",
+            "file": "mobile/sections/01-hero.png",
+            "y": 215,
+            "h": 1109
+          },
+          {
+            "name": "02-s2",
+            "file": "mobile/sections/02-s2.png",
+            "y": 1478,
+            "h": 685
+          },
+          {
+            "name": "03-s3",
+            "file": "mobile/sections/03-s3.png",
+            "y": 2163,
+            "h": 542
+          },
+          {
+            "name": "04-s4",
+            "file": "mobile/sections/04-s4.png",
+            "y": 2705,
+            "h": 891
+          },
+          {
+            "name": "05-s5",
+            "file": "mobile/sections/05-s5.png",
+            "y": 3596,
+            "h": 288
+          }
+        ],
+        "motion": []
+      },
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "measure": null,
+      "axe": null,
+      "ms": 5860
+    }
+  ]
+}

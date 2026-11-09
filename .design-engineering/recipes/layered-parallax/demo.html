@@ -258,7 +258,7 @@ export function mountLayeredParallax(scene, options = {}) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return { mode: 'static', destroy() {} };
 
   const css = mode === 'css' || (mode === 'auto' && CSS.supports('animation-timeline: view()'));
-  const cleanups = [];
+  /** @type {Array<() => void>} */ const cleanups = [];
   let raf = 0, visible = false;
 
   if (!css) {

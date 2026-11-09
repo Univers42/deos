@@ -1,0 +1,121 @@
+{
+  "runId": "20261109-012159Z",
+  "site": null,
+  "url": "file://<repo>/sites/riser/design/concepts/c-blue-flame.html",
+  "label": null,
+  "createdAt": "2026-11-09T01:22:09.944Z",
+  "browser": {
+    "version": "158.0.8127.18",
+    "executable": "playwright default"
+  },
+  "options": {
+    "viewports": [
+      "desktop",
+      "mobile"
+    ],
+    "freeze": false,
+    "reducedMotion": false,
+    "audit": false,
+    "axe": "key",
+    "motion": false
+  },
+  "contactSheet": "contact-sheet.png",
+  "motionSheets": {},
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "mobile": false,
+      "docHeight": 2101,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "shots": {
+        "folds": [
+          "desktop/fold-01.png",
+          "desktop/fold-02.png",
+          "desktop/fold-03.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-hero-crop",
+            "file": "desktop/sections/01-hero-crop.png",
+            "y": 48,
+            "h": 860
+          },
+          {
+            "name": "02-section-sample",
+            "file": "desktop/sections/02-section-sample.png",
+            "y": 908,
+            "h": 556
+          },
+          {
+            "name": "03-type-palette-and-states",
+            "file": "desktop/sections/03-type-palette-and-states.png",
+            "y": 1464,
+            "h": 636
+          }
+        ],
+        "motion": []
+      },
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "measure": null,
+      "axe": null,
+      "ms": 4364
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "docHeight": 3183,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "shots": {
+        "folds": [
+          "mobile/fold-01.png",
+          "mobile/fold-02.png",
+          "mobile/fold-03.png",
+          "mobile/fold-04.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-hero-crop",
+            "file": "mobile/sections/01-hero-crop.png",
+            "y": 114,
+            "h": 909
+          },
+          {
+            "name": "02-section-sample",
+            "file": "mobile/sections/02-section-sample.png",
+            "y": 1023,
+            "h": 877
+          },
+          {
+            "name": "03-type-palette-and-states",
+            "file": "mobile/sections/03-type-palette-and-states.png",
+            "y": 1900,
+            "h": 1283
+          }
+        ],
+        "motion": []
+      },
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "measure": null,
+      "axe": null,
+      "ms": 4973
+    }
+  ]
+}

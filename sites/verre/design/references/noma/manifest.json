@@ -1,0 +1,900 @@
+{
+  "runId": "noma",
+  "site": null,
+  "url": "https://noma.dk/",
+  "label": "reference",
+  "createdAt": "2026-11-09T00:41:50.168Z",
+  "browser": {
+    "version": "158.0.8127.18",
+    "executable": "playwright default"
+  },
+  "options": {
+    "viewports": [
+      "desktop",
+      "mobile"
+    ],
+    "freeze": false,
+    "reducedMotion": false,
+    "audit": true,
+    "axe": "none",
+    "motion": false
+  },
+  "contactSheet": "contact-sheet.png",
+  "motionSheets": {},
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "mobile": false,
+      "docHeight": 6974,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [
+        "#cmplz-cookiebanner-1-optin"
+      ],
+      "shots": {
+        "folds": [
+          "desktop/fold-01.png",
+          "desktop/fold-02.png",
+          "desktop/fold-03.png",
+          "desktop/fold-04.png",
+          "desktop/fold-05.png",
+          "desktop/fold-06.png",
+          "desktop/fold-07.png",
+          "desktop/fold-08.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-post-15",
+            "file": "desktop/sections/01-post-15.png",
+            "y": 0,
+            "h": 6312
+          },
+          {
+            "name": "02-entry-content",
+            "file": "desktop/sections/02-entry-content.png",
+            "y": 0,
+            "h": 6312
+          }
+        ],
+        "motion": []
+      },
+      "console": [
+        {
+          "type": "warning",
+          "text": "Klaviyo tracking is disabled. To enable, set the cookie \"__kla_off\" to false. {is_robot: true, __kla_off: }"
+        },
+        {
+          "type": "error",
+          "text": "Access to XMLHttpRequest at 'https://a.klaviyo.com/onsite/track-analytics?company_id=TkvajH' from origin 'https://noma.dk' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to XMLHttpRequest at 'https://a.klaviyo.com/onsite/track-analytics?company_id=TkvajH' from origin 'https://noma.dk' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        }
+      ],
+      "pageErrors": [],
+      "failedRequests": [
+        {
+          "url": "https://a.klaviyo.com/onsite/track-analytics?company_id=TkvajH",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://a.klaviyo.com/onsite/track-analytics?company_id=TkvajH",
+          "failure": "net::ERR_FAILED"
+        }
+      ],
+      "httpErrors": [],
+      "measure": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "width": 1440,
+          "height": 7275
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [
+            {
+              "selector": "div#page > a.skip-link.screen-reader-text",
+              "text": "Skip to content"
+            },
+            {
+              "selector": "button#open-menu > span.hide-visually",
+              "text": "Menu"
+            },
+            {
+              "selector": "label#label-email_01JXJP79XDWK7G5QKN9BD58FBB",
+              "text": "Email"
+            },
+            {
+              "selector": "label#label-first_name_01JXJP79XHVQPV1B7EGZWWRT7A",
+              "text": "Name"
+            },
+            {
+              "selector": "legend#kl_%24consent__5_label",
+              "text": "Marketing Permission"
+            },
+            {
+              "selector": "fieldset.needsclick.kl-private-reset-css-Xuajs1 > div.needsclick.kl-private-reset-css-Xuajs1:nth-of-type(1) > label.needsclick.kl-private-reset-css-Xuajs1 > div.needsclick.kl-private-reset-css-Xuajs1",
+              "text": "I consent to the processing of my personal data for marketin"
+            },
+            {
+              "selector": "div.wp-block-wpcomsp-carousel.has-overflow-right > div.wp-block-wpcomsp-carousel-nav.is-content-justification-right:nth-of-type(2) > button.wp-block-wpcomsp-carousel-nav--button.wp-block-wpcomsp-carousel-nav--button_prev:nth-of-type(1) > span.screen-reader-text",
+              "text": "Previous slide"
+            },
+            {
+              "selector": "div.wp-block-wpcomsp-carousel.has-overflow-right > div.wp-block-wpcomsp-carousel-nav.is-content-justification-right:nth-of-type(2) > button.wp-block-wpcomsp-carousel-nav--button.wp-block-wpcomsp-carousel-nav--button_next:nth-of-type(2) > span.screen-reader-text",
+              "text": "Next slide"
+            },
+            {
+              "selector": "footer#colophon > a.back-to-top > span.hide-visually",
+              "text": "Back to top"
+            }
+          ],
+          "tapTargets": [],
+          "tapAdvisory": 0,
+          "stickyObstruction": [],
+          "longLines": [],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [],
+          "placeholderText": [],
+          "images": {
+            "broken": [],
+            "missingAlt": [],
+            "upscaled": [
+              {
+                "src": "https://i0.wp.com/noma.dk/wp-content/uploads/2025/06/noma-kaffe-1.jpg?ssl=1",
+                "natural": 695,
+                "needed": 851
+              }
+            ],
+            "oversized": [
+              {
+                "src": "https://i0.wp.com/noma.dk/wp-content/uploads/2025/06/241024_NP_5DM352841-1.jpg?ssl=1",
+                "natural": 2955,
+                "needed": 555
+              },
+              {
+                "src": "https://i0.wp.com/noma.dk/wp-content/uploads/2026/08/NP_P_TasteBuds2027_01-2.jpg?ssl=1",
+                "natural": 2000,
+                "needed": 592
+              },
+              {
+                "src": "https://i0.wp.com/noma.dk/wp-content/uploads/2025/06/250914_NP_451A1425.jpg?ssl=1",
+                "natural": 1800,
+                "needed": 555
+              },
+              {
+                "src": "https://i0.wp.com/noma.dk/wp-content/uploads/2024/07/Omnivore_Photo_010302.jpg?ssl=1",
+                "natural": 3840,
+                "needed": 1481
+              },
+              {
+                "src": "https://i0.wp.com/noma.dk/wp-content/uploads/2025/06/MAD6_Mind-the-Gap-scaled-1.jpg?ssl=1",
+                "natural": 5120,
+                "needed": 1112
+              },
+              {
+                "src": "https://i0.wp.com/noma.dk/wp-content/uploads/2022/11/02_Noma_2.0_by_Gretel_Front_Cover-sca",
+                "natural": 5120,
+                "needed": 1110
+              },
+              {
+                "src": "https://i0.wp.com/noma.dk/wp-content/uploads/2026/06/Noma_2026_NomaProjects.jpg?ssl=1",
+                "natural": 2085,
+                "needed": 740
+              },
+              {
+                "src": "https://i0.wp.com/noma.dk/wp-content/uploads/2026/06/26_03_NOMA_LA12235_aRGB_High-preview.",
+                "natural": 2400,
+                "needed": 680
+              }
+            ],
+            "noDimensions": [],
+            "placeholder": [],
+            "neverLoaded": [
+              "https://i0.wp.com/noma.dk/wp-content/uploads/2026/01/NomaLA26_Banner_Home_01.jpg?ssl=1",
+              "https://i0.wp.com/noma.dk/wp-content/uploads/2025/10/test_MAD.png?ssl=1",
+              "https://i0.wp.com/noma.dk/wp-content/uploads/2024/07/Omnivore_Photo_010302.jpg?ssl=1"
+            ]
+          },
+          "imageCount": 20
+        },
+        "semantics": {
+          "title": "noma",
+          "description": "Copenhagen 2026-2027 Book a table Sign up for reservation updates & news from noma. Subscribe Sign up for reservation updates and news from noma. Bring home the flavors of noma with our collection of innovative pantry products Shop Noma Projects Introducing the restaurant’s very own coffee subscription, a decade in the making. Shop Noma Kaffe…",
+          "lang": "en-US",
+          "viewportMeta": "width=device-width, initial-scale=1",
+          "ogImage": "https://i0.wp.com/noma.dk/wp-content/uploads/2022/09/homepage-header-2-image.png?fit=1716%2C963&ssl=1",
+          "canonical": "https://noma.dk/",
+          "favicon": true,
+          "h1Count": 3,
+          "headingSkips": [],
+          "landmarks": {
+            "main": 1,
+            "header": 1,
+            "nav": 1,
+            "footer": 1
+          },
+          "fakeButtons": [
+            "footer#colophon > a.back-to-top"
+          ]
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "roobert",
+              "count": 32
+            },
+            {
+              "value": "reckless",
+              "count": 31
+            },
+            {
+              "value": "reckless-neue",
+              "count": 21
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "15px",
+              "count": 25
+            },
+            {
+              "value": "16px",
+              "count": 23
+            },
+            {
+              "value": "30px",
+              "count": 20
+            },
+            {
+              "value": "18px",
+              "count": 9
+            },
+            {
+              "value": "12px",
+              "count": 3
+            },
+            {
+              "value": "36px",
+              "count": 2
+            },
+            {
+              "value": "14px",
+              "count": 1
+            },
+            {
+              "value": "17px",
+              "count": 1
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "400",
+              "count": 79
+            },
+            {
+              "value": "700",
+              "count": 4
+            },
+            {
+              "value": "500",
+              "count": 1
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#29382b",
+              "count": 62
+            },
+            {
+              "value": "#0c251b",
+              "count": 15
+            },
+            {
+              "value": "#000000",
+              "count": 4
+            },
+            {
+              "value": "#ffffff",
+              "count": 2
+            },
+            {
+              "value": "#ecefdf",
+              "count": 1
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#ffffff",
+              "count": 2
+            },
+            {
+              "value": "#000000",
+              "count": 1
+            },
+            {
+              "value": "#465443",
+              "count": 1
+            },
+            {
+              "value": "#29382b",
+              "count": 1
+            }
+          ],
+          "radii": [
+            {
+              "value": "1px",
+              "count": 1
+            }
+          ],
+          "shadows": [],
+          "spacing": [
+            {
+              "value": "16px",
+              "count": 46
+            },
+            {
+              "value": "20px",
+              "count": 35
+            },
+            {
+              "value": "40px",
+              "count": 30
+            },
+            {
+              "value": "15px",
+              "count": 16
+            },
+            {
+              "value": "60px",
+              "count": 14
+            },
+            {
+              "value": "8px",
+              "count": 10
+            },
+            {
+              "value": "4px",
+              "count": 6
+            },
+            {
+              "value": "23px",
+              "count": 6
+            },
+            {
+              "value": "80px",
+              "count": 4
+            },
+            {
+              "value": "12px",
+              "count": 3
+            },
+            {
+              "value": "110px",
+              "count": 2
+            },
+            {
+              "value": "30px",
+              "count": 2
+            },
+            {
+              "value": "36px",
+              "count": 2
+            },
+            {
+              "value": "9px",
+              "count": 2
+            },
+            {
+              "value": "7px",
+              "count": 2
+            },
+            {
+              "value": "13px",
+              "count": 2
+            },
+            {
+              "value": "2px",
+              "count": 1
+            },
+            {
+              "value": "841px",
+              "count": 1
+            },
+            {
+              "value": "42px",
+              "count": 1
+            },
+            {
+              "value": "18px",
+              "count": 1
+            }
+          ],
+          "unique": {
+            "fontFamilies": 3,
+            "fontSizes": 8,
+            "textColors": 5,
+            "bgColors": 4,
+            "radii": 1,
+            "shadows": 0,
+            "spacing": 23
+          },
+          "bodySize": 16,
+          "maxHeading": 72,
+          "maxDisplay": 72,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "default-display-font",
+            "detail": "headings set in a default family: reckless-neue, arial"
+          },
+          {
+            "id": "repetitive-grid",
+            "detail": "10 identical-size <img> items in header#masthead > div.header-image-container:nth-of-type(1)"
+          }
+        ],
+        "perf": {
+          "lcp": 40920,
+          "cls": 0.005,
+          "lcpElement": "img"
+        }
+      },
+      "axe": null,
+      "ms": 43799
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "docHeight": 7543,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [
+        "#cmplz-cookiebanner-1-optin"
+      ],
+      "shots": {
+        "folds": [
+          "mobile/fold-01.png",
+          "mobile/fold-02.png",
+          "mobile/fold-03.png",
+          "mobile/fold-04.png",
+          "mobile/fold-05.png",
+          "mobile/fold-06.png",
+          "mobile/fold-07.png",
+          "mobile/fold-08.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-post-15",
+            "file": "mobile/sections/01-post-15.png",
+            "y": 0,
+            "h": 6475
+          },
+          {
+            "name": "02-entry-content",
+            "file": "mobile/sections/02-entry-content.png",
+            "y": 0,
+            "h": 6475
+          }
+        ],
+        "motion": []
+      },
+      "console": [
+        {
+          "type": "warning",
+          "text": "Klaviyo tracking is disabled. To enable, set the cookie \"__kla_off\" to false. {is_robot: true, __kla_off: }"
+        }
+      ],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "measure": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 7543
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [
+            {
+              "selector": "div#page > a.skip-link.screen-reader-text",
+              "text": "Skip to content"
+            },
+            {
+              "selector": "button#open-menu > span.hide-visually",
+              "text": "Menu"
+            },
+            {
+              "selector": "footer#colophon > a.back-to-top > span.hide-visually",
+              "text": "Back to top"
+            }
+          ],
+          "tapTargets": [
+            {
+              "selector": "div#page > a.skip-link.screen-reader-text",
+              "w": 1,
+              "h": 1,
+              "text": "Skip to content"
+            },
+            {
+              "selector": "button#open-menu",
+              "w": 22,
+              "h": 22,
+              "text": "Menu"
+            },
+            {
+              "selector": "div.wp-block-group.slide-card:nth-of-type(1) > div.wp-block-group__inner-container.is-layout-flow > p.has-zero-margin-top.wp-block-paragraph:nth-of-type(2) > a",
+              "w": 113,
+              "h": 17,
+              "text": "Order the book"
+            },
+            {
+              "selector": "div.wp-block-group.slide-card:nth-of-type(2) > div.wp-block-group__inner-container.is-layout-flow > p.has-zero-margin-top.wp-block-paragraph:nth-of-type(2) > a",
+              "w": 115,
+              "h": 17,
+              "text": "Book your table"
+            },
+            {
+              "selector": "div.wp-block-group.slide-card:nth-of-type(3) > div.wp-block-group__inner-container.is-layout-flow > p.wp-block-paragraph:nth-of-type(2) > a",
+              "w": 83,
+              "h": 17,
+              "text": "Learn More"
+            },
+            {
+              "selector": "div.wp-block-group.slide-card:nth-of-type(4) > div.wp-block-group__inner-container.is-layout-flow > p.has-zero-margin-top.wp-block-paragraph:nth-of-type(2) > a",
+              "w": 123,
+              "h": 17,
+              "text": "Watch Omnivore"
+            },
+            {
+              "selector": "footer#colophon > a.back-to-top",
+              "w": 18,
+              "h": 18,
+              "text": "Back to top"
+            },
+            {
+              "selector": "div.wp-block-group:nth-of-type(1) > div.wp-block-group__inner-container.is-layout-flow > p.wp-block-paragraph:nth-of-type(5) > a",
+              "w": 56,
+              "h": 16,
+              "text": "Contact"
+            },
+            {
+              "selector": "div.wp-block-group:nth-of-type(2) > div.wp-block-group__inner-container.is-layout-flow > p.wp-block-paragraph:nth-of-type(1) > a",
+              "w": 88,
+              "h": 16,
+              "text": "Reservations"
+            },
+            {
+              "selector": "div.wp-block-group__inner-container.is-layout-flow > ul.wp-block-list > li > a",
+              "w": 92,
+              "h": 16,
+              "text": "Join our team"
+            },
+            {
+              "selector": "div.wp-block-group__inner-container.is-layout-flow > ul.wp-block-list > li:nth-of-type(1) > a",
+              "w": 92,
+              "h": 16,
+              "text": "Privacy Policy"
+            },
+            {
+              "selector": "div.wp-block-group__inner-container.is-layout-flow > ul.wp-block-list > li:nth-of-type(2) > a",
+              "w": 89,
+              "h": 16,
+              "text": "Terms of Use"
+            }
+          ],
+          "tapAdvisory": 6,
+          "stickyObstruction": [],
+          "longLines": [],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [],
+          "placeholderText": [],
+          "images": {
+            "broken": [],
+            "missingAlt": [],
+            "upscaled": [
+              {
+                "src": "https://i0.wp.com/noma.dk/wp-content/uploads/2026/06/Screenshot-2026-06-08-at-10.55.38.png",
+                "natural": 1920,
+                "needed": 2873
+              }
+            ],
+            "oversized": [
+              {
+                "src": "https://i0.wp.com/noma.dk/wp-content/uploads/2026/06/Noma_2026_NomaProjects.jpg?ssl=1",
+                "natural": 2085,
+                "needed": 726
+              },
+              {
+                "src": "https://i0.wp.com/noma.dk/wp-content/uploads/2026/06/Noma_2026_LA_TeamPhoto.jpg?ssl=1",
+                "natural": 2800,
+                "needed": 700
+              },
+              {
+                "src": "https://i0.wp.com/noma.dk/wp-content/uploads/2026/06/26_03_NOMA_LA12235_aRGB_High-preview.",
+                "natural": 2400,
+                "needed": 780
+              }
+            ],
+            "noDimensions": [],
+            "placeholder": [],
+            "neverLoaded": [
+              "https://i0.wp.com/noma.dk/wp-content/uploads/2025/10/test_MAD.png?ssl=1",
+              "https://i0.wp.com/noma.dk/wp-content/uploads/2024/07/Omnivore_Photo_010302.jpg?ssl=1"
+            ]
+          },
+          "imageCount": 20
+        },
+        "semantics": {
+          "title": "noma",
+          "description": "Copenhagen 2026-2027 Book a table Sign up for reservation updates & news from noma. Subscribe Sign up for reservation updates and news from noma. Bring home the flavors of noma with our collection of innovative pantry products Shop Noma Projects Introducing the restaurant’s very own coffee subscription, a decade in the making. Shop Noma Kaffe…",
+          "lang": "en-US",
+          "viewportMeta": "width=device-width, initial-scale=1",
+          "ogImage": "https://i0.wp.com/noma.dk/wp-content/uploads/2022/09/homepage-header-2-image.png?fit=1716%2C963&ssl=1",
+          "canonical": "https://noma.dk/",
+          "favicon": true,
+          "h1Count": 3,
+          "headingSkips": [],
+          "landmarks": {
+            "main": 1,
+            "header": 1,
+            "nav": 1,
+            "footer": 1
+          },
+          "fakeButtons": [
+            "footer#colophon > a.back-to-top"
+          ]
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "roobert",
+              "count": 27
+            },
+            {
+              "value": "reckless",
+              "count": 26
+            },
+            {
+              "value": "reckless-neue",
+              "count": 11
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "16px",
+              "count": 24
+            },
+            {
+              "value": "15px",
+              "count": 21
+            },
+            {
+              "value": "18px",
+              "count": 14
+            },
+            {
+              "value": "24px",
+              "count": 2
+            },
+            {
+              "value": "28px",
+              "count": 1
+            },
+            {
+              "value": "20px",
+              "count": 1
+            },
+            {
+              "value": "17px",
+              "count": 1
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "400",
+              "count": 62
+            },
+            {
+              "value": "500",
+              "count": 1
+            },
+            {
+              "value": "700",
+              "count": 1
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#29382b",
+              "count": 59
+            },
+            {
+              "value": "#ffffff",
+              "count": 3
+            },
+            {
+              "value": "#f9f9f3",
+              "count": 1
+            },
+            {
+              "value": "#000000",
+              "count": 1
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#29382b",
+              "count": 2
+            },
+            {
+              "value": "#000000",
+              "count": 1
+            },
+            {
+              "value": "#ffffff",
+              "count": 1
+            }
+          ],
+          "radii": [
+            {
+              "value": "1px",
+              "count": 1
+            }
+          ],
+          "shadows": [],
+          "spacing": [
+            {
+              "value": "16px",
+              "count": 47
+            },
+            {
+              "value": "20px",
+              "count": 34
+            },
+            {
+              "value": "15px",
+              "count": 16
+            },
+            {
+              "value": "40px",
+              "count": 14
+            },
+            {
+              "value": "60px",
+              "count": 10
+            },
+            {
+              "value": "8px",
+              "count": 9
+            },
+            {
+              "value": "4px",
+              "count": 6
+            },
+            {
+              "value": "80px",
+              "count": 6
+            },
+            {
+              "value": "23px",
+              "count": 6
+            },
+            {
+              "value": "32px",
+              "count": 3
+            },
+            {
+              "value": "12px",
+              "count": 2
+            },
+            {
+              "value": "36px",
+              "count": 2
+            },
+            {
+              "value": "9px",
+              "count": 2
+            },
+            {
+              "value": "7px",
+              "count": 2
+            },
+            {
+              "value": "13px",
+              "count": 2
+            },
+            {
+              "value": "123px",
+              "count": 1
+            },
+            {
+              "value": "34px",
+              "count": 1
+            },
+            {
+              "value": "24px",
+              "count": 1
+            },
+            {
+              "value": "17px",
+              "count": 1
+            }
+          ],
+          "unique": {
+            "fontFamilies": 3,
+            "fontSizes": 7,
+            "textColors": 4,
+            "bgColors": 3,
+            "radii": 1,
+            "shadows": 0,
+            "spacing": 19
+          },
+          "bodySize": 16,
+          "maxHeading": 32,
+          "maxDisplay": 32,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "default-display-font",
+            "detail": "headings set in a default family: reckless-neue, arial"
+          }
+        ],
+        "perf": {
+          "lcp": 3160,
+          "cls": 0.038,
+          "lcpElement": "img"
+        }
+      },
+      "axe": null,
+      "ms": 29757
+    }
+  ]
+}

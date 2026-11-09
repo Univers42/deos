@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VERRE — wine by the glass, Marseille (demo)</title>
+<meta name="description" content="A candlelit wine bar in Marseille where everything is poured by the glass, open tonight (demonstration site).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VERRE — wine by the glass, Marseille (demo)">
+<meta property="og:description" content="A candlelit wine bar in Marseille where everything is poured by the glass, open tonight (demonstration site).">
+<meta property="og:image" content="/img/counter-wide-1080.webp">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/commissioner-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles/tokens.css">
+<link rel="stylesheet" href="/styles/base.css">
+<link rel="stylesheet" href="/styles/layout.css">
+<link rel="stylesheet" href="/styles/components.css">
+<link rel="stylesheet" href="/styles/sequence.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/ui/status.js"></script>
+<script type="module" src="/ui/header.js"></script>
+<script type="module" src="/ui/menu.js"></script>
+<script type="module" src="/motion/flight.js"></script>
+</head>
+<body class="has-book-bar">
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- shell:header -->
+<header class="site-header" data-header data-over-hero>
+  <div class="site-header__bar">
+    <a class="wordmark" href="/">VERRE</a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="/list/">The list</a></li>
+        <li><a class="site-nav__link" href="/visit/">Visit</a></li>
+        <li><a class="site-nav__link" href="/story/">Story</a></li>
+      </ul>
+    </nav>
+    <p class="status" data-status>
+      <span class="status__dot" aria-hidden="true"></span>
+      <span class="status__full" data-status-full>Tuesday to Saturday, 18:00–00:30</span>
+      <span class="status__short" data-status-short></span>
+    </p>
+    <a class="button button--primary site-header__book" href="/visit/#book">Book a table</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>Menu</button>
+  </div>
+</header>
+<div class="menu-sheet" id="menu" data-menu hidden>
+  <nav aria-label="Menu">
+    <ul class="menu-sheet__list">
+      <li><a class="menu-sheet__link" href="/list/">The list</a></li>
+      <li><a class="menu-sheet__link" href="/visit/">Visit</a></li>
+      <li><a class="menu-sheet__link" href="/story/">Story</a></li>
+    </ul>
+  </nav>
+  <p class="status" data-status>
+    <span class="status__dot" aria-hidden="true"></span>
+    <span class="status__full" data-status-full>Tuesday to Saturday, 18:00–00:30</span>
+  </p>
+  <a class="button button--primary button--block" href="/visit/#book">Book a table</a>
+</div>
+<!-- /shell:header -->
+
+<main id="main" tabindex="-1">
+
+  <!-- 01 Hero: #5 full-bleed render, copy on the dark back wall (contracts/home.md §01) -->
+  <section class="hero" data-section="hero" aria-labelledby="hero-title">
+    <picture class="hero__media">
+      <source media="(min-width: 768px)" type="image/avif" srcset="/img/counter-wide-640.avif 640w, /img/counter-wide-1080.avif 1080w, /img/counter-wide-1440.avif 1440w, /img/counter-wide-1920.avif 1920w" sizes="100vw" width="1920" height="1200">
+      <source media="(min-width: 768px)" type="image/webp" srcset="/img/counter-wide-640.webp 640w, /img/counter-wide-1080.webp 1080w, /img/counter-wide-1440.webp 1440w, /img/counter-wide-1920.webp 1920w" sizes="100vw" width="1920" height="1200">
+      <source type="image/avif" srcset="/img/counter-tall-640.avif 640w, /img/counter-tall-1080.avif 1080w, /img/counter-tall-1440.avif 1440w" sizes="100vw" width="1440" height="2160">
+      <source type="image/webp" srcset="/img/counter-tall-640.webp 640w, /img/counter-tall-1080.webp 1080w, /img/counter-tall-1440.webp 1440w" sizes="100vw" width="1440" height="2160">
+      <img src="/img/counter-tall-1080.webp" width="1440" height="2160" fetchpriority="high"
+        alt="Three glasses of wine on a glass-topped counter at night: a pale white in focus, a copper rosé and a dark red behind it, each lit from behind by a candle.">
+    </picture>
+    <div class="hero__copy">
+      <h1 class="hero__title" id="hero-title">Pale to dark, by the glass.</h1>
+      <div class="hero__body">
+        <p class="lead">A wine bar and kitchen in an old glazier’s shop in Marseille. Eighteen natural wines, poured from the palest to the darkest.</p>
+        <div class="actions">
+          <a class="button button--primary" href="/visit/#book">Book a table</a>
+          <a class="button button--secondary" href="/list/">See the list</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero__base">
+      <div class="counter"></div>
+      <p class="caption">Render — the counter at 21:00 · float glass over oak · candles at 1 850 K</p>
+    </div>
+    <div class="hero__sentinel" data-hero-end aria-hidden="true"></div>
+  </section>
+
+  <!-- 02 Tonight: §1 editorial split (contracts/home.md §02) -->
+  <section class="section" data-section="tonight" aria-labelledby="tonight-title">
+    <div class="grid split">
+      <div class="c1-6 stack">
+        <h2 id="tonight-title">Walk in, or book a table.</h2>
+        <p>The counter is kept for walk-ins from 18:00. Tables for two to six can be booked. The kitchen sends out small plates until 23:00.</p>
+        <p><a class="link link--action" href="/visit/#book">Book a table</a></p>
+      </div>
+      <dl class="c8-12 hours">
+        <div><dt>Tuesday to Saturday</dt><dd>18:00–00:30</dd></div>
+        <div><dt>Kitchen</dt><dd>18:30–23:00</dd></div>
+        <div><dt>Sunday, Monday</dt><dd>closed</dd></div>
+      </dl>
+      <div class="counter"></div>
+      <p class="meta below-counter c8-12">Sample hours.</p>
+    </div>
+  </section>
+
+  <!-- 03 Signature: Pale to dark, live 3D since 2026-11-09 (contracts/home.md §03). Still layout by default;
+       motion/flight.js pins it and mounts the scene when the gate passes (data-scene, data-three name its files). -->
+  <section class="flight" data-section="pale-to-dark" aria-labelledby="flight-title">
+    <div class="grid flight__intro">
+      <div class="c1-6 stack">
+        <h2 id="flight-title">Six glasses, pale to dark.</h2>
+        <p class="meta">The share of a 1 850 K candle’s light that passes through the 71 mm of wine across a 12 cl glass, computed from the absorption the renders use.</p>
+      </div>
+    </div>
+    <div class="flight__seq" data-seq data-scene="/data/flight-scene.json" data-three="/vendor/three.module.min.js">
+      <div class="flight__stage" data-seq-stage>
+        <div class="flight__frame" data-seq-frame>
+          <picture>
+            <source media="(max-width: 767px)" type="image/avif" srcset="/img/flight-poster-tall-640.avif 640w, /img/flight-poster-tall-720.avif 720w" sizes="100vw" width="720" height="1080">
+            <source media="(max-width: 767px)" type="image/webp" srcset="/img/flight-poster-tall-640.webp 640w, /img/flight-poster-tall-720.webp 720w" sizes="100vw" width="720" height="1080">
+            <source type="image/avif" srcset="/img/flight-poster-wide-720.avif 720w, /img/flight-poster-wide-1080.avif 1080w, /img/flight-poster-wide-1440.avif 1440w, /img/flight-poster-wide-1600.avif 1600w" sizes="100vw" width="1600" height="1000">
+            <source type="image/webp" srcset="/img/flight-poster-wide-720.webp 720w, /img/flight-poster-wide-1080.webp 1080w, /img/flight-poster-wide-1440.webp 1440w, /img/flight-poster-wide-1600.webp 1600w" sizes="100vw" width="1600" height="1000">
+            <img data-seq-poster src="/img/flight-poster-wide-1080.webp" width="1600" height="1000" loading="lazy" decoding="async"
+              alt="Two glasses from the middle of the list on the counter at night, an amber white and a copper rosé, each lit from behind by a candle in a smoked glass.">
+          </picture>
+        </div>
+        <div class="flight__band">
+          <div class="flight__progress" aria-hidden="true"></div>
+          <div class="grid">
+            <ol class="flight__captions">
+              <li class="flight__caption" data-seq-from="0" data-seq-to="0.241">
+                <p>Pressed straight off the skins, and nearly clear.</p>
+                <p class="flight__readout">No. 01 · Clairette, Languedoc · 93% of the candle comes through</p>
+              </li>
+              <li class="flight__caption" data-seq-from="0.241" data-seq-to="0.382">
+                <p>Five days on the skins turn it gold.</p>
+                <p class="flight__readout">No. 06 · Muscat à petits grains, Roussillon · 79% of the candle comes through</p>
+              </li>
+              <li class="flight__caption" data-seq-from="0.382" data-seq-to="0.501">
+                <p>Four weeks on the skins: amber.</p>
+                <p class="flight__readout">No. 08 · Grenache gris, Roussillon · 68% of the candle comes through</p>
+              </li>
+              <li class="flight__caption" data-seq-from="0.501" data-seq-to="0.619">
+                <p>A rosé pressed at once, the colour of copper.</p>
+                <p class="flight__readout">No. 10 · Cinsault, Provence · 64% of the candle comes through</p>
+              </li>
+              <li class="flight__caption" data-seq-from="0.619" data-seq-to="0.76">
+                <p>Whole bunches, a red the candle still shows through.</p>
+                <p class="flight__readout">No. 13 · Gamay, Beaujolais · 37% of the candle comes through</p>
+              </li>
+              <li class="flight__caption" data-seq-from="0.76" data-seq-to="1">
+                <p>Two years in large casks. The end of the list.</p>
+                <p class="flight__readout">No. 18 · Mourvèdre, Bandol · 8% of the candle comes through</p>
+              </li>
+            </ol>
+            <p class="flight__live" aria-live="off" aria-hidden="true" data-readout>No. 01 · Clairette, Languedoc · 93% of the candle comes through</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grid">
+      <p class="caption flight__credit">Render — six glasses from the sample list, 12 cl each<span class="flight__credit-live" hidden> · live</span></p>
+    </div>
+  </section>
+
+  <!-- 04 The list (teaser): §5 numbered index list + the spectrum band (contracts/home.md §04) -->
+  <section class="section" data-section="list" aria-labelledby="teaser-title">
+    <div class="grid">
+      <div class="c1-6 stack">
+        <h2 id="teaser-title">Tonight’s list, pale to dark</h2>
+        <p>Eighteen wines by the glass. A 6 cl taste or a 12 cl glass. This list is a sample.</p>
+      </div>
+      <img class="spectrum section-gap" src="/img/spectrum.svg" width="1600" height="64"
+        alt="The colours of the eighteen wines on the list, from nearly clear to dark red.">
+      <div class="counter"></div>
+      <p class="meta below-counter">Five of the eighteen</p>
+      <table class="wines teaser-rows">
+        <caption class="visually-hidden">Five of the eighteen wines on the sample list, with the price of a 6 cl taste and a 12 cl glass</caption>
+        <thead>
+          <tr><th scope="col"><span class="visually-hidden">No.</span></th><th scope="col"><span class="visually-hidden">Colour</span></th><th scope="col"><span class="visually-hidden">Wine</span></th><th scope="col"><span class="visually-hidden">How it was made</span></th><th scope="col" class="wines__price">6 cl</th><th scope="col" class="wines__price">12 cl</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="wines__no">01</td><td class="wines__drop"><span class="drop" style="--drop: var(--color-wine-01)"></span><span class="visually-hidden">pale</span></td><td class="wines__name"><span class="name">Clairette, Languedoc</span></td><td class="wines__how">pressed straight off the skins</td><td class="wines__price">3.5 €</td><td class="wines__price">7 €</td></tr>
+          <tr><td class="wines__no">05</td><td class="wines__drop"><span class="drop" style="--drop: var(--color-wine-05)"></span><span class="visually-hidden">pale</span></td><td class="wines__name"><span class="name">Savagnin, Jura</span></td><td class="wines__how">topped-up barrels</td><td class="wines__price">5 €</td><td class="wines__price">10 €</td></tr>
+          <tr><td class="wines__no">09</td><td class="wines__drop"><span class="drop" style="--drop: var(--color-wine-09)"></span><span class="visually-hidden">gold and amber</span></td><td class="wines__name"><span class="name">Pinot gris, Alsace</span></td><td class="wines__how">ten days on the skins</td><td class="wines__price">5 €</td><td class="wines__price">10 €</td></tr>
+          <tr><td class="wines__no">13</td><td class="wines__drop"><span class="drop" style="--drop: var(--color-wine-13)"></span><span class="visually-hidden">light red</span></td><td class="wines__name"><span class="name">Gamay, Beaujolais</span></td><td class="wines__how">whole bunches</td><td class="wines__price">4 €</td><td class="wines__price">8 €</td></tr>
+          <tr><td class="wines__no">18</td><td class="wines__drop"><span class="drop" style="--drop: var(--color-wine-18)"></span><span class="visually-hidden">dark</span></td><td class="wines__name"><span class="name">Mourvèdre, Bandol</span></td><td class="wines__how">two years in large casks</td><td class="wines__price">6 €</td><td class="wines__price">12 €</td></tr>
+        </tbody>
+      </table>
+      <p class="section-gap-sm"><a class="link link--action" href="/list/">See the whole list</a></p>
+    </div>
+  </section>
+
+  <!-- 05 The kitchen: §1 split, reversed: rows 1–7, text 9–12 (contracts/home.md §05) -->
+  <section class="section" data-section="kitchen" aria-labelledby="kitchen-title">
+    <div class="grid split split--reversed">
+      <div class="c9-12 stack split__text">
+        <h2 id="kitchen-title">Something to eat with it.</h2>
+        <p>A short Marseille kitchen of small plates, from 18:30 to 23:00. Order two or three to share.</p>
+        <p><a class="link link--action" href="/list/#kitchen">See the kitchen</a></p>
+      </div>
+      <ul class="c1-7 dishes dishes--short split__rows">
+        <li><span class="name">Panisse, aïoli</span><span class="dishes__price">6 €</span></li>
+        <li><span class="name">Poutargue, butter, toast</span><span class="dishes__price">9 €</span></li>
+        <li><span class="name">Sardines, grilled lemon, fennel</span><span class="dishes__price">11 €</span></li>
+        <li><span class="name">Daube, polenta</span><span class="dishes__price">16 €</span></li>
+      </ul>
+      <div class="counter"></div>
+      <p class="meta below-counter c1-7">Sample menu</p>
+    </div>
+  </section>
+
+  <!-- 06 The room: §1 split, image 1–7, text 9–12 bottom-aligned (contracts/home.md §06) -->
+  <section class="section" data-section="room" aria-labelledby="room-title">
+    <div class="grid split">
+      <figure class="c1-7 figure figure--wide">
+        <picture>
+          <source type="image/avif" srcset="/img/window-wide-640.avif 640w, /img/window-wide-1080.avif 1080w, /img/window-wide-1440.avif 1440w, /img/window-wide-1920.avif 1920w" sizes="(min-width: 1200px) 58vw, (min-width: 768px) 62vw, 100vw" width="1920" height="1200">
+          <source type="image/webp" srcset="/img/window-wide-640.webp 640w, /img/window-wide-1080.webp 1080w, /img/window-wide-1440.webp 1440w, /img/window-wide-1920.webp 1920w" sizes="(min-width: 1200px) 58vw, (min-width: 768px) 62vw, 100vw" width="1920" height="1200">
+          <img src="/img/window-wide-1080.webp" width="1920" height="1200" loading="lazy" decoding="async"
+            alt="A shopfront at night with the word VERRE in silvered letters on the window, and inside, a candlelit counter with glasses of wine and shelves of bottles.">
+        </picture>
+      </figure>
+      <div class="c9-12 stack">
+        <h2 id="room-title">The glazier left the sign.</h2>
+        <p>VERRE was a glazier’s and mirror-maker’s shop. We kept the silvered lettering on the window, and the glazier’s oak cutting table: we laid 19 mm of float glass on it, and that is the counter.</p>
+        <p><a class="link link--action" href="/story/">Read the story</a></p>
+      </div>
+      <div class="counter"></div>
+      <p class="caption below-counter c1-7">Render — the shopfront at night · silvered letters on the inside of the glass</p>
+    </div>
+  </section>
+
+  <!-- 07 Closing: §23 CTA band on room-raised (contracts/home.md §07) -->
+  <section class="closing" data-section="closing" aria-labelledby="closing-title">
+    <div class="grid">
+      <div class="counter"></div>
+      <div class="c1-7 stack">
+        <h2 id="closing-title">Book a table, or just come in.</h2>
+        <p>Tables for two to six, Tuesday to Saturday. The counter is always kept for walk-ins.</p>
+        <div class="actions"><a class="button button--primary" href="/visit/#book">Book a table</a></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="book-bar" data-book-bar>
+  <a class="button button--primary button--block" href="/visit/#book">Book a table</a>
+</div>
+
+<!-- shell:footer -->
+<footer class="site-footer">
+  <div class="grid">
+    <div class="site-footer__brand">
+      <a class="wordmark" href="/">VERRE</a>
+      <p>Wine by the glass, from pale to dark.</p>
+    </div>
+    <div class="site-footer__hours">
+      <h2 class="site-footer__title">Hours (sample)</h2>
+      <p class="num">Tuesday to Saturday, 18:00–00:30<br>Kitchen 18:30–23:00<br>Closed Sunday and Monday</p>
+    </div>
+    <div class="site-footer__address">
+      <h2 class="site-footer__title">Address</h2>
+      <p><mark class="placeholder">[PLACEHOLDER: street address, Marseille; owner: client]</mark><br><mark class="placeholder">[PLACEHOLDER: phone number; owner: client]</mark><br><a href="mailto:bonsoir@verre.example">bonsoir@verre.example</a></p>
+    </div>
+    <nav class="site-footer__nav" aria-label="Footer">
+      <ul class="site-footer__links">
+        <li><a href="/list/">The list</a></li>
+        <li><a href="/list/#kitchen">Kitchen</a></li>
+        <li><a href="/visit/">Visit</a></li>
+        <li><a href="/visit/#book">Book a table</a></li>
+        <li><a href="/story/">Story</a></li>
+      </ul>
+    </nav>
+    <div class="site-footer__legal">
+      <p>VERRE is a fictional wine bar, made to demonstrate DEOS. The list, prices and hours are a sample, nothing can be booked, and every image is a Blender render or a computed graphic.</p>
+      <p>© 2026 VERRE (demo).</p>
+    </div>
+  </div>
+</footer>
+<!-- /shell:footer -->
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The list — VERRE</title>
+<meta name="description" content="Eighteen wines by the glass, in colour order, with prices (demonstration site).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The list — VERRE">
+<meta property="og:description" content="Eighteen wines by the glass, in colour order, with prices (demonstration site).">
+<meta property="og:image" content="/img/counter-wide-1080.webp">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/commissioner-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles/tokens.css">
+<link rel="stylesheet" href="/styles/base.css">
+<link rel="stylesheet" href="/styles/layout.css">
+<link rel="stylesheet" href="/styles/components.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/ui/status.js"></script>
+<script type="module" src="/ui/header.js"></script>
+<script type="module" src="/ui/menu.js"></script>
+</head>
+<body class="has-book-bar">
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- shell:header -->
+<header class="site-header" data-header>
+  <div class="site-header__bar">
+    <a class="wordmark" href="/">VERRE</a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="/list/" aria-current="page">The list</a></li>
+        <li><a class="site-nav__link" href="/visit/">Visit</a></li>
+        <li><a class="site-nav__link" href="/story/">Story</a></li>
+      </ul>
+    </nav>
+    <p class="status" data-status>
+      <span class="status__dot" aria-hidden="true"></span>
+      <span class="status__full" data-status-full>Tuesday to Saturday, 18:00–00:30</span>
+      <span class="status__short" data-status-short></span>
+    </p>
+    <a class="button button--primary site-header__book" href="/visit/#book">Book a table</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>Menu</button>
+  </div>
+</header>
+<div class="menu-sheet" id="menu" data-menu hidden>
+  <nav aria-label="Menu">
+    <ul class="menu-sheet__list">
+      <li><a class="menu-sheet__link" href="/list/" aria-current="page">The list</a></li>
+      <li><a class="menu-sheet__link" href="/visit/">Visit</a></li>
+      <li><a class="menu-sheet__link" href="/story/">Story</a></li>
+    </ul>
+  </nav>
+  <p class="status" data-status>
+    <span class="status__dot" aria-hidden="true"></span>
+    <span class="status__full" data-status-full>Tuesday to Saturday, 18:00–00:30</span>
+  </p>
+  <a class="button button--primary button--block" href="/visit/#book">Book a table</a>
+</div>
+<!-- /shell:header -->
+
+<main id="main" tabindex="-1">
+
+  <!-- 01 Intro: §4 statement band, the spectrum on the counter line (contracts/list.md §01) -->
+  <section class="section section--first" data-section="intro" aria-labelledby="list-title">
+    <div class="grid">
+      <div class="c1-7 stack">
+        <h1 id="list-title">The list</h1>
+        <p class="lead">Eighteen wines by the glass, poured from the palest to the darkest. A 6 cl taste or a 12 cl glass, and we pour you a taste before you choose.</p>
+      </div>
+      <img class="spectrum section-gap" src="/img/spectrum.svg" width="1600" height="64"
+        alt="The colours of the eighteen wines on the list, from nearly clear to dark red.">
+      <div class="counter"></div>
+      <p class="meta below-counter">Sample list · prices in euros · a wine leaves the list when its last bottle is poured.</p>
+    </div>
+    <div class="list-sentinel" data-hero-end aria-hidden="true"></div>
+  </section>
+
+  <!-- 02 The wines: §5 numbered index list, five groups (contracts/list.md §02) -->
+  <section class="section" data-section="wines" aria-label="The wines">
+    <div class="grid">
+      <div class="index wine-group">
+        <h2 class="index__head wine-group__title" id="group-pale">Pale</h2>
+        <table class="wines index__body" aria-labelledby="group-pale">
+          <thead><tr><th scope="col"><span class="visually-hidden">No.</span></th><th scope="col"><span class="visually-hidden">Colour</span></th><th scope="col"><span class="visually-hidden">Wine</span></th><th scope="col"><span class="visually-hidden">How it was made</span></th><th scope="col" class="wines__price">6 cl</th><th scope="col" class="wines__price">12 cl</th></tr></thead>
+          <tbody>
+            <tr><td class="wines__no">01</td><td class="wines__drop"><span class="drop" style="--drop: var(--color-wine-01)"></span><span class="visually-hidden">pale</span></td><td class="wines__name"><span class="name">Clairette, Languedoc</span></td><td class="wines__how">pressed straight off the skins</td><td class="wines__price">3.5 €</td><td class="wines__price">7 €</td></tr>
+            <tr><td class="wines__no">02</td><td class="wines__drop"><span class="drop" style="--drop: var(--color-wine-02)"></span><span class="visually-hidden">pale</span></td><td class="wines__name"><span class="name">Rolle, Provence</span></td><td class="wines__how">pressed straight off the skins</td><td class="wines__price">3.5 €</td><td class="wines__price">7 €</td></tr>
+            <tr><td class="wines__no">03</td><td class="wines__drop"><span class="drop" style="--drop: var(--color-wine-03)"></span><span class="visually-hidden">pale</span></td><td class="wines__name"><span class="name">Chenin, Anjou</span></td><td class="wines__how">a year in old barrels</td><td class="wines__price">4.5 €</td><td class="wines__price">9 €</td></tr>
+            <tr><td class="wines__no">04</td><td class="wines__drop"><span class="drop" style="--drop: var(--color-wine-04)"></span><span class="visually-hidden">pale</span></td><td class="wines__name"><span class="name">Grenache blanc, Roussillon</span></td><td class="wines__how">two days on the skins</td><td class="wines__price">4 €</td><td class="wines__price">8 €</td></tr>
+            <tr><td class="wines__no">05</td><td class="wines__drop"><span class="drop" style="--drop: var(--color-wine-05)"></span><span class="visually-hidden">pale</span></td><td class="wines__name"><span class="name">Savagnin, Jura</span></td><td class="wines__how">topped-up barrels</td><td class="wines__price">5 €</td><td class="wines__price">10 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="index wine-group">
+        <h2 class="index__head wine-group__title" id="group-gold-and-amber">Gold and amber</h2>
+        <table class="wines index__body" aria-labelledby="group-gold-and-amber">
+          <thead class="wines__quiet-head"><tr><th scope="col"><span class="visually-hidden">No.</span></th><th scope="col"><span class="visually-hidden">Colour</span></th><th scope="col"><span class="visually-hidden">Wine</span></th><th scope="col"><span class="visually-hidden">How it was made</span></th><th scope="col" class="wines__price"><span class="visually-hidden">6 cl</span></th><th scope="col" class="wines__price"><span class="visually-hidden">12 cl</span></th></tr></thead>
+          <tbody>
+            <tr><td class="wines__no">06</td><td class="wines__drop"><span class="drop" style="--drop: var(--color-wine-06)"></span><span class="visually-hidden">gold and amber</span></td><td class="wines__name"><span class="name">Muscat à petits grains, Roussillon</span></td><td class="wines__how">five days on the skins</td><td class="wines__price">4 €</td><td class="wines__price">8 €</td></tr>
+            <tr><td class="wines__no">07</td><td class="wines__drop"><span class="drop" style="--drop: var(--color-wine-07)"></span><span class="visually-hidden">gold and amber</span></td><td class="wines__name"><span class="name">Macabeu, Roussillon</span></td><td class="wines__how">three weeks on the skins</td><td class="wines__price">4.5 €</td><td class="wines__price">9 €</td></tr>
+            <tr><td class="wines__no">08</td><td class="wines__drop"><span class="drop" style="--drop: var(--color-wine-08)"></span><span class="visually-hidden">gold and amber</span></td><td class="wines__name"><span class="name">Grenache gris, Roussillon</span></td><td class="wines__how">four weeks on the skins</td><td class="wines__price">4.5 €</td><td class="wines__price">9 €</td></tr>
+            <tr><td class="wines__no">09</td><td class="wines__drop"><span class="drop" style="--drop: var(--color-wine-09)"></span><span class="visually-hidden">gold and amber</span></td><td class="wines__name"><span class="name">Pinot gris, Alsace</span></td><td class="wines__how">ten days on the skins</td><td class="wines__price">5 €</td><td class="wines__price">10 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="index wine-group">
+        <h2 class="index__head wine-group__title" id="group-copper-and-rose">Copper and rosé</h2>
+        <table class="wines index__body" aria-labelledby="group-copper-and-rose">
+          <thead class="wines__quiet-head"><tr><th scope="col"><span class="visually-hidden">No.</span></th><th scope="col"><span class="visually-hidden">Colour</span></th><th scope="col"><span class="visually-hidden">Wine</span></th><th scope="col"><span class="visually-hidden">How it was made</span></th><th scope="col" class="wines__price"><span class="visually-hidden">6 cl</span></th><th scope="col" class="wines__price"><span class="visually-hidden">12 cl</span></th></tr></thead>
+          <tbody>
+            <tr><td class="wines__no">10</td><td class="wines__drop"><span class="drop" style="--drop: var(--color-wine-10)"></span><span class="visually-hidden">copper and rosé</span></td><td class="wines__name"><span class="name">Cinsault, Provence</span></td><td class="wines__how">rosé, pressed at once</td><td class="wines__price">3.5 €</td><td class="wines__price">7 €</td></tr>
+            <tr><td class="wines__no">11</td><td class="wines__drop"><span class="drop" style="--drop: var(--color-wine-11)"></span><span class="visually-hidden">copper and rosé</span></td><td class="wines__name"><span class="name">Grenache, Cinsault, Provence</span></td><td class="wines__how">clairet, one night on the skins</td><td class="wines__price">3.5 €</td><td class="wines__price">7 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="index wine-group">
+        <h2 class="index__head wine-group__title" id="group-light-red">Light red</h2>
+        <table class="wines index__body" aria-labelledby="group-light-red">
+          <thead class="wines__quiet-head"><tr><th scope="col"><span class="visually-hidden">No.</span></th><th scope="col"><span class="visually-hidden">Colour</span></th><th scope="col"><span class="visually-hidden">Wine</span></th><th scope="col"><span class="visually-hidden">How it was made</span></th><th scope="col" class="wines__price"><span class="visually-hidden">6 cl</span></th><th scope="col" class="wines__price"><span class="visually-hidden">12 cl</span></th></tr></thead>
+          <tbody>
+            <tr><td class="wines__no">12</td><td class="wines__drop"><span class="drop" style="--drop: var(--color-wine-12)"></span><span class="visually-hidden">light red</span></td><td class="wines__name"><span class="name">Poulsard, Jura</span></td><td class="wines__how">light red</td><td class="wines__price">5 €</td><td class="wines__price">10 €</td></tr>
+            <tr><td class="wines__no">13</td><td class="wines__drop"><span class="drop" style="--drop: var(--color-wine-13)"></span><span class="visually-hidden">light red</span></td><td class="wines__name"><span class="name">Gamay, Beaujolais</span></td><td class="wines__how">whole bunches</td><td class="wines__price">4 €</td><td class="wines__price">8 €</td></tr>
+            <tr><td class="wines__no">14</td><td class="wines__drop"><span class="drop" style="--drop: var(--color-wine-14)"></span><span class="visually-hidden">light red</span></td><td class="wines__name"><span class="name">Pinot noir, Alsace</span></td><td class="wines__how">whole bunches</td><td class="wines__price">5 €</td><td class="wines__price">10 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="index wine-group">
+        <h2 class="index__head wine-group__title" id="group-dark">Dark</h2>
+        <table class="wines index__body" aria-labelledby="group-dark">
+          <thead class="wines__quiet-head"><tr><th scope="col"><span class="visually-hidden">No.</span></th><th scope="col"><span class="visually-hidden">Colour</span></th><th scope="col"><span class="visually-hidden">Wine</span></th><th scope="col"><span class="visually-hidden">How it was made</span></th><th scope="col" class="wines__price"><span class="visually-hidden">6 cl</span></th><th scope="col" class="wines__price"><span class="visually-hidden">12 cl</span></th></tr></thead>
+          <tbody>
+            <tr><td class="wines__no">15</td><td class="wines__drop"><span class="drop" style="--drop: var(--color-wine-15)"></span><span class="visually-hidden">dark</span></td><td class="wines__name"><span class="name">Grenache, Roussillon</span></td><td class="wines__how">concrete tank</td><td class="wines__price">4 €</td><td class="wines__price">8 €</td></tr>
+            <tr><td class="wines__no">16</td><td class="wines__drop"><span class="drop" style="--drop: var(--color-wine-16)"></span><span class="visually-hidden">dark</span></td><td class="wines__name"><span class="name">Carignan, Languedoc</span></td><td class="wines__how">old vines</td><td class="wines__price">4 €</td><td class="wines__price">8 €</td></tr>
+            <tr><td class="wines__no">17</td><td class="wines__drop"><span class="drop" style="--drop: var(--color-wine-17)"></span><span class="visually-hidden">dark</span></td><td class="wines__name"><span class="name">Syrah, Saint-Joseph</span></td><td class="wines__how">old barrels</td><td class="wines__price">5.5 €</td><td class="wines__price">11 €</td></tr>
+            <tr><td class="wines__no">18</td><td class="wines__drop"><span class="drop" style="--drop: var(--color-wine-18)"></span><span class="visually-hidden">dark</span></td><td class="wines__name"><span class="name">Mourvèdre, Bandol</span></td><td class="wines__how">two years in large casks</td><td class="wines__price">6 €</td><td class="wines__price">12 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="counter"></div>
+    </div>
+  </section>
+
+  <!-- 03 Our glass, measured: §1 split, drawing 1–5, text 7–12 (contracts/list.md §03) -->
+  <section class="section" data-section="glass" aria-labelledby="glass-title">
+    <div class="grid split">
+      <figure class="c1-5 glass-drawing">
+        <svg class="glass-drawing__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 30 430 444" width="430" height="444" role="img"
+
+ aria-label="Section of the house glass: 206 mm tall, bowl 84 mm across, rim 63 mm. A 6 cl taste fills it 25 mm deep, a 12 cl glass 37 mm.">
+<g font-family="Commissioner, system-ui, sans-serif" font-size="12" fill="currentColor" style="font-variant-numeric: tabular-nums">
+<path d="M69.9,217.2 L70.5,220.9 L71.6,224.7 L72.8,228.4 L73.9,232.2 L75.1,235.9 L76.2,239.6 L77.4,243.4 L78.9,247.1 L81.3,250.9 L83.7,254.6 L86.1,258.3 L88.4,262.1 L90.8,265.8 L94.2,269.6 L98.8,273.3 L103.5,277.0 L108.2,280.8 L113.2,284.5 L120.7,288.3 L128.2,292.0 L171.8,292.0 L179.3,288.3 L186.8,284.5 L191.8,280.8 L196.5,277.0 L201.2,273.3 L205.8,269.6 L209.2,265.8 L211.6,262.1 L213.9,258.3 L216.3,254.6 L218.7,250.9 L221.1,247.1 L222.6,243.4 L223.8,239.6 L224.9,235.9 L226.1,232.2 L227.2,228.4 L228.4,224.7 L229.5,220.9 L230.1,217.2 Z" style="fill: var(--color-wine-10)" opacity="0.9"/>
+<polyline points="150.0,470.0 226.0,470.0 227.0,467.6 225.0,464.8 190.0,461.6 162.0,457.0 157.2,450.0 156.8,370.0 156.8,310.0 158.4,302.0 168.0,295.0 190.0,284.0 210.0,268.0 224.0,246.0 232.0,220.0 234.0,198.0 232.4,170.0 227.6,138.0 221.2,106.0 215.2,74.0 213.2,58.0 86.8,58.0 84.8,74.0 78.8,106.0 72.4,138.0 67.6,170.0 66.0,198.0 68.0,220.0 76.0,246.0 90.0,268.0 110.0,284.0 132.0,295.0 141.6,302.0 143.2,310.0 143.2,370.0 142.8,450.0 138.0,457.0 110.0,461.6 75.0,464.8 73.0,467.6 74.0,470.0 150.0,470.0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="171.8,292.0 179.8,288.0 187.8,284.0 192.8,280.0 197.8,276.0 202.8,272.0 207.8,268.0 210.3,264.0 212.9,260.0 215.4,256.0 218.0,252.0 220.5,248.0 222.4,244.0 223.6,240.0 224.9,236.0 226.1,232.0 227.3,228.0 228.6,224.0 229.8,220.0 230.2,216.0 230.5,212.0 230.9,208.0 231.3,204.0 231.6,200.0 231.7,196.0 231.5,192.0 231.2,188.0 231.0,184.0 230.8,180.0 230.5,176.0 230.3,172.0 229.9,168.0 229.3,164.0 228.7,160.0 228.1,156.0 227.5,152.0 226.9,148.0 226.3,144.0 225.7,140.0 225.0,136.0 224.2,132.0 223.4,128.0 222.6,124.0 221.8,120.0 221.0,116.0 220.2,112.0 219.4,108.0 218.6,104.0 217.9,100.0 217.1,96.0 216.4,92.0 215.6,88.0 214.9,84.0 214.1,80.0 213.4,76.0 212.8,72.0 212.2,68.0 211.8,64.0 211.2,60.0" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.6"/>
+<polyline points="88.8,60.0 88.2,64.0 87.8,68.0 87.2,72.0 86.6,76.0 85.9,80.0 85.1,84.0 84.4,88.0 83.6,92.0 82.9,96.0 82.1,100.0 81.4,104.0 80.6,108.0 79.8,112.0 79.0,116.0 78.2,120.0 77.4,124.0 76.6,128.0 75.8,132.0 75.0,136.0 74.3,140.0 73.7,144.0 73.1,148.0 72.5,152.0 71.9,156.0 71.3,160.0 70.7,164.0 70.1,168.0 69.7,172.0 69.5,176.0 69.2,180.0 69.0,184.0 68.8,188.0 68.5,192.0 68.3,196.0 68.4,200.0 68.7,204.0 69.1,208.0 69.5,212.0 69.8,216.0 70.2,220.0 71.4,224.0 72.7,228.0 73.9,232.0 75.1,236.0 76.4,240.0 77.6,244.0 79.5,248.0 82.0,252.0 84.6,256.0 87.1,260.0 89.7,264.0 92.2,268.0 97.2,272.0 102.2,276.0 107.2,280.0 112.2,284.0 120.2,288.0 128.2,292.0" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.6"/>
+<line x1="77.3" y1="243.0" x2="292.7" y2="243.0" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/><text x="298.7" y="247.0">6 cl · 25 mm</text>
+<line x1="69.9" y1="217.2" x2="300.1" y2="217.2" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/><text x="306.1" y="221.2">12 cl · 37 mm</text>
+<line x1="66.0" y1="198.0" x2="234.0" y2="198.0" stroke="currentColor" stroke-width="0.6" opacity="0.6"/>
+<text x="150" y="192.0" text-anchor="middle">Ø 84</text>
+<text x="150" y="48.0" text-anchor="middle">rim Ø 63</text>
+<line x1="44.0" y1="470.0" x2="44.0" y2="58.0" stroke="currentColor" stroke-width="0.6"/>
+<text transform="translate(38.0 264.0) rotate(-90)" text-anchor="middle">206 mm</text>
+<line x1="8" y1="470" x2="422" y2="470" style="stroke: var(--color-border-counter)" stroke-width="1"/>
+</g></svg>
+      </figure>
+      <div class="c7-12 stack glass-text">
+        <h2 id="glass-title">Our glass, measured.</h2>
+        <p>Every wine is poured into the same glass: 206 mm tall, with a bowl 84 mm across and a rim of 63 mm. A 6 cl taste fills it 25 mm deep; a 12 cl glass, 37 mm. Filled to the brim it would hold 460 ml. We never do.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 What we mean by natural: §4 statement band (contracts/list.md §04) -->
+  <section class="section" data-section="natural" aria-labelledby="natural-title">
+    <div class="grid">
+      <div class="c1-8 stack">
+        <h2 id="natural-title">What we mean by natural.</h2>
+        <p>Grapes from organic or biodynamic farms, picked by hand, fermented with their own yeasts. Nothing is added in the cellar except, sometimes, a little sulphur at bottling. That is the whole rule; the rest is in the glass.</p>
+      </div>
+      <div class="counter"></div>
+    </div>
+  </section>
+
+  <!-- 05 The kitchen: §5 index list (contracts/list.md §05) -->
+  <section class="section" id="kitchen" data-section="kitchen" aria-labelledby="kitchen-title">
+    <div class="grid index">
+      <div class="index__head stack">
+        <h2 id="kitchen-title">The kitchen</h2>
+        <p class="lead">Small plates from 18:30 to 23:00. Sample menu.</p>
+      </div>
+      <div class="index__body">
+        <ul class="dishes">
+          <li><span class="name">Panisse, aïoli</span><span class="dishes__line">chickpea fritters, garlic mayonnaise</span><span class="dishes__price">6 €</span><span class="dishes__mark">vegetarian</span></li>
+          <li><span class="name">Poutargue, butter, toast</span><span class="dishes__line">grated cured mullet roe</span><span class="dishes__price">9 €</span></li>
+          <li><span class="name">Tomatoes, brousse du Rove, basil</span><span class="dishes__line">fresh goat’s cheese from the hills above Marseille</span><span class="dishes__price">8 €</span><span class="dishes__mark">vegetarian</span></li>
+          <li><span class="name">Chickpeas, cumin, green herbs</span><span class="dishes__line">warm, with olive oil</span><span class="dishes__price">7 €</span><span class="dishes__mark">vegan</span></li>
+          <li><span class="name">Sardines, grilled lemon, fennel</span><span class="dishes__line">from the grill</span><span class="dishes__price">11 €</span></li>
+          <li><span class="name">Daube, polenta</span><span class="dishes__line">beef braised in red wine</span><span class="dishes__price">16 €</span></li>
+          <li><span class="name">Goat’s cheese, honey, thyme</span><span class="dishes__price">8 €</span><span class="dishes__mark">vegetarian</span></li>
+          <li><span class="name">Figs, honey, almonds</span><span class="dishes__price">7 €</span><span class="dishes__mark">vegetarian</span></li>
+        </ul>
+        <h3 class="index__sub">Not drinking</h3>
+        <ul class="dishes">
+          <li><span class="name">Verjus, sparkling water, rosemary</span><span class="dishes__price">5 €</span></li>
+          <li><span class="name">Unfiltered red grape juice</span><span class="dishes__price">5 €</span></li>
+        </ul>
+      </div>
+      <div class="counter"></div>
+    </div>
+  </section>
+
+  <!-- 06 Closing: §23 CTA band (contracts/list.md §06) -->
+  <section class="closing" data-section="closing" aria-labelledby="closing-title">
+    <div class="grid">
+      <div class="counter"></div>
+      <div class="c1-7 stack">
+        <h2 id="closing-title">Book a table, or just come in.</h2>
+        <p>Tables for two to six, Tuesday to Saturday. The counter is always kept for walk-ins.</p>
+        <div class="actions"><a class="button button--primary" href="/visit/#book">Book a table</a></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="book-bar" data-book-bar>
+  <a class="button button--primary button--block" href="/visit/#book">Book a table</a>
+</div>
+
+<!-- shell:footer -->
+<footer class="site-footer">
+  <div class="grid">
+    <div class="site-footer__brand">
+      <a class="wordmark" href="/">VERRE</a>
+      <p>Wine by the glass, from pale to dark.</p>
+    </div>
+    <div class="site-footer__hours">
+      <h2 class="site-footer__title">Hours (sample)</h2>
+      <p class="num">Tuesday to Saturday, 18:00–00:30<br>Kitchen 18:30–23:00<br>Closed Sunday and Monday</p>
+    </div>
+    <div class="site-footer__address">
+      <h2 class="site-footer__title">Address</h2>
+      <p><mark class="placeholder">[PLACEHOLDER: street address, Marseille; owner: client]</mark><br><mark class="placeholder">[PLACEHOLDER: phone number; owner: client]</mark><br><a href="mailto:bonsoir@verre.example">bonsoir@verre.example</a></p>
+    </div>
+    <nav class="site-footer__nav" aria-label="Footer">
+      <ul class="site-footer__links">
+        <li><a href="/list/">The list</a></li>
+        <li><a href="/list/#kitchen">Kitchen</a></li>
+        <li><a href="/visit/">Visit</a></li>
+        <li><a href="/visit/#book">Book a table</a></li>
+        <li><a href="/story/">Story</a></li>
+      </ul>
+    </nav>
+    <div class="site-footer__legal">
+      <p>VERRE is a fictional wine bar, made to demonstrate DEOS. The list, prices and hours are a sample, nothing can be booked, and every image is a Blender render or a computed graphic.</p>
+      <p>© 2026 VERRE (demo).</p>
+    </div>
+  </div>
+</footer>
+<!-- /shell:footer -->
+</body>
+</html>

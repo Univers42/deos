@@ -1,0 +1,198 @@
+{
+  "site": "atelier-north",
+  "runId": "20261109-002226Z-verify",
+  "createdAt": "2026-11-09T00:59:38.868Z",
+  "total": 78.8,
+  "max": 100,
+  "coverage": 0.94,
+  "projected": 83.8,
+  "band": "Incomplete — 94% of criteria scored",
+  "floorsFailed": [],
+  "rows": [
+    {
+      "id": "art_direction",
+      "category": "visual",
+      "weight": 8,
+      "source": "critic",
+      "points": 5.6,
+      "score10": 7,
+      "notes": []
+    },
+    {
+      "id": "originality",
+      "category": "visual",
+      "weight": 7,
+      "source": "critic",
+      "points": 4.9,
+      "score10": 7,
+      "notes": []
+    },
+    {
+      "id": "typography",
+      "category": "visual",
+      "weight": 6,
+      "source": "critic",
+      "points": 4.5,
+      "score10": 7.5,
+      "notes": []
+    },
+    {
+      "id": "composition",
+      "category": "visual",
+      "weight": 7,
+      "source": "critic",
+      "points": 4.55,
+      "score10": 6.5,
+      "notes": []
+    },
+    {
+      "id": "color_light",
+      "category": "visual",
+      "weight": 4,
+      "source": "critic",
+      "points": 2.8,
+      "score10": 7,
+      "notes": []
+    },
+    {
+      "id": "imagery",
+      "category": "visual",
+      "weight": 3,
+      "source": "critic",
+      "points": 1.8,
+      "score10": 6,
+      "notes": []
+    },
+    {
+      "id": "message_ia",
+      "category": "ux",
+      "weight": 7,
+      "source": "critic",
+      "points": 5.6,
+      "score10": 8,
+      "notes": []
+    },
+    {
+      "id": "readability",
+      "category": "ux",
+      "weight": 4,
+      "source": "deterministic",
+      "points": 4,
+      "score10": 10,
+      "notes": []
+    },
+    {
+      "id": "interaction",
+      "category": "ux",
+      "weight": 6,
+      "source": "critic",
+      "points": 4.2,
+      "score10": 7,
+      "notes": []
+    },
+    {
+      "id": "responsive",
+      "category": "ux",
+      "weight": 5,
+      "source": "deterministic",
+      "points": 5,
+      "score10": 10,
+      "notes": []
+    },
+    {
+      "id": "conversion",
+      "category": "ux",
+      "weight": 3,
+      "source": "critic",
+      "points": 2.1,
+      "score10": 7,
+      "notes": []
+    },
+    {
+      "id": "semantics",
+      "category": "engineering",
+      "weight": 4,
+      "source": "deterministic",
+      "points": 4,
+      "score10": 10,
+      "notes": []
+    },
+    {
+      "id": "token_adherence",
+      "category": "engineering",
+      "weight": 5,
+      "source": "deterministic",
+      "points": 5,
+      "score10": 10,
+      "notes": [
+        "worst off-token colour ratio 0.0%"
+      ]
+    },
+    {
+      "id": "runtime_health",
+      "category": "engineering",
+      "weight": 5,
+      "source": "deterministic",
+      "points": 5,
+      "score10": 10,
+      "notes": []
+    },
+    {
+      "id": "build_quality",
+      "category": "engineering",
+      "weight": 6,
+      "source": "deterministic",
+      "points": null,
+      "score10": null,
+      "notes": [
+        "build/lint not run — SKIP (run deos verify --build)"
+      ]
+    },
+    {
+      "id": "accessibility",
+      "category": "a11y",
+      "weight": 10,
+      "source": "deterministic",
+      "points": 10,
+      "score10": 10,
+      "notes": []
+    },
+    {
+      "id": "performance",
+      "category": "perf",
+      "weight": 10,
+      "source": "deterministic",
+      "points": 9.7,
+      "score10": 9.7,
+      "notes": [
+        "lighthouse perf mobile 0.95 / desktop 1"
+      ]
+    }
+  ],
+  "categories": {
+    "visual": {
+      "points": 24.2,
+      "max": 35
+    },
+    "ux": {
+      "points": 20.9,
+      "max": 25
+    },
+    "engineering": {
+      "points": 14,
+      "max": 20
+    },
+    "a11y": {
+      "points": 10,
+      "max": 10
+    },
+    "perf": {
+      "points": 9.7,
+      "max": 10
+    }
+  },
+  "delta": null,
+  "reviewVerdict": "refine",
+  "openP0": 0,
+  "openP1": 3
+}

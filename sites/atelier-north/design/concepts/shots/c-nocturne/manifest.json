@@ -1,0 +1,114 @@
+{
+  "runId": "20261108-205111Z",
+  "site": null,
+  "url": "file://<repo>/sites/atelier-north/design/concepts/c-nocturne.html",
+  "label": null,
+  "createdAt": "2026-11-08T20:51:22.077Z",
+  "browser": {
+    "version": "158.0.8127.18",
+    "executable": "playwright default"
+  },
+  "options": {
+    "viewports": [
+      "desktop",
+      "mobile"
+    ],
+    "freeze": false,
+    "reducedMotion": false,
+    "audit": false,
+    "axe": "key",
+    "motion": false
+  },
+  "contactSheet": "contact-sheet.png",
+  "motionSheets": {},
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "mobile": false,
+      "docHeight": 2152,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "shots": {
+        "folds": [
+          "desktop/fold-01.png",
+          "desktop/fold-02.png",
+          "desktop/fold-03.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-hero-crop",
+            "file": "desktop/sections/01-hero-crop.png",
+            "y": 67,
+            "h": 756
+          },
+          {
+            "name": "02-grid",
+            "file": "desktop/sections/02-grid.png",
+            "y": 823,
+            "h": 1329
+          }
+        ],
+        "motion": []
+      },
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "measure": null,
+      "axe": null,
+      "ms": 4665
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "docHeight": 2344,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "shots": {
+        "folds": [
+          "mobile/fold-01.png",
+          "mobile/fold-02.png",
+          "mobile/fold-03.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-board-head",
+            "file": "mobile/sections/01-board-head.png",
+            "y": 0,
+            "h": 85
+          },
+          {
+            "name": "02-hero-crop",
+            "file": "mobile/sections/02-hero-crop.png",
+            "y": 85,
+            "h": 709
+          },
+          {
+            "name": "03-grid",
+            "file": "mobile/sections/03-grid.png",
+            "y": 794,
+            "h": 1550
+          }
+        ],
+        "motion": []
+      },
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "measure": null,
+      "axe": null,
+      "ms": 4923
+    }
+  ]
+}

@@ -44,6 +44,13 @@
 /* Before the frames are ready (and without JS), the opening caption shows over the poster. */
 [data-seq]:not(.is-ready) [data-seq-from="0"] { opacity: 1; translate: 0 0; }
 
+/* Failure (manifest or every first-pass frame unavailable): the same still layout as reduced motion, so no caption
+   waits forever on frames that will never come and the visitor does not scroll through an empty pinned track. */
+[data-seq].is-error { height: auto; }
+[data-seq].is-error [data-seq-stage] { position: relative; height: auto; min-height: 70svh; }
+[data-seq].is-error [data-seq-canvas] { display: none; }
+[data-seq].is-error [data-seq-from] { opacity: 1; translate: none; transition: none; }
+
 /* Reduced motion: no pin, no tall track, one still. Works before JS (CSS) and after (.is-reduced). */
 @media (prefers-reduced-motion: reduce) {
   [data-seq] { height: auto; }

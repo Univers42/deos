@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marquee · DEOS recipe</title>
+<meta name="color-scheme" content="dark">
+<style>
+/* @inline marquee.css */
+/* marquee.css — DEOS recipe: accessible infinite marquee (CSS animation, JS for duplication + controls).
+   Pattern: two identical groups side by side in a clipped flex track, each min-width: 100%, both translating
+   by −(100% + gap); the second group is an aria-hidden, inert clone. */
+
+.marquee {
+  --marquee-gap: clamp(2rem, 4vw, 4rem);
+  --marquee-duration: 40s;       /* set by marquee.js from content width ÷ speed */
+  --marquee-fade: 6%;
+  position: relative;
+}
+
+.marquee__track {
+  display: flex;
+  gap: var(--marquee-gap);
+  overflow: clip;
+  mask-image: linear-gradient(90deg, transparent, #000 var(--marquee-fade), #000 calc(100% - var(--marquee-fade)), transparent);
+}
+
+.marquee__group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-around;
+  gap: var(--marquee-gap);
+  min-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Without JS (no clone yet): show every item, wrapped, never cut off. */
+.marquee:not([data-ready]) .marquee__group { flex: 1 1 100%; flex-wrap: wrap; min-width: 0; justify-content: start; }
+.marquee:not([data-ready]) .marquee__sep { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee[data-ready] .marquee__group {
+    animation: marquee-x var(--marquee-duration) linear infinite; /* linear: constant speed is the point */
+  }
+  .marquee[data-reverse] .marquee__group { animation-direction: reverse; }
+  /* Pause: hover, the explicit button (WCAG 2.2.2), or off-screen (saves the compositor work). */
+  .marquee:hover .marquee__group,
+  .marquee[data-paused] .marquee__group,
+  .marquee[data-offscreen] .marquee__group { animation-play-state: paused; }
+  /* Keyboard focus inside: stop and let the row scroll natively, so the focused item is always visible. */
+  .marquee[data-focus] .marquee__group { animation: none; }
+  .marquee[data-focus] .marquee__track { overflow-x: auto; scrollbar-width: thin; }
+}
+
+@keyframes marquee-x {
+  to { translate: calc(-100% - var(--marquee-gap)) 0; }
+}
+
+.marquee__toggle[hidden] { display: none; }
+
+/* Reduced motion: a static, wrapped list; no clone, no control. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee__group { flex: 1 1 100%; flex-wrap: wrap; min-width: 0; justify-content: start; row-gap: 0.5em; }
+  .marquee__group[aria-hidden="true"],
+  .marquee__sep { display: none; }      /* decorative separators make no sense in a wrapped list */
+  .marquee__track { mask-image: none; }
+  .marquee__toggle { display: none; }
+}
+/* @end-inline */
+</style>
+<style>
+  :root {
+    --color-night: #161311;
+    --color-ivory: #efe7da;
+    --color-muted: #a59a8c;
+    --color-line: rgb(239 231 218 / 0.14);
+    --color-sea: #9fb7b4;
+    --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, P052, "URW Palladio L", Georgia, serif;
+    --font-sans: "Avenir Next", "Helvetica Neue", "Ubuntu Sans", "Segoe UI", "Noto Sans", sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, "Ubuntu Mono", "DejaVu Sans Mono", monospace;
+    --font-geo: Futura, "Century Gothic", "URW Gothic", "Avenir Next", sans-serif;
+    --pad: clamp(1.25rem, 4vw, 3.5rem);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--color-night); color: var(--color-ivory); }
+  body { margin: 0; font: 400 1rem/1.6 var(--font-sans); -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid var(--color-sea); outline-offset: 4px; }
+  .kicker { font: 500 0.72rem/1 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-muted); }
+  .bar { display: flex; justify-content: space-between; gap: 1rem; padding: var(--pad); }
+
+  .hero { padding: 6vh var(--pad) 8vh; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2rem; align-items: end; }
+  .hero h1 { margin: 0; font: 400 clamp(2.8rem, 6.6vw, 6.2rem)/0.98 var(--font-serif); letter-spacing: -0.025em; max-width: 12ch; }
+  .hero p { margin: 0; color: var(--color-muted); max-width: 40ch; }
+
+  /* Band marquee: big type */
+  .band { border-block: 1px solid var(--color-line); padding-block: clamp(1.25rem, 3vh, 2.25rem); }
+  .band .marquee__group { font: 400 clamp(3rem, 8.4vw, 8rem)/1 var(--font-serif); letter-spacing: -0.02em; white-space: nowrap; }
+  .band em { color: var(--color-sea); }
+  .band .caps { font: 500 0.36em/1 var(--font-sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-muted); vertical-align: 0.9em; }
+  .star { width: 0.42em; height: 0.42em; color: var(--color-sea); display: block; }
+  .controls { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem var(--pad) 0; }
+  .marquee__toggle { display: inline-flex; align-items: center; gap: 0.55rem; font: 600 0.8rem/1 var(--font-sans); letter-spacing: 0.04em; padding: 0.65rem 1rem;
+                     border-radius: 999px; border: 1px solid var(--color-line); background: transparent; color: var(--color-ivory); cursor: pointer; }
+  .marquee__toggle:hover { border-color: var(--color-ivory); }
+  .marquee__toggle::before { content: ""; width: 0.6rem; height: 0.7rem; background: linear-gradient(90deg, currentColor 0 35%, transparent 35% 65%, currentColor 65%); }
+  .marquee__toggle[data-state="paused"]::before { background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+
+  /* Press marquee: wordmarks as links */
+  .press { padding: clamp(5rem, 14vh, 9rem) 0 clamp(4rem, 10vh, 7rem); }
+  .press header { padding: 0 var(--pad) 2rem; display: flex; justify-content: space-between; align-items: end; gap: 1rem; }
+  .press h2 { margin: 0.8rem 0 0; font: 400 clamp(1.8rem, 3.4vw, 3rem)/1.05 var(--font-serif); letter-spacing: -0.015em; }
+  .press .marquee { --marquee-gap: clamp(2.5rem, 6vw, 6rem); }
+  .press a { color: var(--color-ivory); text-decoration: none; opacity: 0.82; display: inline-block; padding: 0.5rem 0.25rem; transition: opacity 0.2s ease-out; }
+  .press a:hover, .press a:focus-visible { opacity: 1; }
+  .w1 { font: italic 400 2rem/1 var(--font-serif); }
+  .w2 { font: 600 1.15rem/1 var(--font-geo); letter-spacing: 0.42em; }
+  .w3 { font: 700 1.6rem/1 var(--font-sans); letter-spacing: -0.04em; }
+  .w4 { font: 400 1.05rem/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; }
+  .w5 { font: 400 1.9rem/1 var(--font-serif); font-variant: small-caps; letter-spacing: 0.06em; }
+  .w6 { font: 500 1.4rem/1 var(--font-geo); letter-spacing: 0.02em; }
+
+  .notes { padding: 0 var(--pad) clamp(4rem, 10vh, 7rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  .notes div { border-top: 1px solid var(--color-line); padding-top: 1rem; }
+  .notes p { margin: 0.7rem 0 0; color: var(--color-muted); max-width: 36ch; }
+  footer { padding: 2rem var(--pad) 3rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 1px solid var(--color-line); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track { padding-inline: var(--pad); }
+    .controls .kicker { display: none; }
+  }
+  @media (max-width: 767px) {
+    .hero, .notes { grid-template-columns: 1fr; }
+    .bar span + span { display: none; }
+    .press header { flex-direction: column; align-items: start; }
+  }
+</style>
+</head>
+<body>
+<header class="bar"><span class="kicker">Casa Alba · Atlantic houses</span><span class="kicker">DEOS recipe · marquee</span></header>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title">Three houses on the Atlantic.</h1>
+    <p>A marquee should feel like weather passing, not a ticker. Constant speed, soft edges, and it stops when you hover, focus inside it, scroll it out of view, or press Pause.</p>
+  </section>
+
+  <section class="band marquee" id="band" aria-label="Booking news">
+    <div class="marquee__track">
+      <ul class="marquee__group">
+        <li><span class="caps">Now booking</span> spring 2027</li>
+        <li class="marquee__sep" aria-hidden="true"><svg class="star" viewBox="0 0 20 20"><path fill="currentColor" d="M10 0l1.8 7.6L19.5 6 13 10l6.5 4-7.7-1.6L10 20l-1.8-7.6L.5 14 7 10 .5 6l7.7 1.6z"/></svg></li>
+        <li><em>Lisbon</em></li>
+        <li class="marquee__sep" aria-hidden="true"><svg class="star" viewBox="0 0 20 20"><path fill="currentColor" d="M10 0l1.8 7.6L19.5 6 13 10l6.5 4-7.7-1.6L10 20l-1.8-7.6L.5 14 7 10 .5 6l7.7 1.6z"/></svg></li>
+        <li><em>Comporta</em></li>
+        <li class="marquee__sep" aria-hidden="true"><svg class="star" viewBox="0 0 20 20"><path fill="currentColor" d="M10 0l1.8 7.6L19.5 6 13 10l6.5 4-7.7-1.6L10 20l-1.8-7.6L.5 14 7 10 .5 6l7.7 1.6z"/></svg></li>
+        <li><em>Porto</em></li>
+        <li class="marquee__sep" aria-hidden="true"><svg class="star" viewBox="0 0 20 20"><path fill="currentColor" d="M10 0l1.8 7.6L19.5 6 13 10l6.5 4-7.7-1.6L10 20l-1.8-7.6L.5 14 7 10 .5 6l7.7 1.6z"/></svg></li>
+      </ul>
+    </div>
+  </section>
+  <div class="controls"><span class="kicker">Hover, focus or press to stop</span><button class="marquee__toggle" type="button" data-for="band" aria-controls="band"><span data-label>Pause</span></button></div>
+
+  <section class="press" aria-labelledby="press-title">
+    <header>
+      <div><span class="kicker">Press</span><h2 id="press-title">Written about, quietly.</h2></div>
+      <button class="marquee__toggle" type="button" data-for="press-marquee" aria-controls="press-marquee"><span data-label>Pause</span></button>
+    </header>
+    <div class="marquee" id="press-marquee" aria-label="Press coverage">
+      <div class="marquee__track">
+        <ul class="marquee__group">
+          <li><a class="w1" href="#press-title">Harbour Review</a></li>
+          <li><a class="w2" href="#press-title">NORDLYS</a></li>
+          <li><a class="w3" href="#press-title">tabula.</a></li>
+          <li><a class="w4" href="#press-title">The Long Table</a></li>
+          <li><a class="w5" href="#press-title">Field &amp; Fable</a></li>
+          <li><a class="w6" href="#press-title">Mesa Quarterly</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="notes" aria-label="How it stays accessible">
+    <div><span class="kicker">Read once</span><p>The duplicate group is <code>aria-hidden</code> and <code>inert</code>: screen readers and the Tab key meet each item exactly once.</p></div>
+    <div><span class="kicker">Always stoppable</span><p>A visible Pause control meets WCAG 2.2.2 for motion that lasts more than five seconds. Hover is a bonus, not the mechanism.</p></div>
+    <div><span class="kicker">Reduced motion</span><p>No clone, no animation, no control: the items wrap into a plain, complete list.</p></div>
+  </section>
+</main>
+<footer><span class="kicker">recipes/marquee</span><span class="kicker">CSS animation · constant px/s</span></footer>
+
+<script type="module">
+/* @inline marquee.js */
+// marquee.js — DEOS recipe: accessible infinite marquee. Zero dependencies.
+// Markup: .marquee > .marquee__track > ul.marquee__group (+ optional button.marquee__toggle).
+// Adds one aria-hidden, inert clone, sets a constant speed in px/s, wires the pause button,
+// pauses off-screen, and switches to a static scrollable row while keyboard focus is inside.
+
+/**
+ * @param {HTMLElement} root  The .marquee element.
+ * @param {{ speed?: number, reverse?: boolean, toggle?: HTMLButtonElement | null }} [options]
+ *   speed in px per second (default 48); toggle defaults to the .marquee__toggle inside root.
+ * @returns {{ destroy: () => void }}
+ */
+export function mountMarquee(root, options = {}) {
+  const { speed = 48, reverse = false } = options;
+  const track = /** @type {HTMLElement} */ (root.querySelector('.marquee__track'));
+  const group = /** @type {HTMLElement} */ (root.querySelector('.marquee__group:not([aria-hidden])'));
+  const toggle = options.toggle ?? /** @type {HTMLButtonElement | null} */ (root.querySelector('.marquee__toggle'));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (toggle) toggle.hidden = true;
+    return { destroy() {} };
+  }
+
+  // Clone once (React renders its own clone with data-marquee-clone; reuse it).
+  let clone = /** @type {HTMLElement | null} */ (track.querySelector('[data-marquee-clone]'));
+  const ownClone = !clone;
+  if (!clone) {
+    clone = /** @type {HTMLElement} */ (group.cloneNode(true));
+    clone.setAttribute('data-marquee-clone', '');
+    clone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+    track.append(clone);
+  }
+  clone.setAttribute('aria-hidden', 'true');
+  clone.inert = true; // the duplicate is never focusable or read
+  root.toggleAttribute('data-reverse', reverse);
+  root.setAttribute('data-ready', '');
+
+  const setDuration = () => {
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const distance = group.getBoundingClientRect().width + gap;
+    root.style.setProperty('--marquee-duration', `${Math.max(4, distance / speed).toFixed(2)}s`);
+  };
+  const ro = new ResizeObserver(setDuration);
+  ro.observe(group);
+
+  const io = new IntersectionObserver(([e]) => root.toggleAttribute('data-offscreen', !e.isIntersecting));
+  io.observe(root);
+
+  const setPaused = (/** @type {boolean} */ paused) => {
+    root.toggleAttribute('data-paused', paused);
+    if (!toggle) return;
+    // The label itself changes, so no aria-pressed (a changing label plus a pressed state double-announces).
+    toggle.dataset.state = paused ? 'paused' : 'playing';
+    const label = toggle.querySelector('[data-label]') ?? toggle;
+    label.textContent = paused ? 'Play' : 'Pause';
+  };
+  const onToggle = () => setPaused(!root.hasAttribute('data-paused'));
+  toggle?.addEventListener('click', onToggle);
+  setPaused(false);
+
+  const onFocusIn = (/** @type {FocusEvent} */ e) => {
+    if (!track.contains(/** @type {Node} */ (e.target))) return;
+    root.setAttribute('data-focus', '');
+    /** @type {HTMLElement} */ (e.target).scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  };
+  const onFocusOut = (/** @type {FocusEvent} */ e) => {
+    if (track.contains(/** @type {Node | null} */ (e.relatedTarget))) return;
+    root.removeAttribute('data-focus');
+    track.scrollLeft = 0;
+  };
+  root.addEventListener('focusin', onFocusIn);
+  root.addEventListener('focusout', onFocusOut);
+
+  return {
+    destroy() {
+      ro.disconnect();
+      io.disconnect();
+      toggle?.removeEventListener('click', onToggle);
+      root.removeEventListener('focusin', onFocusIn);
+      root.removeEventListener('focusout', onFocusOut);
+      if (ownClone) clone?.remove();
+      ['data-ready', 'data-paused', 'data-offscreen', 'data-focus', 'data-reverse'].forEach((a) => root.removeAttribute(a));
+    },
+  };
+}
+/* @end-inline */
+
+// The pause buttons sit outside their marquees in this layout, so pass them explicitly.
+mountMarquee(document.getElementById('band'), { speed: 70, toggle: document.querySelector('[data-for="band"]') });
+mountMarquee(document.getElementById('press-marquee'), { speed: 36, reverse: true, toggle: document.querySelector('[data-for="press-marquee"]') });
+</script>
+</body>
+</html>

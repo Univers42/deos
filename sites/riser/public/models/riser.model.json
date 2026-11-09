@@ -1,0 +1,190 @@
+{
+  "model": "riser.glb",
+  "generator": "sites/riser/design/assets/blender/riser.py (Blender 5.2.2 LTS)",
+  "units": "glTF metres; numbers below in mm or ml",
+  "hero_yaw_deg_baked": -30.0,
+  "glb": {
+    "bytes": 654608,
+    "triangles": 15644,
+    "meshes": 21,
+    "materials": [
+      "steel_polished",
+      "perforated",
+      "steel_satin",
+      "steel_inner",
+      "brass",
+      "wood",
+      "silicone",
+      "coffee",
+      "slot",
+      "glass",
+      "print"
+    ],
+    "images": 2,
+    "nodes": [
+      "basket_shell",
+      "basket",
+      "boiler_shell",
+      "valve_cap",
+      "valve_nut",
+      "valve",
+      "boiler",
+      "knob",
+      "lid_shell",
+      "lid",
+      "filter_plate",
+      "gasket",
+      "seal_plate",
+      "bracket",
+      "coffee",
+      "collar",
+      "column",
+      "glass",
+      "ferrule",
+      "handle_wood",
+      "handle",
+      "rim",
+      "seal_line",
+      "tick_50",
+      "tick_100",
+      "tick_150",
+      "tick_200",
+      "upper",
+      "riser"
+    ]
+  },
+  "measurements": {
+    "height_mm": 174.4,
+    "width_with_handle_mm": 183.2,
+    "depth_mm": 92.1,
+    "handle_reach_from_axis_mm": 132.3,
+    "body_diameter_mm": 92.0,
+    "collar_across_corners_mm": 91.2,
+    "glass_outer_diameter_mm": 84.0,
+    "glass_wall_mm": 2.2,
+    "glass_inner_diameter_mm": 79.6,
+    "lid_diameter_mm": 87.2,
+    "seal_outer_diameter_mm": 83.6,
+    "filter_plate_diameter_mm": 68.0,
+    "basket_flange_diameter_mm": 86.8,
+    "column_diameter_mm": 11.0,
+    "valve_height_from_base_mm": 33.0,
+    "glass_height_mm": 71.6,
+    "boiler_fill_ml": 180.0,
+    "boiler_fill_line": "bottom of the valve bore, 31.0 mm above the boiler floor's underside",
+    "basket_volume_ml": 96.6,
+    "chamber_capacity_to_column_ml": 236.7,
+    "chamber_ml_per_mm": 4.881,
+    "graduations": {
+      "50": 80.74,
+      "100": 90.99,
+      "150": 101.23,
+      "200": 111.47
+    },
+    "handle_length_mm": 86.0,
+    "handle_tilt_deg": 10.0,
+    "parts_count": 5,
+    "bbox_mm": {
+      "min": [
+        -47.33,
+        -71.49,
+        0.0
+      ],
+      "max": [
+        116.58,
+        45.98,
+        174.4
+      ]
+    },
+    "turn_axis_center_z_mm": 87.2,
+    "turn_axis_radius_mm": 132.97
+  },
+  "parts": {
+    "boiler": "stainless steel boiler with brass safety valve",
+    "basket": "funnel basket, stainless steel, perforated floor",
+    "seal_plate": "silicone gasket and perforated filter plate",
+    "upper": "collar, silicone seal line, borosilicate glass, column, top rim and spout, walnut or ash handle",
+    "lid": "steel lid with wooden knob"
+  },
+  "explode_offsets_mm": {
+    "boiler": 0.0,
+    "basket": 70.4,
+    "seal_plate": 88.0,
+    "upper": 111.8,
+    "lid": 132.6
+  },
+  "materials": {
+    "steel_satin / steel_polished": {
+      "steel": {
+        "baseColor_linear": [
+          0.62,
+          0.62,
+          0.63
+        ],
+        "roughness": 0.3,
+        "polished_baseColor_linear": [
+          0.7,
+          0.7,
+          0.71
+        ],
+        "polished_roughness": 0.14,
+        "metalness": 1.0
+      },
+      "graphite": {
+        "baseColor_linear": [
+          0.055,
+          0.055,
+          0.06
+        ],
+        "roughness": 0.34,
+        "polished_baseColor_linear": [
+          0.07,
+          0.07,
+          0.075
+        ],
+        "polished_roughness": 0.18,
+        "metalness": 1.0
+      }
+    },
+    "wood": {
+      "walnut": {
+        "baseColorFactor_linear": [
+          0.215,
+          0.115,
+          0.066
+        ]
+      },
+      "ash": {
+        "baseColorFactor_linear": [
+          0.66,
+          0.53,
+          0.38
+        ]
+      }
+    },
+    "silicone": {
+      "baseColor_linear": [
+        0.035,
+        0.13,
+        0.52
+      ],
+      "roughness": 0.52
+    },
+    "glass": {
+      "transmission": 1.0,
+      "ior": 1.47,
+      "roughness": 0.02
+    },
+    "coffee": "node 'coffee' (origin on the chamber floor); scale.y = ml / 150; hide it by default"
+  },
+  "camera": {
+    "fov_deg_vertical": 30.0,
+    "elevation_deg": 10.0,
+    "fill_short_side": 0.92,
+    "target_y_m": 0.0872,
+    "radius_m": 0.13297,
+    "note": "turn about the body axis (x=z=0 in the GLB), not the bounding-box centre",
+    "exploded_target_y_m": 0.1535,
+    "exploded_radius_m": 0.15959
+  }
+}

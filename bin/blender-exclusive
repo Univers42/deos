@@ -1,0 +1,9 @@
+#!/bin/sh
+# Run one Blender job at a time on this machine. Renders are RAM-bound: two scenes resident at once filled swap and
+# got a third job OOM-killed (2026-11-09). Waits for the machine-wide lock, then for any Blender started without it.
+# Usage: bin/blender-exclusive nice -n 10 blender -b --factory-startup --python-exit-code 1 -P scene.py -- …
+LOCK=${DEOS_BLENDER_LOCK:-/tmp/deos-blender.lock}
+exec 9>"$LOCK"
+flock 9
+while pgrep -x blender >/dev/null 2>&1; do sleep 15; done
+exec "$@"

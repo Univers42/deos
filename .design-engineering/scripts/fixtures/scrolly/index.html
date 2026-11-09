@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrollytelling fixture</title>
+<style>
+  body { margin: 0; font: 18px/1.5 Georgia, serif; color: #1b1a17; background: #f4f1ea; }
+  main { padding: 24px; }
+  .track { height: 2600px; position: relative; }
+  .stage { position: sticky; top: 0; height: 100vh; }
+  /* A delayed crossfade (the outgoing caption leaves first): read mid-delay, it is still at opacity 0. */
+  .caption { position: absolute; left: 24px; right: 24px; bottom: 48px; opacity: 0; transition: opacity 0.2s ease-out 0.25s; }
+  .caption.on { opacity: 1; }
+  #never { opacity: 0; }
+  .dense { display: block; width: 100%; height: auto; }
+  .cover { display: block; width: 100%; height: 700px; object-fit: cover; }
+  .fade { position: fixed; left: 24px; top: 24px; margin: 0; opacity: 0; transition: opacity 1.5s linear; }
+  .fade.on { opacity: 1; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Scrollytelling fixture</h1>
+  <!-- a caption that is only visible in the middle of the track: legitimate crossfade, not stuck -->
+  <section class="track" aria-label="Sequence">
+    <div class="stage">
+      <p id="mid" class="caption">Noon. This caption is visible only while the middle of the track is pinned.</p>
+    </div>
+  </section>
+  <!-- shown while scrolled, fading out (1.5 s) shortly after the page is back at the top: audits must wait for it to settle -->
+  <p id="fade" class="fade">Shown while you scroll, faded at rest.</p>
+  <!-- a caption that never becomes visible: stuck -->
+  <p id="never">This paragraph waits for an animation that never runs.</p>
+  <!-- 1600w file, displayed at the phone's full width with DPR 2: enough pixels -->
+  <img class="dense" src="img/w1600.png" srcset="img/w1600.png 1600w" sizes="100vw" width="1600" height="1000" alt="Rust field, dense enough">
+  <!-- 800w file, cover-cropped into a tall box: the displayed image is far wider than the file -->
+  <img class="cover" src="img/w800.png" width="800" height="500" alt="Ink field, cover-cropped">
+  <!-- An art-direction alternative that is display:none on purpose (e.g. a fallback still): never fetched, not a defect. -->
+  <div style="display: none"><img src="img/w800.png?alt" loading="lazy" width="800" height="500" alt="Fallback still, not rendered"></div>
+</main>
+<script>
+  const mid = document.getElementById('mid');
+  const track = document.querySelector('.track');
+  const update = () => {
+    const r = track.getBoundingClientRect();
+    const p = -r.top / (r.height - innerHeight);
+    mid.classList.toggle('on', p > 0.3 && p < 0.7);
+  };
+  const fade = document.getElementById('fade');
+  // eased in JS like a scroll sequence: the class flips a little after the scroll, then the CSS fade starts
+  addEventListener('scroll', () => requestAnimationFrame(() => requestAnimationFrame(() => fade.classList.toggle('on', scrollY > 400))), { passive: true });
+  addEventListener('scroll', update, { passive: true });
+  update();
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+/* text-reveal.css — DEOS recipe: masked line reveal for text-reveal.js.
+   Text is only hidden once JS has split it (.tr-split); with no JS, or before the split, it simply shows. */
+
+[data-reveal] {
+  --tr-duration: 1.05s;
+  --tr-stagger: 90ms;
+  --tr-delay: 0ms;
+  --tr-ease: cubic-bezier(0.16, 0.84, 0.24, 1);   /* expo-like out: fast start, long settle */
+}
+
+.tr-line {
+  display: block;
+  overflow: clip;
+  /* Room for ascenders, descenders and italic overhang inside the mask, without moving the text. */
+  padding: 0.12em 0.08em;
+  margin: -0.12em -0.08em;
+}
+.tr-line__inner {
+  display: block;
+  transition: translate var(--tr-duration) var(--tr-ease) calc(var(--i, 0) * var(--tr-stagger) + var(--tr-delay));
+}
+.tr-split:not(.is-revealed) .tr-line__inner {
+  translate: 0 calc(100% + 0.3em);   /* fully below the mask, padding included */
+}
+.tr-word { white-space: nowrap; }
+
+.tr-sr {                               /* the readable copy for non-heading elements */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tr-line__inner { transition: none; translate: none !important; }
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riser — concept C · Blue flame</title>
+<style>
+@font-face { font-family: "Big Shoulders"; src: url(fonts/big-shoulders-latin-800-normal.woff2) format("woff2"); font-weight: 800; }
+@font-face { font-family: "Big Shoulders"; src: url(fonts/big-shoulders-latin-900-normal.woff2) format("woff2"); font-weight: 900; }
+@font-face { font-family: "Fragment Mono"; src: url(fonts/fragment-mono-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
+:root {
+  --night: oklch(0.18 0.02 260);       /* the kitchen before sunrise */
+  --night-2: oklch(0.23 0.025 260);
+  --ivory: oklch(0.93 0.012 80);
+  --haze: oklch(0.70 0.02 255);
+  --flame: oklch(0.70 0.14 252);       /* gas flame blue: light, not decoration */
+  --amber: oklch(0.78 0.12 70);        /* the coffee as it rises: the live readout only */
+  --cond: "Big Shoulders", Impact, sans-serif;
+  --mono: "Fragment Mono", ui-monospace, monospace;
+  --m: clamp(20px, 4vw, 64px);
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--night); color: var(--ivory); font: 400 16px/1.6 var(--mono); }
+.tile-label { font-size: 12px; color: var(--haze); padding: 14px var(--m); border-bottom: 1px solid var(--night-2); display: flex; justify-content: space-between; }
+.hero { position: relative; min-height: 860px; display: grid; grid-template-columns: 1fr 1fr; padding: 0 var(--m); overflow: hidden; }
+.nav { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; height: 72px; font-size: 13px; color: var(--haze); }
+.nav b { font: 900 26px/1 var(--cond); letter-spacing: .06em; color: var(--ivory); }
+h1 { grid-column: 1 / -1; font: 900 clamp(96px, 11.5vw, 172px)/0.82 var(--cond); white-space: nowrap; text-transform: uppercase; letter-spacing: -0.01em; margin-top: 24px; position: relative; z-index: 1; }
+.obj { position: absolute; right: 5%; bottom: 0; width: 620px; z-index: 2; }
+.obj img { width: 100%; display: block; }
+.side { grid-column: 1; align-self: end; padding-bottom: 72px; max-width: 40ch; position: relative; z-index: 3; }
+.readout { font-size: 14px; color: var(--amber); margin-bottom: 18px; display: flex; gap: 22px; }
+.readout b { font-weight: 400; color: var(--ivory); }
+.btn { font: 800 20px/1 var(--cond); letter-spacing: .08em; text-transform: uppercase; padding: 18px 28px; border: 1px solid var(--flame); background: var(--flame); color: var(--night); border-radius: 0; }
+.btn.hover { background: oklch(0.78 0.12 252); }
+.btn.focus { outline: 2px solid var(--ivory); outline-offset: 3px; }
+.btn.disabled { background: var(--night-2); border-color: var(--night-2); color: var(--haze); }
+.btn.ghost { background: transparent; color: var(--ivory); border-color: var(--haze); }
+.steps { display: grid; grid-template-columns: 4fr 8fr; gap: 64px; padding: 128px var(--m); background: var(--night-2); }
+.steps h2 { font: 900 88px/0.86 var(--cond); text-transform: uppercase; }
+.steps ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; align-items: end; }
+.steps li { border-left: 1px solid var(--haze); padding-left: 16px; }
+.steps li span { display: block; font: 800 44px/1 var(--cond); color: var(--amber); }
+.steps li:nth-child(1) { height: 120px; } .steps li:nth-child(2) { height: 180px; } .steps li:nth-child(3) { height: 240px; } .steps li:nth-child(4) { height: 300px; }
+.spec { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; padding: 96px var(--m); }
+.spec h3 { font-size: 12px; color: var(--haze); font-weight: 400; margin-bottom: 18px; }
+.row { display: grid; grid-template-columns: 120px 1fr; align-items: baseline; border-top: 1px solid var(--night-2); padding: 14px 0; }
+.swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.sw i { display: block; height: 72px; border: 1px solid var(--night-2); }
+.sw div { padding: 8px 2px; font-size: 11px; line-height: 1.6; color: var(--haze); }
+.states { display: flex; gap: 14px; margin-top: 24px; flex-wrap: wrap; }
+@media (max-width: 760px) {
+  .tile-label { flex-direction: column; gap: 4px; }
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  h1 { font-size: 76px; white-space: normal; }
+  .obj { position: relative; right: auto; bottom: auto; width: 100%; margin-top: 16px; }
+  .side { grid-column: 1; padding-bottom: 48px; }
+  .steps, .spec { grid-template-columns: 1fr; padding: 72px var(--m); }
+  .steps ol { grid-template-columns: repeat(2, 1fr); }
+  .steps h2 { font-size: 64px; }
+}
+</style>
+</head>
+<body>
+<div class="tile-label"><span>RISER · concept C — “Blue flame”</span><span>Before sunrise, on a low gas flame: the page is the dark kitchen and the coffee is the light.</span><span>style tile · 2026-11-09</span></div>
+
+<section class="hero" aria-label="Hero crop">
+  <nav class="nav"><b>RISER</b><span>BREW · PARTS · SPEC · REGISTER</span></nav>
+  <h1>Watch it rise.</h1>
+  <div class="obj"><img src="img/c-hero.png" alt="Riser in graphite with 150 ml of coffee in the glass, lit from above in the dark (draft Cycles render)"></div>
+  <div class="side">
+    <p class="readout"><span>COFFEE <b>150 ML</b></span><span>LINE 3 OF 4</span><span>SCROLL ↓</span></p>
+    <p>A stovetop brewer with a glass upper chamber. Scroll, and the coffee climbs the column and fills the glass to the printed lines: 50, 100, 150, 200 ml.</p>
+    <p style="margin-top:28px;display:flex;gap:14px"><button class="btn">Register interest</button><button class="btn ghost">Take it apart</button></p>
+  </div>
+</section>
+
+<section class="steps" aria-label="Section sample">
+  <h2>Four lines on the glass.</h2>
+  <ol>
+    <li><span>50</span>ml · 80.7 mm above the base</li>
+    <li><span>100</span>ml · 91.0 mm</li>
+    <li><span>150</span>ml · 101.2 mm</li>
+    <li><span>200</span>ml · 111.5 mm</li>
+  </ol>
+</section>
+
+<section class="spec" aria-label="Type, palette and states">
+  <div>
+    <h3>TYPE — BIG SHOULDERS 900 (CAPS, DISPLAY ONLY) · FRAGMENT MONO 400</h3>
+    <div class="row"><span style="font-size:12px;color:var(--haze)">display 232</span><span style="font:900 96px/.85 var(--cond);text-transform:uppercase">Rise.</span></div>
+    <div class="row"><span style="font-size:12px;color:var(--haze)">h2 88</span><span style="font:900 52px/.9 var(--cond);text-transform:uppercase">Four lines.</span></div>
+    <div class="row"><span style="font-size:12px;color:var(--haze)">body 16</span><span>Set it on a low flame and wait for the first sound from the column.</span></div>
+    <div class="row"><span style="font-size:12px;color:var(--haze)">readout 14</span><span style="color:var(--amber)">COFFEE 150 ML</span></div>
+    <div class="states"><button class="btn">Default</button><button class="btn hover">Hover</button><button class="btn focus">Focus</button><button class="btn disabled">Disabled</button></div>
+  </div>
+  <div>
+    <h3>PALETTE — NIGHT, IVORY, FLAME BLUE, COFFEE AMBER</h3>
+    <div class="swatches">
+      <div class="sw"><i style="background:var(--night)"></i><div>night #0c121a · page</div></div>
+      <div class="sw"><i style="background:var(--ivory)"></i><div>ivory #ece7df · 15.30 : 1</div></div>
+      <div class="sw"><i style="background:var(--haze)"></i><div>haze #969fab · 7.05 : 1</div></div>
+      <div class="sw"><i style="background:var(--flame)"></i><div>flame #58a2f2 · 7.05 : 1 · night on it 7.05</div></div>
+      <div class="sw"><i style="background:var(--amber)"></i><div>amber #e8a95c · 9.21 : 1 · readout only</div></div>
+      <div class="sw"><i style="background:var(--night-2)"></i><div>night-2 #161d29 · bands</div></div>
+    </div>
+    <p style="margin-top:24px;font-size:12px;color:var(--haze);max-width:58ch">Light: low-key, one warm top light, the blue flame from below. Material: glass and coffee. Signature: “Watch it rise” — the stage pins, and scrolling fills the glass from 0 to 200 ml, the readout counting at each printed line.</p>
+  </div>
+</section>
+</body>
+</html>

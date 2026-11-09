@@ -1,0 +1,62 @@
+/* marquee.css — DEOS recipe: accessible infinite marquee (CSS animation, JS for duplication + controls).
+   Pattern: two identical groups side by side in a clipped flex track, each min-width: 100%, both translating
+   by −(100% + gap); the second group is an aria-hidden, inert clone. */
+
+.marquee {
+  --marquee-gap: clamp(2rem, 4vw, 4rem);
+  --marquee-duration: 40s;       /* set by marquee.js from content width ÷ speed */
+  --marquee-fade: 6%;
+  position: relative;
+}
+
+.marquee__track {
+  display: flex;
+  gap: var(--marquee-gap);
+  overflow: clip;
+  mask-image: linear-gradient(90deg, transparent, #000 var(--marquee-fade), #000 calc(100% - var(--marquee-fade)), transparent);
+}
+
+.marquee__group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-around;
+  gap: var(--marquee-gap);
+  min-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Without JS (no clone yet): show every item, wrapped, never cut off. */
+.marquee:not([data-ready]) .marquee__group { flex: 1 1 100%; flex-wrap: wrap; min-width: 0; justify-content: start; }
+.marquee:not([data-ready]) .marquee__sep { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee[data-ready] .marquee__group {
+    animation: marquee-x var(--marquee-duration) linear infinite; /* linear: constant speed is the point */
+  }
+  .marquee[data-reverse] .marquee__group { animation-direction: reverse; }
+  /* Pause: hover, the explicit button (WCAG 2.2.2), or off-screen (saves the compositor work). */
+  .marquee:hover .marquee__group,
+  .marquee[data-paused] .marquee__group,
+  .marquee[data-offscreen] .marquee__group { animation-play-state: paused; }
+  /* Keyboard focus inside: stop and let the row scroll natively, so the focused item is always visible. */
+  .marquee[data-focus] .marquee__group { animation: none; }
+  .marquee[data-focus] .marquee__track { overflow-x: auto; scrollbar-width: thin; }
+}
+
+@keyframes marquee-x {
+  to { translate: calc(-100% - var(--marquee-gap)) 0; }
+}
+
+.marquee__toggle[hidden] { display: none; }
+
+/* Reduced motion: a static, wrapped list; no clone, no control. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee__group { flex: 1 1 100%; flex-wrap: wrap; min-width: 0; justify-content: start; row-gap: 0.5em; }
+  .marquee__group[aria-hidden="true"],
+  .marquee__sep { display: none; }      /* decorative separators make no sense in a wrapped list */
+  .marquee__track { mask-image: none; }
+  .marquee__toggle { display: none; }
+}

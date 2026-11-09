@@ -1,10 +1,12 @@
+# pyright: reportMissingImports=false
+# bpy and numpy exist only inside Blender's bundled Python; run this file with `blender -b … -P`, never with python3.
 """DEOS recipe: headless Blender turntable -> numbered PNG frames for a scroll sequence.
 
-    blender -b -P render_turntable.py -- --model in.glb --hdri studio.hdr \
+    blender -b --factory-startup --python-exit-code 1 -P render_turntable.py -- --model in.glb --hdri studio.hdr \
         --frames 120 --res 1920x1080 --out frames/
 
     # no assets needed: a built-in primitive, studio lights, tiny output
-    blender -b --factory-startup -P render_turntable.py -- \
+    blender -b --factory-startup --python-exit-code 1 -P render_turntable.py -- \
         --test-primitive --frames 4 --res 128x72 --samples 8 --out /tmp/deos-turntable/
 
 Written and run against Blender 5.2.2 LTS. Every bpy name used here was checked in that
@@ -25,6 +27,7 @@ import zlib
 
 import bpy
 import numpy as np
+from bpy_extras import anim_utils
 
 IMPORTERS = {
     ".glb": lambda f: bpy.ops.import_scene.gltf(filepath=f),
@@ -178,7 +181,7 @@ def import_model(path, keep_lights):
     return [o for o in bpy.data.objects if o not in before and o.name not in names]
 
 
-def build_test_primitive(scene):
+def build_test_primitive():
     bpy.ops.mesh.primitive_monkey_add(size=2.0)
     monkey = bpy.context.active_object
     sub = monkey.modifiers.new("Subdivision", "SUBSURF")
@@ -266,13 +269,14 @@ def build_rig(scene, centre, radius, args):
     return pivot, distance
 
 
-def add_area_light(scene, name, loc, power, size, kelvin, target, parent):
+def add_area_light(scene, name, loc, power, size, kelvin, shadow, target, parent):
     data = bpy.data.lights.new(name, "AREA")
     data.shape = "DISK"
     data.size = size
     data.energy = power
     data.use_temperature = True
     data.temperature = kelvin
+    data.use_shadow = shadow
     obj = link(scene, bpy.data.objects.new(name, data))
     obj.location = loc
     obj.parent = parent
@@ -282,19 +286,21 @@ def add_area_light(scene, name, loc, power, size, kelvin, target, parent):
 
 def build_studio(scene, pivot, radius, light_lock):
     """Key above-left (the usual UI light), soft cool fill right, warm rim behind.
-    Positions scale with the model; power scales with distance squared."""
+    Positions scale with the model; power scales with distance squared.
+    Only the key casts shadows: a rim behind the model would throw a second shadow
+    toward the camera, which reads as a light behind the page."""
     parent = pivot if light_lock == "camera" else None
     r = radius
-    rigs = [  # name, camera-relative position (camera sits on -Y), irradiance factor, size, kelvin
-        ("DEOS_Key", (-2.4 * r, -2.2 * r, 2.6 * r), 1.0, 2.6 * r, 5200),
-        ("DEOS_Fill", (3.0 * r, -2.4 * r, 0.8 * r), 0.3, 3.4 * r, 6500),
-        ("DEOS_Rim", (1.8 * r, 3.0 * r, 2.2 * r), 1.1, 1.4 * r, 4800),
+    rigs = [  # name, camera-relative position (camera sits on -Y), irradiance factor, size, kelvin, shadow
+        ("DEOS_Key", (-2.4 * r, -2.2 * r, 2.6 * r), 1.0, 2.6 * r, 5200, True),
+        ("DEOS_Fill", (3.0 * r, -2.4 * r, 0.8 * r), 0.3, 3.4 * r, 6500, False),
+        ("DEOS_Rim", (1.8 * r, 3.0 * r, 2.2 * r), 1.1, 1.4 * r, 4800, False),
     ]
-    for name, rel, factor, size, kelvin in rigs:
+    for name, rel, factor, size, kelvin, shadow in rigs:
         power = 12.0 * factor * sum(c * c for c in rel)  # ~constant irradiance whatever the model size
         # a child of the pivot is placed relative to it; a free light around the model's centre
         loc = rel if parent else tuple(a + b for a, b in zip(rel, pivot.location))
-        add_area_light(scene, name, loc, power, size, kelvin, pivot, parent)
+        add_area_light(scene, name, loc, power, size, kelvin, shadow, pivot, parent)
 
 
 def build_world(scene, args):
@@ -310,6 +316,8 @@ def build_world(scene, args):
     mapping = nodes.new("ShaderNodeMapping")
     env = nodes.new("ShaderNodeTexEnvironment")
     env.image = bpy.data.images.load(os.path.abspath(args.hdri), check_existing=True)
+    if 0 in env.image.size:  # an unreadable file loads "fine" and Cycles renders a black or pink world
+        raise SystemExit(f"HDRI could not be decoded: {args.hdri}")
     links.new(coords.outputs["Generated"], mapping.inputs["Vector"])
     links.new(mapping.outputs["Vector"], env.inputs["Vector"])
     links.new(env.outputs["Color"], bg.inputs["Color"])
@@ -318,7 +326,7 @@ def build_world(scene, args):
     return mapping
 
 
-def build_shadow_catcher(scene, radius):
+def build_shadow_catcher(radius):
     bpy.ops.mesh.primitive_plane_add(size=radius * 40, location=(0.0, 0.0, 0.0))
     ground = bpy.context.active_object
     ground.name = "DEOS_ShadowCatcher"
@@ -402,7 +410,6 @@ def keyframe_orbit(scene, pivot, mapping, args):
     end_frame = n + 1 if full else max(n, 2)
     start = math.radians(args.start_angle)
     sweep = math.radians(args.orbit)
-    bpy.context.preferences.edit.keyframe_new_interpolation_type = "LINEAR"
     scene.frame_start, scene.frame_end = 1, n
     hdri_base = math.radians(args.hdri_rotation)
     for frame, angle in ((1, start), (end_frame, start + sweep)):
@@ -412,6 +419,20 @@ def keyframe_orbit(scene, pivot, mapping, args):
             # turn the environment with the camera so reflections stay put in frame
             mapping.inputs["Rotation"].default_value[2] = hdri_base + angle
             mapping.inputs["Rotation"].keyframe_insert("default_value", index=2, frame=frame)
+    for id_data in (pivot, scene.world.node_tree):
+        make_linear(id_data)
+
+
+def make_linear(id_data):
+    """Set the keys to LINEAR on the curves themselves, not through the user preference
+    (Blender 5 has no Action.fcurves: the curves live in the slot's channelbag)."""
+    ad = id_data.animation_data
+    if ad is None or ad.action is None:
+        return
+    bag = anim_utils.action_get_channelbag_for_slot(ad.action, ad.action_slot)
+    for fc in bag.fcurves if bag else ():
+        for key in fc.keyframe_points:
+            key.interpolation = "LINEAR"
 
 
 # ---------------------------------------------------------------- output
@@ -481,14 +502,14 @@ def main():
 
     scene = bpy.context.scene
     clear_scene()
-    objs = build_test_primitive(scene) if args.test_primitive else import_model(args.model, args.keep_imported_lights)
+    objs = build_test_primitive() if args.test_primitive else import_model(args.model, args.keep_imported_lights)
     centre, radius = normalise(scene, objs, args.fit_size)
     pivot, distance = build_rig(scene, centre, radius, args)
     mapping = build_world(scene, args)
     if not args.hdri:
         build_studio(scene, pivot, radius, args.light_lock)
     if args.shadow_catcher:
-        build_shadow_catcher(scene, radius)
+        build_shadow_catcher(radius)
     device = configure_render(scene, args)
     keyframe_orbit(scene, pivot, mapping, args)
     if args.save_blend:

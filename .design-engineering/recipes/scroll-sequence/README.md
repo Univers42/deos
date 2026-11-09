@@ -72,7 +72,7 @@ The engine pipeline, all in `scroll-sequence.js`:
 8. **Resize.** A ResizeObserver on the stage. `100svh` does not change when the mobile URL bar moves, so
    there is no resize storm.
 
-`manifest.json`, in the same shape `deos frames` and `recipes/blender-turntable` produce:
+`manifest.json` comes in either of two shapes:
 
 ```json
 {
@@ -82,7 +82,15 @@ The engine pipeline, all in `scroll-sequence.js`:
 }
 ```
 
+The engine's `bin/deos frames encode|extract` writes
+`{ "count", "format", "sets": { "desktop": { "width", "height", "bytes", "files" }, "mobile": {…} } }`
+(`.design-engineering/scripts/lib/media.ts:42-57`). `mountSequence` normalises it on load (`fromEngine`).
+An earlier draft of this README said the two shapes were the same. They are not; the blender-turntable
+verification caught it.
+
 Frame URLs resolve against the manifest URL. Every frame in a tier must share its `width` × `height`.
+The engine records the **requested** `--width` as `sets.*.width`, not the encoded width (`media.ts:50,55`,
+`withoutEnlargement`). Never ask for more than the source width, or the aspect ratio will be wrong.
 
 ## Integration
 
@@ -187,6 +195,9 @@ The engine downloads the whole file as a Blob, so seeking works on hosts without
 |---|---|---|
 | A visible rectangle or seam where the stage meets the next section | Frame edges are lighter than the page, or cover-fit cropped the faded edge away | Fade frame edges to exactly `--seq-bg`; check at 21:9 and on phones. The demo fades the top and bottom 20%. |
 | Subject cut off on phones | Landscape frames cover-cropped into a 9:19.5 viewport | A separate portrait tier (the demo uses 720×1440), or set `focus` |
+| After a failed load, the poster sits in a tall pinned track and later captions never appear | `.is-error` only kept the poster; captions waited on progress that never came (found on a real site by `bin/deos capture`) | Built in: on failure every caption gets `data-active` and `.is-error` uses the reduced-motion still layout. The gate opens `demo.html?fail` to test it |
+| Transparent frames smear into each other, or show on black | Opaque canvas (`alpha: false`): RGBA frames composite over the last frame | Built in: each draw first fills the section's computed background (`--seq-bg`). Set `--seq-bg` to the page colour. Found with Blender RGBA output |
+| Frames soft or blurry on a large or DPR-2 screen | A full-bleed stage cover-scales the frames past their pixels (1280-wide frames on a 1440×900 stage are drawn 1600 wide) | Render frames ≥ the drawn size ÷ 0.9, or inset the canvas: the engine sizes the canvas from its own box, so `[data-seq-canvas], [data-seq-poster] { top/left/width/height }` can make a matted plate smaller than the stage (atelier-north does this). `bin/deos capture` flags the poster as `upscaled-images` |
 | Blank canvas, flicker | Missing or transparent frames, mixed dimensions, a 0-px stage at measure time | `alpha: false` context, the nearest-frame fallback, one size per tier |
 | Tab crashes on iOS / huge memory | Every frame decoded at full size | `memoryMB` cache plus decoding at drawn size (built in) |
 | Scrubbing feels stalled or skips | Wrong px per frame | 25–50 px per frame |

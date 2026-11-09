@@ -1,0 +1,212 @@
+{
+  "exploded-graphite-walnut": {
+    "width": 1600,
+    "height": 1600,
+    "variants": [
+      {
+        "file": "exploded-graphite-walnut-640.avif",
+        "width": 640,
+        "format": "avif",
+        "bytes": 5212
+      },
+      {
+        "file": "exploded-graphite-walnut-640.webp",
+        "width": 640,
+        "format": "webp",
+        "bytes": 7020
+      },
+      {
+        "file": "exploded-graphite-walnut-1080.avif",
+        "width": 1080,
+        "format": "avif",
+        "bytes": 8791
+      },
+      {
+        "file": "exploded-graphite-walnut-1080.webp",
+        "width": 1080,
+        "format": "webp",
+        "bytes": 12980
+      },
+      {
+        "file": "exploded-graphite-walnut-1440.avif",
+        "width": 1440,
+        "format": "avif",
+        "bytes": 12072
+      },
+      {
+        "file": "exploded-graphite-walnut-1440.webp",
+        "width": 1440,
+        "format": "webp",
+        "bytes": 18380
+      }
+    ]
+  },
+  "exploded-graphite-ash": {
+    "width": 1600,
+    "height": 1600,
+    "variants": [
+      {
+        "file": "exploded-graphite-ash-640.avif",
+        "width": 640,
+        "format": "avif",
+        "bytes": 5163
+      },
+      {
+        "file": "exploded-graphite-ash-640.webp",
+        "width": 640,
+        "format": "webp",
+        "bytes": 7146
+      },
+      {
+        "file": "exploded-graphite-ash-1080.avif",
+        "width": 1080,
+        "format": "avif",
+        "bytes": 8870
+      },
+      {
+        "file": "exploded-graphite-ash-1080.webp",
+        "width": 1080,
+        "format": "webp",
+        "bytes": 13166
+      },
+      {
+        "file": "exploded-graphite-ash-1440.avif",
+        "width": 1440,
+        "format": "avif",
+        "bytes": 12084
+      },
+      {
+        "file": "exploded-graphite-ash-1440.webp",
+        "width": 1440,
+        "format": "webp",
+        "bytes": 18782
+      }
+    ]
+  },
+  "detail-glass": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "file": "detail-glass-640.avif",
+        "width": 640,
+        "format": "avif",
+        "bytes": 5102
+      },
+      {
+        "file": "detail-glass-640.webp",
+        "width": 640,
+        "format": "webp",
+        "bytes": 6784
+      },
+      {
+        "file": "detail-glass-1080.avif",
+        "width": 1080,
+        "format": "avif",
+        "bytes": 8584
+      },
+      {
+        "file": "detail-glass-1080.webp",
+        "width": 1080,
+        "format": "webp",
+        "bytes": 12268
+      },
+      {
+        "file": "detail-glass-1440.avif",
+        "width": 1440,
+        "format": "avif",
+        "bytes": 11275
+      },
+      {
+        "file": "detail-glass-1440.webp",
+        "width": 1440,
+        "format": "webp",
+        "bytes": 17076
+      }
+    ]
+  },
+  "detail-handle": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "file": "detail-handle-640.avif",
+        "width": 640,
+        "format": "avif",
+        "bytes": 4481
+      },
+      {
+        "file": "detail-handle-640.webp",
+        "width": 640,
+        "format": "webp",
+        "bytes": 6048
+      },
+      {
+        "file": "detail-handle-1080.avif",
+        "width": 1080,
+        "format": "avif",
+        "bytes": 7546
+      },
+      {
+        "file": "detail-handle-1080.webp",
+        "width": 1080,
+        "format": "webp",
+        "bytes": 11136
+      },
+      {
+        "file": "detail-handle-1440.avif",
+        "width": 1440,
+        "format": "avif",
+        "bytes": 10005
+      },
+      {
+        "file": "detail-handle-1440.webp",
+        "width": 1440,
+        "format": "webp",
+        "bytes": 15578
+      }
+    ]
+  },
+  "section": {
+    "width": 1600,
+    "height": 1600,
+    "variants": [
+      {
+        "file": "section-640.avif",
+        "width": 640,
+        "format": "avif",
+        "bytes": 3866
+      },
+      {
+        "file": "section-640.webp",
+        "width": 640,
+        "format": "webp",
+        "bytes": 5584
+      },
+      {
+        "file": "section-1080.avif",
+        "width": 1080,
+        "format": "avif",
+        "bytes": 6629
+      },
+      {
+        "file": "section-1080.webp",
+        "width": 1080,
+        "format": "webp",
+        "bytes": 10516
+      },
+      {
+        "file": "section-1440.avif",
+        "width": 1440,
+        "format": "avif",
+        "bytes": 9000
+      },
+      {
+        "file": "section-1440.webp",
+        "width": 1440,
+        "format": "webp",
+        "bytes": 15808
+      }
+    ]
+  }
+}

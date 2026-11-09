@@ -55,3 +55,13 @@ test('checks contrast pairs, spacing grid and scale span', () => {
   assert.ok(issues.some((i) => /off a 2px grid: spacing\.odd/.test(i.message)));
   assert.ok(!issues.some((i) => /type scale spans only/.test(i.message)), '14→96px spans 6.9×');
 });
+
+test('fluid type: the scale span reads the maximum of clamp() sizes', () => {
+  const fluid = {
+    color: { $type: 'color', ink: { $value: '#222' } }, font: { $type: 'fontFamily', text: { $value: ['Georgia'] } }, spacing: { $type: 'dimension', md: { $value: '16px' } },
+    text: { $type: 'dimension', caption: { $value: '12px' }, ui: { $value: '15px' }, body: { $value: 'clamp(17px, 0.95rem + 0.25vw, 19px)' }, h1: { $value: 'clamp(52px, 7.4vw, 128px)' } },
+  };
+  assert.ok(!checkTokens(fluid).issues.some((i) => /type scale spans only/.test(i.message)), '12px → clamp(…, 128px) spans 10.7×');
+  const flat = { ...fluid, text: { $type: 'dimension', caption: { $value: '12px' }, ui: { $value: '15px' }, h1: { $value: 'clamp(16px, 2vw, 20px)' } } };
+  assert.ok(checkTokens(flat).issues.some((i) => /type scale spans only 1\.67×/.test(i.message)), '12px → clamp(…, 20px) spans 1.67×');
+});

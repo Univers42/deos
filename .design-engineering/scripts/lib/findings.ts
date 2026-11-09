@@ -48,6 +48,8 @@ export function deriveFindings(m: Manifest, interact?: InteractResult | null): F
       if (L.shortLines.length) add('short-lines', 'readability', 'advisory', vp, `${L.shortLines.length} paragraph(s) under 28 characters per line`, L.shortLines);
       if (C.hiddenContent.length) add('hidden-content', 'runtime_health', 'blocker', vp, `${C.hiddenContent.length} text element(s) stuck invisible after scrolling (reveal animation never fired?)`, C.hiddenContent);
       if (C.placeholderText.length) add('placeholder-text', 'runtime_health', 'major', vp, `placeholder copy on page: ${C.placeholderText.join(', ')}`);
+      if (C.images.neverLoaded?.length) add('images-never-loaded', 'runtime_health', 'blocker', vp, `${C.images.neverLoaded.length} lazy image(s) never loaded after a full scroll (hidden by a reveal that never ran?)`, C.images.neverLoaded);
+      if (C.images.repeated?.length) add('repeated-images', 'composition', 'minor', vp, `${C.images.repeated.length} picture(s) shown more than once on the page`, C.images.repeated);
       if (C.images.broken.length) add('broken-images', 'runtime_health', 'major', vp, `${C.images.broken.length} broken image(s)`, C.images.broken);
       if (C.images.placeholder.length) add('placeholder-images', 'runtime_health', 'major', vp, `${C.images.placeholder.length} placeholder-service image(s)`, C.images.placeholder);
       if (C.images.missingAlt.length) add('missing-alt', 'accessibility', 'major', vp, `${C.images.missingAlt.length} image(s) without an alt attribute`, C.images.missingAlt);
@@ -93,7 +95,7 @@ export function deterministicFloors(findings: Finding[]): string[] {
   if (has('console-errors') || has('interaction-errors')) failed.push('console errors present');
   if (has('page-errors')) failed.push('uncaught page errors');
   if (has('horizontal-overflow')) failed.push('horizontal overflow');
-  if (has('hidden-content')) failed.push('content stuck hidden');
+  if (has('hidden-content') || has('images-never-loaded')) failed.push('content stuck hidden');
   if (findings.some((f) => f.check.startsWith('axe:') && f.severity === 'blocker')) failed.push('critical/serious axe violations');
   if (has('mobile-nav-broken')) failed.push('mobile navigation broken');
   return failed;

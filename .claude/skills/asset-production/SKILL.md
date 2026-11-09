@@ -15,5 +15,6 @@ Delegate to the **asset-director** (load `knowledge/craft/imagery-and-art-direct
    - **Generative scenery**: a `recipes/scenery-*` scene bound to the site tokens, rendered with `bin/deos frames render <scene.html> --out … --frames N`.
    - **Video**: `bin/deos frames extract <video> --out …`.
    - **Sequences**: `bin/deos frames encode <pngDir> --out sites/<site>/public/seq/<name> --width 1920 --mobile-width 900`. Keep each one at ≤ 10 MB.
+   - **Live 3D** (load `knowledge/motion/3d-scroll-sites.md`): the Blender script that renders the stills also exports the live geometry: a GLB plus a manifest, or the scene as JSON (`--export-model`, see `recipes/sun-study/export_model.py`). Make the fallback stills from that source: Blender renders, or `recipes/sun-study/posters.mjs` on the live scene. Never retype a dimension.
 3. Record every asset in `design/assets/licences.json`.
 4. LOOK at every output. Check sharpness, grade consistency, background seams, and that each asset is on-brief.

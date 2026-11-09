@@ -24,7 +24,7 @@ Run `bin/deos help` for every command. The core loop:
 
 ```
 bin/deos doctor                       # environment, by tier, with fixes
-bin/deos new <site>                   # scaffold design/ with the 12 source-of-truth docs
+bin/deos new <site>                   # scaffold design/ with the 13 source-of-truth docs
 bin/deos discovery next|record|confirm <site>
 bin/deos refs capture <url> --name <slug> --site <site>
 bin/deos approve <site> <DOC.md> --by <human>

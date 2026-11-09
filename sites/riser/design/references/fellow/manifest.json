@@ -1,0 +1,1894 @@
+{
+  "runId": "fellow",
+  "site": null,
+  "url": "https://fellowproducts.com/",
+  "label": "reference",
+  "createdAt": "2026-11-09T00:45:09.565Z",
+  "browser": {
+    "version": "158.0.8127.18",
+    "executable": "playwright default"
+  },
+  "options": {
+    "viewports": [
+      "desktop",
+      "mobile"
+    ],
+    "freeze": false,
+    "reducedMotion": false,
+    "audit": true,
+    "axe": "none",
+    "motion": false
+  },
+  "contactSheet": "contact-sheet.png",
+  "motionSheets": {},
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "mobile": false,
+      "docHeight": 7038,
+      "blocked": null,
+      "loadTimedOut": true,
+      "consentHidden": [],
+      "shots": {
+        "folds": [
+          "desktop/fold-01.png",
+          "desktop/fold-02.png",
+          "desktop/fold-03.png",
+          "desktop/fold-04.png",
+          "desktop/fold-05.png",
+          "desktop/fold-06.png",
+          "desktop/fold-07.png",
+          "desktop/fold-08.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-shopify-section-template-28112852090980-",
+            "file": "desktop/sections/01-shopify-section-template-28112852090980-.png",
+            "y": 99,
+            "h": 700
+          },
+          {
+            "name": "02-shopify-section-template-28112852090980--2",
+            "file": "desktop/sections/02-shopify-section-template-28112852090980--2.png",
+            "y": 799,
+            "h": 514
+          },
+          {
+            "name": "03-shopify-section-template-28112852090980--3",
+            "file": "desktop/sections/03-shopify-section-template-28112852090980--3.png",
+            "y": 1313,
+            "h": 700
+          },
+          {
+            "name": "04-shopify-section-template-28112852090980--4",
+            "file": "desktop/sections/04-shopify-section-template-28112852090980--4.png",
+            "y": 2013,
+            "h": 617
+          },
+          {
+            "name": "05-shopify-section-template-28112852090980--5",
+            "file": "desktop/sections/05-shopify-section-template-28112852090980--5.png",
+            "y": 2630,
+            "h": 700
+          },
+          {
+            "name": "06-shopify-section-template-28112852090980--6",
+            "file": "desktop/sections/06-shopify-section-template-28112852090980--6.png",
+            "y": 3330,
+            "h": 690
+          },
+          {
+            "name": "07-shopify-section-template-28112852090980--7",
+            "file": "desktop/sections/07-shopify-section-template-28112852090980--7.png",
+            "y": 4020,
+            "h": 720
+          },
+          {
+            "name": "08-shopify-section-template-28112852090980--8",
+            "file": "desktop/sections/08-shopify-section-template-28112852090980--8.png",
+            "y": 4740,
+            "h": 246
+          },
+          {
+            "name": "09-shopify-section-template-28112852090980--9",
+            "file": "desktop/sections/09-shopify-section-template-28112852090980--9.png",
+            "y": 4986,
+            "h": 720
+          },
+          {
+            "name": "10-shopify-section-template-28112852090980--10",
+            "file": "desktop/sections/10-shopify-section-template-28112852090980--10.png",
+            "y": 5706,
+            "h": 690
+          }
+        ],
+        "motion": []
+      },
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_BLOCKED_BY_RESPONSE.NotSameOrigin"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_BLOCKED_BY_RESPONSE.NotSameOrigin"
+        },
+        {
+          "type": "error",
+          "text": "SyntaxError: Failed to execute 'json' on 'Response': Unexpected end of JSON input\n    at https://fellowproducts.com/:33:61419"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 403 ()"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://otlp-http-production.shopifysvc.com/v1/metrics' from origin 'https://fellowproducts.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://shop.app/pay/session?v=1&token=d89813d5-6f4e-4816-a6a9-1bb79b1b8095&shop_id=5762351219' from origin 'https://fellowproducts.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "warning",
+          "text": "Failed to parse CSS rules from stylesheet CSSStyleSheet"
+        },
+        {
+          "type": "warning",
+          "text": "SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://fellowproducts.com/cdn/shop/t/1303/assets/BaseElement.CsZ3Pn0g.min.js:1:463\n    at Array.map (<anonymous>)\n    at c (https://fellowproducts.com/cdn/shop/t/1303/assets/BaseElement.CsZ3Pn0g.m"
+        },
+        {
+          "type": "warning",
+          "text": "Failed to parse CSS rules from stylesheet CSSStyleSheet"
+        },
+        {
+          "type": "warning",
+          "text": "SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://fellowproducts.com/cdn/shop/t/1303/assets/BaseElement.CsZ3Pn0g.min.js:1:463\n    at Array.map (<anonymous>)\n    at c (https://fellowproducts.com/cdn/shop/t/1303/assets/BaseElement.CsZ3Pn0g.m"
+        },
+        {
+          "type": "warning",
+          "text": "Failed to parse CSS rules from stylesheet CSSStyleSheet"
+        },
+        {
+          "type": "warning",
+          "text": "SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://fellowproducts.com/cdn/shop/t/1303/assets/BaseElement.CsZ3Pn0g.min.js:1:463\n    at Array.map (<anonymous>)\n    at c (https://fellowproducts.com/cdn/shop/t/1303/assets/BaseElement.CsZ3Pn0g.m"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://otlp-http-production.shopifysvc.com/v1/metrics' from origin 'https://fellowproducts.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://otlp-http-production.shopifysvc.com/v1/metrics' from origin 'https://fellowproducts.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://api.blackcrow.ai/v1/events/user?' from origin 'https://fellowproducts.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://api.blackcrow.ai/v1/events/view?' from origin 'https://fellowproducts.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://otlp-http-production.shopifysvc.com/v1/metrics' from origin 'https://fellowproducts.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://otlp-http-production.shopifysvc.com/v1/logs' from origin 'https://fellowproducts.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_TIMED_OUT"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://otlp-http-production.shopifysvc.com/v1/metrics' from origin 'https://fellowproducts.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://otlp-http-production.shopifysvc.com/v1/metrics' from origin 'https://fellowproducts.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "warning",
+          "text": "In a sandboxed environment, addEventListener may not behave as expected."
+        },
+        {
+          "type": "error",
+          "text": "TypeError: Failed to fetch\n    at r.fetch (https://fellowproducts.com/cdn/wpm/s43600932w1bbca933p2f8a9c65m024fd2f2m.js:1:74498)\n    at https://fellowproducts.com/web-pixels/strict/app/web-pixel-18415716@b8d66959c9229479c9bf96d6466a32c0.js:1:2187\n    at Generator.next (<anonymous>)\n    at https://fel"
+        },
+        {
+          "type": "warning",
+          "text": "In a sandboxed environment, addEventListener may not behave as expected."
+        },
+        {
+          "type": "warning",
+          "text": "In a sandboxed environment, addEventListener may not behave as expected."
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'attribution-reporting'."
+        },
+        {
+          "type": "warning",
+          "text": "Klaviyo tracking is disabled. To enable, set the cookie \"__kla_off\" to false. {is_robot: true, __kla_off: }"
+        },
+        {
+          "type": "error",
+          "text": "Pixel: Event dropped after 3 attempts to https://events.shoplift.ai/api/v0/events"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://a.klaviyo.com/client/sessions/?company_id=JrFJuf' from origin 'https://fellowproducts.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "warning",
+          "text": "[Meta Pixel] - Invalid parameter format for currency. Please refer https://developers.facebook.com/docs/meta-pixel/reference/ for valid parameter specifications."
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://otlp-http-production.shopifysvc.com/v1/metrics' from origin 'https://fellowproducts.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://otlp-http-production.shopifysvc.com/v1/logs' from origin 'https://fellowproducts.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://otlp-http-production.shopifysvc.com/v1/metrics' from origin 'https://fellowproducts.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://otlp-http-production.shopifysvc.com/v1/logs' from origin 'https://fellowproducts.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        }
+      ],
+      "pageErrors": [
+        "condition rejected ()=>E(()=>qi().analyticsProcessingAllowed)",
+        "Unexpected identifier 'modal'",
+        "Failed to fetch",
+        "Failed to fetch"
+      ],
+      "failedRequests": [
+        {
+          "url": "https://cdn.cookielaw.org/scripttemplates/otSDKStub.js",
+          "failure": "net::ERR_BLOCKED_BY_RESPONSE.NotSameOrigin"
+        },
+        {
+          "url": "https://cdn.cookielaw.org/consent/08779ef8-5509-4e5d-8f8a-df2d1dc7fab9/OtAutoBlock.js",
+          "failure": "net::ERR_BLOCKED_BY_RESPONSE.NotSameOrigin"
+        },
+        {
+          "url": "https://static.afterpay.com/shopify-afterpay-javascript.js",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://shop.app/pay/session?v=1&token=d89813d5-6f4e-4816-a6a9-1bb79b1b8095&shop_id=5762351219",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://api.blackcrow.ai/v1/events/user?",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://api.blackcrow.ai/v1/events/view?",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://otlp-http-production.shopifysvc.com/v1/logs",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://ss3.zone.fellowproducts.com/4oywbepbd.js?4cu34=DQZNIjY6VD88IUg1MSMqSRJfQktTUR0BWQQVCQ4YDh8WDRQQAQMKQQcNHQ%3D%3D",
+          "failure": "net::ERR_TIMED_OUT"
+        },
+        {
+          "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://dx.mountain.com/spx?dxver=4.0.0&shaid=35318&tdr=&plh=https%3A%2F%2Ffellowproducts.com%2F&cb=8467579565197925term=value",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://cdn.pbbl.co/r/2728.js",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://www.automizely-analytics.com/analytics/collect?v=2&gtm=amwcp1&sr=1440x900&ul=en-US&cid=1265276727.1794184979&dl=https%3A%2F%2Ffellowproducts.com%2F&dr=&dt=Fellow%20-%20Everyday%20Magic.%E2%84%",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://trkapi.impact.com/PageLoad",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://events.shoplift.ai/api/v0/events",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://events.shoplift.ai/api/v0/events",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://events.shoplift.ai/api/v0/events",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://a.klaviyo.com/client/sessions/?company_id=JrFJuf",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://otlp-http-production.shopifysvc.com/v1/logs",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://otlp-http-production.shopifysvc.com/v1/logs",
+          "failure": "net::ERR_FAILED"
+        }
+      ],
+      "httpErrors": [
+        {
+          "url": "https://shop.app/pay/hop?analytics_trace_id=39be867a-a0c2-40d4-aede-a9f9f2b6c579&target_origin=https%3A%2F%2Ffellowproducts.com&client_handle=fellow-products.myshopify.com",
+          "status": 403
+        },
+        {
+          "url": "https://e.postpilot.com/e.gif?e=eyJzIjoiazVNNWxjTm5uVXhRTGR6U19tdzhqZmFmMSIsInAiOiJvdnV4NDN1QVlRVUJJcTJFX213OGpmYWYwIiwiaCI6ImZlbGxvd3Byb2R1Y3RzLmNvbSIsInYiOiJ3cC0xLjAuMyIsImVuIjoiU1MiLCJiIjp7InNoIjo5",
+          "status": 403
+        },
+        {
+          "url": "https://e.postpilot.com/e.gif?e=eyJzIjoiazVNNWxjTm5uVXhRTGR6U19tdzhqZmFmMSIsInAiOiJvdnV4NDN1QVlRVUJJcTJFX213OGpmYWYwIiwiaCI6ImZlbGxvd3Byb2R1Y3RzLmNvbSIsInYiOiJ3cC0xLjAuMyIsImVuIjoiUFYiLCJiIjp7InVybCI6",
+          "status": 403
+        },
+        {
+          "url": "https://q5jes2hlovzhso6xoieabiiqo40hzoor.lambda-url.us-east-1.on.aws/?category=store&store_id=019cb532-2591-7950-8ab4-9bf5143301d5&event_source=shopify",
+          "status": 429
+        }
+      ],
+      "measure": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "width": 1440,
+          "height": 7102
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [
+            {
+              "selector": "shopify-store > app-provider > a.skip-to-content-link.sr-only",
+              "text": "Skip to content"
+            },
+            {
+              "selector": "details#predictive-search-dialog > summary.flex.items-center > span.sr-only:nth-of-type(3)",
+              "text": "Search"
+            },
+            {
+              "selector": "header.relative.flex > div.flex.shrink-0:nth-of-type(4) > a.inline-flex > span.sr-only",
+              "text": "Log in"
+            },
+            {
+              "selector": "a#cart-icon-bubble > span.sr-only",
+              "text": "Cart"
+            }
+          ],
+          "tapTargets": [],
+          "tapAdvisory": 0,
+          "stickyObstruction": [],
+          "longLines": [
+            {
+              "selector": "li#Details-HeaderMenu-ATjY0azhxc2hJN2V3U__header_mega_menu_cpfjJ3-1",
+              "chars": 395
+            },
+            {
+              "selector": "li#Details-HeaderMenu-AUkJRUEppblBCamtDM__header_mega_menu_tNfmET-1",
+              "chars": 505
+            },
+            {
+              "selector": "li#Details-HeaderMenu-AMEF0bkNJMzhWOUQzU__header_mega_menu_hiH9Hh-1",
+              "chars": 407
+            },
+            {
+              "selector": "li#Details-HeaderMenu-AOFJadzZhZTNUNndxS__header_mega_menu_6kXJhg-1",
+              "chars": 398
+            },
+            {
+              "selector": "li#Details-HeaderMenu-AcXBvTDZkYWY5UlJMQ__header_mega_menu_yn9gxV-1",
+              "chars": 476
+            },
+            {
+              "selector": "li#Details-HeaderMenu-AbytDSGJoeUpJVURqW__header_mega_menu_qzpUmN-1",
+              "chars": 540
+            },
+            {
+              "selector": "li#Details-HeaderMenu-AZ04vMnRjWko5VzZqa__header_mega_menu_36acqP-1",
+              "chars": 436
+            },
+            {
+              "selector": "li#Details-HeaderMenu-Ab1puN1B6MEsvcStjN__header_mega_menu_CyDFkd-1",
+              "chars": 504
+            },
+            {
+              "selector": "li#Details-HeaderMenu-AemhWWjFVQldRbFIxb__header_mega_menu_rDEJLE-1",
+              "chars": 656
+            },
+            {
+              "selector": "li#Details-HeaderMenu-AUjA2cEMybmxKYXQ5e__header_mega_menu_c7Gb9B-1",
+              "chars": 700
+            }
+          ],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [],
+          "placeholderText": [],
+          "images": {
+            "broken": [
+              "/",
+              "https://bat.bing.com/action/0?ti=56135630&tm=gtm002&Ver=2&mid=b8c4912d-6eda-482c-bdbd-2935"
+            ],
+            "missingAlt": [
+              "/cdn/shop/files/101926_Web_CollectionPage_HolidayCoffeeCollection_Desktop_1x_22b854ac-32b8",
+              "/cdn/shop/files/101926_Web_Nav_GiftGuides-Espresso.jpg?v=1792358117&width=460",
+              "/cdn/shop/files/101926_Web_Nav_GiftGuides-CoffeeMaker_a9d04737-785e-4e98-b751-f92e8310f43e",
+              "/cdn/shop/files/101926_Web_Nav_GiftGuides-Mixology.jpg?v=1792358280&width=460",
+              "/cdn/shop/files/101926_Web_Nav_GiftGuides-Matcha.jpg?v=1792358307&width=460",
+              "/cdn/shop/files/Web_GearGuide_Series1_Desktop_1_2a8a2b75-72bb-4a57-8902-8aca0d65e843.jpg?v",
+              "/cdn/shop/files/Web_Navigation_EspressoSeries1_Desktop.jpg?v=1773433973&width=460",
+              "/cdn/shop/files/opus_desktop.jpg?v=1779233835&width=460",
+              "/cdn/shop/files/Web_Navigation_RegisterYourProduct_Desktop.jpg?v=1773434087&width=460",
+              "/cdn/shop/files/Web_Navigation_ProductGuide_Education_Desktop.jpg?v=1773434193&width=460",
+              "/cdn/shop/files/1_639c86a6-8f4e-4a05-83d1-f910e7c66bce.jpg?v=1792089686&width=460",
+              "/cdn/shop/files/2_d5e1a978-e23e-4cf5-8e5b-c799a051aacc.jpg?v=1792089726&width=460"
+            ],
+            "upscaled": [
+              {
+                "src": "/cdn/shop/files/Web_PDP_2_OdeBrewGrinderGen2_HowItWorks_Desktop.jpg?v=1773324066&width=300",
+                "natural": 300,
+                "needed": 342
+              },
+              {
+                "src": "/cdn/shop/files/Web_Navigation_ElectricKit_Desktop_18eb563b-793e-4b8d-ad4d-ccacfbb303f1.jp",
+                "natural": 320,
+                "needed": 468
+              },
+              {
+                "src": "/cdn/shop/files/Web_OtherPages_Drops_T_Cs_02-01_GetCredits_Desktop.jpg?v=1773339918&width=",
+                "natural": 300,
+                "needed": 413
+              },
+              {
+                "src": "/cdn/shop/files/Web_PDP_3_OdeBrewGrinderGen2_TakeACloserLook-3_Mobile.jpg?v=1773324245&wid",
+                "natural": 300,
+                "needed": 358
+              },
+              {
+                "src": "/cdn/shop/files/Rocky_SB_PDP_Image1.png?v=1757446070&width=300",
+                "natural": 300,
+                "needed": 403
+              }
+            ],
+            "oversized": [],
+            "noDimensions": [],
+            "placeholder": [],
+            "neverLoaded": [
+              "//fellowproducts.com/cdn/shop/files/101926_Web_CollectionPage_HolidayCoffeeCollection_Desk",
+              "//fellowproducts.com/cdn/shop/files/101926_Web_Nav_GiftGuides-Espresso.jpg?v=1792358117&wi",
+              "//fellowproducts.com/cdn/shop/files/101926_Web_Nav_GiftGuides-CoffeeMaker_a9d04737-785e-4e",
+              "//fellowproducts.com/cdn/shop/files/101926_Web_Nav_GiftGuides-Mixology.jpg?v=1792358280&wi",
+              "//fellowproducts.com/cdn/shop/files/101926_Web_Nav_GiftGuides-Matcha.jpg?v=1792358307&widt",
+              "//fellowproducts.com/cdn/shop/files/Web_GearGuide_Series1_Desktop_1_2a8a2b75-72bb-4a57-890",
+              "//fellowproducts.com/cdn/shop/files/Web_Navigation_EspressoSeries1_Desktop.jpg?v=177343397",
+              "//fellowproducts.com/cdn/shop/files/opus_desktop.jpg?v=1779233835&width=460",
+              "//fellowproducts.com/cdn/shop/files/Web_Navigation_RegisterYourProduct_Desktop.jpg?v=17734",
+              "//fellowproducts.com/cdn/shop/files/Web_Navigation_ProductGuide_Education_Desktop.jpg?v=17",
+              "//fellowproducts.com/cdn/shop/files/1_639c86a6-8f4e-4a05-83d1-f910e7c66bce.jpg?v=179208968",
+              "//fellowproducts.com/cdn/shop/files/2_d5e1a978-e23e-4cf5-8e5b-c799a051aacc.jpg?v=179208972"
+            ]
+          },
+          "imageCount": 138
+        },
+        "semantics": {
+          "title": "Fellow - Everyday Magic.™",
+          "description": "Greetings fellow coffee lovers. What happens when a love for coffee and a passion for product design meet up for a romantic candlelit dinner? Fellow happens. Makers of the award winning Stagg EKG Electric Pour-Over Kettle.",
+          "lang": "en",
+          "viewportMeta": "width=device-width,initial-scale=1",
+          "ogImage": "http://fellowproducts.com/cdn/shop/files/Fellow-Web-Share-v2.jpg?v=1773786600",
+          "canonical": "https://fellowproducts.com/",
+          "favicon": true,
+          "h1Count": 2,
+          "headingSkips": [],
+          "landmarks": {
+            "main": 1,
+            "header": 0,
+            "nav": 4,
+            "footer": 1
+          },
+          "fakeButtons": [
+            "a#accessibilityWidget",
+            "a#ot-sdk-btn"
+          ]
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "sohne",
+              "count": 119
+            },
+            {
+              "value": "fellow solar",
+              "count": 10
+            },
+            {
+              "value": "open sans",
+              "count": 8
+            },
+            {
+              "value": "ui-sans-serif",
+              "count": 5
+            },
+            {
+              "value": "metropolis",
+              "count": 3
+            },
+            {
+              "value": "fellow solar - medium",
+              "count": 1
+            },
+            {
+              "value": "arial",
+              "count": 1
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "14px",
+              "count": 64
+            },
+            {
+              "value": "12px",
+              "count": 54
+            },
+            {
+              "value": "18px",
+              "count": 14
+            },
+            {
+              "value": "40px",
+              "count": 6
+            },
+            {
+              "value": "16px",
+              "count": 5
+            },
+            {
+              "value": "24px",
+              "count": 2
+            },
+            {
+              "value": "48px",
+              "count": 2
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "400",
+              "count": 134
+            },
+            {
+              "value": "500",
+              "count": 12
+            },
+            {
+              "value": "700",
+              "count": 1
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#ffffff",
+              "count": 68
+            },
+            {
+              "value": "#1e1e1f",
+              "count": 56
+            },
+            {
+              "value": "#d0cfcb",
+              "count": 17
+            },
+            {
+              "value": "#000000",
+              "count": 5
+            },
+            {
+              "value": "#8a110d",
+              "count": 1
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#1e1e1f",
+              "count": 32
+            },
+            {
+              "value": "#ffffff",
+              "count": 11
+            },
+            {
+              "value": "#f5f5f5",
+              "count": 11
+            },
+            {
+              "value": "#e5e7eb",
+              "count": 8
+            },
+            {
+              "value": "#f9f9f9",
+              "count": 1
+            }
+          ],
+          "radii": [
+            {
+              "value": "33554400px",
+              "count": 13
+            },
+            {
+              "value": "2px",
+              "count": 11
+            },
+            {
+              "value": "1000px",
+              "count": 7
+            },
+            {
+              "value": "8px",
+              "count": 3
+            },
+            {
+              "value": "50px",
+              "count": 1
+            }
+          ],
+          "shadows": [
+            {
+              "value": "#0037ff38 0px 0px 0px 4px",
+              "count": 3
+            }
+          ],
+          "spacing": [
+            {
+              "value": "10px",
+              "count": 77
+            },
+            {
+              "value": "15px",
+              "count": 69
+            },
+            {
+              "value": "30px",
+              "count": 67
+            },
+            {
+              "value": "5px",
+              "count": 55
+            },
+            {
+              "value": "4px",
+              "count": 38
+            },
+            {
+              "value": "20px",
+              "count": 24
+            },
+            {
+              "value": "60px",
+              "count": 14
+            },
+            {
+              "value": "45px",
+              "count": 11
+            },
+            {
+              "value": "17px",
+              "count": 10
+            },
+            {
+              "value": "352px",
+              "count": 8
+            },
+            {
+              "value": "8px",
+              "count": 4
+            },
+            {
+              "value": "3px",
+              "count": 4
+            },
+            {
+              "value": "120px",
+              "count": 3
+            },
+            {
+              "value": "16px",
+              "count": 3
+            },
+            {
+              "value": "6px",
+              "count": 3
+            },
+            {
+              "value": "11px",
+              "count": 3
+            },
+            {
+              "value": "32px",
+              "count": 1
+            }
+          ],
+          "unique": {
+            "fontFamilies": 7,
+            "fontSizes": 7,
+            "textColors": 5,
+            "bgColors": 5,
+            "radii": 5,
+            "shadows": 1,
+            "spacing": 17
+          },
+          "bodySize": 14,
+          "maxHeading": 48,
+          "maxDisplay": 48,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "repetitive-grid",
+            "detail": "6 identical-size <div> items in div#shopify-section-sections--28112866377828__announcement-bar > core-carousel.color-scheme-2.bg-background > div.core-carousel-slides"
+          }
+        ],
+        "perf": {
+          "lcp": 10564,
+          "cls": 0.006,
+          "lcpElement": "img"
+        }
+      },
+      "axe": null,
+      "ms": 94596
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "docHeight": 7507,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "shots": {
+        "folds": [
+          "mobile/fold-01.png",
+          "mobile/fold-02.png",
+          "mobile/fold-03.png",
+          "mobile/fold-04.png",
+          "mobile/fold-05.png",
+          "mobile/fold-06.png",
+          "mobile/fold-07.png",
+          "mobile/fold-08.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-shopify-section-template-28112852090980-",
+            "file": "mobile/sections/01-shopify-section-template-28112852090980-.png",
+            "y": 135,
+            "h": 688
+          },
+          {
+            "name": "02-shopify-section-template-28112852090980--2",
+            "file": "mobile/sections/02-shopify-section-template-28112852090980--2.png",
+            "y": 822,
+            "h": 472
+          },
+          {
+            "name": "03-shopify-section-template-28112852090980--3",
+            "file": "mobile/sections/03-shopify-section-template-28112852090980--3.png",
+            "y": 1294,
+            "h": 615
+          },
+          {
+            "name": "04-shopify-section-template-28112852090980--4",
+            "file": "mobile/sections/04-shopify-section-template-28112852090980--4.png",
+            "y": 1909,
+            "h": 435
+          },
+          {
+            "name": "05-shopify-section-template-28112852090980--5",
+            "file": "mobile/sections/05-shopify-section-template-28112852090980--5.png",
+            "y": 2344,
+            "h": 613
+          },
+          {
+            "name": "06-shopify-section-template-28112852090980--6",
+            "file": "mobile/sections/06-shopify-section-template-28112852090980--6.png",
+            "y": 2957,
+            "h": 662
+          },
+          {
+            "name": "07-shopify-section-template-28112852090980--7",
+            "file": "mobile/sections/07-shopify-section-template-28112852090980--7.png",
+            "y": 3619,
+            "h": 780
+          },
+          {
+            "name": "08-shopify-section-template-28112852090980--8",
+            "file": "mobile/sections/08-shopify-section-template-28112852090980--8.png",
+            "y": 4399,
+            "h": 202
+          },
+          {
+            "name": "09-shopify-section-template-28112852090980--9",
+            "file": "mobile/sections/09-shopify-section-template-28112852090980--9.png",
+            "y": 4600,
+            "h": 780
+          },
+          {
+            "name": "10-shopify-section-template-28112852090980--10",
+            "file": "mobile/sections/10-shopify-section-template-28112852090980--10.png",
+            "y": 5380,
+            "h": 678
+          }
+        ],
+        "motion": []
+      },
+      "console": [
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://live.visually-io.com/api/allocator/web/public/v2/allocate?q=eyJjYXJ0Q3VycmVuY3kiOiJVU0QiLCJwYXRoIjoiLyIsImhvc3QiOiJmZWxsb3dwcm9kdWN0cy5jb20iLCJ0cmFmZmljU291cmNlcyI6W10sInByb2R1Y3RzU2VlbkluU2Vzc2lvbiI6W10sImlzQ3VzdG9tZXIiOmZhbHNlLCJxdWVyeSI6IiIsImhhc2giOiIiLCJjYXJ0QXR0cmli"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "TypeError: Failed to fetch\n    at https://fellowproducts.com/:33:61277\n    at jr (https://fellowproducts.com/:33:61522)\n    at hi (https://fellowproducts.com/:33:82963)\n    at t (https://fellowproducts.com/:33:97924)\n    at Gi (https://fellowproducts.com/:33:100313)\n    at https://fellowproducts.com"
+        },
+        {
+          "type": "error",
+          "text": "Access to script at 'https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/loader.init-shop-cart-sync.en.esm.js' from origin 'https://fellowproducts.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to script at 'https://cdn.shopify.com/storefront/web-components.js' from origin 'https://fellowproducts.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to script at 'https://cdn.shopify.com/storefront/standard-actions.js' from origin 'https://fellowproducts.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to script at 'https://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-e8afbaf1.js' from origin 'https://fellowproducts.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "warning",
+          "text": "Failed to parse CSS rules from stylesheet CSSStyleSheet"
+        },
+        {
+          "type": "warning",
+          "text": "SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://fellowproducts.com/cdn/shop/t/1303/assets/BaseElement.CsZ3Pn0g.min.js:1:463\n    at Array.map (<anonymous>)\n    at c (https://fellowproducts.com/cdn/shop/t/1303/assets/BaseElement.CsZ3Pn0g.m"
+        },
+        {
+          "type": "warning",
+          "text": "Failed to parse CSS rules from stylesheet CSSStyleSheet"
+        },
+        {
+          "type": "warning",
+          "text": "SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://fellowproducts.com/cdn/shop/t/1303/assets/BaseElement.CsZ3Pn0g.min.js:1:463\n    at Array.map (<anonymous>)\n    at c (https://fellowproducts.com/cdn/shop/t/1303/assets/BaseElement.CsZ3Pn0g.m"
+        },
+        {
+          "type": "warning",
+          "text": "Failed to parse CSS rules from stylesheet CSSStyleSheet"
+        },
+        {
+          "type": "warning",
+          "text": "SecurityError: Failed to read the 'cssRules' property from 'CSSStyleSheet': Cannot access rules\n    at https://fellowproducts.com/cdn/shop/t/1303/assets/BaseElement.CsZ3Pn0g.min.js:1:463\n    at Array.map (<anonymous>)\n    at c (https://fellowproducts.com/cdn/shop/t/1303/assets/BaseElement.CsZ3Pn0g.m"
+        },
+        {
+          "type": "error",
+          "text": "Access to script at 'https://shop.app/checkouts/internal/preloads.js?locale=en-US&default_configuration_id=5387812964&shop_id=5762351219' from origin 'https://fellowproducts.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to script at 'https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/loader.init-shop-cart-sync.en.esm.js' from origin 'https://fellowproducts.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://shop.app/pay/session?v=1&token=cac534a1-0808-4a63-a7e9-0e643fbdf09d&shop_id=5762351219' from origin 'https://fellowproducts.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://otlp-http-production.shopifysvc.com/v1/metrics' from origin 'https://fellowproducts.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://otlp-http-production.shopifysvc.com/v1/logs' from origin 'https://fellowproducts.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "warning",
+          "text": "In a sandboxed environment, addEventListener may not behave as expected."
+        },
+        {
+          "type": "warning",
+          "text": "In a sandboxed environment, addEventListener may not behave as expected."
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://api.blackcrow.ai/v1/events/user?' from origin 'https://fellowproducts.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "warning",
+          "text": "In a sandboxed environment, addEventListener may not behave as expected."
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://otlp-http-production.shopifysvc.com/v1/metrics' from origin 'https://fellowproducts.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://otlp-http-production.shopifysvc.com/v1/logs' from origin 'https://fellowproducts.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://api.blackcrow.ai/v1/events/view?' from origin 'https://fellowproducts.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "TypeError: Failed to fetch\n    at r.fetch (https://fellowproducts.com/cdn/wpm/s43600932w1bbca933p2f8a9c65m024fd2f2m.js:1:74498)\n    at https://fellowproducts.com/web-pixels/strict/app/web-pixel-18415716@b8d66959c9229479c9bf96d6466a32c0.js:1:2187\n    at Generator.next (<anonymous>)\n    at https://fel"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://otlp-http-production.shopifysvc.com/v1/metrics' from origin 'https://fellowproducts.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://otlp-http-production.shopifysvc.com/v1/logs' from origin 'https://fellowproducts.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://otlp-http-production.shopifysvc.com/v1/metrics' from origin 'https://fellowproducts.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'attribution-reporting'."
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://otlp-http-production.shopifysvc.com/v1/metrics' from origin 'https://fellowproducts.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "warning",
+          "text": "Klaviyo tracking is disabled. To enable, set the cookie \"__kla_off\" to false. {is_robot: true, __kla_off: }"
+        },
+        {
+          "type": "error",
+          "text": "Pixel: Event dropped after 3 attempts to https://events.shoplift.ai/api/v0/events"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://a.klaviyo.com/client/sessions/?company_id=JrFJuf' from origin 'https://fellowproducts.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to font at 'https://cdn.shopify.com/s/files/1/0057/6235/1219/files/soehne-buch.woff2?v=1765840174' from origin 'https://fellowproducts.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "warning",
+          "text": "[Meta Pixel] - Invalid parameter format for currency. Please refer https://developers.facebook.com/docs/meta-pixel/reference/ for valid parameter specifications."
+        },
+        {
+          "type": "error",
+          "text": "Access to font at 'https://cdn.shopify.com/s/files/1/0057/6235/1219/files/FellowSolar-Medium.woff2?v=1765840141' from origin 'https://fellowproducts.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_TIMED_OUT"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://fellowproducts.com/cdn/shop/t/1303/assets/GTAlpina-Thin.woff2?v=123872673819794491271792775755 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://fellowproducts.com/cdn/shop/t/1303/assets/icons.svg?v=161830827254425501541792775757 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://cdn.shopify.com/extensions/01a1a718-384c-7f7e-b1fd-368042f5de6b/orbe-geolocation-512/assets/md-app-modal.min.css (as=style) was preloaded using link preload in Early Hints but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as`"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://cdn.cookielaw.org/scripttemplates/otSDKStub.js (as=script) was preloaded using link preload in Early Hints but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value, a correct `crossorigin` value and it is preloaded intenti"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://cdn.cookielaw.org/consent/08779ef8-5509-4e5d-8f8a-df2d1dc7fab9/OtAutoBlock.js (as=script) was preloaded using link preload in Early Hints but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value, a correct `crossorigin` va"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://cdn.shopify.com/extensions/01a1b20f-f217-7ed1-8cd1-bbc123ca48bc/klaviyo-email-marketing-81/assets/app.css (as=style) was preloaded using link preload in Early Hints but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value,"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://otlp-http-production.shopifysvc.com/v1/metrics' from origin 'https://fellowproducts.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://otlp-http-production.shopifysvc.com/v1/logs' from origin 'https://fellowproducts.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to XMLHttpRequest at 'https://a.klaviyo.com/onsite/track-analytics?company_id=JrFJuf' from origin 'https://fellowproducts.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://otlp-http-production.shopifysvc.com/v1/metrics' from origin 'https://fellowproducts.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to fetch at 'https://otlp-http-production.shopifysvc.com/v1/logs' from origin 'https://fellowproducts.com' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "type": "error",
+          "text": "Access to XMLHttpRequest at 'https://a.klaviyo.com/onsite/track-analytics?company_id=JrFJuf' from origin 'https://fellowproducts.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED"
+        }
+      ],
+      "pageErrors": [
+        "Unexpected identifier 'modal'",
+        "Failed to fetch dynamically imported module: https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/loader.init-shop-cart-sync.en.esm.js",
+        "Failed to fetch"
+      ],
+      "failedRequests": [
+        {
+          "url": "https://cdn.cookielaw.org/consent/08779ef8-5509-4e5d-8f8a-df2d1dc7fab9/OtAutoBlock.js",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://cdn.cookielaw.org/scripttemplates/otSDKStub.js",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://live.visually-io.com/api/allocator/web/public/v2/allocate?q=eyJjYXJ0Q3VycmVuY3kiOiJVU0QiLCJwYXRoIjoiLyIsImhvc3QiOiJmZWxsb3dwcm9kdWN0cy5jb20iLCJ0cmFmZmljU291cmNlcyI6W10sInByb2R1Y3RzU2VlbkluU2Vz",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/loader.init-shop-cart-sync.en.esm.js",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.shopify.com/extensions/01a1a718-384c-7f7e-b1fd-368042f5de6b/orbe-geolocation-512/assets/md-app-modal.min.css",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://cdn.shopify.com/extensions/01a1b20f-f217-7ed1-8cd1-bbc123ca48bc/klaviyo-email-marketing-81/assets/app.css",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://cdn.shopify.com/storefront/web-components.js",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.shopify.com/storefront/standard-actions.js",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.shopify.com/extensions/01a1a718-384c-7f7e-b1fd-368042f5de6b/orbe-geolocation-512/assets/orbe-flags-43.min.css",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-e8afbaf1.js",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://shop.app/checkouts/internal/preloads.js?locale=en-US&default_configuration_id=5387812964&shop_id=5762351219",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/loader.init-shop-cart-sync.en.esm.js",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://shop.app/pay/session?v=1&token=cac534a1-0808-4a63-a7e9-0e643fbdf09d&shop_id=5762351219",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.shopify.com/extensions/01a1ac44-a066-7d8e-8e19-f5e448e82afc/product-personalizer-205/assets/pplr_common.js",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://cdn.shopify.com/extensions/01a1a718-384c-7f7e-b1fd-368042f5de6b/orbe-geolocation-512/assets/orbe-mk.min.js",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://cdn.shopify.com/extensions/01a1a718-384c-7f7e-b1fd-368042f5de6b/orbe-geolocation-512/assets/orbe.min.js",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://cdn.shopify.com/extensions/01a1b20f-f217-7ed1-8cd1-bbc123ca48bc/klaviyo-email-marketing-81/assets/app.js",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://static.afterpay.com/shopify-afterpay-javascript.js",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://otlp-http-production.shopifysvc.com/v1/logs",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://api.blackcrow.ai/v1/events/user?",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://otlp-http-production.shopifysvc.com/v1/logs",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://api.blackcrow.ai/v1/events/view?",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://trkapi.impact.com/PageLoad",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://www.automizely-analytics.com/analytics/collect?v=2&gtm=amwcp1&sr=390x844&ul=en-US&cid=21b41424-c1c2-4773-813c-33b93c34cbee&dl=https%3A%2F%2Ffellowproducts.com%2F&dr=&dt=Fellow%20-%20Everyday%2",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://events.shoplift.ai/api/v0/events",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://events.shoplift.ai/api/v0/events",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.pbbl.co/r/2728.js",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://otlp-http-production.shopifysvc.com/v1/logs",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://events.shoplift.ai/api/v0/events",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://dx.mountain.com/spx?dxver=4.0.0&shaid=35318&tdr=&plh=https%3A%2F%2Ffellowproducts.com%2F&cb=46857903330481980term=value",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://a.klaviyo.com/client/sessions/?company_id=JrFJuf",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0057/6235/1219/files/soehne-buch.woff2?v=1765840174",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0057/6235/1219/files/FellowSolar-Medium.woff2?v=1765840141",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://ss3.zone.fellowproducts.com/4oywbepbd.js?4cu34=DQZNIjY6VD88IUg1MSMqSRJfQktTUR0BWQQVCQ4YDh8WDRQQAQMKQQcNHQ%3D%3D",
+          "failure": "net::ERR_TIMED_OUT"
+        },
+        {
+          "url": "https://cdn.shopify.com/proxy/41702b53eaa27084723e96d8a0bcb232181fad615e0bb0b8d84b1b0ec422c886/cdn.usemonocle.com/store-embed/index.js?loading_source=script_tag/&shop=fellow-products.myshopify.com&sp-",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://cdn.shopify.com/proxy/fc21efb0d14a5c95c00b4acc7cb647bf98b56e45d5ed76a2bc024025f8a8b898/s3-us-west-2.amazonaws.com/jsstore/a/G5QHE5JM/reids.js?shop=fellow-products.myshopify.com&sp-cache-contro",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://cdn.shopify.com/proxy/0c6fd5dad98e2b7cf53580fbc36624e020f364efc6cad38037ba156df2bc483c/app.retention.com/shopify/shopify_app_add_to_cart_script.js?shop=fellow-products.myshopify.com&sp-cache-c",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://otlp-http-production.shopifysvc.com/v1/logs",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://a.klaviyo.com/onsite/track-analytics?company_id=JrFJuf",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://otlp-http-production.shopifysvc.com/v1/logs",
+          "failure": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://a.klaviyo.com/onsite/track-analytics?company_id=JrFJuf",
+          "failure": "net::ERR_FAILED"
+        }
+      ],
+      "httpErrors": [
+        {
+          "url": "https://e.postpilot.com/e.gif?e=eyJzIjoiSDJJQ0FKdUJRTElOY0JKV19tdzhqZ2h6NSIsInAiOiJXaEFjcnAzS3NBdGFXb3RXX213OGpnaHl4IiwiaCI6ImZlbGxvd3Byb2R1Y3RzLmNvbSIsInYiOiJ3cC0xLjAuMyIsImVuIjoiU1MiLCJiIjp7InNoIjo4",
+          "status": 403
+        },
+        {
+          "url": "https://e.postpilot.com/e.gif?e=eyJzIjoiSDJJQ0FKdUJRTElOY0JKV19tdzhqZ2h6NSIsInAiOiJXaEFjcnAzS3NBdGFXb3RXX213OGpnaHl4IiwiaCI6ImZlbGxvd3Byb2R1Y3RzLmNvbSIsInYiOiJ3cC0xLjAuMyIsImVuIjoiUFYiLCJiIjp7InVybCI6",
+          "status": 403
+        },
+        {
+          "url": "https://q5jes2hlovzhso6xoieabiiqo40hzoor.lambda-url.us-east-1.on.aws/?category=store&store_id=019cb532-2591-7950-8ab4-9bf5143301d5&event_source=shopify",
+          "status": 429
+        }
+      ],
+      "measure": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 7507
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [
+            {
+              "selector": "shopify-store > app-provider > a.skip-to-content-link.sr-only",
+              "text": "Skip to content"
+            },
+            {
+              "selector": "div#shopify-block-AdmxQWU0wdVMrTFRuO__header-menu > dialog-toggle.inline-flex.place-items-center > button.group/menutoggle.inline-flex > span.sr-only",
+              "text": "Menu"
+            },
+            {
+              "selector": "details#predictive-search-dialog-mobile > summary.flex.items-center > span.sr-only:nth-of-type(3)",
+              "text": "Search"
+            },
+            {
+              "selector": "header.relative.flex > div.flex.shrink-0:nth-of-type(4) > a.inline-flex > span.sr-only",
+              "text": "Log in"
+            },
+            {
+              "selector": "a#cart-icon-bubble > span.sr-only",
+              "text": "Cart"
+            }
+          ],
+          "tapTargets": [
+            {
+              "selector": "shopify-store > app-provider > a.skip-to-content-link.sr-only",
+              "w": 1,
+              "h": 1,
+              "text": "Skip to content"
+            },
+            {
+              "selector": "div#shopify-section-sections--28112866377828__announcement-bar > core-carousel.color-scheme-2.bg-background > button.core-carousel-button.core-carousel-button-prev:nth-of-type(1)",
+              "w": 40,
+              "h": 10,
+              "text": ""
+            },
+            {
+              "selector": "div#shopify-section-sections--28112866377828__announcement-bar > core-carousel.color-scheme-2.bg-background > button.core-carousel-button.core-carousel-button-next:nth-of-type(2)",
+              "w": 40,
+              "h": 10,
+              "text": ""
+            },
+            {
+              "selector": "div#shopify-block-AdmxQWU0wdVMrTFRuO__header-menu > dialog-toggle.inline-flex.place-items-center > button.group/menutoggle.inline-flex",
+              "w": 18,
+              "h": 18,
+              "text": "Menu"
+            },
+            {
+              "selector": "details#predictive-search-dialog-mobile > summary.flex.items-center",
+              "w": 16,
+              "h": 16,
+              "text": "Search"
+            },
+            {
+              "selector": "div#shopify-block-AUjVxUzBDUzNsRHVob__header-logo > h1.inline-flex > a.pt-0.pb-0",
+              "w": 90,
+              "h": 14,
+              "text": ""
+            },
+            {
+              "selector": "div.color-scheme-1.bg-background > header.relative.flex > div.flex.shrink-0:nth-of-type(4) > a.inline-flex",
+              "w": 15,
+              "h": 15,
+              "text": "Log in"
+            },
+            {
+              "selector": "a#cart-icon-bubble",
+              "w": 15,
+              "h": 15,
+              "text": "Cart\n\n\n  \n  \n  \n  \n  \n  \n  \n  "
+            },
+            {
+              "selector": "core-carousel#carousel-template--28112852090980__image_text_carousel_qhcpFp > div.core-carousel-nav.flex:nth-of-type(1) > button.core-carousel-button.core-carousel-button-prev:nth-of-type(1)",
+              "w": 16,
+              "h": 40,
+              "text": ""
+            },
+            {
+              "selector": "core-carousel#carousel-template--28112852090980__image_text_carousel_qhcpFp > div.core-carousel-nav.flex:nth-of-type(1) > button.core-carousel-button.core-carousel-button-next:nth-of-type(2)",
+              "w": 16,
+              "h": 40,
+              "text": ""
+            },
+            {
+              "selector": "div.core-carousel-slide.relative > div.hero-slide__content.relative:nth-of-type(2) > div.flex.flex-col > a.btn",
+              "w": 91,
+              "h": 22,
+              "text": "Shop Series 1"
+            },
+            {
+              "selector": "div.color-scheme-1.bg-background > core-carousel.max-md:flex.max-md:flex-col > div.core-carousel-nav.flex:nth-of-type(1) > button.core-carousel-button.core-carousel-button-prev:nth-of-type(1)",
+              "w": 16,
+              "h": 40,
+              "text": ""
+            }
+          ],
+          "tapAdvisory": 24,
+          "stickyObstruction": [],
+          "longLines": [],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [],
+          "placeholderText": [],
+          "images": {
+            "broken": [
+              "/",
+              "https://bat.bing.com/action/0?ti=56135630&tm=gtm002&Ver=2&mid=135c9757-f693-4068-a942-e9c6"
+            ],
+            "missingAlt": [
+              "/cdn/shop/files/FELLOW_SYMBOL_WHITE.svg?v=1773439824&width=100"
+            ],
+            "upscaled": [
+              {
+                "src": "/cdn/shop/files/Web_Navigation_ProductGuide_Education_Desktop_2a5b9698-6fab-47db-9636-d7b0",
+                "natural": 460,
+                "needed": 720
+              },
+              {
+                "src": "/cdn/shop/files/Web_Navigation_Save_100OnAiden_Desktop.jpg?v=1773434259&width=900",
+                "natural": 460,
+                "needed": 720
+              },
+              {
+                "src": "/cdn/shop/files/Web_Navigation_ElectricKit_Mobile_138a23be-76a1-484f-9f58-8e264da11211.jpg",
+                "natural": 460,
+                "needed": 720
+              },
+              {
+                "src": "/cdn/shop/files/091026_Series1_M_HomepageBanner_1.jpg?v=1789080162&width=900",
+                "natural": 780,
+                "needed": 919
+              }
+            ],
+            "oversized": [],
+            "noDimensions": [],
+            "placeholder": [],
+            "neverLoaded": [
+              "/cdn/shop/files/101926_Web_CollectionPage_HolidayCoffeeCollection_Desktop_1x_22b854ac-32b8",
+              "/cdn/shop/files/101926_Web_Nav_GiftGuides-Espresso-Mobile.jpg?v=1792358126&width=900",
+              "/cdn/shop/files/101926_Web_Nav_GiftGuides-CoffeeMaker-Mobile.jpg?v=1792358202&width=900",
+              "/cdn/shop/files/101926_Web_Nav_GiftGuides-Mixology-Mobile.jpg?v=1792358291&width=900",
+              "/cdn/shop/files/101926_Web_Nav_GiftGuides-Matcha-Mobile.jpg?v=1792358319&width=900",
+              "/cdn/shop/files/Web_GearGuide_Series1_Desktop_1_2a8a2b75-72bb-4a57-8902-8aca0d65e843.jpg?v",
+              "/cdn/shop/files/Web_Navigation_EspressoSeries1_Mobile.jpg?v=1773679159&width=900",
+              "/cdn/shop/files/opus_mobile.jpg?v=1779233834&width=900",
+              "/cdn/shop/files/Web_Navigation_RegisterYourProduct_Mobile.jpg?v=1773679199&width=900",
+              "/cdn/shop/files/Web_Navigation_ProductGuide_Education_Desktop_2a5b9698-6fab-47db-9636-d7b0",
+              "/cdn/shop/files/Fellow_Web_Mobile_L2Nav_FellowDrops.jpg?v=1730398006&width=900",
+              "/cdn/shop/files/1-1_b8d74236-39c5-4ca4-9f50-ce75f6cfb02a.jpg?v=1792089710&width=900"
+            ]
+          },
+          "imageCount": 138
+        },
+        "semantics": {
+          "title": "Fellow - Everyday Magic.™",
+          "description": "Greetings fellow coffee lovers. What happens when a love for coffee and a passion for product design meet up for a romantic candlelit dinner? Fellow happens. Makers of the award winning Stagg EKG Electric Pour-Over Kettle.",
+          "lang": "en",
+          "viewportMeta": "width=device-width,initial-scale=1",
+          "ogImage": "http://fellowproducts.com/cdn/shop/files/Fellow-Web-Share-v2.jpg?v=1773786600",
+          "canonical": "https://fellowproducts.com/",
+          "favicon": true,
+          "h1Count": 2,
+          "headingSkips": [],
+          "landmarks": {
+            "main": 1,
+            "header": 0,
+            "nav": 4,
+            "footer": 1
+          },
+          "fakeButtons": [
+            "a#accessibilityWidget",
+            "a#ot-sdk-btn"
+          ]
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "sohne",
+              "count": 123
+            },
+            {
+              "value": "ui-sans-serif",
+              "count": 12
+            },
+            {
+              "value": "fellow solar",
+              "count": 10
+            },
+            {
+              "value": "open sans",
+              "count": 8
+            },
+            {
+              "value": "fellow solar - medium",
+              "count": 1
+            },
+            {
+              "value": "arial",
+              "count": 1
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "14px",
+              "count": 68
+            },
+            {
+              "value": "12px",
+              "count": 56
+            },
+            {
+              "value": "16px",
+              "count": 20
+            },
+            {
+              "value": "36px",
+              "count": 6
+            },
+            {
+              "value": "22px",
+              "count": 2
+            },
+            {
+              "value": "42px",
+              "count": 2
+            },
+            {
+              "value": "20px",
+              "count": 1
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "400",
+              "count": 145
+            },
+            {
+              "value": "500",
+              "count": 9
+            },
+            {
+              "value": "700",
+              "count": 1
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#ffffff",
+              "count": 69
+            },
+            {
+              "value": "#1e1e1f",
+              "count": 60
+            },
+            {
+              "value": "#d0cfcb",
+              "count": 17
+            },
+            {
+              "value": "#000000",
+              "count": 9
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#1e1e1f",
+              "count": 26
+            },
+            {
+              "value": "#f5f5f5",
+              "count": 25
+            },
+            {
+              "value": "#ffffff",
+              "count": 9
+            },
+            {
+              "value": "#e5e7eb",
+              "count": 8
+            },
+            {
+              "value": "#f9f9f9",
+              "count": 1
+            },
+            {
+              "value": "#000000",
+              "count": 1
+            }
+          ],
+          "radii": [
+            {
+              "value": "33554400px",
+              "count": 21
+            },
+            {
+              "value": "2px",
+              "count": 11
+            },
+            {
+              "value": "1000px",
+              "count": 7
+            },
+            {
+              "value": "50px",
+              "count": 1
+            }
+          ],
+          "shadows": [],
+          "spacing": [
+            {
+              "value": "10px",
+              "count": 137
+            },
+            {
+              "value": "15px",
+              "count": 128
+            },
+            {
+              "value": "5px",
+              "count": 38
+            },
+            {
+              "value": "2px",
+              "count": 32
+            },
+            {
+              "value": "30px",
+              "count": 29
+            },
+            {
+              "value": "20px",
+              "count": 25
+            },
+            {
+              "value": "25px",
+              "count": 22
+            },
+            {
+              "value": "191px",
+              "count": 8
+            },
+            {
+              "value": "4px",
+              "count": 6
+            },
+            {
+              "value": "40px",
+              "count": 5
+            },
+            {
+              "value": "3px",
+              "count": 4
+            },
+            {
+              "value": "16px",
+              "count": 3
+            },
+            {
+              "value": "6px",
+              "count": 3
+            },
+            {
+              "value": "11px",
+              "count": 3
+            },
+            {
+              "value": "21px",
+              "count": 3
+            },
+            {
+              "value": "8px",
+              "count": 2
+            },
+            {
+              "value": "80px",
+              "count": 1
+            }
+          ],
+          "unique": {
+            "fontFamilies": 6,
+            "fontSizes": 7,
+            "textColors": 4,
+            "bgColors": 6,
+            "radii": 4,
+            "shadows": 0,
+            "spacing": 17
+          },
+          "bodySize": 14,
+          "maxHeading": 42,
+          "maxDisplay": 42,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "repetitive-grid",
+            "detail": "6 identical-size <div> items in div#shopify-section-sections--28112866377828__announcement-bar > core-carousel.color-scheme-2.bg-background > div.core-carousel-slides"
+          }
+        ],
+        "perf": {
+          "lcp": 1472,
+          "cls": 0,
+          "lcpElement": "img"
+        }
+      },
+      "axe": null,
+      "ms": 58227
+    }
+  ]
+}

@@ -27,6 +27,9 @@ The "$10K 3D website" sold on YouTube is almost always a **scroll-scrubbed image
 | A product exploding, X-rayed, assembling, or a turntable on a fixed path | Canvas image sequence | `scroll-sequence` | ≤ 10 MB total; poster ≤ 200 KB |
 | A long film of 3 or more scenes, or 400+ frames | Short-GOP video scrubbed via `currentTime` | `scroll-sequence` (`video-scrub.js`) | one MP4 plus one WebM per scene |
 | The visitor must rotate, configure or pick materials | Three.js / R3F live scene | `three-hero` | poster first; few hundred draw calls [D6] |
+| One real object with several story beats, told as one continuous camera move across chapters | Live R3F scroll film | `scroll-film` (+ `three-hero`); `motion/3d-scroll-sites.md` | three-hero's chunk; 0 draws idle |
+| A building or site whose argument is daylight and shadow | White model under the real sun | `sun-study`; `motion/3d-scroll-sites.md` | JSON export ≈ 12 KB; shadow map 2048² / 1024² |
+| A liquid or glass whose colour is the product | Live transmission, Beer–Lambert | `light-through-liquid`; `motion/3d-scroll-sites.md` | vendored three ≈ 190 KB gzip |
 | A landscape or interior with depth, built from stills | Multi-plane parallax, 3–5 planes | `layered-parallax` | one image per plane, over-scanned |
 | A person or product over its own world ("text behind subject") | Cut-out layers | `layered-parallax` | cut-out WebP or AVIF ≤ 300 KB |
 | A still that should breathe (terrace, dish, room) with no video | Depth-map 2.5D, small amplitude | — | 1 image plus 1 depth map |
@@ -91,7 +94,9 @@ The "$10K 3D website" sold on YouTube is almost always a **scroll-scrubbed image
 **D. Encoding with `deos frames`.**
 - **`encode <pngDir>`** writes `desktop/` and `mobile/` WebP sets plus a `manifest.json` of the form `{count, format, sets:{desktop:{width,height,bytes,files}}}`. The defaults are q72 and 1920 px; `--every 2` halves the frame count.
 - **`extract <video>`** runs ffmpeg → PNG → encode in one step, at 24 fps by default.
-- **The manifest needs converting.** `scroll-sequence.js` reads `{width, height, frames, mobile:{…}}`, so run the adapter in Recipes.
+- **`scroll-sequence.js` reads this manifest directly** (`fromEngine`, scroll-sequence.js:63).
+- **Never pass a `--width` larger than the source.** The manifest records the *requested* width, not the encoded one (media.ts uses `withoutEnlargement`), so a source narrower than `--width` produces the wrong aspect ratio (scroll-sequence README).
+- **Transparent (RGBA) frames** are flattened onto the section's `--seq-bg` before drawing, so set that variable to the section colour.
 - **The `--mobile-width` set is a downscale of the same landscape art.** For portrait art, render or extract a separate portrait source and encode it on its own.
 
 ### CSS scroll-driven animations
@@ -241,13 +246,11 @@ deos frames encode .deos/frames/tide/png --out public/seq/tide --width 1920 --mo
 deos frames extract hero.mp4 --out public/seq/hero --fps 24 --width 1920 --mobile-width 900        # video → tiers in one step
 ```
 
-### Adapter from the `deos frames` manifest to `scroll-sequence` (run locally)
-```bash
-node -e "const fs=require('fs'),m=JSON.parse(fs.readFileSync(process.argv[1],'utf8')),t=s=>({width:s.width,height:s.height,frames:s.files});const o=t(m.sets.desktop);if(m.sets.mobile)o.mobile=t(m.sets.mobile);fs.writeFileSync(process.argv[2],JSON.stringify(o))" public/seq/tide/manifest.json public/seq/tide/sequence.json
-```
+### Mount the encoded set with `scroll-sequence`
+`mountSequence` reads the `deos frames` manifest directly: its `fromEngine()` maps `sets.*.files` to `frames` (scroll-sequence.js:63). recipes-builder verified the full path: Blender PNGs → `deos frames encode` → canvas, 24 of 24 frames per tier, no errors.
 ```js
 import { mountSequence } from './scroll-sequence.js';   // recipe: markup is [data-seq] > [data-seq-stage] > img[data-seq-poster] + canvas
-mountSequence(document.querySelector('[data-seq]'), { manifest: '/seq/tide/sequence.json' });
+mountSequence(document.querySelector('[data-seq]'), { manifest: '/seq/tide/manifest.json' });
 ```
 
 ### GSAP and Lenis on one clock (run in Chromium 158; no errors)

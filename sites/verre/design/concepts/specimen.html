@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VERRE — design system specimen</title>
+<meta name="description" content="Specimen of the VERRE design system: every token from tokens.json, the type roles, the components and their states, rendered offline.">
+<link rel="stylesheet" href="../build/tokens.css">
+<style>
+  @font-face { font-family: "Bodoni Moda"; src: url(fonts/bodoni-moda-latin-standard-normal.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+  @font-face { font-family: "Bodoni Moda"; src: url(fonts/bodoni-moda-latin-standard-italic.woff2) format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Commissioner"; src: url(fonts/commissioner-latin-standard-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--color-surface-page); color: var(--color-text-primary); font: 400 var(--text-body)/var(--leading-body) var(--font-text); }
+  .wrap { padding: var(--spacing-section) var(--spacing-margin); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--spacing-gutter); }
+  .wrap + .wrap { padding-top: 0; }
+  .counter { grid-column: 1 / -1; border-top: var(--size-hairline) solid var(--color-border-counter); margin-top: var(--spacing-rest); padding-top: var(--spacing-sm); font-size: var(--text-caption); letter-spacing: var(--tracking-caption); color: var(--color-text-secondary); }
+  .word { font: 500 22px/1 var(--font-display); letter-spacing: var(--tracking-wordmark); text-transform: uppercase; }
+  .meta { font-size: var(--text-meta); color: var(--color-text-secondary); letter-spacing: var(--tracking-caption); font-variant-numeric: tabular-nums lining-nums; }
+  h1 { grid-column: 1 / span 9; margin: 0; font: 400 var(--text-h1)/var(--leading-display) var(--font-display); letter-spacing: var(--tracking-display); text-wrap: balance; }
+  h2 { margin: 0 0 var(--spacing-md); font: 400 var(--text-h2)/var(--leading-heading) var(--font-display); letter-spacing: var(--tracking-heading); }
+  .name { font: italic 400 var(--text-name)/var(--leading-name) var(--font-display); }
+  .lead { font-size: var(--text-lead); line-height: var(--leading-lead); max-width: 40ch; }
+  .col-a { grid-column: 1 / span 6; } .col-b { grid-column: 8 / span 5; }
+  .sw { display: grid; grid-template-columns: 56px 1fr; gap: var(--spacing-sm); align-items: center; margin-bottom: var(--spacing-xs); font-size: var(--text-meta); }
+  .sw i { height: 40px; border: var(--size-hairline) solid var(--color-border-hair); }
+  .sw span { display: block; color: var(--color-text-secondary); }
+  .spectrum { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(18, 1fr); height: 56px; }
+  .row { display: grid; grid-template-columns: 3ch var(--size-drop) minmax(0, 1.4fr) minmax(0, 1.2fr) 7ch 7ch; gap: var(--spacing-md); align-items: baseline; padding: var(--spacing-md) var(--spacing-xs); border-bottom: var(--size-hairline) solid var(--color-border-hair); transition: background var(--duration-fast) var(--ease-out); }
+  .rows { grid-column: 1 / -1; border-top: var(--size-hairline) solid var(--color-border-counter); }
+  .row:hover, .row.is-hover { background: var(--color-surface-raised); }
+  .row .no { color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+  .drop { width: var(--size-drop); height: var(--size-drop); border-radius: var(--radius-pill); align-self: center; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-text-primary) 12%, transparent); }
+  .row .how { color: var(--color-text-secondary); font-size: var(--text-meta); }
+  .row .p { text-align: right; font-variant-numeric: tabular-nums lining-nums; }
+  .btn { display: inline-flex; align-items: center; min-height: var(--spacing-2xl); padding: 0 var(--spacing-lg); border-radius: var(--radius-pill); font: 500 var(--text-ui)/1 var(--font-text); letter-spacing: var(--tracking-ui); text-decoration: none; border: var(--size-hairline) solid var(--color-action-bg); transition: background var(--duration-fast) var(--ease-out); }
+  .btn.primary { background: var(--color-action-bg); color: var(--color-action-fg); }
+  .btn.primary.hover { background: var(--color-action-bg-hover); border-color: var(--color-action-bg-hover); }
+  .btn.secondary { color: var(--color-text-primary); background: transparent; border-color: var(--color-text-primary); }
+  .btn.secondary.hover { background: var(--color-surface-raised); }
+  .btn.focus { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+  .btn[aria-disabled="true"] { background: transparent; color: var(--color-text-secondary); border-color: var(--color-border-hair); cursor: not-allowed; }
+  .states { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--spacing-lg); align-items: center; }
+  .states figure { margin: 0; display: grid; gap: var(--spacing-xs); justify-items: start; }
+  .states figcaption { font-size: var(--text-caption); color: var(--color-text-secondary); }
+  .status { display: inline-flex; gap: var(--spacing-xs); align-items: center; font-size: var(--text-ui); font-variant-numeric: tabular-nums; }
+  .dot { width: var(--size-dot); height: var(--size-dot); border-radius: var(--radius-pill); background: var(--color-mark-open); }
+  .dot.closed { background: var(--color-mark-closed); }
+  .field { display: grid; gap: var(--spacing-xs); max-width: 22rem; }
+  .field label { font: 500 var(--text-ui)/1.2 var(--font-text); }
+  .field input { min-height: var(--size-tap); padding: 0 var(--spacing-sm); background: var(--color-surface-raised); color: var(--color-text-primary); border: var(--size-hairline) solid var(--color-border-control); border-radius: var(--radius-hair); font: inherit; }
+  .field.focus input { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .field .err { color: var(--color-signal-error); font-size: var(--text-meta); }
+  .placeholder { background: var(--color-surface-placeholder); color: var(--color-text-primary); outline: var(--size-hairline) dashed var(--color-border-control); padding: 0 var(--spacing-2xs); font: inherit; }
+  .sheet { background: var(--color-surface-raised); box-shadow: var(--shadow-overlay); padding: var(--spacing-xl); max-width: 22rem; }
+  .sheet a { display: block; color: var(--color-text-primary); font: 400 var(--text-h2)/1.1 var(--font-display); text-decoration: none; }
+  figure.render { grid-column: 1 / span 7; margin: 0; }
+  figure.render img { width: 100%; height: auto; display: block; }
+  figure.render figcaption, .cap { font-size: var(--text-caption); letter-spacing: var(--tracking-caption); color: var(--color-text-secondary); margin-top: var(--spacing-xs); }
+  .drawing { grid-column: 9 / span 4; color: var(--color-text-primary); }
+  .drawing img { width: 100%; height: auto; }
+  @media (max-width: 767px) {
+    h1, .col-a, .col-b, figure.render, .drawing { grid-column: 1 / -1; }
+    .row { grid-template-columns: 3ch var(--size-drop) minmax(0, 1fr) 7ch; }
+    .row .how, .row .p.t { display: none; }
+  }
+</style>
+</head>
+<body>
+<section class="wrap" aria-labelledby="t">
+  <p class="word" style="grid-column: 1 / -1; margin: 0 0 var(--spacing-3xl);">VERRE</p>
+  <h1 id="t">Pale to dark, by the glass.</h1>
+  <p class="lead col-a" style="margin-top: var(--spacing-lg)">A wine bar and kitchen in an old glazier’s shop in Marseille. Eighteen natural wines, poured from the palest to the darkest.</p>
+  <p class="counter">Specimen · tokens.json → build/tokens.css · h1 = clamp(56px, 8.4vw, 136px) · body = clamp(17px, 1rem + 0.15vw, 19px)</p>
+</section>
+
+<section class="wrap" aria-labelledby="ty">
+  <div class="col-a">
+    <h2 id="ty">Type roles</h2>
+    <p class="name">Mourvèdre, Bandol</p>
+    <p>Commissioner 400 for reading. A 12 cl glass fills our bowl 37 mm deep; a 6 cl taste, 25 mm. We pour you a taste before you choose.</p>
+    <p class="meta">Render — the counter at 21:00 · float glass over oak · candles at 1 850 K</p>
+    <p><span class="status"><i class="dot"></i>Open tonight · 18:00–00:30</span> &nbsp; <span class="status"><i class="dot closed"></i>Closed tonight · back Tuesday 18:00</span></p>
+    <p>Address: <mark class="placeholder">[PLACEHOLDER: street address, Marseille; owner: client]</mark></p>
+  </div>
+  <div class="col-b">
+    <div class="sw"><i style="background:var(--color-surface-page)"></i><div>surface.page<span>umber 850 · the room</span></div></div>
+    <div class="sw"><i style="background:var(--color-surface-raised)"></i><div>surface.raised<span>+0.04 L</span></div></div>
+    <div class="sw"><i style="background:var(--color-surface-deep)"></i><div>surface.deep<span>footer, sequence stage</span></div></div>
+    <div class="sw"><i style="background:var(--color-text-primary)"></i><div>text.primary<span>15.6:1 on page</span></div></div>
+    <div class="sw"><i style="background:var(--color-text-secondary)"></i><div>text.secondary<span>7.7:1 on page</span></div></div>
+    <div class="sw"><i style="background:var(--color-border-counter)"></i><div>border.counter<span>float-glass edge, one per section</span></div></div>
+    <div class="sw"><i style="background:var(--color-mark-open)"></i><div>mark.open<span>1 850 K flame, the dot only</span></div></div>
+    <div class="sw"><i style="background:var(--color-signal-error)"></i><div>signal.error<span>9.2:1 on page</span></div></div>
+  </div>
+  <p class="counter">Contrast: 17 of 17 declared pairs pass (bin/deos tokens check verre)</p>
+</section>
+
+<section class="wrap" aria-labelledby="li">
+  <div class="col-a"><h2 id="li">The list, pale to dark</h2><p class="meta">Sample list · 6 cl taste / 12 cl glass</p></div>
+  <div class="spectrum" role="img" aria-label="The eighteen wine colours, palest to darkest">
+    <i style="background:var(--color-wine-01)"></i><i style="background:var(--color-wine-02)"></i><i style="background:var(--color-wine-03)"></i><i style="background:var(--color-wine-04)"></i><i style="background:var(--color-wine-05)"></i><i style="background:var(--color-wine-06)"></i><i style="background:var(--color-wine-07)"></i><i style="background:var(--color-wine-08)"></i><i style="background:var(--color-wine-09)"></i><i style="background:var(--color-wine-10)"></i><i style="background:var(--color-wine-11)"></i><i style="background:var(--color-wine-12)"></i><i style="background:var(--color-wine-13)"></i><i style="background:var(--color-wine-14)"></i><i style="background:var(--color-wine-15)"></i><i style="background:var(--color-wine-16)"></i><i style="background:var(--color-wine-17)"></i><i style="background:var(--color-wine-18)"></i>
+  </div>
+  <div class="rows">
+    <div class="row"><span class="no">01</span><i class="drop" style="background:var(--color-wine-01)"></i><span class="name">Clairette, Languedoc</span><span class="how">pressed straight off the skins</span><span class="p t">3.5 €</span><span class="p">7 €</span></div>
+    <div class="row is-hover"><span class="no">08</span><i class="drop" style="background:var(--color-wine-08)"></i><span class="name">Grenache gris, Roussillon</span><span class="how">four weeks on the skins · row hover</span><span class="p t">4.5 €</span><span class="p">9 €</span></div>
+    <div class="row"><span class="no">13</span><i class="drop" style="background:var(--color-wine-13)"></i><span class="name">Gamay, Beaujolais</span><span class="how">whole bunches</span><span class="p t">4 €</span><span class="p">8 €</span></div>
+    <div class="row"><span class="no">18</span><i class="drop" style="background:var(--color-wine-18)"></i><span class="name">Mourvèdre, Bandol</span><span class="how">two years in large casks</span><span class="p t">6 €</span><span class="p">12 €</span></div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="co">
+  <h2 id="co" style="grid-column: 1 / -1">Components and states</h2>
+  <div class="states">
+    <figure><a class="btn primary" href="#co">Book a table</a><figcaption>primary</figcaption></figure>
+    <figure><a class="btn primary hover" href="#co">Book a table</a><figcaption>hover</figcaption></figure>
+    <figure><a class="btn primary focus" href="#co">Book a table</a><figcaption>focus-visible</figcaption></figure>
+    <figure><a class="btn secondary" href="#co">See the list</a><figcaption>secondary</figcaption></figure>
+    <figure><a class="btn secondary hover" href="#co">See the list</a><figcaption>secondary hover</figcaption></figure>
+    <figure><span class="btn primary" aria-busy="true">Sending…</span><figcaption>loading</figcaption></figure>
+    <figure><span class="btn" aria-disabled="true">Fully booked</span><figcaption>disabled</figcaption></figure>
+  </div>
+  <div class="col-a" style="margin-top: var(--spacing-2xl); display: grid; gap: var(--spacing-lg)">
+    <div class="field"><label for="n">Name</label><input id="n" value="Camille"></div>
+    <div class="field focus"><label for="e">Email</label><input id="e" value="camille@" aria-invalid="true" aria-describedby="e-err"><span class="err" id="e-err">Error: enter an email address, like name@example.com.</span></div>
+  </div>
+  <div class="col-b" style="margin-top: var(--spacing-2xl)"><nav class="sheet" aria-label="Menu sheet sample"><a href="#co">The list</a><a href="#co">Visit</a><a href="#co">Story</a></nav><p class="cap">Menu sheet: surface.raised + shadow.overlay</p></div>
+  <p class="counter">Buttons pill-shaped (radius.pill); fields radius.hair; everything else square</p>
+</section>
+
+<section class="wrap" aria-labelledby="im">
+  <h2 id="im" style="grid-column: 1 / -1">Imagery</h2>
+  <figure class="render"><img src="img/counter-wide.jpg" alt="Three glasses on the glass-topped counter at night." width="960" height="600"><figcaption>Render — the counter at 21:00 · float glass over oak · candles at 1 850 K</figcaption></figure>
+  <div class="drawing"><img src="../assets/out/glass-section.svg" alt="Section of the house glass with the 6 cl and 12 cl pour lines." width="430" height="520"><p class="cap">Computed from verre.py: 206 mm, Ø 84, 6 cl at 25 mm, 12 cl at 37 mm</p></div>
+  <p class="counter">One grade: AgX Medium High Contrast · white balance 3 800 K · practicals only</p>
+</section>
+</body>
+</html>

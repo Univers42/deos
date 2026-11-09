@@ -1,0 +1,48 @@
+/* product-hero.css — DEOS recipe. Layout for ProductHero.tsx.
+   A tall section with a sticky stage: the scroll track turns the product. The poster is the LCP element,
+   the reduced-motion view and the no-WebGL fallback; the canvas fades in over it once the model has rendered.
+   Never put overflow: hidden/auto or a transform on an ancestor of .product-hero: it breaks sticky. */
+
+.product-hero {
+  --hero-track: 120svh;          /* extra scroll that drives the turn; 80–160svh */
+  --hero-bg: transparent;        /* set it to the page colour behind the product */
+  position: relative;
+  height: calc(100svh + var(--hero-track));
+  background: var(--hero-bg);
+}
+
+.product-hero__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+
+.product-hero__poster,
+.product-hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.product-hero__poster {
+  object-fit: contain;           /* the poster is framed like the 3D camera: same angle, same margins */
+  transition: opacity 0.6s ease-out;
+}
+
+.product-hero__canvas {
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
+}
+
+/* The poster stays in the DOM (it carries the alt text); it only fades once the canvas has a frame. */
+.product-hero[data-state="ready"] .product-hero__canvas { opacity: 1; }
+.product-hero[data-state="ready"] .product-hero__poster { opacity: 0; }
+
+/* Reduced motion: no track, no 3D (ProductHero never mounts it), the poster as a still. */
+@media (prefers-reduced-motion: reduce) {
+  .product-hero { height: auto; }
+  .product-hero__stage { position: relative; height: auto; min-height: 70svh; }
+  .product-hero__poster { transition: none; }
+}

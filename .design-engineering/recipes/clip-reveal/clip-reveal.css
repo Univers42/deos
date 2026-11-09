@@ -1,0 +1,86 @@
+/* clip-reveal.css — DEOS recipe: images revealed with clip-path on scroll, plus a counter-zoom inside.
+   Primary: scroll-driven (each .clip uses its own view timeline). Fallback: clip-reveal.js toggles .is-in.
+   Hidden states exist only inside @supports/no-preference or the JS mode, so nothing is ever stuck hidden. */
+
+.clip {
+  --clip-from: inset(100% 0 0 0);     /* default: rises from the bottom edge */
+  --clip-to: inset(0 0 0 0);
+  --clip-zoom: 1.14;                  /* media starts this much larger and settles to 1 */
+  --clip-range: entry 5% entry 95%;   /* fully open once the element has entered: always reachable */
+  --clip-ease: cubic-bezier(0.2, 0.75, 0.15, 1);
+  position: relative;
+  overflow: clip;
+  view-timeline: --clip block;
+}
+.clip[data-clip="left"]   { --clip-from: inset(0 100% 0 0); }
+.clip[data-clip="right"]  { --clip-from: inset(0 0 0 100%); }
+.clip[data-clip="center"] { --clip-from: inset(0 50% 0 50%); }
+.clip[data-clip="down"]   { --clip-from: inset(0 0 100% 0); }
+.clip[data-clip="iris"]   { --clip-from: circle(0% at 50% 55%); --clip-to: circle(75% at 50% 55%); }
+
+.clip__media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .clip:not([data-clip-mode="js"]) {
+      animation: clip-open 1ms linear both;          /* linear: the scroll is the easing */
+      animation-timeline: --clip;
+      animation-range: var(--clip-range);
+    }
+    .clip:not([data-clip-mode="js"]) > .clip__media {
+      animation: clip-settle 1ms linear both;
+      animation-timeline: --clip;
+      animation-range: var(--clip-range);
+    }
+  }
+}
+@keyframes clip-open   { from { clip-path: var(--clip-from); } to { clip-path: var(--clip-to); } }
+@keyframes clip-settle { from { scale: var(--clip-zoom); } to { scale: 1; } }
+
+/* JS fallback: time-based, triggered once on entry. */
+@media (prefers-reduced-motion: no-preference) {
+  .clip[data-clip-mode="js"] {
+    clip-path: var(--clip-from);
+    transition: clip-path 1.25s var(--clip-ease);
+  }
+  .clip[data-clip-mode="js"] > .clip__media {
+    scale: var(--clip-zoom);
+    transition: scale 1.7s var(--clip-ease);
+  }
+  .clip[data-clip-mode="js"].is-in { clip-path: var(--clip-to); }
+  .clip[data-clip-mode="js"].is-in > .clip__media { scale: 1; }
+}
+
+/* ── Passe-partout (editorial frame) ─────────────────────────────────────────────
+   frame → mat (bottom-weighted, like a hung print) → bevelled window → .clip print.
+   One light from above: the frame casts down; the window bevel is shaded on top, lit at the bottom. */
+.frame {
+  --frame-wood: var(--color-frame-wood, #24211d);
+  --frame-mat: var(--color-frame-mat, #f4f0e8);
+  --frame-width: clamp(6px, 0.75vw, 12px);
+  --frame-mat-side: 9%;                 /* % of the frame width, so the mat scales with the print */
+  --frame-mat-bottom: 12%;
+  --frame-shadow: var(--shadow-frame, 0 1px 2px rgb(30 20 10 / 0.18), 0 10px 18px -6px rgb(30 20 10 / 0.22), 0 34px 60px -24px rgb(30 20 10 / 0.34));
+  --frame-seam: rgb(0 0 0 / 0.05);              /* where the mat meets the moulding, and the window edge */
+  --frame-bevel-shade: rgb(0 0 0 / 0.16);       /* top bevel faces away from the light */
+  --frame-bevel-lit: rgb(255 255 255 / 0.9);    /* bottom bevel catches it */
+  margin: 0;
+  display: grid;
+  gap: 1.1rem;
+}
+.frame__box {
+  background: var(--frame-mat);
+  padding: var(--frame-mat-side) var(--frame-mat-side) var(--frame-mat-bottom);
+  border: var(--frame-width) solid var(--frame-wood);
+  box-shadow: inset 0 0 0 1px var(--frame-seam), var(--frame-shadow);
+}
+.frame__window {
+  position: relative;
+  box-shadow: 0 -1px 0 var(--frame-bevel-shade), 0 1px 0 var(--frame-bevel-lit), 0 0 0 1px var(--frame-seam);
+}
+.frame--bare .frame__box { border: 0; padding: 0; background: none; box-shadow: none; }

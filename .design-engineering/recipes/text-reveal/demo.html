@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text reveal · DEOS recipe</title>
+<meta name="color-scheme" content="light">
+<style>
+/* @inline text-reveal.css */
+/* text-reveal.css — DEOS recipe: masked line reveal for text-reveal.js.
+   Text is only hidden once JS has split it (.tr-split); with no JS, or before the split, it simply shows. */
+
+[data-reveal] {
+  --tr-duration: 1.05s;
+  --tr-stagger: 90ms;
+  --tr-delay: 0ms;
+  --tr-ease: cubic-bezier(0.16, 0.84, 0.24, 1);   /* expo-like out: fast start, long settle */
+}
+
+.tr-line {
+  display: block;
+  overflow: clip;
+  /* Room for ascenders, descenders and italic overhang inside the mask, without moving the text. */
+  padding: 0.12em 0.08em;
+  margin: -0.12em -0.08em;
+}
+.tr-line__inner {
+  display: block;
+  transition: translate var(--tr-duration) var(--tr-ease) calc(var(--i, 0) * var(--tr-stagger) + var(--tr-delay));
+}
+.tr-split:not(.is-revealed) .tr-line__inner {
+  translate: 0 calc(100% + 0.3em);   /* fully below the mask, padding included */
+}
+.tr-word { white-space: nowrap; }
+
+.tr-sr {                               /* the readable copy for non-heading elements */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tr-line__inner { transition: none; translate: none !important; }
+}
+/* @end-inline */
+</style>
+<style>
+  :root {
+    --color-paper: #f3efe7;
+    --color-ink: #1d1b18;
+    --color-muted: #6f685e;
+    --color-line: rgb(29 27 24 / 0.14);
+    --color-oxblood: #6e2a22;
+    --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, P052, "URW Palladio L", Georgia, serif;
+    --font-sans: "Avenir Next", "Helvetica Neue", "Ubuntu Sans", "Segoe UI", "Noto Sans", sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, "Ubuntu Mono", "DejaVu Sans Mono", monospace;
+    --pad: clamp(1.25rem, 4vw, 3.5rem);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--color-paper); color: var(--color-ink); }
+  body { margin: 0; font: 400 1rem/1.6 var(--font-sans); -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid var(--color-oxblood); outline-offset: 4px; }
+  .kicker { font: 500 0.72rem/1 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-muted); }
+
+  .bar { display: flex; justify-content: space-between; gap: 1rem; padding: var(--pad); }
+  .hero { min-height: calc(100svh - 7rem); display: grid; align-content: end; gap: 2.5rem; padding: 0 var(--pad) clamp(3rem, 8vh, 6rem); }
+  .hero h1 { margin: 0; font: 400 clamp(3.1rem, 8.6vw, 8.6rem)/0.98 var(--font-serif); letter-spacing: -0.03em; max-width: 13ch; }
+  .hero h1 em { font-style: italic; color: var(--color-oxblood); }
+  .hero__meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--color-line); }
+  .hero__meta p { margin: 0.6rem 0 0; color: var(--color-muted); max-width: 30ch; }
+
+  .statement { padding: clamp(6rem, 18vh, 12rem) var(--pad); border-top: 1px solid var(--color-line); display: grid; grid-template-columns: minmax(0, 0.32fr) minmax(0, 1fr); gap: 2rem; }
+  .statement p { margin: 0; font: 400 clamp(1.6rem, 3.3vw, 3rem)/1.18 var(--font-sans); letter-spacing: -0.015em; max-width: 30ch; }
+
+  .rules { padding: clamp(5rem, 14vh, 9rem) var(--pad); border-top: 1px solid var(--color-line); }
+  .rules h2 { margin: 0 auto clamp(3rem, 8vh, 5rem); font: 400 clamp(2.4rem, 5.6vw, 5.2rem)/1 var(--font-serif); letter-spacing: -0.025em; text-align: center; max-width: 14ch; }
+  .rules ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4rem); counter-reset: rule; }
+  .rules li { counter-increment: rule; border-top: 1px solid var(--color-ink); padding-top: 1.25rem; }
+  .rules li::before { content: "0" counter(rule); display: block; font: 500 0.72rem/1 var(--font-mono); letter-spacing: 0.16em; color: var(--color-oxblood); margin-bottom: 1.2rem; }
+  .rules h3 { margin: 0 0 0.8rem; font: 400 clamp(1.6rem, 2.4vw, 2.2rem)/1.08 var(--font-serif); letter-spacing: -0.01em; }
+  .rules li p { margin: 0; color: var(--color-muted); max-width: 34ch; }
+
+  .quote { padding: clamp(6rem, 18vh, 12rem) var(--pad); border-top: 1px solid var(--color-line); display: grid; justify-items: end; }
+  .quote blockquote { margin: 0; font: italic 400 clamp(2rem, 4.6vw, 4.2rem)/1.08 var(--font-serif); letter-spacing: -0.02em; text-align: right; max-width: 20ch; }
+  .quote figcaption { margin-top: 1.5rem; }
+
+  footer { padding: 2rem var(--pad) 3rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; border-top: 1px solid var(--color-line); }
+  .replay { font: 600 0.9rem/1 var(--font-sans); padding: 0.85rem 1.3rem; border-radius: 999px; border: 1px solid var(--color-ink); background: transparent; color: inherit; cursor: pointer; }
+  .replay:hover { background: var(--color-ink); color: var(--color-paper); }
+
+  @media (max-width: 767px) {
+    .hero__meta, .rules ol { grid-template-columns: 1fr; }
+    .statement { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="bar"><span class="kicker">Holm &amp; Daughters · Furniture repair</span><span class="kicker">DEOS recipe · text-reveal</span></header>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title" data-reveal="load">The quiet work of <em>making</em> things last.</h1>
+    <div class="hero__meta">
+      <div><span class="kicker">Since 1974</span><p>Joinery, upholstery and finish, all under one roof in Ghent.</p></div>
+      <div><span class="kicker">Lines, not letters</span><p>Each line rises out of its own mask, so the reveal follows how the headline is read.</p></div>
+      <div><span class="kicker">Accessible</span><p>Screen readers get the sentence once; the animated lines are hidden from them.</p></div>
+    </div>
+  </section>
+
+  <section class="statement" aria-label="What we do">
+    <span class="kicker">The workshop</span>
+    <p data-reveal>We repair, restore and re-make furniture for people who would rather keep it. Every joint is taken apart, cleaned and set again by hand, and nothing leaves the bench until it could survive another fifty years.</p>
+  </section>
+
+  <section class="rules" aria-labelledby="rules-title">
+    <h2 id="rules-title" data-reveal>Three rules, kept since <em>1974.</em></h2>
+    <ol>
+      <li><h3 data-reveal>Reversible before invisible.</h3><p>Hide glue lines if you can, but always use glue that a future hand can undo.</p></li>
+      <li><h3 data-reveal>Match the wood, not the colour.</h3><p>A patch of the same species ages with the piece. A tinted filler shows in five years.</p></li>
+      <li><h3 data-reveal>Keep the marks that matter.</h3><p>A child's initials under a table are the history. We sand around them.</p></li>
+    </ol>
+  </section>
+
+  <figure class="quote">
+    <blockquote data-reveal>“The chair came back heavier. It was the same chair.”</blockquote>
+    <figcaption class="kicker">A client, on a 1931 Thonet</figcaption>
+  </figure>
+</main>
+<footer><span class="kicker">recipes/text-reveal</span><button class="replay" type="button" id="replay">Replay reveals in view</button></footer>
+
+<script type="module">
+/* @inline text-reveal.js */
+// text-reveal.js — DEOS recipe: masked line-by-line text reveal, zero dependencies.
+// Lines are measured from real layout (after fonts load), wrapped in clip masks, and revealed on view.
+// Accessibility: the visual lines are aria-hidden. Headings get aria-label with the original text;
+// other elements get a visually hidden copy, because aria-label is not allowed on generic/paragraph roles.
+// For GSAP sites, text-reveal.gsap.js does the same with SplitText.
+
+const INLINE = new Set(['EM', 'STRONG', 'B', 'I', 'SPAN', 'SMALL', 'MARK', 'SUP', 'SUB', 'ABBR', 'CITE', 'Q', 'S', 'U']);
+const INTERACTIVE = 'a[href], button, input, select, textarea, [tabindex], [contenteditable]';
+const NAMEABLE = /^(H[1-6])$/;
+
+/**
+ * @typedef {{ lines: HTMLElement[], revert: () => void }} SplitResult
+ */
+
+/**
+ * Split an element's text into masked lines. Returns null (and leaves the element alone) when it holds
+ * interactive content, which must never end up inside aria-hidden markup.
+ * @param {HTMLElement} el
+ * @returns {SplitResult | null}
+ */
+export function splitLines(el) {
+  if (el.querySelector(INTERACTIVE)) return null;
+  const html = el.innerHTML;
+  const label = el.getAttribute('aria-label');
+  const text = (el.textContent ?? '').replace(/\s+/g, ' ').trim();
+
+  /** @type {({ word: string, shells: Element[] } | { br: true })[]} */
+  const tokens = [];
+  /** @param {Node} node @param {Element[]} shells */
+  const walk = (node, shells) => {
+    for (const child of node.childNodes) {
+      if (child.nodeType === Node.TEXT_NODE) {
+        for (const w of (child.textContent ?? '').split(/\s+/)) if (w) tokens.push({ word: w, shells });
+      } else if (child instanceof HTMLBRElement) {
+        tokens.push({ br: true });
+      } else if (child instanceof Element && INLINE.has(child.tagName)) {
+        walk(child, [...shells, /** @type {Element} */ (child.cloneNode(false))]); // keep <em>, <strong>… per word
+      } else if (child instanceof Element) {
+        walk(child, shells);
+      }
+    }
+  };
+  walk(el, []);
+
+  // 1) Lay the words out as inline spans and read where the browser breaks them.
+  el.textContent = '';
+  /** @type {HTMLElement[]} */ const words = [];
+  for (const t of tokens) {
+    if ('br' in t) { el.append(document.createElement('br')); continue; }
+    const span = document.createElement('span');
+    span.className = 'tr-word';
+    /** @type {Node} */ let leaf = document.createTextNode(t.word);
+    for (let k = t.shells.length - 1; k >= 0; k--) { const s = /** @type {Element} */ (t.shells[k].cloneNode(false)); s.append(leaf); leaf = s; }
+    span.append(leaf);
+    if (words.length || el.lastChild) el.append(' ');
+    el.append(span);
+    words.push(span);
+  }
+  /** @type {HTMLElement[][]} */ const rows = [];
+  let lastTop = -Infinity;
+  for (const w of words) {
+    const top = w.offsetTop;
+    if (top > lastTop + 2) { rows.push([]); lastTop = top; }
+    rows[rows.length - 1].push(w);
+  }
+
+  // 2) Rebuild as one masked block per line.
+  el.textContent = '';
+  const lines = rows.map((row, i) => {
+    const line = document.createElement('span');
+    line.className = 'tr-line';
+    line.setAttribute('aria-hidden', 'true');
+    line.style.setProperty('--i', String(i));
+    const inner = document.createElement('span');
+    inner.className = 'tr-line__inner';
+    row.forEach((w, k) => { if (k) inner.append(' '); inner.append(w); });
+    line.append(inner);
+    el.append(line);
+    return inner;
+  });
+  if (NAMEABLE.test(el.tagName) || el.hasAttribute('role')) {
+    el.setAttribute('aria-label', label ?? text);
+  } else {
+    const sr = document.createElement('span');
+    sr.className = 'tr-sr';
+    sr.textContent = text;
+    el.prepend(sr);
+  }
+  el.classList.add('tr-split');
+
+  return {
+    lines,
+    revert() {
+      el.innerHTML = html;
+      label === null ? el.removeAttribute('aria-label') : el.setAttribute('aria-label', label);
+      el.classList.remove('tr-split');
+    },
+  };
+}
+
+/**
+ * Reveal every [data-reveal] element when it scrolls into view (or at once with data-reveal="load").
+ * @param {ParentNode} [root]
+ * @param {{ selector?: string, rootMargin?: string, threshold?: number }} [options]
+ * @returns {{ destroy: () => void }}
+ */
+export function mountTextReveal(root = document, options = {}) {
+  const { selector = '[data-reveal]', rootMargin = '0px 0px -10% 0px', threshold = 0.15 } = options;
+  const els = /** @type {HTMLElement[]} */ ([...root.querySelectorAll(selector)]);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return { destroy() {} }; // text stays as authored
+  /** @type {Map<HTMLElement, SplitResult>} */ const splits = new Map();
+  /** @type {Map<HTMLElement, number>} */ const widths = new Map();
+  let destroyed = false;
+
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add('is-revealed');
+      io.unobserve(e.target);
+    }
+  }, { rootMargin, threshold });
+
+  // Re-split when the width changes, so line breaks always match layout; keep the revealed state.
+  let pending = 0;
+  const ro = new ResizeObserver((entries) => {
+    for (const e of entries) {
+      const el = /** @type {HTMLElement} */ (e.target);
+      const w = Math.round(e.contentRect.width);
+      if (widths.get(el) === w) continue;
+      widths.set(el, w);
+      if (!splits.has(el)) continue;
+      cancelAnimationFrame(pending);
+      pending = requestAnimationFrame(() => {
+        splits.get(el)?.revert();
+        const s = splitLines(el);
+        s ? splits.set(el, s) : splits.delete(el);
+      });
+    }
+  });
+
+  // Line breaks depend on the final font: wait for it, then split.
+  document.fonts.ready.then(() => {
+    if (destroyed) return;
+    for (const el of els) {
+      const s = splitLines(el);
+      if (!s) { el.classList.add('is-revealed'); continue; } // unsplittable: shown as authored
+      splits.set(el, s);
+      ro.observe(el);
+      if (el.dataset.reveal === 'load') requestAnimationFrame(() => el.classList.add('is-revealed'));
+      else io.observe(el);
+    }
+  });
+
+  // Never leave text hidden in print.
+  const onPrint = () => els.forEach((el) => el.classList.add('is-revealed'));
+  addEventListener('beforeprint', onPrint);
+
+  return {
+    destroy() {
+      destroyed = true;
+      io.disconnect();
+      ro.disconnect();
+      removeEventListener('beforeprint', onPrint);
+      splits.forEach((s, el) => { s.revert(); el.classList.remove('is-revealed'); });
+      splits.clear();
+    },
+  };
+}
+/* @end-inline */
+
+mountTextReveal();
+
+// Demo-only: replay the reveals currently in view.
+document.getElementById('replay').addEventListener('click', () => {
+  const inView = [...document.querySelectorAll('.tr-split')].filter((el) => {
+    const r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < innerHeight;
+  });
+  inView.forEach((el) => el.classList.remove('is-revealed'));
+  requestAnimationFrame(() => requestAnimationFrame(() => inView.forEach((el) => el.classList.add('is-revealed'))));
+});
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { parseArgs, str, num, list, type Args } from './lib/args.ts';
+import { parseArgs, parseSize, str, num, list, type Args } from './lib/args.ts';
 import { c, mark, table } from './lib/log.ts';
 import { ROOT, SITES_DIR, TEMPLATES_DIR, REFERENCES_DIR, designDir, siteDir, runDir, runsDir, reviewsDir, reportsDir, assertSiteName, UsageError } from './lib/paths.ts';
 import { readJson, writeJson, writeText, timestampId, newestMtime, exists } from './lib/fsx.ts';
@@ -34,13 +34,14 @@ Render        capture <site> | --url <url> [--viewports desktop,mobile] [--folds
                        [--reduced-motion] [--no-sections] [--no-audit] [--axe key|all|none] [--label x] [--out dir]
                        [--hide-consent]  (third-party URLs only: hide cookie dialogs, never click them)
               interact <site>|--url <url>   ·   perf <site>|--url <url> [--modes mobile,desktop]
-              verify <site> [--build] [--perf] [--motion]      (capture+audit+interact → receipt; exit 2 on floor failure)
+              verify <site> [--build] [--perf] [--motion] [--pages /work/,/contact/]   (capture+audit+interact → receipt; exit 2 on floor failure; pages default to state.pages)
               diff <site> <runA> <runB> [--target <section>]
 Review        critique validate <site> <review.json>   ·   score <site> [--run <id>] [--review <file>]
+Serve         serve <site> [--port 3000] [--dir out]   (static export at the site's appUrl)
 References    refs capture <url> --name <slug> [--site <site>]
 Assets        images optimize <in> --out <dir> [--widths 640,1024,1600,2400] [--formats avif,webp]
               frames extract <video> --out <dir> [--fps 24] [--width 1920] [--mobile-width 900] [--format webp] [--quality 72]
-              frames encode <pngDir> --out <dir> [--width 1920] [--mobile-width 900] [--every 1]
+              frames encode <pngDir> --out <dir> [--width 1920] [--mobile-width 900] [--mobile-src <portraitPngDir>] [--every 1]
               frames render <scene.html|url> --out <dir> [--frames 120] [--size 1920x1080] [--transparent]
 Hygiene       lint <file…>   ·   checkpoint <site|all> "<message>"
 `;
@@ -128,7 +129,7 @@ const commands: Record<string, (a: Args) => Promise<number> | number> = {
     const data = sites.map((site) => {
       const s = loadState(site);
       const d = loadDiscovery(site);
-      const docs = ['PROJECT_BRIEF.md', 'USER_PERSONAS.md', 'BRAND_DIRECTION.md', 'ART_DIRECTION.md', 'SITEMAP.md', 'USER_FLOWS.md', 'PAGE_SPECIFICATIONS.md', 'DESIGN_SYSTEM.md', 'INTERACTIONS.md', 'TECHNICAL_SPEC.md', 'IMPLEMENTATION_PLAN.md', 'ACCEPTANCE_CRITERIA.md'].map((doc) => ({ doc, status: approvalStatus(s, doc) }));
+      const docs = ['PROJECT_BRIEF.md', 'USER_PERSONAS.md', 'BRAND_DIRECTION.md', 'ART_DIRECTION.md', 'SITEMAP.md', 'USER_FLOWS.md', 'PAGE_SPECIFICATIONS.md', 'DESIGN_SYSTEM.md', 'INTERACTIONS.md', 'TECHNICAL_SPEC.md', 'IMPLEMENTATION_PLAN.md', 'ACCEPTANCE_CRITERIA.md', 'ASSET_PLAN.md'].map((doc) => ({ doc, status: approvalStatus(s, doc) }));
       const gates = Object.fromEntries(GATES.map((g) => [g, evaluateGate(site, g).ok]));
       const lastEdit = newestSourceEdit(site, s);
       const cards = fs.existsSync(reportsDir(site)) ? fs.readdirSync(reportsDir(site)).filter((f) => /^scorecard-.*\.json$/.test(f)).sort() : [];
@@ -262,9 +263,14 @@ const commands: Record<string, (a: Args) => Promise<number> | number> = {
       if (errors.length) { for (const e of errors) console.log(`  ${mark.fail} ${e.message}`); throw new UsageError('fix token errors before building'); }
       const { rootCss, themeCss, tokens } = buildCss(tree);
       const s = loadState(site);
-      const dests = [path.join(designDir(site), 'build'), ...s.tokensOut.map((d) => path.join(siteDir(site), s.appDir, d)).filter((d) => fs.existsSync(path.dirname(d)))];
+      // tokensOut is relative to the app dir (siteDir/appDir). A destination whose parent does not exist yet (no app
+      // scaffolded) is skipped, but said out loud: a silent skip once left a site styling itself from stale tokens.
+      const outs = s.tokensOut.map((d) => path.join(siteDir(site), s.appDir, d));
+      const skipped = outs.filter((d) => !fs.existsSync(path.dirname(d)));
+      const dests = [path.join(designDir(site), 'build'), ...outs.filter((d) => !skipped.includes(d))];
       for (const d of dests) { writeText(path.join(d, 'tokens.css'), rootCss); writeText(path.join(d, 'theme.css'), themeCss); }
       console.log(`${mark.pass} ${tokens.length} tokens → ${dests.map((d) => path.relative(ROOT, d)).join(', ')} (tokens.css :root, theme.css Tailwind @theme)`);
+      for (const d of skipped) console.log(`  ${mark.warn} skipped ${path.relative(ROOT, d)}: ${path.relative(ROOT, path.dirname(d))} does not exist (tokensOut is relative to the app dir)`);
       for (const w of res.issues.filter((i) => i.level === 'warn')) console.log(`  ${mark.warn} ${w.message}`);
       return 0;
     }
@@ -288,11 +294,14 @@ const commands: Record<string, (a: Args) => Promise<number> | number> = {
     const floors = deterministicFloors(findings);
     writeJson(path.join(outDir, 'findings.json'), { findings, floorsFailed: floors });
     out(a, { runId, outDir, findings, floorsFailed: floors, contactSheet: m.contactSheet }, () => {
-      console.log(`${mark.pass} run ${runId} → ${path.relative(ROOT, outDir)}`);
+      console.log(`${floors.length ? mark.warn : mark.pass} run ${runId} → ${path.relative(ROOT, outDir)}`);
       for (const v of m.viewports) console.log(`  ${v.name.padEnd(9)} ${v.width}×${v.height}  ${v.shots.folds.length} folds, ${v.shots.sections.length} sections${v.shots.motion.length ? `, ${v.shots.motion.length} motion frames` : ''}  ${c.dim(v.ms + 'ms')}`);
       if (m.contactSheet) console.log(`  contact sheet: ${path.relative(ROOT, path.join(outDir, m.contactSheet))}`);
       for (const [k, f] of Object.entries(m.motionSheets)) console.log(`  motion sheet (${k}): ${path.relative(ROOT, path.join(outDir, f))}`);
-      if (m.viewports.some((v) => v.measure)) { console.log(''); printFindings(findings, floors); }
+      const audited = m.viewports.some((v) => v.measure);
+      // runtime errors are recorded even with --no-audit: never let them pass silently
+      if (audited || findings.length) { console.log(''); printFindings(findings, floors); }
+      if (!audited) console.log(`  ${mark.skip} audit skipped (--no-audit): layout, accessibility and semantics were not checked`);
     });
     return 0;
   },
@@ -334,12 +343,6 @@ const commands: Record<string, (a: Args) => Promise<number> | number> = {
     const hints = tokenHints(site);
     const { capture } = await import('./lib/capture.ts');
     const { interact } = await import('./lib/interact.ts');
-    console.log(c.dim(`capturing 5 viewports of ${url} …`));
-    const m = await capture({ url, outDir, runId, site, viewports: pickViewports(list(a.viewports)), screenshots: true, maxFolds: num(a.folds, 10), sections: true, full: false, motion: a.motion === true, audit: true, axe: 'key', freeze: false, reducedMotion: false, tokenColors: hints.colors, tokenRadii: hints.radii });
-    console.log(c.dim('interacting (links, focus, mobile nav, forms, reduced motion) …'));
-    const inter: InteractResult = await interact(url);
-    let perfRes: PerfResult | null = null;
-    if (a.perf === true) { console.log(c.dim('lighthouse (mobile + desktop) …')); const { perf } = await import('./lib/perf.ts'); perfRes = await perf(url); }
     let build: BuildResult | null = null;
     if (a.build === true) {
       const appDir = path.join(siteDir(site), s.appDir);
@@ -352,12 +355,33 @@ const commands: Record<string, (a: Args) => Promise<number> | number> = {
         return r.status === 0 ? 'pass' : 'fail';
       };
       build = { build: runScript('build'), lint: runScript('lint'), notes: [] };
+      // Build first: capturing before it would grade the previous export. A failed build is not captured.
+      if (build.build === 'fail') {
+        console.log(`${mark.fail} build failed — nothing captured (the old export is not evidence)`);
+        return 2;
+      }
     }
-    const findings = deriveFindings(m, inter);
+    console.log(c.dim(`capturing 5 viewports of ${url} …`));
+    const m = await capture({ url, outDir, runId, site, viewports: pickViewports(list(a.viewports)), screenshots: true, maxFolds: num(a.folds, 10), sections: true, full: false, motion: a.motion === true, audit: true, axe: 'key', freeze: false, reducedMotion: false, tokenColors: hints.colors, tokenRadii: hints.radii });
+    // Inner pages (--pages /work/,/contact/ or state.pages): desktop + mobile folds and the same audit, in
+    // pages/<slug>/, so the critic and the floors see more than the home page.
+    const pages = list(a.pages, s.pages ?? []).filter((p) => p && p !== '/');
+    const pageFindings: Finding[] = [];
+    for (const pg of pages) {
+      const slug = pg.replace(/^\/+|\/+$/g, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase() || 'home';
+      console.log(c.dim(`capturing ${pg} (desktop, mobile) …`));
+      const pm = await capture({ url: new URL(pg, url).href, outDir: path.join(outDir, 'pages', slug), runId: `${runId}-${slug}`, site, viewports: pickViewports(['desktop', 'mobile']), screenshots: true, maxFolds: num(a['page-folds'], 5), sections: false, full: false, motion: false, audit: true, axe: 'key', freeze: false, reducedMotion: false, tokenColors: hints.colors, tokenRadii: hints.radii });
+      for (const f of deriveFindings(pm)) pageFindings.push({ ...f, viewports: f.viewports.map((v) => `${pg} ${v}`), message: `${pg} — ${f.message}` });
+    }
+    console.log(c.dim('interacting (links, focus, mobile nav, forms, reduced motion) …'));
+    const inter: InteractResult = await interact(url);
+    let perfRes: PerfResult | null = null;
+    if (a.perf === true) { console.log(c.dim('lighthouse (mobile + desktop) …')); const { perf } = await import('./lib/perf.ts'); perfRes = await perf(url); }
+    const findings = [...deriveFindings(m, inter), ...pageFindings];
     const floors = deterministicFloors(findings);
     const receipt = path.join(reportsDir(site), `verify-${runId}.json`);
     writeJson(path.join(outDir, 'findings.json'), { findings, floorsFailed: floors });
-    writeJson(receipt, { site, runId, url, at: new Date().toISOString(), floorsFailed: floors, findings, interact: inter, perf: perfRes, build, tells: m.viewports.flatMap((v) => v.measure?.tells.map((t) => t.id) ?? []).filter((x, i, arr) => arr.indexOf(x) === i) });
+    writeJson(receipt, { site, runId, url, pages: ['/', ...pages], at: new Date().toISOString(), floorsFailed: floors, findings, interact: inter, perf: perfRes, build, tells: m.viewports.flatMap((v) => v.measure?.tells.map((t) => t.id) ?? []).filter((x, i, arr) => arr.indexOf(x) === i) });
     updateState(site, (st) => { st.lastVerify = { runId, at: new Date().toISOString(), ok: floors.length === 0, receipt: path.relative(designDir(site), receipt) }; });
     out(a, { runId, floorsFailed: floors, findings }, () => {
       console.log(`${mark.info} run ${runId} · contact sheet ${path.relative(ROOT, path.join(outDir, m.contactSheet ?? ''))}`);
@@ -425,6 +449,20 @@ const commands: Record<string, (a: Args) => Promise<number> | number> = {
     return card.floorsFailed.length ? 2 : 0;
   },
 
+  async serve(a) {
+    // Serve a site's static export at its appUrl (or --port) so capture/verify/interact can reach it.
+    const site = siteArg(a);
+    const st = loadState(site);
+    const dir = path.join(siteDir(site), st.appDir, str(a.dir) ?? 'out');
+    if (!fs.existsSync(dir)) throw new UsageError(`${path.relative(ROOT, dir)} does not exist — build the static export first (cd sites/${site} && npm run build)`);
+    const port = num(a.port, Number(new URL(st.appUrl).port) || 3000);
+    const { serveStatic } = await import('./lib/server.ts');
+    const srv = await serveStatic(dir, port);
+    console.log(`${mark.pass} serving ${path.relative(ROOT, dir)} at ${srv.url} — stop with Ctrl+C`);
+    await new Promise(() => {});
+    return 0;
+  },
+
   async refs(a) {
     if (a._[1] !== 'capture') throw new UsageError('deos refs capture <url> --name <slug> [--site <site>]');
     const url = a._[2];
@@ -459,16 +497,19 @@ const commands: Record<string, (a: Args) => Promise<number> | number> = {
     const sub = a._[1];
     const media = await import('./lib/media.ts');
     const outDir = path.resolve(str(a.out) ?? 'frames');
-    const enc = { width: num(a.width, 1920), mobileWidth: a['mobile-width'] ? num(a['mobile-width'], 900) : undefined, format: (str(a.format, 'webp') as 'webp' | 'avif'), quality: num(a.quality, 72), every: num(a.every, 1) };
+    const enc = { width: num(a.width, 1920), mobileWidth: a['mobile-width'] ? num(a['mobile-width'], 900) : undefined, format: (str(a.format, 'webp') as 'webp' | 'avif'), quality: num(a.quality, 72), every: num(a.every, 1), mobileSrc: str(a['mobile-src']) ? path.resolve(str(a['mobile-src'])!) : undefined };
     const report = (m: any) => { for (const [k, s] of Object.entries<any>(m.sets)) console.log(`  ${k}: ${m.count} frames @ ${s.width}px, ${(s.bytes / 1048576).toFixed(2)} MB${s.bytes > 10 * 1048576 ? c.warn(' (> 10 MB budget)') : ''}`); };
     if (sub === 'extract') { const m = await media.extractVideo(path.resolve(a._[2]), outDir, { fps: num(a.fps, 24), ...enc }); console.log(`${mark.pass} extracted`); report(m); return 0; }
     if (sub === 'encode') { const m = await media.encodeFrames(path.resolve(a._[2]), outDir, enc); console.log(`${mark.pass} encoded`); report(m); return 0; }
     if (sub === 'render') {
       const src = a._[2];
-      const [w, h] = (str(a.size, '1920x1080')!).split('x').map(Number);
+      let w: number, h: number;
+      try { [w, h] = parseSize(str(a.size, '1920x1080')!); } catch (e) { throw new UsageError((e as Error).message); }
       let url = src, close: (() => Promise<void>) | null = null;
       if (!/^https?:/.test(src)) { const abs = path.resolve(src); const srv = await serveStatic(path.dirname(abs)); url = srv.url + path.basename(abs); close = srv.close; }
-      try { const r = await media.renderScene(url, path.join(outDir, 'png'), { frames: num(a.frames, 120), width: w, height: h, transparent: a.transparent === true }); console.log(`${mark.pass} rendered ${r.frames} frames → ${path.relative(ROOT, r.dir)} — encode with: deos frames encode ${path.relative(process.cwd(), r.dir)} --out <dir>`); }
+      const frames = num(a.frames, 120);
+      const progress = (i: number, ms: number) => { if (i === 0 || (i + 1) % 10 === 0 || i + 1 === frames) console.log(c.dim(`  frame ${i + 1}/${frames}  ${ms} ms`)); };
+      try { const r = await media.renderScene(url, path.join(outDir, 'png'), { frames, width: w, height: h, transparent: a.transparent === true, onFrame: progress }); console.log(`${mark.pass} rendered ${r.frames} frames (${r.msPerFrame} ms/frame) → ${r.dir} — encode with: deos frames encode ${r.dir} --out <dir>`); }
       finally { await close?.(); }
       return 0;
     }

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clip reveal · DEOS recipe</title>
+<meta name="color-scheme" content="light">
+<style>
+/* @inline clip-reveal.css */
+/* clip-reveal.css — DEOS recipe: images revealed with clip-path on scroll, plus a counter-zoom inside.
+   Primary: scroll-driven (each .clip uses its own view timeline). Fallback: clip-reveal.js toggles .is-in.
+   Hidden states exist only inside @supports/no-preference or the JS mode, so nothing is ever stuck hidden. */
+
+.clip {
+  --clip-from: inset(100% 0 0 0);     /* default: rises from the bottom edge */
+  --clip-to: inset(0 0 0 0);
+  --clip-zoom: 1.14;                  /* media starts this much larger and settles to 1 */
+  --clip-range: entry 5% entry 95%;   /* fully open once the element has entered: always reachable */
+  --clip-ease: cubic-bezier(0.2, 0.75, 0.15, 1);
+  position: relative;
+  overflow: clip;
+  view-timeline: --clip block;
+}
+.clip[data-clip="left"]   { --clip-from: inset(0 100% 0 0); }
+.clip[data-clip="right"]  { --clip-from: inset(0 0 0 100%); }
+.clip[data-clip="center"] { --clip-from: inset(0 50% 0 50%); }
+.clip[data-clip="down"]   { --clip-from: inset(0 0 100% 0); }
+.clip[data-clip="iris"]   { --clip-from: circle(0% at 50% 55%); --clip-to: circle(75% at 50% 55%); }
+
+.clip__media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .clip:not([data-clip-mode="js"]) {
+      animation: clip-open 1ms linear both;          /* linear: the scroll is the easing */
+      animation-timeline: --clip;
+      animation-range: var(--clip-range);
+    }
+    .clip:not([data-clip-mode="js"]) > .clip__media {
+      animation: clip-settle 1ms linear both;
+      animation-timeline: --clip;
+      animation-range: var(--clip-range);
+    }
+  }
+}
+@keyframes clip-open   { from { clip-path: var(--clip-from); } to { clip-path: var(--clip-to); } }
+@keyframes clip-settle { from { scale: var(--clip-zoom); } to { scale: 1; } }
+
+/* JS fallback: time-based, triggered once on entry. */
+@media (prefers-reduced-motion: no-preference) {
+  .clip[data-clip-mode="js"] {
+    clip-path: var(--clip-from);
+    transition: clip-path 1.25s var(--clip-ease);
+  }
+  .clip[data-clip-mode="js"] > .clip__media {
+    scale: var(--clip-zoom);
+    transition: scale 1.7s var(--clip-ease);
+  }
+  .clip[data-clip-mode="js"].is-in { clip-path: var(--clip-to); }
+  .clip[data-clip-mode="js"].is-in > .clip__media { scale: 1; }
+}
+
+/* ── Passe-partout (editorial frame) ─────────────────────────────────────────────
+   frame → mat (bottom-weighted, like a hung print) → bevelled window → .clip print.
+   One light from above: the frame casts down; the window bevel is shaded on top, lit at the bottom. */
+.frame {
+  --frame-wood: var(--color-frame-wood, #24211d);
+  --frame-mat: var(--color-frame-mat, #f4f0e8);
+  --frame-width: clamp(6px, 0.75vw, 12px);
+  --frame-mat-side: 9%;                 /* % of the frame width, so the mat scales with the print */
+  --frame-mat-bottom: 12%;
+  --frame-shadow: var(--shadow-frame, 0 1px 2px rgb(30 20 10 / 0.18), 0 10px 18px -6px rgb(30 20 10 / 0.22), 0 34px 60px -24px rgb(30 20 10 / 0.34));
+  --frame-seam: rgb(0 0 0 / 0.05);              /* where the mat meets the moulding, and the window edge */
+  --frame-bevel-shade: rgb(0 0 0 / 0.16);       /* top bevel faces away from the light */
+  --frame-bevel-lit: rgb(255 255 255 / 0.9);    /* bottom bevel catches it */
+  margin: 0;
+  display: grid;
+  gap: 1.1rem;
+}
+.frame__box {
+  background: var(--frame-mat);
+  padding: var(--frame-mat-side) var(--frame-mat-side) var(--frame-mat-bottom);
+  border: var(--frame-width) solid var(--frame-wood);
+  box-shadow: inset 0 0 0 1px var(--frame-seam), var(--frame-shadow);
+}
+.frame__window {
+  position: relative;
+  box-shadow: 0 -1px 0 var(--frame-bevel-shade), 0 1px 0 var(--frame-bevel-lit), 0 0 0 1px var(--frame-seam);
+}
+.frame--bare .frame__box { border: 0; padding: 0; background: none; box-shadow: none; }
+/* @end-inline */
+</style>
+<style>
+  :root {
+    --color-wall: #dcd6cc;
+    --color-ink: #23211e;
+    --color-muted: #6c665d;
+    --color-line: rgb(35 33 30 / 0.16);
+    --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, P052, "URW Palladio L", Georgia, serif;
+    --font-sans: "Avenir Next", "Helvetica Neue", "Ubuntu Sans", "Segoe UI", "Noto Sans", sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, "Ubuntu Mono", "DejaVu Sans Mono", monospace;
+    --pad: clamp(1.25rem, 4vw, 3.5rem);
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--color-wall); color: var(--color-ink); }
+  body { margin: 0; font: 400 1rem/1.6 var(--font-sans); -webkit-font-smoothing: antialiased;
+         background: radial-gradient(120% 60% at 50% 0%, #e7e2d9, var(--color-wall) 60%); }
+  .kicker { font: 500 0.72rem/1 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-muted); }
+  .bar { display: flex; justify-content: space-between; gap: 1rem; padding: var(--pad); }
+
+  .intro { padding: 6vh var(--pad) 12vh; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2rem; align-items: end; }
+  .intro h1 { margin: 0; font: 400 clamp(3rem, 8vw, 7.4rem)/0.92 var(--font-serif); letter-spacing: -0.03em; }
+  .intro h1 em { font-style: italic; }
+  .intro p { margin: 0; color: var(--color-muted); max-width: 42ch; }
+
+  /* Procedural "prints": sky and sea split at a hazy horizon, swell banding, film grain. */
+  .print { position: relative; aspect-ratio: var(--ratio, 3 / 2); height: auto;
+           background:
+             linear-gradient(180deg, transparent calc(var(--h) - 1.4%), var(--haze) var(--h), transparent calc(var(--h) + 1.6%)),
+             linear-gradient(180deg, var(--sky1), var(--sky2) var(--h), var(--sea1) var(--h), var(--sea2)); }
+  .print::before { content: ""; position: absolute; inset: var(--h) 0 0; opacity: var(--swell, 0.5);
+                   background: repeating-linear-gradient(180deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 5px, rgb(0 0 0 / 0.05) 5px 6px, transparent 6px 11px); }
+  .print::after { content: ""; position: absolute; inset: 0; background: var(--grain); background-size: 180px; mix-blend-mode: overlay; opacity: var(--grain-o, 0.4); }
+  .frame figcaption { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+  .frame figcaption strong { font: 400 1.15rem/1.2 var(--font-serif); }
+
+  .wall { padding: 0 var(--pad) clamp(7rem, 18vh, 12rem); display: grid; gap: clamp(1.5rem, 4vw, 4rem); }
+  .wall--one { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .wall--one .frame { width: min(100%, 980px); }
+  .wall--two { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+  .wall--two .frame:first-child { grid-column: 2 / span 5; }
+  .wall--two .frame:last-child { grid-column: 8 / span 4; margin-top: 18vh; }
+  .wall--pano .frame { width: 100%; }
+  .wall--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wall__label { grid-column: 1 / -1; display: flex; justify-content: space-between; border-top: 1px solid var(--color-line); padding-top: 1rem; }
+
+  footer { padding: 2rem var(--pad) 3rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 1px solid var(--color-line); }
+
+  @media (max-width: 767px) {
+    .intro { grid-template-columns: 1fr; }
+    .bar span + span { display: none; }
+    .wall--two { grid-template-columns: 1fr; }
+    .wall--two .frame:first-child, .wall--two .frame:last-child { grid-column: auto; margin-top: 0; }
+    .wall--three { grid-template-columns: 1fr; }
+    .wall--pano .print { --ratio: 16 / 9; }
+  }
+</style>
+</head>
+<body>
+<header class="bar"><span class="kicker">Galerie Marée · Exhibition 14</span><span class="kicker">DEOS recipe · clip-reveal</span></header>
+<main>
+  <section class="intro" aria-labelledby="t">
+    <h1 id="t">Horizons, <em>seven seas.</em></h1>
+    <p>Each print rises into its mat as it enters the room. Clip-path opens the window, and a slow counter-zoom settles the image. Nothing fades: the frame stays put, and only the light inside it arrives.</p>
+  </section>
+
+  <section class="wall wall--one" aria-label="Room one">
+    <figure class="frame">
+      <div class="frame__box"><div class="frame__window">
+        <div class="clip"><div class="clip__media print" role="img" aria-label="A dawn seascape: a pink haze along the horizon over a dark, calm sea"
+             style="--h: 47%; --sky1:#2b3445; --sky2:#c99f8d; --sea1:#8f8a8c; --sea2:#262a32; --haze:#f3d9c7"></div></div>
+      </div></div>
+      <figcaption><strong>Atlantic, 06:12</strong><span class="kicker">2025 · Pigment print · 1 / 5</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="wall wall--two" aria-label="Room two">
+    <figure class="frame">
+      <div class="frame__box"><div class="frame__window">
+        <div class="clip" data-clip="left"><div class="clip__media print" role="img" aria-label="Grey fog where sea and sky almost meet"
+             style="--ratio: 4 / 5; --h: 51%; --sky1:#c6c6c1; --sky2:#dcdbd5; --sea1:#bdbeb9; --sea2:#8e908b; --haze:#ebeae4; --swell: 0.3"></div></div>
+      </div></div>
+      <figcaption><strong>North Sea, fog</strong><span class="kicker">2025 · Gelatin silver</span></figcaption>
+    </figure>
+    <figure class="frame">
+      <div class="frame__box"><div class="frame__window">
+        <div class="clip" data-clip="center"><div class="clip__media print" role="img" aria-label="A bright noon sea under a white sky"
+             style="--ratio: 4 / 5; --h: 56%; --sky1:#e3e3df; --sky2:#f1f1ed; --sea1:#a8aaa6; --sea2:#5c5e5b; --haze:#fbfbf8"></div></div>
+      </div></div>
+      <figcaption><strong>Baltic, noon</strong><span class="kicker">2025 · Gelatin silver</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="wall wall--pano" aria-label="Room three">
+    <figure class="frame">
+      <div class="frame__box"><div class="frame__window">
+        <div class="clip" data-clip="down"><div class="clip__media print" role="img" aria-label="A wide storm seascape, a heavy dark sky over a black sea"
+             style="--ratio: 21 / 8; --h: 49%; --sky1:#383b3e; --sky2:#706f69; --sea1:#4a4c4c; --sea2:#1a1c1d; --haze:#a2a097; --swell: 0.8"></div></div>
+      </div></div>
+      <figcaption><strong>Tyrrhenian, before the storm</strong><span class="kicker">2024 · Pigment print · 2 / 3</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="wall wall--three" aria-label="Room four">
+    <div class="wall__label"><span class="kicker">Small works</span><span class="kicker">Three nights</span></div>
+    <figure class="frame">
+      <div class="frame__box"><div class="frame__window">
+        <div class="clip" data-clip="iris"><div class="clip__media print" role="img" aria-label="A night sea under a faint blue sky"
+             style="--ratio: 1; --h: 52%; --sky1:#0e1420; --sky2:#26324a; --sea1:#141b28; --sea2:#05080d; --haze:#4c5a76; --grain-o: 0.55"></div></div>
+      </div></div>
+      <figcaption><strong>Aegean, 21:40</strong><span class="kicker">2025</span></figcaption>
+    </figure>
+    <figure class="frame">
+      <div class="frame__box"><div class="frame__window">
+        <div class="clip"><div class="clip__media print" role="img" aria-label="Rain over a grey-green sea"
+             style="--ratio: 1; --h: 50%; --sky1:#7b8382; --sky2:#a6aba7; --sea1:#69706e; --sea2:#3d4342; --haze:#c3c6c1"></div></div>
+      </div></div>
+      <figcaption><strong>Ligurian, rain</strong><span class="kicker">2025</span></figcaption>
+    </figure>
+    <figure class="frame">
+      <div class="frame__box"><div class="frame__window">
+        <div class="clip" data-clip="right"><div class="clip__media print" role="img" aria-label="First light over a dark sea, a pale band at the horizon"
+             style="--ratio: 1; --h: 46%; --sky1:#1d2533; --sky2:#6d7688; --sea1:#3a424e; --sea2:#141920; --haze:#bdb5ba"></div></div>
+      </div></div>
+      <figcaption><strong>Irish Sea, 04:50</strong><span class="kicker">2025</span></figcaption>
+    </figure>
+  </section>
+</main>
+<footer><span class="kicker">recipes/clip-reveal</span><span class="kicker" id="mode">—</span></footer>
+
+<script type="module">
+/* @inline clip-reveal.js */
+// clip-reveal.js — DEOS recipe: fallback for clip-reveal.css where scroll-driven animations are missing.
+// Where `animation-timeline: view()` works, the CSS needs no JS at all and this returns immediately.
+
+/**
+ * @param {ParentNode} [root]
+ * @param {{ mode?: 'auto' | 'js', rootMargin?: string, threshold?: number }} [options]
+ * @returns {{ mode: 'css' | 'js' | 'static', destroy: () => void }}
+ */
+export function mountClipReveal(root = document, options = {}) {
+  const { mode = 'auto', rootMargin = '0px 0px -8% 0px', threshold = 0.15 } = options;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return { mode: 'static', destroy() {} };
+  if (mode === 'auto' && CSS.supports('animation-timeline: view()')) return { mode: 'css', destroy() {} };
+
+  const els = /** @type {HTMLElement[]} */ ([...root.querySelectorAll('.clip')]);
+  // Observe the unclipped parent: Chromium applies the target's own clip-path to the intersection rect,
+  // so a fully clipped .clip reports intersectionRatio 0 forever and would never cross the threshold.
+  /** @type {Map<Element, HTMLElement>} */ const byTarget = new Map();
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      byTarget.get(e.target)?.classList.add('is-in');
+      io.unobserve(e.target); // reveal once; do not re-hide on the way back up
+    }
+  }, { rootMargin, threshold });
+  els.forEach((el) => {
+    el.dataset.clipMode = 'js';
+    const target = el.parentElement ?? el;
+    byTarget.set(target, el);
+    io.observe(target);
+  });
+  const onPrint = () => els.forEach((el) => el.classList.add('is-in'));
+  addEventListener('beforeprint', onPrint);
+
+  return {
+    mode: 'js',
+    destroy() {
+      io.disconnect();
+      removeEventListener('beforeprint', onPrint);
+      els.forEach((el) => { delete el.dataset.clipMode; el.classList.remove('is-in'); });
+    },
+  };
+}
+/* @end-inline */
+
+const mode = new URLSearchParams(location.search).has('fallback') ? 'js' : 'auto';
+const r = mountClipReveal(document, { mode });
+document.getElementById('mode').textContent = { css: 'Reveal: CSS view timeline (no JS)', js: 'Reveal: JS fallback (IntersectionObserver)', static: 'Reduced motion: shown as hung' }[r.mode];
+</script>
+</body>
+</html>

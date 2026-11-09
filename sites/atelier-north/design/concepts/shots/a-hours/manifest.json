@@ -1,0 +1,115 @@
+{
+  "runId": "20261108-205048Z",
+  "site": null,
+  "url": "file://<repo>/sites/atelier-north/design/concepts/a-hours.html",
+  "label": null,
+  "createdAt": "2026-11-08T20:50:59.776Z",
+  "browser": {
+    "version": "158.0.8127.18",
+    "executable": "playwright default"
+  },
+  "options": {
+    "viewports": [
+      "desktop",
+      "mobile"
+    ],
+    "freeze": false,
+    "reducedMotion": false,
+    "audit": false,
+    "axe": "key",
+    "motion": false
+  },
+  "contactSheet": "contact-sheet.png",
+  "motionSheets": {},
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "mobile": false,
+      "docHeight": 2586,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "shots": {
+        "folds": [
+          "desktop/fold-01.png",
+          "desktop/fold-02.png",
+          "desktop/fold-03.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-hero-crop",
+            "file": "desktop/sections/01-hero-crop.png",
+            "y": 74,
+            "h": 702
+          },
+          {
+            "name": "02-wrap",
+            "file": "desktop/sections/02-wrap.png",
+            "y": 776,
+            "h": 1810
+          }
+        ],
+        "motion": []
+      },
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "measure": null,
+      "axe": null,
+      "ms": 4693
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "docHeight": 2901,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "shots": {
+        "folds": [
+          "mobile/fold-01.png",
+          "mobile/fold-02.png",
+          "mobile/fold-03.png",
+          "mobile/fold-04.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-board-head",
+            "file": "mobile/sections/01-board-head.png",
+            "y": 0,
+            "h": 107
+          },
+          {
+            "name": "02-hero-crop",
+            "file": "mobile/sections/02-hero-crop.png",
+            "y": 107,
+            "h": 726
+          },
+          {
+            "name": "03-wrap",
+            "file": "mobile/sections/03-wrap.png",
+            "y": 833,
+            "h": 2068
+          }
+        ],
+        "motion": []
+      },
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "measure": null,
+      "axe": null,
+      "ms": 5755
+    }
+  ]
+}

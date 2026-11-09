@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "site": "verre",
+  "createdAt": "2026-11-09T00:33:26.530Z",
+  "stack": "static",
+  "appUrl": "http://localhost:3001",
+  "appDir": "site",
+  "tokensOut": [
+    "styles"
+  ],
+  "enforce": {
+    "buildGate": true,
+    "stopVerify": true,
+    "writeScopes": true
+  },
+  "approvals": {
+    "PROJECT_BRIEF.md": {
+      "sha": "8ec4e05cd2b078c956a4cc3ff2862d08bdd0a655bab7e78887508d1a50933068",
+      "at": "2026-11-09T00:41:57.432Z",
+      "by": "claude as ux-architect (delegated by dlesieur, 2026-11-09)"
+    },
+    "USER_PERSONAS.md": {
+      "sha": "4969b977794525d71cd617cb3126a293c5a5e9fece5c185590c816b35ccaff9e",
+      "at": "2026-11-09T00:41:57.433Z",
+      "by": "claude as ux-architect (delegated by dlesieur, 2026-11-09)"
+    },
+    "ART_DIRECTION.md": {
+      "sha": "0d19f2087d2dd56acfddc1705cc4ddd373a9e36330d2aa0a796287ead0a788a3",
+      "at": "2026-11-09T10:19:03.205Z",
+      "by": "claude as creative-director (direction chosen by dlesieur: VERRE 3D glass moment, 2026-11-09)"
+    },
+    "BRAND_DIRECTION.md": {
+      "sha": "e036e9ba3ce8b36cfc0e2fd5f4d73c158fbdced4ca153ffc260523e69a0ec8e1",
+      "at": "2026-11-09T01:31:40.391Z",
+      "by": "claude as creative-director (delegated by dlesieur, 2026-11-09)"
+    },
+    "SITEMAP.md": {
+      "sha": "2c28b0fb80c172579f7b5f31bbaa650a327795880e53d282c8e6411be1dd66c5",
+      "at": "2026-11-09T02:23:43.855Z",
+      "by": "claude as ux-architect (delegated by dlesieur, 2026-11-09)"
+    },
+    "USER_FLOWS.md": {
+      "sha": "b54905abd5dec3b4991d20dfad316cc61f3734c3c8233a17c3db0a3386760aa4",
+      "at": "2026-11-09T02:23:43.863Z",
+      "by": "claude as ux-architect (delegated by dlesieur, 2026-11-09)"
+    },
+    "PAGE_SPECIFICATIONS.md": {
+      "sha": "0ed8272a37bffc7c38c28a3f4399a3b13000e881171db10118aa398b9e0f4946",
+      "at": "2026-11-09T02:23:43.864Z",
+      "by": "claude as ux-architect (delegated by dlesieur, 2026-11-09)"
+    },
+    "ACCEPTANCE_CRITERIA.md": {
+      "sha": "3fb2267a994a33c9f28bf8a1775287995209a80031f912abd52689aef079d385",
+      "at": "2026-11-09T02:34:13.342Z",
+      "by": "claude as ux-architect (delegated by dlesieur, 2026-11-09)"
+    },
+    "DESIGN_SYSTEM.md": {
+      "sha": "386e0db0d40a661cb274672f7d984ad670e32c913c75e8adaceb5ca3998bb5ae",
+      "at": "2026-11-09T02:34:15.455Z",
+      "by": "claude as visual-designer (delegated by dlesieur, 2026-11-09)"
+    },
+    "INTERACTIONS.md": {
+      "sha": "d6cb11fae87328b10bdeb26b25359e55d28c503349a5632fca14d46ef3634bf8",
+      "at": "2026-11-09T10:19:36.882Z",
+      "by": "claude as motion-designer (direction chosen by dlesieur: VERRE 3D glass moment, 2026-11-09)"
+    },
+    "TECHNICAL_SPEC.md": {
+      "sha": "2849021e718ebb54a21065b1d01cd427f690eeca9bb37d0a9cd9cfa0d38010d7",
+      "at": "2026-11-09T02:30:59.768Z",
+      "by": "claude as design-engineer (delegated by dlesieur, 2026-11-09)"
+    },
+    "ASSET_PLAN.md": {
+      "sha": "316ee28b41d250794ae240f4c2fbfa31d8dcf2c635ee6f65fc7acb8fa028fbc9",
+      "at": "2026-11-09T02:34:29.585Z",
+      "by": "claude as asset-director (delegated by dlesieur, 2026-11-09)"
+    }
+  },
+  "lastSourceEdit": {
+    "at": "2026-11-09T12:02:14.192Z",
+    "file": "sites/verre/site/motion/flight.js"
+  },
+  "pages": [
+    "/list/",
+    "/visit/",
+    "/story/"
+  ],
+  "lastVerify": {
+    "runId": "20261109-121206Z-verify",
+    "at": "2026-11-09T12:14:28.489Z",
+    "ok": true,
+    "receipt": "reports/verify-20261109-121206Z-verify.json"
+  }
+}

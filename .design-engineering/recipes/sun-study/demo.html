@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sun study · triptych path · DEOS recipe</title>
+<style>
+:root {
+  /* the scene's token contract: paper, paperDeep, ink, rule, lamp, dusk (oklch, as a site's tokens.json emits) */
+  --color-paper: oklch(96% 0.008 85);
+  --color-paper-deep: oklch(90% 0.012 80);
+  --color-ink: oklch(25% 0.015 250);
+  --color-rule: oklch(80% 0.01 80);
+  --color-lamp: oklch(80% 0.11 70);
+  --color-dusk: oklch(62% 0.06 255);
+  --muted: oklch(45% 0.012 250);
+  --pad: clamp(1.25rem, 4vw, 3rem);
+}
+* { box-sizing: border-box; }
+html { background: var(--color-paper); color: var(--color-ink); }
+body { margin: 0; font: 400 1rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.note { max-width: 46rem; margin: 0 auto; padding: var(--pad); }
+.note h1 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 0.75rem; }
+.note p, .note dd { color: var(--muted); }
+.note code, .mono { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; }
+.note code { color: var(--color-ink); }
+
+/* The triptych: what the section IS without 3D (reduced motion, Save-Data, no WebGL2, error). CSS only, before JS. */
+.triptych { max-width: 90rem; margin: 0 auto; padding: 0 var(--pad) var(--pad); }
+.triptych h2 { font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.1; margin: 0 0 1.25rem; }
+.triptych ol { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(1rem, 2.5vw, 2rem); }
+@media (min-width: 900px) { .triptych ol { grid-template-columns: repeat(3, 1fr); } }
+.still { margin: 0; }
+.still svg { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; background: var(--color-paper-deep); }
+.still figcaption { padding-top: 0.75rem; border-top: 1px solid var(--color-rule); margin-top: 0.75rem; }
+.still figcaption p { margin: 0 0 0.35rem; color: var(--muted); max-width: 34ch; }
+.still strong { color: var(--color-ink); }
+.still .mono { color: var(--color-ink); }
+.states { border-top: 1px solid var(--color-rule); }
+.states dt { font-weight: 600; margin-top: 1rem; }
+.states dd { margin: 0.2rem 0 0; }
+</style>
+</head>
+<body>
+<header class="note">
+  <h1>Sun study: the triptych path</h1>
+  <p>This page renders only the part of the sun study that needs no library: three stills of one white model at
+    morning, noon and dusk, each above its caption and its readout. Reduced-motion, Save-Data and no-WebGL visitors
+    get exactly this. The live three.js scene is not installed in DEOS; see the README.</p>
+  <p>On a site the stills are screenshots of the live scene (<code>posters.mjs</code>). Here each one is drawn in plan,
+    north up, from the recipe's own solar maths (<code>sun.ts</code>): the equinox at 56.1° N. Every shadow length is
+    height ÷ tan(elevation), cast away from the sun's azimuth.</p>
+</header>
+
+<section class="triptych" aria-labelledby="t-title">
+  <h2 id="t-title">One day on the site, in plan.</h2>
+  <ol>
+    <li><figure class="still" data-u="0">
+      <svg viewBox="0 0 800 600" role="img" aria-labelledby="c0"></svg>
+      <figcaption id="c0"><p><strong>Morning.</strong> Low and almost due east: the spruce shadows run the length of the
+        site, and the roof's shadow lies west of the plinth.</p><p class="mono" data-readout>sun 6.0° · E</p></figcaption>
+    </figure></li>
+    <li><figure class="still" data-u="noon">
+      <svg viewBox="0 0 800 600" role="img" aria-labelledby="c1"></svg>
+      <figcaption id="c1"><p><strong>Noon.</strong> The sun stands due south: every column and roof shadow points due
+        north, at its shortest of the day.</p><p class="mono" data-readout>sun 33.9° · S</p></figcaption>
+    </figure></li>
+    <li><figure class="still" data-u="1">
+      <svg viewBox="0 0 800 600" role="img" aria-labelledby="c2"></svg>
+      <figcaption id="c2"><p><strong>Dusk.</strong> One degree above the western horizon: the ground falls into shadow,
+        the sky tints the paper and the glass room comes on.</p><p class="mono" data-readout>sun 1.0° · W</p></figcaption>
+    </figure></li>
+  </ol>
+</section>
+
+<section class="note">
+  <h2>States of the section</h2>
+  <dl class="states">
+    <dt>triptych (this page)</dt>
+    <dd>The default under reduced motion, and the <code>.is-error</code> state: no pin, no track, no canvas, no three.js request.</dd>
+    <dt>live</dt>
+    <dd>Within one viewport of the section, the gate allows: three.js and the model JSON load, the morning still becomes the poster under the canvas.</dd>
+    <dt>is-ready</dt>
+    <dd>After the first rendered frame the canvas crossfades over the poster; scroll then drives the sun, the sky and the camera.</dd>
+  </dl>
+</section>
+
+<script>
+// The recipe's maths, inlined (sun.ts, sunstudy.ts): no import, no request.
+const rad = Math.PI / 180;
+const DAY = { latitude: 56.1, declination: 0, altStart: 6, altEnd: 1, frames: 72 };
+const hourAngleAt = (lat, decl, alt) => Math.acos((Math.sin(alt * rad) - Math.sin(lat * rad) * Math.sin(decl * rad)) / (Math.cos(lat * rad) * Math.cos(decl * rad))) / rad;
+const solarAltitude = (lat, decl, h) => Math.asin(Math.sin(lat * rad) * Math.sin(decl * rad) + Math.cos(lat * rad) * Math.cos(decl * rad) * Math.cos(h * rad)) / rad;
+function solarAzimuth(lat, decl, h) {
+  const alt = solarAltitude(lat, decl, h);
+  const c = (Math.sin(decl * rad) - Math.sin(alt * rad) * Math.sin(lat * rad)) / (Math.cos(alt * rad) * Math.cos(lat * rad));
+  const a = Math.acos(Math.max(-1, Math.min(1, c))) / rad;
+  return h > 0 ? 360 - a : a;
+}
+function sunAt(u, day = DAY) {
+  const h0 = -hourAngleAt(day.latitude, day.declination, day.altStart);
+  const h1 = hourAngleAt(day.latitude, day.declination, day.altEnd);
+  const h = h0 + (h1 - h0) * Math.min(1, Math.max(0, u));
+  return { elevation: solarAltitude(day.latitude, day.declination, h), azimuth: solarAzimuth(day.latitude, day.declination, h), evening: u > 0.5 };
+}
+const COMPASS = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+const compass = (az) => COMPASS[Math.round((((az % 360) + 360) % 360) / 22.5) % 16];
+const smoothstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const roomGlow = (el, evening) => (evening ? 1 - smoothstep(1, 14, el) : 0);
+const skyWeights = (el, evening) => ({ dusk: 1 - smoothstep(2, 22, el), lamp: evening ? 0.4 * (1 - smoothstep(1, 10, el)) : 0 });
+
+// oklch tokens → sRGB bytes through a 1-px 2D canvas (what the scene does before handing colours to three.js)
+const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+const css = getComputedStyle(document.documentElement);
+function token(name) {
+  probe.clearRect(0, 0, 1, 1);
+  probe.fillStyle = css.getPropertyValue(name).trim();
+  probe.fillRect(0, 0, 1, 1);
+  return [...probe.getImageData(0, 0, 1, 1).data.slice(0, 3)];
+}
+const C = { paper: token('--color-paper'), deep: token('--color-paper-deep'), ink: token('--color-ink'), lamp: token('--color-lamp'), dusk: token('--color-dusk') };
+const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+// computed from the tokens above, never a literal
+const hex = (c) => `#${c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
+
+// The site, Blender axes (x east, y north, metres): a plinth, a roof on two rows of columns, a glass room, a pool,
+// spruces to the north. A seeded generator, so every still shows the same trees.
+function rng(seed) { return () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296); }
+const r = rng(7);
+const SITE = {
+  boxes: [
+    { kind: 'plinth', x: [-16, 16], y: [-7, 7], z: [0, 0.6] },
+    { kind: 'room', x: [-6, 9], y: [-3, 4], z: [0.6, 3.6] },
+    { kind: 'roof', x: [-17, 17], y: [-8, 8], z: [3.6, 4.2] },
+  ],
+  columns: [...Array(7)].flatMap((_, i) => [-7.5, 7.5].map((y) => ({ x: -15 + i * 5, y, h: 3.6 }))),
+  pool: { x: [-12, 12], y: [-17, -11] },
+  trees: [...Array(26)].map(() => ({ x: -44 + r() * 88, y: 14 + r() * 18, h: 12 + r() * 16, rad: 1.6 + r() * 1.2 })),
+};
+// plan → SVG: 80 × 60 m in 800 × 600, north up, centred on (0, −2)
+const S = 10;
+const P = ([x, y]) => [400 + x * S, 300 - (y + 2) * S];
+
+function hull(pts) {
+  const p = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo = [], up = [];
+  for (const q of p) { while (lo.length > 1 && cross(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+  for (const q of p.reverse()) { while (up.length > 1 && cross(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+}
+const poly = (pts, attrs) => `<polygon points="${pts.map((q) => P(q).map((v) => v.toFixed(1)).join(',')).join(' ')}" ${attrs}/>`;
+const rect = (b) => [[b.x[0], b.y[0]], [b.x[1], b.y[0]], [b.x[1], b.y[1]], [b.x[0], b.y[1]]];
+
+function draw(svg, u) {
+  const s = sunAt(u);
+  // shadow offset per metre of height: away from the sun, length 1 / tan(elevation)
+  const L = 1 / Math.tan(s.elevation * rad);
+  const off = (h) => [-Math.sin(s.azimuth * rad) * L * h, -Math.cos(s.azimuth * rad) * L * h];
+  const cast = (foot, z0, z1) => { const a = off(z0), b = off(z1); return hull([...foot.map(([x, y]) => [x + a[0], y + a[1]]), ...foot.map(([x, y]) => [x + b[0], y + b[1]])]); };
+  const sw = skyWeights(s.elevation, s.evening);
+  const ground = mix(mix(C.deep, C.dusk, 0.5 * sw.dusk), C.lamp, sw.lamp);
+  const white = mix(C.paper, C.dusk, 0.25 * sw.dusk);
+  const shade = `fill="${hex(mix(C.ink, C.dusk, 0.4))}" fill-opacity="0.2"`;
+  const edge = `stroke="${hex(C.ink)}" stroke-opacity="0.55" stroke-width="1"`;
+  const glow = roomGlow(s.elevation, s.evening);
+  let out = `<rect width="800" height="600" fill="${hex(ground)}"/>`;
+  out += poly(rect(SITE.pool), `fill="${hex(mix(C.paper, C.dusk, 0.55))}" ${edge}`);
+  // shadows first (ground), then the white model with ink edges over them
+  for (const t of SITE.trees) {
+    const ring = [...Array(12)].map((_, i) => [t.x + t.rad * Math.cos(i * Math.PI / 6), t.y + t.rad * Math.sin(i * Math.PI / 6)]);
+    const tip = off(t.h);
+    out += poly(hull([...ring, [t.x + tip[0], t.y + tip[1]]]), shade);
+  }
+  for (const c of SITE.columns) out += poly(cast(rect({ x: [c.x - 0.2, c.x + 0.2], y: [c.y - 0.2, c.y + 0.2] }), 0.6, c.h + 0.6), shade);
+  for (const b of SITE.boxes) out += poly(cast(rect(b), b.z[0], b.z[1]), shade);
+  out += poly(rect(SITE.boxes[0]), `fill="${hex(white)}" ${edge}`);
+  out += poly(rect(SITE.boxes[1]), `fill="${hex(mix(white, C.lamp, glow))}" ${edge}`);
+  out += poly(rect(SITE.boxes[2]), `fill="${hex(white)}" fill-opacity="0.82" ${edge}`);
+  for (const t of SITE.trees) { const [cx, cy] = P([t.x, t.y]); out += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(t.rad * S).toFixed(1)}" fill="${hex(mix(C.deep, C.lamp, 0.18))}" ${edge}/>`; }
+  // north arrow and the sun's bearing
+  const ax = Math.sin(s.azimuth * rad), ay = -Math.cos(s.azimuth * rad);
+  out += `<g ${edge} fill="none"><circle cx="740" cy="60" r="34"/><line x1="740" y1="60" x2="740" y2="26"/></g>`;
+  out += `<text x="740" y="18" text-anchor="middle" font-size="13" font-family="ui-monospace, monospace" fill="${hex(C.ink)}">N</text>`;
+  out += `<circle cx="${(740 + ax * 34).toFixed(1)}" cy="${(60 + ay * 34).toFixed(1)}" r="6" fill="${hex(C.lamp)}" ${edge}/>`;
+  svg.innerHTML = out;
+  const ro = svg.closest('figure').querySelector('[data-readout]');
+  ro.textContent = `sun ${s.elevation.toFixed(1)}° · ${compass(s.azimuth)}`;
+}
+// "noon" is the highest sun on the readout's time base (frame 34 of 72 here), not u = 0.5 (frame 35.5: 33.8°)
+const NOON = [...Array(DAY.frames).keys()].reduce((b, i) => (sunAt(i / (DAY.frames - 1)).elevation > sunAt(b / (DAY.frames - 1)).elevation ? i : b), 0) / (DAY.frames - 1);
+for (const fig of document.querySelectorAll('.still')) draw(fig.querySelector('svg'), fig.dataset.u === 'noon' ? NOON : Number(fig.dataset.u));
+</script>
+</body>
+</html>

@@ -23,6 +23,72 @@
       "sha": "24927466197556f60c5358e719f09b0fe7ffa3b59da8dd0a130f92d9365712d8",
       "at": "2026-11-08T19:18:41.278Z",
       "by": "claude (delegated by dlesieur, 2026-11-08)"
+    },
+    "ART_DIRECTION.md": {
+      "sha": "b8f5d63bfdd2d0d089fe46426cd7fe0253f99aaadc553cc828e69a42cb8602ff",
+      "at": "2026-11-09T11:44:11.771Z",
+      "by": "claude as creative-director (live sun study chosen by dlesieur, 2026-11-09)"
+    },
+    "BRAND_DIRECTION.md": {
+      "sha": "9358d6f4a691c8aa5bf464309fc26d0c47edf90c7e7a635bcca066f2a3e969e6",
+      "at": "2026-11-08T20:58:42.269Z",
+      "by": "claude as creative-director (delegated by dlesieur, 2026-11-08)"
+    },
+    "SITEMAP.md": {
+      "sha": "eee8cce9c426f2087de667b459dfc52a57eb6d8f630f25e565248bcabe97a292",
+      "at": "2026-11-08T21:27:40.437Z",
+      "by": "claude as ux-architect (delegated by dlesieur, 2026-11-08): removed visible placeholders"
+    },
+    "USER_FLOWS.md": {
+      "sha": "b642682beb3131e84c43ac27c08fb314b237da082fe3c086d36789c2c488a4d7",
+      "at": "2026-11-08T21:04:21.262Z",
+      "by": "claude as ux-architect (delegated by dlesieur, 2026-11-08)"
+    },
+    "PAGE_SPECIFICATIONS.md": {
+      "sha": "07609dfb6c3f10deab4c7a317e3d1e43ac8632ae6fa7b4439169921009618365",
+      "at": "2026-11-09T10:46:54.494Z",
+      "by": "claude as ux-architect (round 2 + live sun study chosen by dlesieur, 2026-11-09)"
+    },
+    "DESIGN_SYSTEM.md": {
+      "sha": "eabeac0078a403b8a5c9544403598a43b0442465120a4e459e3dc4a3e04ef2d5",
+      "at": "2026-11-09T10:46:54.920Z",
+      "by": "claude as visual-designer (round 2 + live sun study chosen by dlesieur, 2026-11-09)"
+    },
+    "ASSET_PLAN.md": {
+      "sha": "31cd436e9fc7689c1617a97b43a22d9b235309a679bbd0ffbb08af2a2d517518",
+      "at": "2026-11-09T10:46:55.362Z",
+      "by": "claude as asset-director (round 2 + live sun study chosen by dlesieur, 2026-11-09)"
+    },
+    "ACCEPTANCE_CRITERIA.md": {
+      "sha": "7ea0cdf34e3d4f51b21a3ba2ba43ea1bec2015f491453ede7832fc8122b28edf",
+      "at": "2026-11-09T10:46:55.870Z",
+      "by": "claude as ux-architect (round 2 + live sun study chosen by dlesieur, 2026-11-09)"
+    },
+    "INTERACTIONS.md": {
+      "sha": "cfe13333eee83f86689e5a4bf64a20bbe1e503909e34a3ff842d328cdb9885cc",
+      "at": "2026-11-09T11:44:13.358Z",
+      "by": "claude as motion-designer (live sun study chosen by dlesieur, 2026-11-09)"
     }
-  }
+  },
+  "lastSourceEdit": {
+    "at": "2026-11-09T10:58:16.335Z",
+    "file": "sites/atelier-north/src/components/motion/SunStudy.tsx"
+  },
+  "lastVerify": {
+    "runId": "20261109-121127Z-verify",
+    "at": "2026-11-09T12:18:42.190Z",
+    "ok": true,
+    "receipt": "reports/verify-20261109-121127Z-verify.json"
+  },
+  "lastReview": {
+    "runId": "20261109-002226Z-verify",
+    "at": "2026-11-09T00:58:22.942Z",
+    "file": "reviews/review-20261109-002226Z-verify.json"
+  },
+  "pages": [
+    "/work/",
+    "/work/hald-pavilion/",
+    "/work/saltholm-chapel/",
+    "/contact/"
+  ]
 }

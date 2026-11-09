@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story — VERRE</title>
+<meta name="description" content="An old glazier’s shop, a glass counter, wine by the glass (demonstration site).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Story — VERRE">
+<meta property="og:description" content="An old glazier’s shop, a glass counter, wine by the glass (demonstration site).">
+<meta property="og:image" content="/img/counter-wide-1080.webp">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/commissioner-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles/tokens.css">
+<link rel="stylesheet" href="/styles/base.css">
+<link rel="stylesheet" href="/styles/layout.css">
+<link rel="stylesheet" href="/styles/components.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/ui/status.js"></script>
+<script type="module" src="/ui/header.js"></script>
+<script type="module" src="/ui/menu.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- shell:header -->
+<header class="site-header" data-header data-over-hero>
+  <div class="site-header__bar">
+    <a class="wordmark" href="/">VERRE</a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="/list/">The list</a></li>
+        <li><a class="site-nav__link" href="/visit/">Visit</a></li>
+        <li><a class="site-nav__link" href="/story/" aria-current="page">Story</a></li>
+      </ul>
+    </nav>
+    <p class="status" data-status>
+      <span class="status__dot" aria-hidden="true"></span>
+      <span class="status__full" data-status-full>Tuesday to Saturday, 18:00–00:30</span>
+      <span class="status__short" data-status-short></span>
+    </p>
+    <a class="button button--primary site-header__book" href="/visit/#book">Book a table</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>Menu</button>
+  </div>
+</header>
+<div class="menu-sheet" id="menu" data-menu hidden>
+  <nav aria-label="Menu">
+    <ul class="menu-sheet__list">
+      <li><a class="menu-sheet__link" href="/list/">The list</a></li>
+      <li><a class="menu-sheet__link" href="/visit/">Visit</a></li>
+      <li><a class="menu-sheet__link" href="/story/" aria-current="page">Story</a></li>
+    </ul>
+  </nav>
+  <p class="status" data-status>
+    <span class="status__dot" aria-hidden="true"></span>
+    <span class="status__full" data-status-full>Tuesday to Saturday, 18:00–00:30</span>
+  </p>
+  <a class="button button--primary button--block" href="/visit/#book">Book a table</a>
+</div>
+<!-- /shell:header -->
+
+<main id="main" tabindex="-1">
+
+  <!-- 01 Hero: #12 portal, the window (contracts/story.md §01) -->
+  <section class="portal" data-section="hero" aria-labelledby="story-title">
+    <picture class="portal__media">
+      <source type="image/avif" srcset="/img/window-wide-640.avif 640w, /img/window-wide-1080.avif 1080w, /img/window-wide-1440.avif 1440w, /img/window-wide-1920.avif 1920w" sizes="100vw" width="1920" height="1200">
+      <source type="image/webp" srcset="/img/window-wide-640.webp 640w, /img/window-wide-1080.webp 1080w, /img/window-wide-1440.webp 1440w, /img/window-wide-1920.webp 1920w" sizes="100vw" width="1920" height="1200">
+      <img src="/img/window-wide-1080.webp" width="1920" height="1200" fetchpriority="high"
+        alt="A shopfront at night with the word VERRE in silvered letters on the window, and inside, a candlelit counter with glasses of wine and shelves of bottles.">
+    </picture>
+    <div class="portal__copy">
+      <h1 id="story-title">The glazier left the sign.</h1>
+      <p class="lead">Before us, this was a vitrerie-miroiterie: glass cut to size for the street, mirrors silvered in the back room.</p>
+    </div>
+    <div class="portal__base">
+      <div class="counter"></div>
+      <p class="caption">Render — the shopfront at night</p>
+    </div>
+    <div class="portal__sentinel" data-hero-end aria-hidden="true"></div>
+  </section>
+
+  <!-- 02 The sign: §1 editorial split, text 1–7 (contracts/story.md §02) -->
+  <section class="section" data-section="sign" aria-labelledby="sign-title">
+    <div class="grid">
+      <div class="c1-7 stack">
+        <h2 id="sign-title">One word on the window.</h2>
+        <p>The glazier’s letters are silvered on the inside of the glass, so they read from the street and shine back at the room. <i lang="fr">Verre</i> was their trade. We kept it as our name, because it is also how we serve: everything by the glass.</p>
+      </div>
+      <div class="counter"></div>
+    </div>
+  </section>
+
+  <!-- 03 The counter: §1 split reversed; counter-edge not delivered, so the counter-wide fallback (contracts/story.md §03) -->
+  <section class="section" data-section="counter" aria-labelledby="counter-title">
+    <div class="grid split">
+      <figure class="c1-7 figure figure--wide">
+        <picture>
+          <source type="image/avif" srcset="/img/counter-wide-640.avif 640w, /img/counter-wide-1080.avif 1080w, /img/counter-wide-1440.avif 1440w, /img/counter-wide-1920.avif 1920w" sizes="(min-width: 1200px) 58vw, (min-width: 768px) 62vw, 100vw" width="1920" height="1200">
+          <source type="image/webp" srcset="/img/counter-wide-640.webp 640w, /img/counter-wide-1080.webp 1080w, /img/counter-wide-1440.webp 1440w, /img/counter-wide-1920.webp 1920w" sizes="(min-width: 1200px) 58vw, (min-width: 768px) 62vw, 100vw" width="1920" height="1200">
+          <img src="/img/counter-wide-1080.webp" width="1920" height="1200" loading="lazy" decoding="async"
+            alt="Three glasses of wine on a glass-topped counter at night: a pale white in focus, a copper rosé and a dark red behind it, each lit from behind by a candle.">
+        </picture>
+      </figure>
+      <div class="c9-12 stack">
+        <h2 id="counter-title">A cutting table, under glass.</h2>
+        <p>The glazier cut glass on a long oak table. We laid a slab of float glass on it, 19 mm thick, and that is the counter. Look along its edge: the green is the iron in the glass, and you only see it through the full depth of the slab.</p>
+      </div>
+      <div class="counter"></div>
+      <p class="caption below-counter c1-7">Render — the counter at 21:00</p>
+    </div>
+  </section>
+
+  <!-- 04 Pale to dark: §4 statement band + the spectrum (contracts/story.md §04) -->
+  <section class="section" data-section="pale-to-dark" aria-labelledby="order-title">
+    <div class="grid">
+      <div class="c1-8 stack">
+        <h2 id="order-title">Why the list runs pale to dark.</h2>
+        <p>An evening tastes best in that order: the clear, pressed whites first, then the ones left on their skins, the rosés, the light reds, and the dark ones last. So that is how we list them, and how we would pour you a flight.</p>
+      </div>
+      <img class="spectrum section-gap" src="/img/spectrum.svg" width="1600" height="64"
+        alt="The colours of the eighteen wines on the list, from nearly clear to dark red.">
+      <div class="counter"></div>
+    </div>
+  </section>
+
+  <!-- 05 About these pictures: §4 statement band, muted (contracts/story.md §05) -->
+  <section class="section" data-section="pictures" aria-labelledby="pictures-title">
+    <div class="grid">
+      <div class="c1-8 stack muted-body">
+        <h2 id="pictures-title">About these pictures.</h2>
+        <p>There is no bar to photograph: VERRE is fictional. Every picture here is a Blender render made for this site from a script, and every number is computed from the same script: the glass, the pours, the colour of each wine and how much candlelight gets through it.</p>
+      </div>
+      <div class="counter"></div>
+    </div>
+  </section>
+
+  <!-- 06 Closing (as Home §07) -->
+  <section class="closing" data-section="closing" aria-labelledby="closing-title">
+    <div class="grid">
+      <div class="counter"></div>
+      <div class="c1-7 stack">
+        <h2 id="closing-title">Book a table, or just come in.</h2>
+        <p>Tables for two to six, Tuesday to Saturday. The counter is always kept for walk-ins.</p>
+        <div class="actions"><a class="button button--primary" href="/visit/#book">Book a table</a></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- shell:footer -->
+<footer class="site-footer">
+  <div class="grid">
+    <div class="site-footer__brand">
+      <a class="wordmark" href="/">VERRE</a>
+      <p>Wine by the glass, from pale to dark.</p>
+    </div>
+    <div class="site-footer__hours">
+      <h2 class="site-footer__title">Hours (sample)</h2>
+      <p class="num">Tuesday to Saturday, 18:00–00:30<br>Kitchen 18:30–23:00<br>Closed Sunday and Monday</p>
+    </div>
+    <div class="site-footer__address">
+      <h2 class="site-footer__title">Address</h2>
+      <p><mark class="placeholder">[PLACEHOLDER: street address, Marseille; owner: client]</mark><br><mark class="placeholder">[PLACEHOLDER: phone number; owner: client]</mark><br><a href="mailto:bonsoir@verre.example">bonsoir@verre.example</a></p>
+    </div>
+    <nav class="site-footer__nav" aria-label="Footer">
+      <ul class="site-footer__links">
+        <li><a href="/list/">The list</a></li>
+        <li><a href="/list/#kitchen">Kitchen</a></li>
+        <li><a href="/visit/">Visit</a></li>
+        <li><a href="/visit/#book">Book a table</a></li>
+        <li><a href="/story/">Story</a></li>
+      </ul>
+    </nav>
+    <div class="site-footer__legal">
+      <p>VERRE is a fictional wine bar, made to demonstrate DEOS. The list, prices and hours are a sample, nothing can be booked, and every image is a Blender render or a computed graphic.</p>
+      <p>© 2026 VERRE (demo).</p>
+    </div>
+  </div>
+</footer>
+<!-- /shell:footer -->
+</body>
+</html>

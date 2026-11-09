@@ -1,0 +1,111 @@
+{
+  "site": "atelier-north",
+  "runId": "20261109-002226Z-verify",
+  "url": "http://localhost:3000",
+  "at": "2026-11-09T00:23:51.990Z",
+  "floorsFailed": [],
+  "findings": [],
+  "interact": {
+    "links": {
+      "checked": 6,
+      "broken": []
+    },
+    "anchors": {
+      "missing": []
+    },
+    "focus": {
+      "checked": 19,
+      "invisible": [],
+      "hiddenFocus": []
+    },
+    "mobileNav": {
+      "found": true,
+      "opens": true,
+      "closesOnEscape": true,
+      "note": ""
+    },
+    "forms": [],
+    "consoleErrors": [],
+    "reducedMotion": {
+      "animated": true,
+      "respects": true,
+      "note": "running animations 1 → 0 with reduce (infinite: 0 → 0); reduced-motion media rule present"
+    }
+  },
+  "perf": {
+    "mobile": {
+      "score": 0.95,
+      "lcp": 2914.752,
+      "cls": 0.003,
+      "tbt": 42.5
+    },
+    "desktop": {
+      "score": 1,
+      "lcp": 616.82,
+      "cls": 0.002,
+      "tbt": 0
+    },
+    "details": {
+      "mobile": {
+        "score": 0.95,
+        "lcp": 2914.752,
+        "cls": 0.003,
+        "tbt": 42.5,
+        "fcp": 753.168,
+        "si": 753.168,
+        "bytes": 335746,
+        "categories": {
+          "performance": 0.95,
+          "accessibility": 1,
+          "best-practices": 1,
+          "seo": 1
+        },
+        "opportunities": [
+          {
+            "id": "unused-javascript",
+            "title": "Reduce unused JavaScript",
+            "savingsMs": 300
+          }
+        ],
+        "lcpElement": "section.hero > div.hero__frame > picture.hero__image > img · <img src=\"http://localhost:3000/img/pavilion-tall-1080.avif\" width=\"1920\" height=\"1200\" alt=\"Rendered study of a long concrete pavilion at ",
+        "lcpSubparts": {
+          "timeToFirstByte": 4,
+          "resourceLoadDelay": 31,
+          "resourceLoadDuration": 6,
+          "elementRenderDelay": 69
+        }
+      },
+      "desktop": {
+        "score": 1,
+        "lcp": 616.82,
+        "cls": 0.002,
+        "tbt": 0,
+        "fcp": 203.41,
+        "si": 203.41,
+        "bytes": 370897,
+        "categories": {
+          "performance": 1,
+          "accessibility": 1,
+          "best-practices": 1,
+          "seo": 1
+        },
+        "opportunities": [
+          {
+            "id": "unused-javascript",
+            "title": "Reduce unused JavaScript",
+            "savingsMs": 70
+          }
+        ],
+        "lcpElement": "section.hero > div.hero__frame > picture.hero__image > img · <img src=\"http://localhost:3000/img/pavilion-wide-1440.avif\" width=\"1920\" height=\"1200\" alt=\"Rendered study of a long concrete pavilion at ",
+        "lcpSubparts": {
+          "timeToFirstByte": 4,
+          "resourceLoadDelay": 6,
+          "resourceLoadDuration": 7,
+          "elementRenderDelay": 108
+        }
+      }
+    }
+  },
+  "build": null,
+  "tells": []
+}

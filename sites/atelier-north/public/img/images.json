@@ -1,0 +1,638 @@
+{
+  "sunstudy-dusk-wide": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "file": "sunstudy-dusk-wide-640.avif",
+        "width": 640,
+        "format": "avif",
+        "bytes": 5232
+      },
+      {
+        "file": "sunstudy-dusk-wide-640.webp",
+        "width": 640,
+        "format": "webp",
+        "bytes": 5660
+      },
+      {
+        "file": "sunstudy-dusk-wide-1080.avif",
+        "width": 1080,
+        "format": "avif",
+        "bytes": 9696
+      },
+      {
+        "file": "sunstudy-dusk-wide-1080.webp",
+        "width": 1080,
+        "format": "webp",
+        "bytes": 11984
+      },
+      {
+        "file": "sunstudy-dusk-wide-1600.avif",
+        "width": 1600,
+        "format": "avif",
+        "bytes": 18082
+      },
+      {
+        "file": "sunstudy-dusk-wide-1600.webp",
+        "width": 1600,
+        "format": "webp",
+        "bytes": 21884
+      }
+    ]
+  },
+  "sunstudy-morning-wide": {
+    "width": 1600,
+    "height": 999,
+    "variants": [
+      {
+        "file": "sunstudy-morning-wide-640.avif",
+        "width": 640,
+        "format": "avif",
+        "bytes": 5452
+      },
+      {
+        "file": "sunstudy-morning-wide-640.webp",
+        "width": 640,
+        "format": "webp",
+        "bytes": 6052
+      },
+      {
+        "file": "sunstudy-morning-wide-1080.avif",
+        "width": 1080,
+        "format": "avif",
+        "bytes": 10091
+      },
+      {
+        "file": "sunstudy-morning-wide-1080.webp",
+        "width": 1080,
+        "format": "webp",
+        "bytes": 12580
+      },
+      {
+        "file": "sunstudy-morning-wide-1600.avif",
+        "width": 1600,
+        "format": "avif",
+        "bytes": 19700
+      },
+      {
+        "file": "sunstudy-morning-wide-1600.webp",
+        "width": 1600,
+        "format": "webp",
+        "bytes": 24384
+      }
+    ]
+  },
+  "sunstudy-noon-wide": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "file": "sunstudy-noon-wide-640.avif",
+        "width": 640,
+        "format": "avif",
+        "bytes": 6688
+      },
+      {
+        "file": "sunstudy-noon-wide-640.webp",
+        "width": 640,
+        "format": "webp",
+        "bytes": 8076
+      },
+      {
+        "file": "sunstudy-noon-wide-1080.avif",
+        "width": 1080,
+        "format": "avif",
+        "bytes": 12942
+      },
+      {
+        "file": "sunstudy-noon-wide-1080.webp",
+        "width": 1080,
+        "format": "webp",
+        "bytes": 15588
+      },
+      {
+        "file": "sunstudy-noon-wide-1600.avif",
+        "width": 1600,
+        "format": "avif",
+        "bytes": 21475
+      },
+      {
+        "file": "sunstudy-noon-wide-1600.webp",
+        "width": 1600,
+        "format": "webp",
+        "bytes": 27242
+      }
+    ]
+  },
+  "chapel-detail": {
+    "width": 1440,
+    "height": 1800,
+    "variants": [
+      {
+        "file": "chapel-detail-640.avif",
+        "width": 640,
+        "format": "avif",
+        "bytes": 3812
+      },
+      {
+        "file": "chapel-detail-640.webp",
+        "width": 640,
+        "format": "webp",
+        "bytes": 4398
+      },
+      {
+        "file": "chapel-detail-1080.avif",
+        "width": 1080,
+        "format": "avif",
+        "bytes": 6571
+      },
+      {
+        "file": "chapel-detail-1080.webp",
+        "width": 1080,
+        "format": "webp",
+        "bytes": 8776
+      },
+      {
+        "file": "chapel-detail-1440.avif",
+        "width": 1440,
+        "format": "avif",
+        "bytes": 8919
+      },
+      {
+        "file": "chapel-detail-1440.webp",
+        "width": 1440,
+        "format": "webp",
+        "bytes": 13384
+      }
+    ]
+  },
+  "chapel-tall": {
+    "width": 1440,
+    "height": 2160,
+    "variants": [
+      {
+        "file": "chapel-tall-640.avif",
+        "width": 640,
+        "format": "avif",
+        "bytes": 5277
+      },
+      {
+        "file": "chapel-tall-640.webp",
+        "width": 640,
+        "format": "webp",
+        "bytes": 6768
+      },
+      {
+        "file": "chapel-tall-1080.avif",
+        "width": 1080,
+        "format": "avif",
+        "bytes": 9212
+      },
+      {
+        "file": "chapel-tall-1080.webp",
+        "width": 1080,
+        "format": "webp",
+        "bytes": 13010
+      },
+      {
+        "file": "chapel-tall-1440.avif",
+        "width": 1440,
+        "format": "avif",
+        "bytes": 12625
+      },
+      {
+        "file": "chapel-tall-1440.webp",
+        "width": 1440,
+        "format": "webp",
+        "bytes": 18990
+      }
+    ]
+  },
+  "chapel-wide": {
+    "width": 1920,
+    "height": 1200,
+    "variants": [
+      {
+        "file": "chapel-wide-640.avif",
+        "width": 640,
+        "format": "avif",
+        "bytes": 2894
+      },
+      {
+        "file": "chapel-wide-640.webp",
+        "width": 640,
+        "format": "webp",
+        "bytes": 3078
+      },
+      {
+        "file": "chapel-wide-1080.avif",
+        "width": 1080,
+        "format": "avif",
+        "bytes": 4880
+      },
+      {
+        "file": "chapel-wide-1080.webp",
+        "width": 1080,
+        "format": "webp",
+        "bytes": 6126
+      },
+      {
+        "file": "chapel-wide-1440.avif",
+        "width": 1440,
+        "format": "avif",
+        "bytes": 6762
+      },
+      {
+        "file": "chapel-wide-1440.webp",
+        "width": 1440,
+        "format": "webp",
+        "bytes": 8848
+      },
+      {
+        "file": "chapel-wide-1920.avif",
+        "width": 1920,
+        "format": "avif",
+        "bytes": 9144
+      },
+      {
+        "file": "chapel-wide-1920.webp",
+        "width": 1920,
+        "format": "webp",
+        "bytes": 12850
+      }
+    ]
+  },
+  "pavilion-detail": {
+    "width": 1440,
+    "height": 1800,
+    "variants": [
+      {
+        "file": "pavilion-detail-640.avif",
+        "width": 640,
+        "format": "avif",
+        "bytes": 6771
+      },
+      {
+        "file": "pavilion-detail-640.webp",
+        "width": 640,
+        "format": "webp",
+        "bytes": 8250
+      },
+      {
+        "file": "pavilion-detail-1080.avif",
+        "width": 1080,
+        "format": "avif",
+        "bytes": 12000
+      },
+      {
+        "file": "pavilion-detail-1080.webp",
+        "width": 1080,
+        "format": "webp",
+        "bytes": 16096
+      },
+      {
+        "file": "pavilion-detail-1440.avif",
+        "width": 1440,
+        "format": "avif",
+        "bytes": 16167
+      },
+      {
+        "file": "pavilion-detail-1440.webp",
+        "width": 1440,
+        "format": "webp",
+        "bytes": 22944
+      }
+    ]
+  },
+  "pavilion-tall": {
+    "width": 1440,
+    "height": 2160,
+    "variants": [
+      {
+        "file": "pavilion-tall-640.avif",
+        "width": 640,
+        "format": "avif",
+        "bytes": 11867
+      },
+      {
+        "file": "pavilion-tall-640.webp",
+        "width": 640,
+        "format": "webp",
+        "bytes": 16974
+      },
+      {
+        "file": "pavilion-tall-1080.avif",
+        "width": 1080,
+        "format": "avif",
+        "bytes": 20833
+      },
+      {
+        "file": "pavilion-tall-1080.webp",
+        "width": 1080,
+        "format": "webp",
+        "bytes": 30854
+      },
+      {
+        "file": "pavilion-tall-1440.avif",
+        "width": 1440,
+        "format": "avif",
+        "bytes": 29809
+      },
+      {
+        "file": "pavilion-tall-1440.webp",
+        "width": 1440,
+        "format": "webp",
+        "bytes": 44476
+      }
+    ]
+  },
+  "pavilion-wide": {
+    "width": 1920,
+    "height": 1200,
+    "variants": [
+      {
+        "file": "pavilion-wide-640.avif",
+        "width": 640,
+        "format": "avif",
+        "bytes": 8686
+      },
+      {
+        "file": "pavilion-wide-640.webp",
+        "width": 640,
+        "format": "webp",
+        "bytes": 11942
+      },
+      {
+        "file": "pavilion-wide-1080.avif",
+        "width": 1080,
+        "format": "avif",
+        "bytes": 16097
+      },
+      {
+        "file": "pavilion-wide-1080.webp",
+        "width": 1080,
+        "format": "webp",
+        "bytes": 22714
+      },
+      {
+        "file": "pavilion-wide-1440.avif",
+        "width": 1440,
+        "format": "avif",
+        "bytes": 22428
+      },
+      {
+        "file": "pavilion-wide-1440.webp",
+        "width": 1440,
+        "format": "webp",
+        "bytes": 31658
+      },
+      {
+        "file": "pavilion-wide-1920.avif",
+        "width": 1920,
+        "format": "avif",
+        "bytes": 32123
+      },
+      {
+        "file": "pavilion-wide-1920.webp",
+        "width": 1920,
+        "format": "webp",
+        "bytes": 43524
+      }
+    ]
+  },
+  "study-tall": {
+    "width": 1440,
+    "height": 2160,
+    "variants": [
+      {
+        "file": "study-tall-640.avif",
+        "width": 640,
+        "format": "avif",
+        "bytes": 7607
+      },
+      {
+        "file": "study-tall-640.webp",
+        "width": 640,
+        "format": "webp",
+        "bytes": 8954
+      },
+      {
+        "file": "study-tall-1080.avif",
+        "width": 1080,
+        "format": "avif",
+        "bytes": 15032
+      },
+      {
+        "file": "study-tall-1080.webp",
+        "width": 1080,
+        "format": "webp",
+        "bytes": 19064
+      },
+      {
+        "file": "study-tall-1440.avif",
+        "width": 1440,
+        "format": "avif",
+        "bytes": 20768
+      },
+      {
+        "file": "study-tall-1440.webp",
+        "width": 1440,
+        "format": "webp",
+        "bytes": 28020
+      }
+    ]
+  },
+  "study-wide": {
+    "width": 1920,
+    "height": 1200,
+    "variants": [
+      {
+        "file": "study-wide-640.avif",
+        "width": 640,
+        "format": "avif",
+        "bytes": 4634
+      },
+      {
+        "file": "study-wide-640.webp",
+        "width": 640,
+        "format": "webp",
+        "bytes": 4908
+      },
+      {
+        "file": "study-wide-1080.avif",
+        "width": 1080,
+        "format": "avif",
+        "bytes": 9365
+      },
+      {
+        "file": "study-wide-1080.webp",
+        "width": 1080,
+        "format": "webp",
+        "bytes": 11670
+      },
+      {
+        "file": "study-wide-1440.avif",
+        "width": 1440,
+        "format": "avif",
+        "bytes": 13106
+      },
+      {
+        "file": "study-wide-1440.webp",
+        "width": 1440,
+        "format": "webp",
+        "bytes": 17208
+      },
+      {
+        "file": "study-wide-1920.avif",
+        "width": 1920,
+        "format": "avif",
+        "bytes": 18448
+      },
+      {
+        "file": "study-wide-1920.webp",
+        "width": 1920,
+        "format": "webp",
+        "bytes": 25256
+      }
+    ]
+  },
+  "terraces-tall": {
+    "width": 1440,
+    "height": 2160,
+    "variants": [
+      {
+        "file": "terraces-tall-640.avif",
+        "width": 640,
+        "format": "avif",
+        "bytes": 10072
+      },
+      {
+        "file": "terraces-tall-640.webp",
+        "width": 640,
+        "format": "webp",
+        "bytes": 17562
+      },
+      {
+        "file": "terraces-tall-1080.avif",
+        "width": 1080,
+        "format": "avif",
+        "bytes": 18527
+      },
+      {
+        "file": "terraces-tall-1080.webp",
+        "width": 1080,
+        "format": "webp",
+        "bytes": 33694
+      },
+      {
+        "file": "terraces-tall-1440.avif",
+        "width": 1440,
+        "format": "avif",
+        "bytes": 27004
+      },
+      {
+        "file": "terraces-tall-1440.webp",
+        "width": 1440,
+        "format": "webp",
+        "bytes": 46272
+      }
+    ]
+  },
+  "terraces-wide": {
+    "width": 1920,
+    "height": 1200,
+    "variants": [
+      {
+        "file": "terraces-wide-640.avif",
+        "width": 640,
+        "format": "avif",
+        "bytes": 9263
+      },
+      {
+        "file": "terraces-wide-640.webp",
+        "width": 640,
+        "format": "webp",
+        "bytes": 14920
+      },
+      {
+        "file": "terraces-wide-1080.avif",
+        "width": 1080,
+        "format": "avif",
+        "bytes": 17188
+      },
+      {
+        "file": "terraces-wide-1080.webp",
+        "width": 1080,
+        "format": "webp",
+        "bytes": 27814
+      },
+      {
+        "file": "terraces-wide-1440.avif",
+        "width": 1440,
+        "format": "avif",
+        "bytes": 24500
+      },
+      {
+        "file": "terraces-wide-1440.webp",
+        "width": 1440,
+        "format": "webp",
+        "bytes": 40574
+      },
+      {
+        "file": "terraces-wide-1920.avif",
+        "width": 1920,
+        "format": "avif",
+        "bytes": 35113
+      },
+      {
+        "file": "terraces-wide-1920.webp",
+        "width": 1920,
+        "format": "webp",
+        "bytes": 54702
+      }
+    ]
+  },
+  "terraces-detail": {
+    "width": 1440,
+    "height": 1800,
+    "variants": [
+      {
+        "file": "terraces-detail-640.avif",
+        "width": 640,
+        "format": "avif",
+        "bytes": 7150
+      },
+      {
+        "file": "terraces-detail-640.webp",
+        "width": 640,
+        "format": "webp",
+        "bytes": 11784
+      },
+      {
+        "file": "terraces-detail-1080.avif",
+        "width": 1080,
+        "format": "avif",
+        "bytes": 13639
+      },
+      {
+        "file": "terraces-detail-1080.webp",
+        "width": 1080,
+        "format": "webp",
+        "bytes": 21820
+      },
+      {
+        "file": "terraces-detail-1440.avif",
+        "width": 1440,
+        "format": "avif",
+        "bytes": 19588
+      },
+      {
+        "file": "terraces-detail-1440.webp",
+        "width": 1440,
+        "format": "webp",
+        "bytes": 30790
+      }
+    ]
+  }
+}

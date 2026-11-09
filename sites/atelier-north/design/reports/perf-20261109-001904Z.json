@@ -1,0 +1,44 @@
+{
+  "mobile": {
+    "score": 0.81,
+    "lcp": 5169.145,
+    "cls": 0.003,
+    "tbt": 46
+  },
+  "details": {
+    "mobile": {
+      "score": 0.81,
+      "lcp": 5169.145,
+      "cls": 0.003,
+      "tbt": 46,
+      "fcp": 1201.43,
+      "si": 1201.43,
+      "bytes": 742392,
+      "categories": {
+        "performance": 0.81,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 1
+      },
+      "opportunities": [
+        {
+          "id": "unused-css-rules",
+          "title": "Reduce unused CSS",
+          "savingsMs": 150
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "savingsMs": 750
+        }
+      ],
+      "lcpElement": "section.hero > div.hero__frame > picture.hero__image > img · <img src=\"http://localhost:3000/img/pavilion-tall-1080.avif\" width=\"1920\" height=\"1200\" alt=\"Rendered study of a long concrete pavilion at ",
+      "lcpSubparts": {
+        "timeToFirstByte": 3,
+        "resourceLoadDelay": 45,
+        "resourceLoadDuration": 7,
+        "elementRenderDelay": 80
+      }
+    }
+  }
+}

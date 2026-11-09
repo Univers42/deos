@@ -25,3 +25,9 @@ export const str = (v: unknown, d?: string): string | undefined => (typeof v ===
 export const num = (v: unknown, d: number): number => (typeof v === 'string' && v.trim() !== '' && !isNaN(Number(v)) ? Number(v) : d);
 export const list = (v: unknown, d: string[] = []): string[] =>
   v === undefined || v === true ? d : (Array.isArray(v) ? v : [String(v)]).flatMap((s) => s.split(',')).map((s) => s.trim()).filter(Boolean);
+/** '960x540' | '960×540' → [960, 540]. Throws on anything else, before a browser is launched. */
+export const parseSize = (v: string): [number, number] => {
+  const m = /^\s*(\d+)\s*[x×X]\s*(\d+)\s*$/.exec(v);
+  if (!m || !+m[1] || !+m[2]) throw new Error(`--size must be WIDTHxHEIGHT in pixels (got "${v}")`);
+  return [+m[1], +m[2]];
+};

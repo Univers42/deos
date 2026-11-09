@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riser — concept A · Graduated</title>
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url(fonts/schibsted-grotesk-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Schibsted Grotesk"; src: url(fonts/schibsted-grotesk-latin-500-normal.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: "Schibsted Grotesk"; src: url(fonts/schibsted-grotesk-latin-800-normal.woff2) format("woff2"); font-weight: 800; }
+@font-face { font-family: "Martian Mono"; src: url(fonts/martian-mono-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Martian Mono"; src: url(fonts/martian-mono-latin-500-normal.woff2) format("woff2"); font-weight: 500; }
+:root {
+  --page: oklch(0.955 0.004 250);      /* #eef0f3: the studio sweep behind the renders */
+  --sunken: oklch(0.925 0.006 250);    /* #e3e7ea */
+  --ink: oklch(0.24 0.02 255);         /* #192029: graphite shadow */
+  --muted: oklch(0.47 0.015 255);      /* #555b63: satin steel in shade */
+  --rule: oklch(0.84 0.008 250);       /* #c7cbd0: hairline, decorative */
+  --cobalt: oklch(0.48 0.17 262);      /* #2256bb: the silicone seal */
+  --on-cobalt: oklch(0.99 0.002 250);
+  --display: "Schibsted Grotesk", system-ui, sans-serif;
+  --mono: "Martian Mono", ui-monospace, monospace;
+  --m: clamp(20px, 4vw, 64px);
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--page); color: var(--ink); font: 400 18px/1.55 var(--display); }
+.tile-label { font: 400 12px/1.5 var(--mono); color: var(--muted); padding: 14px var(--m); border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; letter-spacing: .02em; }
+.mono { font-family: var(--mono); font-size: 12px; letter-spacing: .02em; }
+/* hero: 12-col, the object in 1-7 with live dimension lines, the words in 8-12 */
+.hero { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; padding: 0 var(--m); min-height: 860px; position: relative; }
+.nav { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; height: 72px; border-bottom: 1px solid var(--rule); }
+.wordmark { font: 800 22px/1 var(--display); letter-spacing: .14em; }
+.nav ul { display: flex; gap: 32px; list-style: none; padding: 0; font-size: 15px; font-weight: 500; }
+.stage { grid-column: 1 / 8; position: relative; display: grid; place-items: center; padding-top: 24px; }
+.stage img { width: 100%; max-width: 760px; aspect-ratio: 1; object-fit: contain; display: block; }
+.dim-v { position: absolute; top: 25.5%; bottom: 13.5%; right: 24px; width: 1px; background: var(--ink); }
+.dim-v::before, .dim-v::after { content: ""; position: absolute; left: -6px; width: 13px; height: 1px; background: var(--ink); }
+.dim-v::before { top: 0; } .dim-v::after { bottom: 0; }
+.dim-v span { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); white-space: nowrap; background: var(--page); padding: 2px 0; }
+.grads { position: absolute; left: 18px; bottom: 200px; display: grid; gap: 22px; }
+.grads span::before { content: ""; display: inline-block; width: 22px; height: 1px; background: var(--ink); vertical-align: middle; margin-right: 8px; }
+.copy { grid-column: 8 / 13; align-self: center; padding-bottom: 80px; }
+h1 { font: 800 clamp(56px, 6.2vw, 96px)/0.94 var(--display); letter-spacing: -0.035em; text-wrap: balance; }
+.deck { margin-top: 28px; max-width: 34ch; color: var(--ink); }
+.actions { margin-top: 36px; display: flex; gap: 24px; align-items: center; }
+.btn { font: 500 16px/1 var(--display); padding: 18px 26px; border-radius: 2px; border: 1px solid transparent; background: var(--cobalt); color: var(--on-cobalt); cursor: pointer; }
+.btn.hover { background: oklch(0.42 0.16 262); }
+.btn.focus { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+.btn.disabled { background: var(--sunken); color: var(--muted); border-color: var(--rule); }
+.btn.secondary { background: transparent; color: var(--ink); border-color: var(--ink); }
+.link { font-weight: 500; color: var(--ink); text-decoration: underline 1px; text-underline-offset: 5px; }
+.readout { position: absolute; left: var(--m); bottom: 28px; display: flex; gap: 28px; color: var(--muted); }
+/* parts section */
+.parts { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; padding: 120px var(--m); border-top: 1px solid var(--rule); background: var(--sunken); }
+.parts h2 { grid-column: 1 / 6; font: 800 56px/1 var(--display); letter-spacing: -0.03em; }
+.parts .lede { grid-column: 1 / 5; margin-top: 20px; color: var(--muted); max-width: 36ch; }
+.parts figure { grid-column: 5 / 9; grid-row: 1 / 4; }
+.parts figure img { width: 100%; display: block; }
+.parts ol { grid-column: 9 / 13; grid-row: 1 / 4; list-style: none; padding: 0; align-self: center; }
+.parts li { display: grid; grid-template-columns: 44px 1fr; gap: 4px 12px; padding: 16px 0; border-top: 1px solid var(--rule); }
+.parts li .n { font: 500 13px/1.5 var(--mono); color: var(--cobalt); }
+.parts li b { font-weight: 500; }
+.parts li .mono { grid-column: 2; color: var(--muted); }
+/* specimen + palette */
+.spec { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; padding: 96px var(--m); border-top: 1px solid var(--rule); }
+.spec h3 { font: 400 12px/1.5 var(--mono); color: var(--muted); margin-bottom: 20px; text-transform: none; }
+.type-row { display: grid; grid-template-columns: 140px 1fr; align-items: baseline; border-top: 1px solid var(--rule); padding: 14px 0; }
+.swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.sw { border: 1px solid var(--rule); }
+.sw i { display: block; height: 72px; }
+.sw div { padding: 10px 12px; font: 400 11px/1.6 var(--mono); }
+.states { display: flex; gap: 16px; margin-top: 28px; flex-wrap: wrap; }
+@media (max-width: 760px) {
+  .tile-label { flex-direction: column; gap: 4px; }
+  .hero, .parts { grid-template-columns: 1fr; }
+  .nav ul { display: none; }
+  .stage, .copy, .parts h2, .parts .lede, .parts figure, .parts ol { grid-column: 1; grid-row: auto; }
+  .stage img { max-width: 100%; }
+  .dim-v { right: 4px; }
+  h1 { font-size: 48px; }
+  .copy { padding-bottom: 96px; }
+  .readout { position: static; padding-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+  .parts { padding: 72px var(--m); } .parts h2 { font-size: 40px; }
+  .spec { grid-template-columns: 1fr; }
+  .swatches { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="tile-label"><span>RISER · concept A — “Graduated”</span><span>Every line on the page is a measurement of the object.</span><span>style tile · 2026-11-09</span></div>
+
+<section class="hero" aria-label="Hero crop">
+  <nav class="nav"><span class="wordmark">RISER</span><ul><li>How it brews</li><li>Parts</li><li>Specification</li><li>Care</li></ul><a class="link" href="#register">Register interest</a></nav>
+  <div class="stage">
+    <img src="img/a-hero.png" alt="Riser stovetop brewer, steel and walnut, three-quarter view (draft Cycles render)">
+    <div class="dim-v mono"><span>174.4 mm</span></div>
+  </div>
+  <div class="copy">
+    <h1>A stovetop brewer you can see into.</h1>
+    <p class="deck">Steel below, borosilicate glass above. Turn it, take it apart, and watch the coffee rise up the column to the line you poured for.</p>
+    <div class="actions"><button class="btn">Register interest</button><a class="link" href="#parts">Take it apart</a></div>
+  </div>
+  <div class="readout mono"><span>drag or ← → to turn</span><span>0°</span><span>steel · walnut</span></div>
+</section>
+
+<section class="parts" id="parts" aria-label="Section sample">
+  <h2>Five parts. Every one unscrews.</h2>
+  <p class="lede">Nothing is glued. Each part is listed as a spare, and each is drawn here at the size it is.</p>
+  <figure><img src="img/a-exploded.png" alt="The five parts lifted apart (draft render)"></figure>
+  <ol>
+    <li><span class="n">01</span><b>Lid and knob</b><span class="mono">steel · walnut · Ø 87.2</span></li>
+    <li><span class="n">02</span><b>Glass chamber</b><span class="mono">borosilicate 2.2 mm · steel collar · handle</span></li>
+    <li><span class="n">03</span><b>Seal and filter plate</b><span class="mono">silicone · perforated steel</span></li>
+    <li><span class="n">04</span><b>Funnel basket</b><span class="mono">steel · 96.6 ml</span></li>
+    <li><span class="n">05</span><b>Boiler and valve</b><span class="mono">steel · brass · 180.0 ml to the valve</span></li>
+  </ol>
+</section>
+
+<section class="spec" aria-label="Type, palette and states">
+  <div>
+    <h3>Type — Schibsted Grotesk 800 / 400 · Martian Mono 400 (measurements only)</h3>
+    <div class="type-row"><span class="mono">display 96</span><span style="font:800 72px/1 var(--display);letter-spacing:-.035em">See into it.</span></div>
+    <div class="type-row"><span class="mono">h2 56</span><span style="font:800 40px/1.05 var(--display);letter-spacing:-.03em">Five parts.</span></div>
+    <div class="type-row"><span class="mono">body 18</span><span>Steam in the boiler pushes the water up through the coffee.</span></div>
+    <div class="type-row"><span class="mono">data 12</span><span class="mono">236.7 ml to the column · 4.881 ml per mm</span></div>
+    <div class="states"><button class="btn">Default</button><button class="btn hover">Hover</button><button class="btn focus">Focus</button><button class="btn disabled">Disabled</button><button class="btn secondary">Secondary</button></div>
+  </div>
+  <div>
+    <h3>Palette — sampled from the renders; WCAG 2 contrast on page</h3>
+    <div class="swatches">
+      <div class="sw"><i style="background:var(--page)"></i><div>page<br>oklch(.955 .004 250)<br>#eef0f3</div></div>
+      <div class="sw"><i style="background:var(--ink)"></i><div>ink<br>#192029<br>14.43 : 1</div></div>
+      <div class="sw"><i style="background:var(--muted)"></i><div>muted<br>#555b63<br>5.98 : 1</div></div>
+      <div class="sw"><i style="background:var(--cobalt)"></i><div>cobalt (seal)<br>#2256bb<br>5.92 : 1 · white on it 6.56</div></div>
+      <div class="sw"><i style="background:var(--sunken)"></i><div>sunken<br>#e3e7ea<br>muted on it 5.47</div></div>
+      <div class="sw"><i style="background:var(--rule)"></i><div>rule<br>#c7cbd0<br>hairline only</div></div>
+    </div>
+    <p class="mono" style="margin-top:24px;color:var(--muted);max-width:60ch">Light: cool studio, key above-left, one soft contact shadow. Material: steel and glass. Signature: “Take it apart” — scroll lifts the five parts off each other along the axis, and the numbered list follows.</p>
+  </div>
+</section>
+</body>
+</html>

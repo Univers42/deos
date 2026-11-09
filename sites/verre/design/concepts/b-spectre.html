@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept B — Du pâle au sombre · VERRE style tile</title>
+<meta name="description" content="Style tile for VERRE concept B: the list is the brand. Eighteen computed wine colours, a page that darkens as you read, Familjen Grotesk with Martian Mono, and one glass that runs through the whole list.">
+<style>
+  @font-face { font-family: "Familjen Grotesk"; src: url(fonts/familjen-grotesk-latin-wght-normal.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+  @font-face { font-family: "Martian Mono"; src: url(fonts/martian-mono-latin-standard-normal.woff2) format("woff2"); font-weight: 100 800; font-stretch: 75% 112.5%; font-display: swap; }
+  :root {
+    /* the page steps darker section by section, like the list: L .30 → .13, hue of the room renders (≈ 48) */
+    --s1: oklch(0.30 0.03 48); --s2: oklch(0.25 0.028 48); --s3: oklch(0.20 0.025 46); --s4: oklch(0.16 0.022 44); --s5: oklch(0.13 0.02 40);
+    --ivory: oklch(0.95 0.015 90); --muted: oklch(0.76 0.025 75);
+    --display: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif; --mono: "Martian Mono", ui-monospace, monospace;
+    --pad: clamp(20px, 4vw, 64px);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--s1); color: var(--ivory); font: 400 18px/1.55 var(--display); }
+  .board { display: flex; justify-content: space-between; gap: 24px; padding: 20px var(--pad); font: 400 11px/1.5 var(--mono); letter-spacing: .02em; color: var(--muted); background: var(--s1); }
+  .board b { color: var(--ivory); font-weight: 500; }
+  .nav { display: flex; justify-content: space-between; align-items: baseline; padding: 18px var(--pad); font: 500 15px/1 var(--display); }
+  .nav .word { font: 700 26px/1 var(--display); letter-spacing: -0.02em; }
+  .nav .open { font: 400 12px/1 var(--mono); color: var(--ivory); }
+  /* hero: #10 object (one glass) + the spectrum as the second subject */
+  .hero { display: grid; grid-template-columns: 7fr 5fr; gap: 24px; padding: 24px var(--pad) 0; align-items: end; background: var(--s1); }
+  .hero h1 { margin: 0 0 28px; font: 700 clamp(64px, 9.6vw, 164px)/.86 var(--display); letter-spacing: -0.045em; }
+  .hero h1 span { display: block; }
+  .hero p { max-width: 36ch; margin: 0 0 28px; }
+  .hero figure { margin: 0; }
+  .hero img { width: 100%; display: block; aspect-ratio: 2 / 3; object-fit: cover; }
+  .hero figcaption { font: 400 11px/1.5 var(--mono); color: var(--muted); padding: 10px 0 0; }
+  .band { padding: 28px var(--pad) 36px; background: var(--s1); }
+  .band img { width: 100%; height: 72px; display: block; }
+  .ticks { display: grid; grid-template-columns: repeat(18, 1fr); font: 400 10px/1 var(--mono); color: var(--muted); margin-top: 8px; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; font: 600 16px/1 var(--display); text-decoration: none; color: var(--s5); background: var(--ivory); border: 2px solid var(--ivory); }
+  .btn.ghost { background: transparent; color: var(--ivory); }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  section { padding: clamp(56px, 7vw, 112px) var(--pad); }
+  .s2 { background: var(--s2); display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; }
+  .s2 .spec { grid-column: 1 / span 7; }
+  .s2 .d1 { font: 700 clamp(48px, 6vw, 96px)/.92 var(--display); letter-spacing: -0.04em; margin: 0 0 18px; }
+  .s2 .d2 { font: 400 20px/1.4 var(--display); margin: 0 0 18px; max-width: 46ch; }
+  .s2 .meta { font: 400 11px/1.6 var(--mono); color: var(--muted); }
+  .s2 .sw { grid-column: 9 / span 4; display: grid; gap: 8px; font: 400 11px/1.4 var(--mono); }
+  .s2 .sw div { display: grid; grid-template-columns: 48px 1fr; gap: 12px; align-items: center; }
+  .s2 .sw i { height: 40px; }
+  .s2 .sw span { color: var(--muted); display: block; }
+  .s3 { background: var(--s3); }
+  .s3 h2 { font: 700 clamp(40px, 4.6vw, 72px)/.95 var(--display); letter-spacing: -0.035em; margin: 0 0 32px; }
+  .r { display: grid; grid-template-columns: 52px 1fr minmax(0, 1.2fr) 80px 80px; gap: 16px; align-items: center; padding: 10px 0; }
+  .r i { height: 36px; }
+  .r .n { font: 600 22px/1.1 var(--display); letter-spacing: -0.01em; }
+  .r .n small { display: block; font: 400 11px/1.4 var(--mono); color: var(--muted); letter-spacing: 0; }
+  .r .h { color: var(--muted); font-size: 15px; }
+  .r .p { font: 400 13px/1 var(--mono); text-align: right; font-variant-numeric: tabular-nums; }
+  .s4 { background: var(--s4); display: grid; grid-template-columns: 5fr 7fr; gap: 24px; align-items: center; }
+  .s4 img { width: 100%; display: block; }
+  .s4 .read { font: 500 13px/1.6 var(--mono); }
+  .s4 .read b { font: 700 64px/1 var(--display); letter-spacing: -0.04em; display: block; margin-bottom: 8px; }
+  .s5 { background: var(--s5); font: 400 11px/1.5 var(--mono); color: var(--muted); display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .s5 .hover { background: oklch(0.85 0.03 80); border-color: oklch(0.85 0.03 80); }
+  .s5 .focus { outline: 2px solid var(--ivory); outline-offset: 4px; }
+  .s5 .disabled { background: transparent; color: var(--muted); border-color: oklch(0.4 0.02 50); }
+  @media (max-width: 760px) {
+    .hero, .s4 { grid-template-columns: 1fr; }
+    .s2 .spec, .s2 .sw { grid-column: 1 / -1; }
+    .r { grid-template-columns: 36px 1fr 56px; }
+    .r .h, .r .p.t { display: none; }
+    .ticks span:nth-child(odd) { visibility: hidden; }
+  }
+</style>
+</head>
+<body>
+<div class="board"><span><b>VERRE · Concept B — Du pâle au sombre</b> · the list is the brand</span><span>Familjen Grotesk + Martian Mono · computed colours · the page darkens as you read · signature: one glass through all 18</span></div>
+<nav class="nav"><span class="word">verre</span><span>The list · Visit · Story</span><span class="open">OPEN TONIGHT 18:00–00:30</span></nav>
+<header class="hero">
+  <div>
+    <h1><span>18 wines.</span><span>Pale to dark.</span></h1>
+    <p>Everything poured by the glass, in a wine bar and kitchen in Marseille. Read the list in colour, then come and taste down it.</p>
+    <div class="actions"><a class="btn" href="#">Book a table</a><a class="btn ghost" href="#">See the list</a></div>
+  </div>
+  <figure><img src="img/single-tall-8.jpg" alt="One glass of Grenache gris, amber, backlit by a candle on a glass-topped counter." width="480" height="720"><figcaption>RENDER · NO. 08 GRENACHE GRIS · 12 CL · 37 MM DEEP</figcaption></figure>
+</header>
+<div class="band"><img src="img/spectrum.svg" alt="The eighteen wines as colours, palest on the left, darkest on the right." width="1800" height="120">
+  <div class="ticks"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span></div></div>
+
+<section class="s2">
+  <div class="spec">
+    <p class="d1">Grenache gris, four weeks on the skins</p>
+    <p class="d2">Familjen Grotesk 700 for display, tight (−4.5%); 400 for reading. Martian Mono for numbers, prices and readouts only.</p>
+    <p class="meta">SCALE 164 ÷ 18 = 9.1× · BODY 18 PX · MONO 11–13 PX · TABULAR FIGURES</p>
+  </div>
+  <div class="sw">
+    <div><i style="background:var(--s1)"></i><div>STEP 1 · L .30<span>top of the page, ivory 10.4:1</span></div></div>
+    <div><i style="background:var(--s3)"></i><div>STEP 3 · L .20</div></div>
+    <div><i style="background:var(--s5)"></i><div>STEP 5 · L .13<span>the end of the night</span></div></div>
+    <div><i style="background:var(--ivory)"></i><div>IVORY<span>all text</span></div></div>
+    <div><i style="background:url(img/spectrum.svg) 0 0 / 100% 100%"></i><div>THE LIST<span>18 computed colours, content only</span></div></div>
+  </div>
+</section>
+
+<section class="s3">
+  <h2>The list, in the order we pour it</h2>
+  <div class="r"><i style="background:#faf7da"></i><span class="n">01 Clairette<small>LANGUEDOC</small></span><span class="h">pressed straight off the skins</span><span class="p t">6 CL 3.5</span><span class="p">12 CL 7</span></div>
+  <div class="r"><i style="background:#f4da96"></i><span class="n">06 Muscat à petits grains<small>ROUSSILLON</small></span><span class="h">five days on the skins</span><span class="p t">6 CL 4.5</span><span class="p">12 CL 8</span></div>
+  <div class="r"><i style="background:#efc172"></i><span class="n">08 Grenache gris<small>ROUSSILLON</small></span><span class="h">four weeks on the skins</span><span class="p t">6 CL 5</span><span class="p">12 CL 9</span></div>
+  <div class="r"><i style="background:#d45a55"></i><span class="n">13 Gamay<small>BEAUJOLAIS</small></span><span class="h">whole bunches</span><span class="p t">6 CL 4.5</span><span class="p">12 CL 8</span></div>
+  <div class="r"><i style="background:#7c1227"></i><span class="n">18 Mourvèdre<small>BANDOL</small></span><span class="h">two years in large casks</span><span class="p t">6 CL 6.5</span><span class="p">12 CL 12</span></div>
+</section>
+
+<section class="s4">
+  <div class="read"><b>No. 18</b>MOURVÈDRE · BANDOL<br>CANDLE THROUGH THE GLASS 8%<br>SIGNATURE: ONE GLASS, PINNED, RUNS THROUGH ALL 18 COLOURS AS YOU SCROLL</div>
+  <img src="img/single-wide-18.jpg" alt="" width="960" height="600">
+</section>
+
+<section class="s5">
+  <a class="btn" href="#">Book a table</a><span>DEFAULT</span>
+  <a class="btn hover" href="#">Book a table</a><span>HOVER</span>
+  <a class="btn focus" href="#">Book a table</a><span>FOCUS</span>
+  <a class="btn disabled" href="#" aria-disabled="true">Fully booked</a><span>DISABLED</span>
+</section>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept B — Section · Atelier North style tile</title>
+<meta name="description" content="Style tile for concept B, Section: drafting paper, a journal serif and sun-path diagrams computed from the site latitude.">
+<style>
+  @font-face { font-family: "Newsreader"; src: url(fonts/newsreader-latin-standard-normal.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: "Newsreader"; src: url(fonts/newsreader-latin-standard-italic.woff2) format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Instrument Sans"; src: url(fonts/instrument-sans-latin-standard-normal.woff2) format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
+  @font-face { font-family: "IBM Plex Mono"; src: url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  :root {
+    --paper: oklch(0.975 0.004 240); --ink: oklch(0.28 0.012 250); --muted: oklch(0.50 0.012 250); --line: oklch(0.82 0.008 250);
+    --sun: oklch(0.68 0.16 50); --sun-ink: oklch(0.55 0.15 45); --grid: oklch(0.93 0.005 240);
+    --display: "Newsreader", Georgia, serif; --text: "Instrument Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --pad: clamp(20px, 4vw, 64px);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--text);
+         background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; }
+  .board-head { display: flex; justify-content: space-between; gap: 24px; padding: 24px var(--pad); border-bottom: 1px solid var(--line); background: var(--paper); font: 400 12px/1.4 var(--mono); color: var(--muted); }
+  .board-head strong { font-weight: 400; color: var(--ink); }
+  .hero { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; padding: clamp(40px, 6vw, 88px) var(--pad); align-items: end; }
+  .hero .copy { grid-column: 1 / span 5; }
+  .hero h1 { margin: 0 0 28px; font: 300 clamp(44px, 5.6vw, 92px)/1 var(--display); letter-spacing: -0.02em; font-variation-settings: "opsz" 72; }
+  .hero h1 em { font-style: italic; }
+  .hero p { margin: 0; max-width: 40ch; }
+  .hero figure { grid-column: 7 / span 6; margin: 0; background: var(--paper); border: 1px solid var(--line); padding: 16px; }
+  .hero figure img { width: 100%; height: auto; display: block; aspect-ratio: 16 / 10; object-fit: cover; }
+  figcaption, .ann { font: 400 12px/1.5 var(--mono); color: var(--muted); margin-top: 10px; }
+  .drawings { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; padding: 0 var(--pad) clamp(40px, 6vw, 88px); }
+  .drawing { background: var(--paper); border: 1px solid var(--line); padding: 20px; }
+  .drawing.sec { grid-column: 1 / span 7; }
+  .drawing.path { grid-column: 8 / span 5; }
+  .drawing h2 { font: 500 13px/1.3 var(--text); letter-spacing: 0.02em; margin: 0 0 12px; font-stretch: 85%; text-transform: none; }
+  svg { width: 100%; height: auto; display: block; overflow: visible; }
+  svg .l { stroke: var(--ink); stroke-width: 1.2; fill: none; }
+  svg .h { stroke: var(--line); stroke-width: 1; fill: none; }
+  svg .ray { stroke: var(--sun); stroke-width: 1.5; fill: none; }
+  svg .lit { fill: var(--sun); opacity: 0.18; }
+  svg .solid { fill: var(--ink); }
+  svg text { font: 400 11px var(--mono); fill: var(--muted); }
+  svg text.sun { fill: var(--sun-ink); }
+  .row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; padding: 0 var(--pad) clamp(48px, 7vw, 96px); align-items: start; }
+  .spec { grid-column: 1 / span 6; background: var(--paper); }
+  .spec .d1 { font: 300 clamp(40px, 4.6vw, 72px)/1 var(--display); margin: 0 0 6px; }
+  .spec .d2 { font: 500 clamp(20px, 2vw, 26px)/1.2 var(--text); font-stretch: 80%; margin: 0 0 18px; }
+  .sw-list { grid-column: 8 / span 5; display: grid; gap: 8px; background: var(--paper); }
+  .sw { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; font: 400 12px/1.4 var(--mono); }
+  .sw i { height: 44px; border: 1px solid var(--line); }
+  .sw b { font-weight: 400; display: block; }
+  .sw span { color: var(--muted); }
+  .actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 20px; }
+  .btn { font: 500 14px/1 var(--text); padding: 14px 20px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); border-radius: 0; }
+  .btn.primary { background: var(--ink); color: var(--paper); }
+  .btn:focus-visible { outline: 2px solid var(--sun-ink); outline-offset: 3px; }
+  .note { grid-column: 1 / -1; font: 400 13px/1.6 var(--mono); color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; background: var(--paper); }
+  @media (max-width: 760px) {
+    .hero .copy, .hero figure, .drawing.sec, .drawing.path, .spec, .sw-list { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<header class="board-head"><strong>Concept B — Section</strong><span>The drawing is the argument: every image sits next to the geometry of its light.</span></header>
+<main>
+  <section class="hero" aria-label="Hero composition">
+    <div class="copy">
+      <h1>Light, <em>measured</em> before it is built.</h1>
+      <p>At 56° north the equinox sun stands 34° above the horizon at noon. The roof of the Hald Pavilion is set so that it reaches 2.4 m past the glass; at the June solstice (57.3°) it stops half a metre short of it.</p>
+    </div>
+    <figure>
+      <img src="img/pavilion.jpg" alt="Rendered study of the pavilion at blue hour beside its reflecting pool" width="1800" height="1125">
+      <figcaption>Study — Hald Pavilion · 56.1° N · equinox noon altitude 33.9°</figcaption>
+    </figure>
+  </section>
+  <section class="drawings" aria-label="Drawings generated from the site latitude">
+    <div class="drawing sec">
+      <h2>Section A–A · noon sun, equinox</h2>
+      <svg id="section" viewBox="0 0 640 260" role="img" aria-label="Section drawing: roof slab on columns, the equinox noon sun ray at 34 degrees reaching 2.4 metres past the glass"></svg>
+    </div>
+    <div class="drawing path">
+      <h2>Sun path · 56.1° N · 21 March / 21 June</h2>
+      <svg id="sunpath" viewBox="0 0 420 260" role="img" aria-label="Sun path diagram: solar altitude against azimuth for the equinox and the summer solstice at 56.1 degrees north"></svg>
+    </div>
+  </section>
+  <section class="row" aria-label="Type, palette and controls">
+    <div class="spec">
+      <p class="d1">Newsreader 300, optical size 72</p>
+      <p class="d2">Instrument Sans 500, width 80 — labels and UI</p>
+      <p>Text runs in Instrument Sans at 16–17 px. Annotations, dimensions and angles are IBM Plex Mono 11–12 px and always carry a unit.</p>
+      <div class="actions"><button class="btn primary" type="button">Start a project conversation</button><button class="btn" type="button">Download the sun study (PDF)</button></div>
+    </div>
+    <div class="sw-list" aria-label="Palette with measured contrast on paper">
+      <div class="sw"><i style="background:var(--paper)"></i><div><b>drafting paper #f4f7f9</b><span>ground</span></div></div>
+      <div class="sw"><i style="background:var(--ink)"></i><div><b>graphite #25292f</b><span>text · 13.57:1</span></div></div>
+      <div class="sw"><i style="background:var(--muted)"></i><div><b>lead #5e646a</b><span>annotations · 5.58:1</span></div></div>
+      <div class="sw"><i style="background:var(--sun-ink)"></i><div><b>sun ink #b64e10</b><span>angle labels · 4.81:1</span></div></div>
+      <div class="sw"><i style="background:var(--sun)"></i><div><b>sun #e4762c</b><span>rays and paths only · 2.83:1</span></div></div>
+      <div class="sw"><i style="background:var(--line)"></i><div><b>line #c0c5c9</b><span>hairlines · 1.62:1</span></div></div>
+    </div>
+    <p class="note">Signature: the section drawing is pinned beside the frame sequence; as you scroll, the drawn sun ray rotates to the frame's sun angle and the lit floor area grows and shrinks. Risk: reads technical and cool; the brief's warmth has to come from the renders alone.</p>
+  </section>
+</main>
+<script>
+  // Everything below is computed from the latitude: no hand-placed angles.
+  const NS = 'http://www.w3.org/2000/svg', rad = Math.PI / 180, LAT = 56.1;
+  const el = (svg, tag, attrs, text) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text) n.textContent = text; svg.appendChild(n); return n; };
+  const altitude = (decl, hourAngle) => Math.asin(Math.sin(LAT * rad) * Math.sin(decl * rad) + Math.cos(LAT * rad) * Math.cos(decl * rad) * Math.cos(hourAngle * rad)) / rad;
+  const azimuth = (decl, hourAngle, alt) => { const c = (Math.sin(decl * rad) - Math.sin(alt * rad) * Math.sin(LAT * rad)) / (Math.cos(alt * rad) * Math.cos(LAT * rad)); const a = Math.acos(Math.max(-1, Math.min(1, c))) / rad; /* clamp: float error at noon gives |c| > 1 → NaN */ return hourAngle > 0 ? 360 - a : a; };
+
+  // Section: 1 m = 40 px; floor at y=200; roof underside 3.51 m above the floor; south edge of the roof at x=80.
+  const s = document.getElementById('section'), m = 40, floor = 200, roofX = 80, glassX = roofX + 2.8 * m, roofH = 3.51 * m;
+  const noon = altitude(0, 0);                              // equinox: declination 0
+  const reach = 3.51 / Math.tan(noon * rad) - 2.8;          // metres past the glass line
+  el(s, 'line', { class: 'h', x1: 0, y1: floor, x2: 640, y2: floor });
+  el(s, 'rect', { class: 'solid', x: roofX - 6, y: floor - roofH - 15, width: 11 * m + 12, height: 15 });
+  for (const x of [roofX + 12, roofX + 10.4 * m]) el(s, 'rect', { class: 'solid', x, y: floor - roofH, width: 6, height: roofH });
+  el(s, 'line', { class: 'l', x1: glassX, y1: floor, x2: glassX, y2: floor - roofH });
+  const hitX = roofX + (3.51 / Math.tan(noon * rad)) * m;
+  el(s, 'polygon', { class: 'lit', points: `${roofX},${floor - roofH} ${hitX},${floor} ${roofX},${floor}` });
+  el(s, 'line', { class: 'ray', x1: roofX - 60, y1: floor - roofH - 60 * Math.tan(noon * rad), x2: hitX, y2: floor });
+  el(s, 'text', { class: 'sun', x: roofX - 56, y: floor - roofH - 48 }, `${noon.toFixed(1)}° · 12:00`);
+  el(s, 'text', { x: glassX + 4, y: floor - roofH + 14 }, 'glass');
+  el(s, 'line', { class: 'l', x1: glassX, y1: floor + 18, x2: hitX, y2: floor + 18 });
+  el(s, 'text', { x: glassX, y: floor + 34 }, `${reach.toFixed(1)} m of sun past the glass`);
+  el(s, 'text', { x: roofX - 6, y: floor - roofH - 22 }, 'roof slab 380 mm · underside +3.51 m');
+
+  // Sun path: azimuth 60–300° → x, altitude 0–60° → y.
+  const p = document.getElementById('sunpath'), X = (az) => 20 + (az - 45) / 270 * 380, Y = (alt) => 230 - alt / 62 * 210;
+  for (const a of [0, 15, 30, 45, 60]) { el(p, 'line', { class: 'h', x1: 20, y1: Y(a), x2: 400, y2: Y(a) }); el(p, 'text', { x: 0, y: Y(a) + 4 }, `${a}°`); }
+  for (const [az, lab] of [[90, 'E'], [180, 'S'], [270, 'W']]) el(p, 'text', { x: X(az) - 4, y: 252 }, lab);
+  for (const [decl, label] of [[0, '21 Mar'], [23.44, '21 Jun']]) {
+    const pts = [];
+    for (let h = -150; h <= 150; h += 2) { const alt = altitude(decl, h); if (alt > 0) pts.push(`${X(azimuth(decl, h, alt)).toFixed(1)},${Y(alt).toFixed(1)}`); }
+    el(p, 'polyline', { class: 'ray', points: pts.join(' ') });
+    el(p, 'text', { class: 'sun', x: X(180) + 6, y: Y(altitude(decl, 0)) - 6 }, `${label} · ${altitude(decl, 0).toFixed(1)}°`);
+  }
+</script>
+</body>
+</html>

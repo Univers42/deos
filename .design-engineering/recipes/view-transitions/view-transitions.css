@@ -1,0 +1,45 @@
+/* view-transitions.css — DEOS recipe: timing and choreography for view-transitions.js morphs.
+   Shared elements get a morph; the rest of the page cross-fades with a short directional drift.
+   Directional types (`forward`, `back`) apply where ViewTransition types are supported; elsewhere the
+   default cross-fade runs. */
+
+:root {
+  --vt-duration: 560ms;
+  --vt-ease: cubic-bezier(0.22, 0.8, 0.18, 1);
+  --vt-drift: 14px;
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--vt-duration);
+  animation-timing-function: var(--vt-ease);
+}
+
+/* The page behind the morph: quick fade with a slight drift in the direction of travel. */
+::view-transition-old(root) { animation: var(--vt-duration) var(--vt-ease) both vt-out; }
+::view-transition-new(root) { animation: var(--vt-duration) var(--vt-ease) both vt-in; }
+:active-view-transition-type(back)::view-transition-old(root) { animation-name: vt-out-back; }
+:active-view-transition-type(back)::view-transition-new(root) { animation-name: vt-in-back; }
+
+@keyframes vt-out      { to   { opacity: 0; translate: 0 calc(var(--vt-drift) * -1); } }
+@keyframes vt-in       { from { opacity: 0; translate: 0 var(--vt-drift); } }
+@keyframes vt-out-back { to   { opacity: 0; translate: 0 var(--vt-drift); } }
+@keyframes vt-in-back  { from { opacity: 0; translate: 0 calc(var(--vt-drift) * -1); } }
+
+/* Shared artwork: same aspect ratio on both sides, so the snapshots scale without distortion. */
+::view-transition-old(vt-art),
+::view-transition-new(vt-art) {
+  height: 100%;
+  object-fit: cover;
+}
+/* Text morphs as a bitmap: keep it short and let the new crisp text win early. */
+::view-transition-group(vt-title) { animation-duration: calc(var(--vt-duration) * 0.85); }
+::view-transition-old(vt-title) { animation: calc(var(--vt-duration) * 0.35) ease-out both vt-fade-out; }
+::view-transition-new(vt-title) { animation: calc(var(--vt-duration) * 0.5) ease-out both vt-fade-in; }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in  { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}

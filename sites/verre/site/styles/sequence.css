@@ -1,0 +1,135 @@
+/* sequence.css — the signature "Pale to dark" (Home §03), live 3D since 2026-11-09 (contracts/home.md §03).
+   The default is the still layout: the frame-30 poster in flow and the six captions as a list, each with its readout.
+   That is what readers get with reduced motion, without JS, without WebGL2, with Save-Data and after an error.
+   motion/flight.js adds .is-live once the 3D gate passes. From then on the recipe's pin and track apply
+   (.design-engineering/recipes/scroll-sequence/scroll-sequence.css, lines 5–45, with tokens for its raw values).
+   Never put overflow: hidden/auto or a transform on an ancestor of [data-seq]: it breaks sticky (recipe, line 3). */
+
+/* ======================================================================== still (default) */
+.flight { padding-top: var(--spacing-section); }
+.flight__intro { padding-bottom: var(--spacing-3xl); }
+.flight__credit { padding-block: var(--spacing-sm) var(--spacing-section); }
+
+.flight__seq { --seq-bg: var(--color-surface-deep); background: var(--seq-bg); }
+.flight__frame { position: relative; }
+.flight__frame [data-seq-poster] { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.flight__band { padding-block: var(--spacing-rest) var(--spacing-2xl); }
+
+/* the progress line is the section's counter line: full in the still, scaled by --seq-progress when live */
+.flight__progress {
+  position: relative;
+  height: var(--size-hairline);
+  margin-inline: var(--spacing-margin);
+  margin-bottom: var(--spacing-lg);
+  background: var(--color-border-hair);
+}
+.flight__progress::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-border-counter);
+  transform-origin: left center;
+}
+
+.flight__captions { grid-column: 1 / -1; }
+.flight__caption {
+  padding-block: var(--spacing-md);
+  border-top: var(--size-hairline) solid var(--color-border-hair);
+  font-size: var(--text-lead);
+  line-height: var(--leading-lead);
+}
+.flight__caption:first-child { border-top: 0; padding-top: 0; }
+.flight__readout {
+  margin-top: var(--spacing-2xs);
+  color: var(--color-text-secondary);
+  font-size: var(--text-meta);
+  line-height: var(--leading-caption);
+  letter-spacing: var(--tracking-caption);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.flight__live { display: none; }
+@media (min-width: 768px) {
+  .flight__captions, .flight__live { grid-column: 1 / span 6; }
+}
+@media (min-width: 1200px) {
+  .flight__captions, .flight__live { grid-column: 1 / span 7; }
+}
+@media (max-width: 767px) {
+  .flight__frame [data-seq-poster] { aspect-ratio: 2 / 3; }
+}
+
+/* ======================================================================== live: the recipe's pin and track */
+.is-live[data-seq] {
+  --seq-frames: 60;                       /* the track keeps the frame sequence's length: 60 × 40 px */
+  --seq-px-per-frame: 40px;               /* INTERACTIONS § Home 3: "a track of 2400 px + 100svh (unchanged)" */
+  position: relative;
+  height: calc(100svh + var(--seq-frames) * var(--seq-px-per-frame));
+}
+.is-live [data-seq-stage] {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.is-live .flight__frame { min-height: 0; }
+.is-live [data-seq-poster],
+.is-live [data-seq-canvas] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+.is-live [data-seq-canvas] {
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+.is-live.is-ready [data-seq-canvas] { opacity: 1; }
+.is-live .flight__progress::after { transform: scaleX(var(--seq-progress, 0)); }
+
+/* captions cross-fade in one place; each keeps its own readout for screen readers, the live line shows it */
+.is-live .flight__captions { display: grid; }
+.is-live .flight__caption {
+  grid-area: 1 / 1;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-in-out);
+}
+.is-live .flight__caption[data-active] { opacity: 1; }
+.is-live:not(.is-ready) .flight__caption[data-seq-from="0"] { opacity: 1; }
+.is-live .flight__caption .flight__readout {
+  position: absolute;
+  width: var(--size-hairline);
+  height: var(--size-hairline);
+  contain: paint;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.is-live .flight__live {
+  display: block;
+  grid-column: 1 / -1;
+  margin-top: var(--spacing-xs);
+  color: var(--color-text-secondary);
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-caption);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.is-live .flight__band { padding-block: var(--spacing-rest) var(--spacing-xl); }
+
+/* phones: the scene is full width and 62svh tall, the words under it inside the pin (INTERACTIONS § Home 3) */
+@media (max-width: 767px) {
+  .is-live [data-seq-stage] { grid-template-rows: 62svh auto; align-content: start; }
+  .is-live .flight__frame { margin-top: var(--size-header); }
+}
+
+/* Belt and braces: the gate never adds .is-live under reduced motion, and nothing pins if a class lingers. */
+@media (prefers-reduced-motion: reduce) {
+  .is-live[data-seq] { height: auto; }
+  .is-live [data-seq-stage] { position: relative; height: auto; display: block; }
+  .is-live [data-seq-canvas] { display: none; }
+  .is-live .flight__caption { opacity: 1; transition: none; }
+}

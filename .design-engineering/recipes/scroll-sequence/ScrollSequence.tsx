@@ -4,13 +4,13 @@
 // which create-next-app sets by default). Import the CSS once, e.g. in app/layout.tsx.
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
-import { mountSequence, type SequenceManifest, type SequenceOptions } from './scroll-sequence.js';
+import { mountSequence, type SequenceOptions } from './scroll-sequence.js';
 
 type Caption = { from: number; to: number; content: ReactNode };
 
 export type ScrollSequenceProps = {
   /** URL of manifest.json (frame URLs resolve against it) or an inline manifest. Keep it referentially stable. */
-  manifest: string | SequenceManifest;
+  manifest: SequenceOptions['manifest'];
   /** The LCP still and reduced-motion fallback. Render it with the same art as the frames. */
   poster: { src: string; width: number; height: number; alt: string };
   /** Accessible name for the section, e.g. "The headphones, deconstructed". */
@@ -50,7 +50,7 @@ export function ScrollSequence({
   return (
     <section ref={ref} data-seq aria-label={label} className={className} style={style}>
       <div data-seq-stage>
-        {/* Plain <img>: next/image would add a srcset the canvas does not need; keep priority + dimensions. */}
+        {/* A plain img element: next/image would add a srcset the canvas does not need; keep priority + dimensions. */}
         <img
           data-seq-poster
           src={poster.src}

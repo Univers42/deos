@@ -1,0 +1,49 @@
+{
+  "site": "atelier-north",
+  "runId": "20261109-121127Z-verify",
+  "url": "http://localhost:3000",
+  "pages": [
+    "/",
+    "/work/",
+    "/work/hald-pavilion/",
+    "/work/saltholm-chapel/",
+    "/contact/"
+  ],
+  "at": "2026-11-09T12:18:42.189Z",
+  "floorsFailed": [],
+  "findings": [],
+  "interact": {
+    "links": {
+      "checked": 6,
+      "broken": []
+    },
+    "anchors": {
+      "missing": []
+    },
+    "focus": {
+      "checked": 19,
+      "invisible": [],
+      "hiddenFocus": []
+    },
+    "mobileNav": {
+      "found": true,
+      "opens": true,
+      "closesOnEscape": true,
+      "note": ""
+    },
+    "forms": [],
+    "consoleErrors": [],
+    "reducedMotion": {
+      "animated": true,
+      "respects": true,
+      "note": "running animations 0 → 0 with reduce (infinite: 0 → 0); reduced-motion media rule present"
+    }
+  },
+  "perf": null,
+  "build": {
+    "build": "pass",
+    "lint": "skip",
+    "notes": []
+  },
+  "tells": []
+}

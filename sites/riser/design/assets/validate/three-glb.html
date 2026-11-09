@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#eef0f3}canvas{display:block}#log{position:fixed;left:8px;bottom:8px;font:12px monospace}</style>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script></head>
+<body><div id="log">loading</div><script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+const q = new URLSearchParams(location.search);
+const log = (s) => { document.getElementById('log').textContent = s; window.__result = s; };
+window.addEventListener('error', (e) => log('ERROR ' + e.message));
+try {
+  const man = await (await fetch('models/riser.model.json')).json();
+  const W = innerWidth, H = innerHeight;
+  const r = new THREE.WebGLRenderer({ antialias: true });
+  r.setSize(W, H); r.setPixelRatio(1); r.toneMapping = THREE.NeutralToneMapping;
+  document.body.appendChild(r.domElement);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color('#eef0f3');
+  const env = await new HDRLoader().loadAsync('hdri/riser-studio-1k.hdr');
+  env.mapping = THREE.EquirectangularReflectionMapping; scene.environment = env;
+  const gltf = await new GLTFLoader().loadAsync('models/riser.glb');
+  scene.add(gltf.scene);
+  let tris = 0, meshes = 0; const mats = new Set();
+  gltf.scene.traverse(o => { if (o.isMesh) { meshes++; tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; mats.add(o.material.name); } });
+  const exploded = q.has('exploded'); const coffee = parseFloat(q.get('coffee') || '0');
+  if (exploded) for (const [k, mm] of Object.entries(man.explode_offsets_mm)) gltf.scene.getObjectByName(k).position.y += mm / 1000;
+  const c = gltf.scene.getObjectByName('coffee'); if (c) { c.visible = coffee > 0.5; c.scale.y = coffee / 150; }
+  const cam = man.camera, fov = cam.fov_deg_vertical, el = THREE.MathUtils.degToRad(cam.elevation_deg);
+  const ty = exploded ? cam.exploded_target_y_m : cam.target_y_m, rad = exploded ? cam.exploded_radius_m : cam.radius_m;
+  const half = THREE.MathUtils.degToRad(fov / 2);
+  const effHalf = W < H ? Math.atan(Math.tan(half) * W / H) : half;
+  const d = rad / Math.sin(Math.atan(Math.tan(effHalf) * cam.fill_short_side));  // riser.py camera_for()
+  const camera = new THREE.PerspectiveCamera(fov, W / H, 0.01, 10);
+  camera.position.set(0, ty + d * Math.sin(el), d * Math.cos(el)); camera.lookAt(0, ty, 0);
+  r.render(scene, camera);
+  gltf.scene.updateMatrixWorld(true);
+  const bb = (n) => { const o = gltf.scene.getObjectByName(n); if (!o) return 'missing'; const b = new THREE.Box3().setFromObject(o); return [b.min.y*1000, b.max.y*1000].map(v=>v.toFixed(2)).join('..'); };
+  const proj = (v) => { const q = v.clone().project(camera); return [((q.x+1)/2*W).toFixed(1), ((1-q.y)/2*H).toFixed(1)]; };
+  const t150 = new THREE.Box3().setFromObject(gltf.scene.getObjectByName('tick_150')).getCenter(new THREE.Vector3());
+  const az = Math.atan2(t150.x, t150.z); const lvl = new THREE.Vector3(39.8e-3*Math.sin(az), 0.10123, 39.8e-3*Math.cos(az));
+  window.__proj = 'tick150 ' + t150.toArray().map(v=>(v*1000).toFixed(1)) + ' -> ' + proj(t150) + ' | coffee edge same azimuth -> ' + proj(lvl) + ' | front -> ' + proj(new THREE.Vector3(0,0.10123,0.0398)) + ' | back -> ' + proj(new THREE.Vector3(0,0.10123,-0.0398));
+  window.__bb = ['coffee','tick_50','tick_100','tick_150','tick_200','glass','seal_plate','collar'].map(n => n + ':' + bb(n)).join(' ');
+  log(`OK meshes=${meshes} tris=${tris} materials=${[...mats].sort().join(',')} webgl2=${r.capabilities.isWebGL2 ?? 'n/a'} calls=${r.info.render.calls}`);
+} catch (e) { log('ERROR ' + (e && e.message || e)); }
+</script></body></html>

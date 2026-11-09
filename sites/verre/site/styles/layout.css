@@ -1,0 +1,76 @@
+/* layout.css — the grid (4 / 8 / 12 columns), section rhythm and the counter line.
+   Media queries cannot read custom properties: each breakpoint literal names its token. */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--spacing-gutter);
+  padding-inline: var(--spacing-margin);
+}
+.grid > * { grid-column: 1 / -1; min-width: 0; }
+
+.section { padding-block: var(--spacing-section); }
+/* Pages without a hero render: the fixed header sits over the first section's top padding. */
+.section--first { padding-top: calc(var(--size-header) + var(--spacing-section)); }
+
+/* ---------- the counter line (ART_DIRECTION "Composition signature") ----------
+   One per section, full content width. The section's content stands on it (--spacing-rest above);
+   captions and meta sit below it. */
+.counter {
+  border-top: var(--size-hairline) solid var(--color-border-counter);
+  margin-top: var(--spacing-rest);
+}
+.counter + .caption,
+.counter + .meta,
+.below-counter { margin-top: var(--spacing-sm); }
+
+/* Block-level stacks */
+.stack > * + * { margin-top: var(--spacing-lg); }
+.stack--tight > * + * { margin-top: var(--spacing-md); }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  align-items: center;
+}
+
+/* ---------- column placements, named by their 12-column position ---------- */
+/* tablet: 8 columns (--breakpoint-md, 768px) */
+@media (min-width: 768px) {
+  .grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .c1-5 { grid-column: 1 / span 3; }
+  .c1-6 { grid-column: 1 / span 4; }
+  .c1-7 { grid-column: 1 / span 5; }
+  .c1-8 { grid-column: 1 / span 6; }
+  .c7-12 { grid-column: 4 / span 5; }
+  .c8-12 { grid-column: 5 / span 4; }
+  .c9-12 { grid-column: 6 / span 3; }
+}
+/* desktop: 12 columns (--breakpoint-xl, 1200px) */
+@media (min-width: 1200px) {
+  .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .c1-5 { grid-column: 1 / span 5; }
+  .c1-6 { grid-column: 1 / span 6; }
+  .c1-7 { grid-column: 1 / span 7; }
+  .c1-8 { grid-column: 1 / span 8; }
+  .c7-12 { grid-column: 7 / span 6; }
+  .c8-12 { grid-column: 8 / span 5; }
+  .c9-12 { grid-column: 9 / span 4; }
+}
+
+/* Bottom-aligned splits: both sides end on the same counter line. */
+.split { align-items: end; }
+.split > .counter { grid-column: 1 / -1; }
+
+.section-gap { margin-top: var(--spacing-2xl); }
+.section-gap-sm { margin-top: var(--spacing-lg); }
+
+/* Reversed split (Home §05): the text comes first in the source, the rows sit first on the grid. */
+@media (min-width: 768px) {
+  .split--reversed > .split__text,
+  .split--reversed > .split__rows { grid-row: 1; }
+}
+/* Phones: splits stack, with room between the blocks that stand on the same counter line. */
+@media (max-width: 767px) {
+  .split > * + *:not(.counter, .below-counter) { margin-top: var(--spacing-2xl); }
+}

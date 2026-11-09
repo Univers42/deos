@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll film · still path · DEOS recipe</title>
+<style>
+/* The still path of the scroll film: what reduced-motion, Save-Data, no-WebGL2 and 3D-error visitors get, and what
+   every visitor sees before the live film is ready. Each chapter is in normal flow with its own still, nothing pinned,
+   nothing hidden. Each still is drawn here from the chapter's keyframe through the same camera maths as the live film
+   (camera.ts project + film.ts toCanvas, inlined), so the object sits opposite the chapter's words, as it will live. */
+:root {
+  --color-page: #f1ede6;
+  --color-ink: #1d1b18;
+  --color-muted: #5d574e;
+  --color-rule: #cfc7ba;
+  --color-accent: #8a4b1f;
+  --font-text: system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--color-page); color: var(--color-ink); font: 1rem/1.55 var(--font-text); }
+header, .chapter { max-width: 1200px; margin-inline: auto; padding: clamp(1.5rem, 4vw, 3rem); }
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.05; margin: 0 0 0.75rem; max-width: 18ch; }
+.lede { color: var(--color-muted); max-width: 60ch; margin: 0; }
+.chapter { display: grid; gap: clamp(1rem, 3vw, 3rem); align-items: center; border-top: 1px solid var(--color-rule); }
+@media (min-width: 900px) {
+  .chapter { grid-template-columns: 7fr 5fr; }
+  .chapter[data-text="left"] { grid-template-columns: 5fr 7fr; }
+  .chapter[data-text="left"] .chapter__words { order: -1; }
+}
+.chapter__still { margin: 0; aspect-ratio: 1; width: 100%; max-width: 640px; justify-self: center; }
+.chapter__still svg { width: 100%; height: 100%; display: block; }
+.chapter__still figcaption { font: 0.8rem/1.4 var(--font-mono); color: var(--color-muted); margin-top: 0.5rem; }
+.kicker { font: 0.8rem/1 var(--font-mono); letter-spacing: 0.04em; color: var(--color-accent); margin: 0 0 0.5rem; }
+h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.1; margin: 0 0 0.75rem; }
+.chapter__words p { max-width: 46ch; }
+.pose { font: 0.8rem/1.5 var(--font-mono); color: var(--color-muted); }
+</style>
+</head>
+<body>
+<header>
+  <p class="kicker">DEOS recipe · scroll-film · still path</p>
+  <h1>One object, one camera, four chapters.</h1>
+  <p class="lede">Live, a single camera glides between these keyframes as the visitor scrolls. Here each chapter shows its own still: the same keyframe, the same framing beside the words, with no canvas, no pin and nothing hidden.</p>
+</header>
+
+<main>
+  <section class="chapter" data-k="0" data-text="right" aria-labelledby="c0">
+    <figure class="chapter__still"><svg role="img" aria-labelledby="c0-alt"><title id="c0-alt">The stand-in object, front view, slightly from above</title></svg><figcaption class="pose"></figcaption></figure>
+    <div class="chapter__words"><p class="kicker">01 · K0, the poster</p><h2 id="c0">The hero frame is the poster.</h2><p>The first keyframe is the poster's own camera, so the live canvas can cross-fade over it with nothing moving.</p></div>
+  </section>
+  <section class="chapter" data-k="1" data-text="right" aria-labelledby="c1">
+    <figure class="chapter__still"><svg role="img" aria-labelledby="c1-alt"><title id="c1-alt">Close-up, low and level, on the middle of the body</title></svg><figcaption class="pose"></figcaption></figure>
+    <div class="chapter__words"><p class="kicker">02 · K1, close</p><h2 id="c1">Down and in, beside the words.</h2><p>The camera comes down to the detail this chapter is about. The frame offset keeps the object on the left, clear of this column.</p></div>
+  </section>
+  <section class="chapter" data-k="2" data-text="left" aria-labelledby="c2">
+    <figure class="chapter__still"><svg role="img" aria-labelledby="c2-alt"><title id="c2-alt">The object seen from 70 degrees round, pulled back</title></svg><figcaption class="pose"></figcaption></figure>
+    <div class="chapter__words"><p class="kicker">03 · K2, round</p><h2 id="c2">The words change sides, so does the object.</h2><p>Swinging round and pulling back reads as one move because both ease with smootherstep and start and end at rest.</p></div>
+  </section>
+  <section class="chapter" data-k="3" data-text="left" aria-labelledby="c3">
+    <figure class="chapter__still"><svg role="img" aria-labelledby="c3-alt"><title id="c3-alt">Looking down over the rim from above</title></svg><figcaption class="pose"></figcaption></figure>
+    <div class="chapter__words"><p class="kicker">04 · K3, over the rim</p><h2 id="c3">Up and over, to look inside.</h2><p>The last keyframe rises above the top. Scrolling back plays the film in reverse, frame for frame.</p></div>
+  </section>
+</main>
+
+<script>
+// camera.ts + film.ts, inlined (the demo loads nothing).
+const rad = (d) => (d * Math.PI) / 180;
+const LENS = { fovDeg: 30, fill: 0.92, zoom: 1.05 };
+const R = 0.133;
+const KEYS = [
+  { az: 0, el: 10, radius: R, targetY: 0.087, ox: 0.5, oy: 0.5 },
+  { az: 0, el: 4, radius: 0.62 * R, targetY: 0.096, ox: 0.5, oy: 0.5 },
+  { az: 70, el: 14, radius: 0.16, targetY: 0.12, ox: 0.5, oy: 0.5 },
+  { az: 20, el: 34, radius: 0.5 * R, targetY: 0.15, ox: 0.5, oy: 0.5 },
+];
+const fitDistance = (r, fov, aspect, fill) => { const t = Math.tan(rad(fov / 2)); return r / Math.sin(Math.atan(Math.min(t, t * aspect) * fill)); };
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = (a) => { const l = Math.hypot(...a); return [a[0] / l, a[1] / l, a[2] / l]; };
+function project(p, pt) {
+  const d = fitDistance(p.radius, LENS.fovDeg, 1, LENS.fill);
+  const eye = [d * Math.cos(rad(p.el)) * Math.sin(rad(p.az)), p.targetY + d * Math.sin(rad(p.el)), d * Math.cos(rad(p.el)) * Math.cos(rad(p.az))];
+  const f = norm(sub([0, p.targetY, 0], eye)), r = norm(cross(f, [0, 1, 0])), u = cross(r, f), v = sub(pt, eye);
+  const depth = dot(v, f), t = Math.tan(rad(LENS.fovDeg / 2)) / LENS.zoom;
+  return [(dot(v, r) / (depth * t) + 1) / 2, (1 - dot(v, u) / (depth * t)) / 2];
+}
+// A stand-in object: a 46 mm cylinder, 170 mm tall, a handle out to +x. Rings and verticals, drawn as ink lines.
+const ring = (y, r = 0.046) => Array.from({ length: 49 }, (_, i) => [r * Math.sin((i / 48) * 2 * Math.PI), y, r * Math.cos((i / 48) * 2 * Math.PI)]);
+const LINES = [ring(0), ring(0.06), ring(0.12), ring(0.17), ring(0.17, 0.02),
+  ...Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * 2 * Math.PI; return [[0.046 * Math.sin(a), 0, 0.046 * Math.cos(a)], [0.046 * Math.sin(a), 0.17, 0.046 * Math.cos(a)]]; }),
+  [[0.046, 0.075, 0], [0.15, 0.075, 0.06]], [[0.046, 0.085, 0], [0.15, 0.085, 0.06]]];
+const NS = 'http://www.w3.org/2000/svg';
+document.querySelectorAll('.chapter').forEach((sec) => {
+  const p = KEYS[Number(sec.dataset.k)];
+  const svg = sec.querySelector('svg');
+  svg.setAttribute('viewBox', '0 0 1000 1000');
+  for (const line of LINES) {
+    const el = document.createElementNS(NS, 'polyline');
+    el.setAttribute('points', line.map((pt) => project(p, pt).map((c) => (c * 1000).toFixed(1)).join(',')).join(' '));
+    el.setAttribute('fill', 'none');
+    el.setAttribute('stroke', 'var(--color-ink)');
+    el.setAttribute('stroke-width', '2');
+    el.setAttribute('vector-effect', 'non-scaling-stroke');
+    svg.append(el);
+  }
+  sec.querySelector('.pose').textContent = `az ${p.az}° · el ${p.el}° · radius ${(p.radius * 1000).toFixed(0)} mm · target ${(p.targetY * 1000).toFixed(0)} mm`;
+});
+</script>
+</body>
+</html>

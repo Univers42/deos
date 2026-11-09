@@ -1,0 +1,215 @@
+{
+  "depth": "express",
+  "answers": {
+    "1": {
+      "answer": "[inferred from the lead's brief, 2026-11-09: 'stunning and working, with a really personalised touch… model view'; product choice assumed, delegated] RISER is a fictional demonstration brand that makes one object: the Riser stovetop brewer, a coffee maker for the hob whose upper chamber is borosilicate glass, so you watch the coffee rise up a steel column and fill the chamber. The site is the product's home: a real 3D model the visitor can turn, take apart and configure (body finish, handle wood), plus how it brews, what each part is made of, the measured specification, care and spare parts, and a way to register interest.",
+      "source": "inferred",
+      "at": "2026-11-09T00:40:59.086Z",
+      "followups": [
+        {
+          "question": "What do 'stunning', 'personalised' and 'model view' mean for this site, concretely?",
+          "answer": "[assumption, delegated] Stunning: the product is large on screen, lit like a studio product shot (key, rim, soft fill, real contact shadow), and the live model looks as good as the Cycles poster. Personalised: one idea that could not be moved to another brand (the coffee you can watch rise, measured graduations drawn where the volume really is), not a theme. Model view: the visitor turns the real glTF model, takes it apart into its five parts and switches finishes; it never captures page scroll and always has a poster fallback.",
+          "at": "2026-11-09T00:41:12.772Z"
+        }
+      ]
+    },
+    "5": {
+      "answer": "[assumption] This is a stovetop brewer you can see into: the coffee rises up a steel column into a glass chamber, and the object on screen is the real model, which you can turn and look at from every side.",
+      "source": "assumed",
+      "at": "2026-11-09T00:40:59.086Z"
+    },
+    "6": {
+      "answer": "[assumption] Stovetop brewers are opaque aluminium or steel, and their sites show a packshot and a lifestyle photo. Riser's upper chamber is glass, so the brew is visible; the site shows the actual object as a live model with every part, material and measurement named, and every number is measured from that model.",
+      "source": "assumed",
+      "at": "2026-11-09T00:40:59.091Z"
+    },
+    "7": {
+      "answer": "[assumption] (1) What it is and how it brews: steam pressure pushes water up through the coffee and you watch it arrive in the glass. (2) What it is made of, part by part: stainless steel boiler and collar, borosilicate glass chamber, silicone seal, brass safety valve, walnut or ash handle; every part unscrews and is listed as a spare. (3) Its exact size and capacity, measured from the model, and the finishes you can choose.",
+      "source": "assumed",
+      "at": "2026-11-09T00:40:59.091Z"
+    },
+    "9": {
+      "answer": "[inferred from the brief and AGENTS.md] Disappointed if it looks like a template shop page or a generic 3D demo (a grey model spinning on a gradient), if the 3D is slow, crops or breaks on a phone, or if the copy invents reviews, awards, ratings or numbers.",
+      "source": "inferred",
+      "at": "2026-11-09T00:40:59.091Z"
+    },
+    "13": {
+      "answer": "[assumption] Never: a theme-store product page with stars, badges and a carousel; a dark coffee-shop mood with beans, burlap and latte art; Italian-flag nostalgia; cream + terracotta; a purple-gradient tech look; orbit controls that capture the page scroll; a 'Loading 0–100%' gate.",
+      "source": "assumed",
+      "at": "2026-11-09T00:40:59.092Z"
+    },
+    "15": {
+      "answer": "[assumption] Pre-launch: make people understand and want the brewer, and collect interest before it is on sale (there is no shop). Secondary: teach how to brew with it and how to care for it.",
+      "source": "assumed",
+      "at": "2026-11-09T00:40:59.092Z"
+    },
+    "16": {
+      "answer": "[assumption] Register interest: leave an email (and the finish you chose) to be told when Riser is available. In this demo the form stores nothing and says so. Price and availability stay [PLACEHOLDER].",
+      "source": "assumed",
+      "at": "2026-11-09T00:40:59.092Z"
+    },
+    "26": {
+      "answer": "[assumption] A home coffee maker who already owns a burr grinder and brews every morning on the hob; cares how things work and what they are made of; buys few objects and keeps them for years. Secondary: someone choosing a considered gift for that person.",
+      "source": "assumed",
+      "at": "2026-11-09T00:40:59.092Z"
+    },
+    "30": {
+      "answer": "[assumption] Deciding whether this brewer is worth buying: what it is made of, how tall and wide it is, how much coffee it makes, whether it suits their hob, what it looks like from every side, how it comes apart for cleaning, and whether spare parts exist.",
+      "source": "assumed",
+      "at": "2026-11-09T00:40:59.092Z"
+    },
+    "35": {
+      "answer": "[assumption] Curiosity first (I want to look inside it), then calm confidence (I understand exactly what it is and how it works), then a small pleasure in the object: light through the glass, the grain of the handle, the click of parts.",
+      "source": "assumed",
+      "at": "2026-11-09T00:40:59.092Z"
+    },
+    "36": {
+      "answer": "[assumption] Showing everything: the real object from every side, each part named with its material, measurements that match the model to the millimetre, spare parts listed, plain language, no hype, no fake reviews, and an honest demo disclosure.",
+      "source": "assumed",
+      "at": "2026-11-09T00:40:59.093Z"
+    },
+    "41": {
+      "answer": "[assumption] A quiet engineer who cooks: precise, plain-spoken, a little dry; explains how things work rather than selling; pleased by small mechanical details and happy to show the inside.",
+      "source": "assumed",
+      "at": "2026-11-09T00:40:59.093Z"
+    },
+    "42": {
+      "answer": "[assumption] Measured, transparent, tactile, unhurried, exact.",
+      "source": "assumed",
+      "at": "2026-11-09T00:40:59.093Z"
+    },
+    "50": {
+      "answer": "[assumption] Avoid: coffee-brown everything with beans and burlap; Italian tricolour; black and gold; cream + terracotta; purple or indigo gradients; neon accents on near-black; glossy chrome CSS gradients.",
+      "source": "assumed",
+      "at": "2026-11-09T00:40:59.093Z"
+    },
+    "53": {
+      "answer": "[assumption, delegated] The references are chosen during research: a direct competitor in coffee gear, a hardware maker that shows objects precisely, and one excellent site from outside the category. Each is analysed in design/references/.",
+      "source": "assumed",
+      "at": "2026-11-09T00:40:59.093Z"
+    },
+    "56": {
+      "answer": "[assumption] Product pages that bury the object under lifestyle photography and promo banners; 3D viewers with default grey lighting, no shadow and scroll-capturing orbit controls; spec tables with rounded marketing numbers.",
+      "source": "assumed",
+      "at": "2026-11-09T00:40:59.093Z"
+    },
+    "58": {
+      "answer": "[assumption] Restrained and exact on the page, with one expressive moment where the product is live: turn it, take it apart, watch the coffee rise.",
+      "source": "assumed",
+      "at": "2026-11-09T00:40:59.094Z"
+    },
+    "62": {
+      "answer": "[inferred from the brief] Essential. The product is a real 3D model built procedurally in Blender 5.2.2 and exported as glTF (GLB) for the live viewer; posters and stills are Cycles renders of the same model. No photography and no illustration beyond measured line drawings of the same geometry.",
+      "source": "inferred",
+      "at": "2026-11-09T00:40:59.094Z"
+    },
+    "64": {
+      "answer": "[assumption] A centred hero with two buttons over a gradient; a row of three icon cards ('Durable · Elegant · Sustainable'); a testimonial carousel; stock kitchen photos; a 3D model floating with no shadow and default lighting; an eyebrow label above every heading.",
+      "source": "assumed",
+      "at": "2026-11-09T00:40:59.094Z"
+    },
+    "66": {
+      "answer": "[assumption] A small site around one product: Home (the product page: live viewer, how it brews, parts and materials, finishes, specification, register interest), How to brew (the guide), Care & parts (cleaning and the spare-parts list), Register interest (form and confirmation). Final structure in SITEMAP.md.",
+      "source": "assumed",
+      "at": "2026-11-09T00:42:23.060Z"
+    },
+    "81": {
+      "answer": "[assumption] Land → see the object (poster, then live) → turn it and take it apart → choose a finish → read size and capacity → register interest with that finish already filled in.",
+      "source": "assumed",
+      "at": "2026-11-09T00:42:23.061Z"
+    },
+    "97": {
+      "answer": "[assumption] The product name and what it is in one line; the object itself, large (poster first, then live); the primary action (Register interest); a visible hint that the object can be turned.",
+      "source": "assumed",
+      "at": "2026-11-09T00:42:23.066Z"
+    },
+    "124": {
+      "answer": "[assumption] Light theme. One deliberate tonal change is allowed only if the art direction ties it to content.",
+      "source": "assumed",
+      "at": "2026-11-09T00:42:23.067Z"
+    },
+    "141": {
+      "answer": "[assumption] Important but contained: the live model is the point; everything else is quiet. Motion must explain the object (how it turns, comes apart, fills), never decorate.",
+      "source": "assumed",
+      "at": "2026-11-09T00:42:23.067Z"
+    },
+    "142": {
+      "answer": "[assumption] A calm page with one immersive moment: the brewer live in a pinned stage.",
+      "source": "assumed",
+      "at": "2026-11-09T00:42:23.067Z"
+    },
+    "158": {
+      "answer": "[assumption] Phones and laptops equally: product links are often opened on a phone, and the closer look happens on a laptop. The live model must work on a mid-range phone, and a poster replaces it when WebGL, Save-Data or reduced motion say so.",
+      "source": "assumed",
+      "at": "2026-11-09T00:42:23.068Z"
+    },
+    "171": {
+      "answer": "[inferred from the repo] Starting from scratch in sites/riser (created with bin/deos new on 2026-11-09). Next.js 16 static export + React 19 + React Three Fiber per the three-hero recipe; someone else builds the app later.",
+      "source": "inferred",
+      "at": "2026-11-09T00:42:23.068Z"
+    },
+    "213": {
+      "answer": "[inferred from the brief] Generated locally: the product is modelled procedurally in Blender 5.2.2 and exported as GLB; posters and stills are Cycles renders of the same model; the studio environment (HDRI) is rendered locally too. No stock, no AI image generation.",
+      "source": "inferred",
+      "at": "2026-11-09T00:42:23.068Z"
+    },
+    "238": {
+      "answer": "[assumption] Ambitious in one place (the live model and its signature moment), safe and polished everywhere else.",
+      "source": "assumed",
+      "at": "2026-11-09T00:40:59.094Z"
+    },
+    "240": {
+      "answer": "[assumption] Exactness and honest materials: the object shown truthfully, large, in real light; nothing rounded up or invented; a fast page where the 3D never blocks reading.",
+      "source": "assumed",
+      "at": "2026-11-09T00:40:59.094Z",
+      "followups": [
+        {
+          "question": "Premium is a vague word: what would a visitor see that proves it here?",
+          "answer": "[assumption] They would see: the object at 60%+ of the first viewport on desktop; materials that read as steel, glass, silicone, brass and wood in both the poster and the live model; dimensions to the millimetre with units; no badges, no discount banners, no stars; LCP under 2.5 s with the poster.",
+          "at": "2026-11-09T00:41:13.163Z"
+        }
+      ]
+    },
+    "244": {
+      "answer": "[inferred from AGENTS.md and the lead's brief] No. No invented testimonials, reviews, awards, press, ratings or sales counts. Specifications only when measured from the model; price and availability stay [PLACEHOLDER: …]; a demo disclosure sits in the footer of every page.",
+      "source": "inferred",
+      "at": "2026-11-09T00:40:59.095Z"
+    }
+  },
+  "stages": {
+    "1": {
+      "confirmed": true,
+      "at": "2026-11-09T00:41:13.563Z",
+      "summary": "Playback, stage 1 (delegated by dlesieur; lead's brief 2026-11-09). FROM THE BRIEF: a 'model view' product site, stunning and working, with a personalised touch; a real 3D model the visitor can turn, inspect and configure; honest content with a demo disclosure; no invented reviews or numbers. MY ASSUMPTIONS (approved together later): the product is the Riser stovetop brewer, whose upper chamber is borosilicate glass so the coffee is visible as it rises; the brand is fictional and pre-launch, so the primary action is 'Register interest' (a demo form that stores nothing), and price and availability are [PLACEHOLDER]. The five-second message: a stovetop brewer you can see into, shown as the real model. Difference from competitors: glass where others are opaque, and every part, material and measurement named and measured from the model. Three things to communicate: how it brews, what it is made of part by part (and that every part is a spare), and its exact size, capacity and finishes. Failure: a template shop page or a grey spinning 3D demo, a 3D that breaks on phones, invented claims. Never: stars and carousels, coffee-shop browns, Italian nostalgia, cream + terracotta, purple gradients, scroll-capturing orbit controls, loading gates."
+    },
+    "2": {
+      "confirmed": true,
+      "at": "2026-11-09T00:41:25.389Z",
+      "summary": "Playback, stage 2 (all assumptions, delegated by dlesieur 2026-11-09). Ideal visitor: a home coffee maker who already owns a burr grinder and brews on the hob every morning, cares how things work and what they are made of, and buys few objects to keep for years; secondary, a gift buyer for that person. Problem on arrival: deciding whether this brewer is worth it, which means materials, size, capacity, hob suitability, every side of the object, how it comes apart, and whether spare parts exist. Emotional arc: curiosity (I want to look inside), calm confidence (I understand exactly what it is), then pleasure in the object. Trust comes from showing everything: the real model from every side, each part named with its material, millimetre-exact measurements that match the model, a spare-parts list, plain words and an honest demo disclosure. INFERENCE: this audience reads specs, so specifications are content, not a footer table; and they will test the viewer on a phone."
+    },
+    "3": {
+      "confirmed": true,
+      "at": "2026-11-09T00:41:25.750Z",
+      "summary": "Playback, stage 3 (assumptions, delegated by dlesieur 2026-11-09; #62 inferred from the brief). Personality: a quiet engineer who cooks: precise, plain-spoken, a little dry, explains rather than sells. Visual adjectives: measured, transparent, tactile, unhurried, exact. Avoid coffee-brown with beans and burlap, Italian tricolour, black and gold, cream + terracotta, purple gradients, neon on near-black, chrome CSS gradients. References are chosen in research: a direct coffee-gear competitor, a hardware maker that shows objects precisely, and an excellent site outside the category. Disliked: lifestyle photography that buries the object, default-grey 3D viewers with orbit controls that capture scroll, rounded marketing numbers. Restrained page, one expressive live moment; ambitious in one place only. Imagery: the procedural Blender model as glTF for the live viewer, and Cycles renders of the same model for posters and stills; no stock, no AI images. Generic would be: a centred gradient hero, three icon cards, testimonial carousels, a floating shadowless model, eyebrows on every heading. Premium means exactness and honest materials, the object large in real light, a fast page."
+    },
+    "4": {
+      "confirmed": true,
+      "at": "2026-11-09T01:53:11.559Z",
+      "summary": "Playback, stage 4 (assumptions, delegated by dlesieur 2026-11-09). Pages: the product page is the home page (stage, Watch it rise, parts, materials, specification, register band), plus How to brew, Care and spare parts, and Register interest with the finish in the query string (SITEMAP.md). Main journey: land, see the object live, turn it and take it apart, choose a finish, read size and capacity, register interest with that finish filled in (USER_FLOWS.md flow 1). Above the fold: product name and what it is, the object large (poster then live), the primary action, a hint that it turns. INFERENCE: price and availability are placeholders shown honestly under the controls; every number comes from riser.model.json."
+    },
+    "5": {
+      "confirmed": true,
+      "at": "2026-11-09T01:53:12.697Z",
+      "summary": "Playback, stage 5 (assumptions). Light theme only, one tonal band (sunken) for the parts. Animation matters but is contained: the live model and one signature moment (Watch it rise), everything else quiet; calm page, one immersive pinned stage. Phones and laptops equally; the 3D gates to a poster under reduced motion, Save-Data or no WebGL2 (INTERACTIONS.md)."
+    },
+    "6": {
+      "confirmed": true,
+      "at": "2026-11-09T01:53:13.835Z",
+      "summary": "Playback, stage 6 (inferred from the repo and the brief). Starting from scratch in sites/riser: Next.js 16 static export, React 19, R3F at the three-hero recipe pins; imagery generated locally in Blender 5.2.2 (GLB + Cycles stills + a rendered studio HDRI); no stock, no AI images. Someone else builds the app; this phase delivers the design record and the assets."
+    }
+  },
+  "assumptionsApproved": {
+    "at": "2026-11-09T00:42:23.411Z",
+    "by": "claude (delegated by dlesieur, 2026-11-09)"
+  }
+}

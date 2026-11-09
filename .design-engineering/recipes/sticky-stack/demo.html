@@ -302,7 +302,7 @@ export function mountStickyStack(list, options = {}) {
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const useJS = !reduced && (mode === 'js' || (mode === 'auto' && !CSS.supports('animation-timeline: view()')));
-  const cleanups = [];
+  /** @type {Array<() => void>} */ const cleanups = [];
   let raf = 0;
 
   if (useJS) {

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept A — Hours · Atelier North style tile</title>
+<meta name="description" content="Style tile for concept A, Hours: warm paper, a light Garamond display and the day-to-dusk sequence.">
+<style>
+  @font-face { font-family: "Cormorant Garamond"; src: url(fonts/cormorant-garamond-latin-300-normal.woff2) format("woff2"); font-weight: 300; font-display: swap; }
+  @font-face { font-family: "Cormorant Garamond"; src: url(fonts/cormorant-garamond-latin-300-italic.woff2) format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Cormorant Garamond"; src: url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Hanken Grotesk"; src: url(fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: "IBM Plex Mono"; src: url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  :root {
+    --paper: oklch(0.955 0.012 85); --ink: oklch(0.25 0.012 60); --muted: oklch(0.47 0.014 60);
+    --lamp: oklch(0.68 0.12 65); --lamp-ink: oklch(0.52 0.11 60); --dusk: oklch(0.70 0.035 240); --rule: oklch(0.86 0.012 80); --on-image: oklch(0.97 0.01 85);
+    --display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif; --text: "Hanken Grotesk", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --pad: clamp(20px, 4vw, 64px);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--text); }
+  .board-head { display: flex; justify-content: space-between; gap: 24px; align-items: baseline; padding: 28px var(--pad); border-bottom: 1px solid var(--rule); font: 400 12px/1.4 var(--mono); letter-spacing: 0.04em; color: var(--muted); }
+  .board-head strong { font-weight: 400; color: var(--ink); }
+  .hero { position: relative; height: min(78vh, 760px); min-height: 520px; overflow: hidden; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 62%; }
+  .hero-copy { position: absolute; left: var(--pad); top: clamp(40px, 7vh, 88px); }
+  .hero h1 { margin: 0; font: 300 clamp(48px, 7.4vw, 124px)/0.98 var(--display); letter-spacing: -0.015em; color: var(--ink); text-wrap: balance; max-width: 13ch; }
+  .hero h1 em { font-style: italic; }
+  .hero .cap { position: absolute; left: var(--pad); bottom: 24px; font: 400 12px/1.4 var(--mono); color: var(--on-image); letter-spacing: 0.03em; }
+  .wrap { padding: clamp(48px, 8vw, 120px) var(--pad); display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; }
+  .spec { grid-column: 1 / span 7; }
+  .spec .d1 { font: 300 clamp(44px, 6vw, 96px)/1 var(--display); margin: 0 0 8px; letter-spacing: -0.01em; }
+  .spec .d2 { font: 300 italic clamp(28px, 3.2vw, 44px)/1.15 var(--display); margin: 0 0 28px; }
+  .spec p { max-width: 58ch; margin: 0 0 16px; }
+  .spec .meta { font: 400 12px/1.5 var(--mono); color: var(--muted); letter-spacing: 0.03em; }
+  .swatches { grid-column: 9 / span 4; display: grid; gap: 10px; align-content: start; }
+  .sw { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: center; font: 400 12px/1.4 var(--mono); }
+  .sw i { height: 52px; border: 1px solid var(--rule); }
+  .sw b { display: block; font-weight: 400; color: var(--ink); }
+  .sw span { color: var(--muted); }
+  .spread { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; border-top: 1px solid var(--rule); padding-top: 48px; }
+  .spread figure { grid-column: 1 / span 7; margin: 0; }
+  .spread figure img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 38% 50%; display: block; }
+  .spread figcaption { margin-top: 10px; font: 400 12px/1.5 var(--mono); color: var(--muted); }
+  .spread .txt { grid-column: 9 / span 4; align-self: end; }
+  .spread h2 { font: 300 clamp(36px, 3.6vw, 56px)/1.04 var(--display); margin: 0 0 20px; }
+  .spread p { margin: 0 0 24px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+  .link { color: var(--ink); text-decoration: none; border-bottom: 1px solid currentColor; padding: 6px 0; font-weight: 500; }
+  .link:hover { color: var(--lamp-ink); }
+  .btn { background: var(--ink); color: var(--paper); border: 0; padding: 15px 22px; font: 500 15px/1 var(--text); border-radius: 2px; }
+  .btn:focus-visible, .link:focus-visible { outline: 2px solid var(--lamp-ink); outline-offset: 4px; }
+  .states { font: 400 12px/1.5 var(--mono); color: var(--muted); margin-top: 12px; }
+  .note { grid-column: 1 / -1; font: 400 13px/1.6 var(--mono); color: var(--muted); border-top: 1px solid var(--rule); padding-top: 24px; }
+  @media (max-width: 760px) {
+    .hero { height: 86vh; }
+    .hero img { object-position: 22% 60%; }
+    .spec, .swatches, .spread figure, .spread .txt { grid-column: 1 / -1; }
+    .spread figure img { aspect-ratio: 4 / 5; }
+  }
+</style>
+</head>
+<body>
+<header class="board-head"><strong>Concept A — Hours</strong><span>The day is the material: warm paper, a light Garamond, and one long walk from morning to dusk.</span></header>
+<main>
+  <section class="hero" aria-label="Hero crop">
+    <img src="img/pavilion.jpg" alt="Rendered study of a long concrete pavilion at blue hour, its lit interior doubled in a reflecting pool, spruce forest behind" width="1800" height="1125">
+    <div class="hero-copy"><h1>We draw the sun <em>before</em> the walls.</h1></div>
+    <p class="cap">Study — Hald Pavilion, Jutland · blue hour, room lit · board-marked concrete, oak, glass</p>
+  </section>
+  <div class="wrap">
+    <section class="spec" aria-label="Type specimen">
+      <p class="d1">Cormorant Garamond 300</p>
+      <p class="d2">Display, italic for the one turn of phrase</p>
+      <p>Hanken Grotesk for reading: an even, warm grotesque that keeps long project texts calm at 17–19 px. The display runs from 96 to 128 px on desktop — at least 5× the body — and never in caps.</p>
+      <p class="meta">IBM Plex Mono 12 px — captions only: place · year · material · sun angle</p>
+    </section>
+    <section class="swatches" aria-label="Palette with measured contrast on paper">
+      <div class="sw"><i style="background:var(--paper)"></i><div><b>paper #f4f0e7</b><span>ground</span></div></div>
+      <div class="sw"><i style="background:var(--ink)"></i><div><b>ink #26201c</b><span>text · 14.06:1</span></div></div>
+      <div class="sw"><i style="background:var(--muted)"></i><div><b>muted #615953</b><span>captions · 6.01:1</span></div></div>
+      <div class="sw"><i style="background:var(--lamp-ink)"></i><div><b>lamp ink #965719</b><span>links on hover · 5.00:1</span></div></div>
+      <div class="sw"><i style="background:var(--lamp)"></i><div><b>lamp #cb8740</b><span>light only, never text · 2.60:1</span></div></div>
+      <div class="sw"><i style="background:var(--dusk)"></i><div><b>dusk #8ba2b2</b><span>sky band, decorative · 2.33:1</span></div></div>
+    </section>
+    <section class="spread" aria-label="Section sample: asymmetric spread">
+      <figure>
+        <img src="img/pavilion.jpg" alt="The pavilion colonnade and lit interior, cropped to a portrait detail" width="1800" height="1125">
+        <figcaption>Study — Hald Pavilion · 2025 · 14 columns at 2.3 m, roof slab 380 mm</figcaption>
+      </figure>
+      <div class="txt">
+        <h2>A roof, a pool, and the evening arriving twice.</h2>
+        <p>The pool sits south of the room, so at dusk the light comes once from the sky and once from the water. We set the roof height from the sun study, not from the programme.</p>
+        <div class="actions"><button class="btn" type="button">Start a project conversation</button><a class="link" href="#hours">Read the study</a></div>
+        <p class="states">States: rest · hover (lamp ink) · focus 2 px lamp-ink ring, 4 px offset</p>
+      </div>
+    </section>
+    <p class="note">Signature: one scroll-scrubbed sequence (72 frames) — the camera walks the pool while the sun runs from morning to dusk and the room lights up. Everything else: clip reveals under 900 ms. Risk: the closest to the references (Norm, Vipp); it must win on light and scale, not on novelty.</p>
+  </div>
+</main>
+</body>
+</html>

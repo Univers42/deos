@@ -1,0 +1,231 @@
+{
+  "url": "https://noma.dk/",
+  "capturedAt": "2026-11-09T00:41:50.168Z",
+  "census": {
+    "fontFamilies": [
+      {
+        "value": "roobert",
+        "count": 32
+      },
+      {
+        "value": "reckless",
+        "count": 31
+      },
+      {
+        "value": "reckless-neue",
+        "count": 21
+      }
+    ],
+    "fontSizes": [
+      {
+        "value": "15px",
+        "count": 25
+      },
+      {
+        "value": "16px",
+        "count": 23
+      },
+      {
+        "value": "30px",
+        "count": 20
+      },
+      {
+        "value": "18px",
+        "count": 9
+      },
+      {
+        "value": "12px",
+        "count": 3
+      },
+      {
+        "value": "36px",
+        "count": 2
+      },
+      {
+        "value": "14px",
+        "count": 1
+      },
+      {
+        "value": "17px",
+        "count": 1
+      }
+    ],
+    "fontWeights": [
+      {
+        "value": "400",
+        "count": 79
+      },
+      {
+        "value": "700",
+        "count": 4
+      },
+      {
+        "value": "500",
+        "count": 1
+      }
+    ],
+    "textColors": [
+      {
+        "value": "#29382b",
+        "count": 62
+      },
+      {
+        "value": "#0c251b",
+        "count": 15
+      },
+      {
+        "value": "#000000",
+        "count": 4
+      },
+      {
+        "value": "#ffffff",
+        "count": 2
+      },
+      {
+        "value": "#ecefdf",
+        "count": 1
+      }
+    ],
+    "bgColors": [
+      {
+        "value": "#ffffff",
+        "count": 2
+      },
+      {
+        "value": "#000000",
+        "count": 1
+      },
+      {
+        "value": "#465443",
+        "count": 1
+      },
+      {
+        "value": "#29382b",
+        "count": 1
+      }
+    ],
+    "radii": [
+      {
+        "value": "1px",
+        "count": 1
+      }
+    ],
+    "shadows": [],
+    "spacing": [
+      {
+        "value": "16px",
+        "count": 46
+      },
+      {
+        "value": "20px",
+        "count": 35
+      },
+      {
+        "value": "40px",
+        "count": 30
+      },
+      {
+        "value": "15px",
+        "count": 16
+      },
+      {
+        "value": "60px",
+        "count": 14
+      },
+      {
+        "value": "8px",
+        "count": 10
+      },
+      {
+        "value": "4px",
+        "count": 6
+      },
+      {
+        "value": "23px",
+        "count": 6
+      },
+      {
+        "value": "80px",
+        "count": 4
+      },
+      {
+        "value": "12px",
+        "count": 3
+      },
+      {
+        "value": "110px",
+        "count": 2
+      },
+      {
+        "value": "30px",
+        "count": 2
+      },
+      {
+        "value": "36px",
+        "count": 2
+      },
+      {
+        "value": "9px",
+        "count": 2
+      },
+      {
+        "value": "7px",
+        "count": 2
+      },
+      {
+        "value": "13px",
+        "count": 2
+      },
+      {
+        "value": "2px",
+        "count": 1
+      },
+      {
+        "value": "841px",
+        "count": 1
+      },
+      {
+        "value": "42px",
+        "count": 1
+      },
+      {
+        "value": "18px",
+        "count": 1
+      }
+    ],
+    "unique": {
+      "fontFamilies": 3,
+      "fontSizes": 8,
+      "textColors": 5,
+      "bgColors": 4,
+      "radii": 1,
+      "shadows": 0,
+      "spacing": 23
+    },
+    "bodySize": 16,
+    "maxHeading": 72,
+    "maxDisplay": 72,
+    "tokenAdherence": {
+      "colorUses": 0,
+      "offTokenUses": 0,
+      "offTokenRatio": null,
+      "offTokenColors": [],
+      "radiusUses": 0,
+      "offRadiusUses": 0
+    }
+  },
+  "tells": [
+    {
+      "id": "default-display-font",
+      "detail": "headings set in a default family: reckless-neue, arial"
+    },
+    {
+      "id": "repetitive-grid",
+      "detail": "10 identical-size <img> items in header#masthead > div.header-image-container:nth-of-type(1)"
+    },
+    {
+      "id": "default-display-font",
+      "detail": "headings set in a default family: reckless-neue, arial"
+    }
+  ]
+}

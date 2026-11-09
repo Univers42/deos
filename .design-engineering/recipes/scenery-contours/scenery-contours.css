@@ -1,0 +1,20 @@
+/* scenery-contours.css — DEOS recipe. Host box for mountContours(). The ground token is the poster: it shows
+   before JS runs and in print, and every frame starts from the same colour. */
+
+.scenery {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--color-scenery-ground);
+}
+
+.scenery__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media print { .scenery__canvas { display: none; } }

@@ -125,7 +125,7 @@
   ],
   "hardFloors": {
     "about": "Any floor failure fails the round regardless of total (Anthropic: hard per-criterion thresholds).",
-    "deterministic": ["no console errors", "no uncaught page errors", "no horizontal overflow", "no content stuck hidden", "no critical/serious axe violations"]
+    "deterministic": ["page not blocked by bot protection", "no console errors", "no uncaught page errors", "no horizontal overflow", "no content stuck hidden (text or lazy images)", "no critical/serious axe violations", "mobile navigation works"]
   },
   "bands": [
     { "min": 93, "label": "Exceptional candidate — requires human sign-off" },

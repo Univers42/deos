@@ -1,6 +1,6 @@
 # DEOS — Design Engineering OS · Architecture
 
-> Status: v0.1 architecture, 2026-11-08. Grounded in `RESEARCH_REPORT.md` and the notes in `.design-engineering/research/`.
+> Status: v0.1 architecture, 2026-11-08; updated 2026-11-09 with the additions listed in §12. Grounded in [`RESEARCH_REPORT.md`](RESEARCH_REPORT.md) and the notes in `.design-engineering/research/`. Companion documents: [README](README.md), [INSTALLATION](INSTALLATION.md), [TOOLING_GUIDE](TOOLING_GUIDE.md), [WORKFLOW](WORKFLOW.md), [AGENT_GUIDE](AGENT_GUIDE.md), [QUALITY_STANDARDS](QUALITY_STANDARDS.md), [DESIGN_PLAYBOOK](DESIGN_PLAYBOOK.md), [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
 
 ## 1. What problem this solves
 
@@ -34,6 +34,7 @@ harness_frontend/
 ├── AGENTS.md                 agent-agnostic operating manual (any AI)
 ├── CLAUDE.md                 Claude Code entry (imports AGENTS.md, adds Claude specifics)
 ├── bin/deos                  CLI shim → node .design-engineering/scripts/deos.ts
+├── bin/playwright-mcp        Playwright MCP launcher pinned to the engine's Chromium
 ├── .mcp.json                 playwright (pinned), figma, shadcn, context7
 ├── .claude/
 │   ├── settings.json         hooks + permissions
@@ -48,7 +49,7 @@ harness_frontend/
 │   ├── discovery/            question bank + interview protocol
 │   ├── evaluations/          rubric, critic schema, calibration anchors
 │   ├── references/           captured reference sites + analyses (shared across sites)
-│   ├── templates/            the 12 project docs, tokens, contracts
+│   ├── templates/            the 13 project docs, tokens, contracts
 │   ├── research/             Phase-1 research notes (evidence for decisions)
 │   └── reports/              harness self-verification reports
 └── sites/<site>/
@@ -128,16 +129,16 @@ Node ≥ 22.18 runs the TypeScript directly through native type stripping, so th
 | `discovery next\|record\|progress <site>` | Deterministic question batches per stage and depth; answer recording; coverage. |
 | `approve <site> <doc>` / `gate <site> <phase>` | Human approval ledger; machine-checked gates. |
 | `tokens build\|check <site>` | DTCG → CSS variables + Tailwind v4 `@theme`; WCAG contrast pairs; scale sanity. |
-| `capture <site\|url>` | 5 viewports. Folds at native resolution, section crops, full page, contact sheet, motion strips. Fonts and images settled; lazy content triggered. Console and network logged. |
-| `audit <run>` | Deterministic checks: axe WCAG 2.2 AA, overflow, clipping, tap targets, sticky obstruction, line length, content stuck hidden, placeholders, broken images, meta, **style census vs tokens**, **template-tell heuristics**. |
+| `capture <site\|url>` | 5 viewports. Folds at native resolution, section crops, full page, contact sheet, motion strips. Fonts and images settled; lazy content triggered. Console and network logged. Also runs the deterministic audit (there is no separate `audit` command; `--no-audit` skips it): axe WCAG 2.2 AA, overflow, clipping, tap targets, sticky obstruction, line length, content stuck hidden, placeholders, broken and upscaled images, meta, **style census vs tokens**, **template-tell heuristics**. Detects bot walls, bounds the wait for `load`, and can hide cookie dialogs on third-party pages (§12). |
 | `interact <site\|url>` | Link crawl, anchors, keyboard focus visibility, mobile navigation, form smoke tests. |
 | `perf <site\|url>` | Lighthouse on the Playwright Chromium (mobile and desktop). |
 | `diff <runA> <runB>` | Pixel diffs per viewport and section; flags changes outside the targeted section. |
 | `critique validate <file>` | Schema and evidence check of a critic review (screenshot paths must exist in the run). |
 | `score <site>` | Weighted 100-point scorecard: floors, caps, deltas vs. the previous round. |
 | `verify <site>` | capture + audit + interact (+perf) → a verification receipt for hooks and gates. |
-| `refs capture <url>` | Capture a reference site into the shared library for analysis. |
-| `images optimize` / `frames extract\|render` | AVIF/WebP pipelines. Video→frames through ffmpeg. **3D scene→frames** rendered headlessly with deterministic time stepping. |
+| `refs capture <url>` | Capture a reference site into the shared library for analysis. Always hides consent overlays; refuses to keep a bot-walled capture (§12). |
+| `serve <site>` | Static server for a site's export so capture, verify and interact can reach it (§12). |
+| `images optimize` / `frames extract\|encode\|render` | AVIF/WebP pipelines. Video→frames through ffmpeg. **3D scene→frames** rendered headlessly with deterministic time stepping. `encode` takes an optional separate portrait set for phones (§12). |
 | `checkpoint <site> <msg>` | Local git commit with the enforced author, no co-author trailer. |
 
 ## 8. Hooks: deterministic enforcement
@@ -145,10 +146,10 @@ Node ≥ 22.18 runs the TypeScript directly through native type stripping, so th
 | Event | Script | Effect |
 |---|---|---|
 | SessionStart | `session-start.ts` | Injects site status and environment problems (≤ 10k chars). |
-| PreToolUse `Write\|Edit` | `guard.ts` | (a) Per-agent write scopes. (b) Build gate: app code can't be written before the direction, UX and system are approved. Can be overridden per site. |
-| PostToolUse `Write\|Edit` | `post-edit.ts` | Design lint of the changed file (off-token colours, `transition: all`, `outline: none`, missing alt or dimensions, default fonts, lorem, fade-only motion, layout-property animation), returned as `additionalContext`. Marks the site "dirty". |
+| PreToolUse `Write\|Edit\|MultiEdit\|NotebookEdit` | `guard.ts` | (a) Per-agent write scopes. (b) Build gate: app code can't be written before the direction, UX and system are approved. Can be overridden per site. |
+| PostToolUse `Write\|Edit\|MultiEdit` | `post-edit.ts` | Design lint of the changed file (off-token colours, `transition: all`, `outline: none`, missing alt or dimensions, default fonts, lorem, fade-only motion, layout-property animation), returned as `additionalContext`. Marks the site "dirty". |
 | Stop | `stop-verify.ts` | Blocks finishing when a site's UI changed after its last verification. Respects `stop_hook_active`. |
-| SubagentStop | `subagent-stop.ts` | The critic must leave a valid review; the engineer must leave a fresh capture. |
+| SubagentStop | `stop-verify.ts` (the same script as Stop) | The critic must leave a review validated in the last 3 hours; the design-engineer, motion-designer and performance-engineer must leave a fresh capture. |
 
 Hooks stay under 5 seconds and are idempotent: several other installed plugins also hook PostToolUse and Stop (`research/04-local-plugins.md`).
 
@@ -176,7 +177,7 @@ The full specification is in `QUALITY_STANDARDS.md`. Summary:
   - build, types and lint 6
 - **Accessibility (10):** axe impact-weighted, focus, reduced motion.
 - **Performance (10):** Lighthouse and vitals.
-- **Hard floors** fail the round regardless of total: art direction, originality and typography ≥ 6/10; no serious or critical axe violations; no console errors; no horizontal overflow.
+- **Hard floors** fail the round regardless of total. Criterion floors (`rubric.json`): art direction, originality and typography ≥ 6/10, composition ≥ 5, runtime health ≥ 3. Deterministic floors (`findings.ts`): no serious or critical axe violations, no console or uncaught page errors, no horizontal overflow, no content stuck hidden, no broken mobile navigation, no bot-wall capture. Exact lists in `QUALITY_STANDARDS.md`.
 - Deterministic deductions take the maximum per criterion, so they don't stack across viewports.
 - Score bands never claim a commercial value. Bands above 85 require human sign-off.
 
@@ -193,7 +194,35 @@ The full specification is in `QUALITY_STANDARDS.md`. Summary:
 ## 11. Extending DEOS
 
 - **New knowledge:** add a markdown file under `knowledge/` and register it in `knowledge/INDEX.md`.
-- **New recipe:** add `recipes/<name>/` (README, code, `demo.html`). The test suite renders every demo.
+- **New recipe:** add `recipes/<name>/` (README, code, `demo.html`) and register it in `recipes/INDEX.md`. `scripts/test/recipes.test.ts` fails if a recipe has no README, is not in the index, ships browser code without a `demo.html`, or if its demo logs console errors, requests anything off-origin, or (under reduced motion) leaves content stuck hidden. It runs desktop, mobile and desktop with reduced motion.
 - **New check:** add a module under `scripts/checks/` and a defect to `fixtures/defects/` that proves it fires.
 - **New agent or skill:** follow `AGENT_GUIDE.md`. Declare its write scope in `scripts/lib/scopes.ts`.
 - **Distribution:** the `.claude/` adapter can be packaged as a plugin (agent-level hooks then move to plugin hooks; see `research/09-claude-code-features.md`).
+
+## 12. Additions since v0.1
+
+Each item was checked against the code on 2026-11-09. Tests are in `.design-engineering/scripts/test/capture.integration.test.ts` unless noted.
+
+| Feature | Where | Behaviour |
+|---|---|---|
+| **Bot-wall detection** | `detectBotWall()` in `scripts/lib/capture.ts`; finding `page-blocked` in `lib/findings.ts` | After the page settles, the title and the first 2000 characters of body text are matched against challenge phrases ("verify you are human", "just a moment", "captcha", and others). A hit sets the viewport's `blocked` field, raises a `blocker` finding and fails the floor "page blocked by bot protection". `refs capture` renames the output to `<slug>.BLOCKED-<timestamp>` and exits 1. Test: "bot walls are detected and fail the floors". |
+| **Consent hiding for reference captures** | `hideConsentOverlays()` in `capture.ts`; flag `--hide-consent`; `refs capture` always sets it | Finds fixed or sticky elements covering more than 1% of the viewport whose text mentions cookies or consent and that hold an accept, reject or settings control, plus empty near-full-viewport backdrops; sets them to `display: none` and releases an `overflow-y: hidden` scroll lock. It never clicks, so no consent is given. Meant for third-party pages only: on the site under test the banner is part of the review, and `verify` does not pass the flag. Hidden element names are recorded per viewport (`consentHidden`). Test: "reference captures hide cookie-consent overlays without clicking them". |
+| **`load-timeout` finding** | `capture.ts` (`loadTimeoutMs`, default 30 s); `findings.ts` | A page that never fires `load` (a stuck third-party request) no longer aborts the capture. The wait is bounded; the capture continues from DOM ready and records `loadTimedOut`, which becomes a `major` finding under `performance`. Test: "a resource that never finishes loading does not abort the capture". |
+| **`deos serve`** | `deos.ts`, `lib/server.ts` | Serves `<site>/<appDir>/<dir>` (default `out`) on 127.0.0.1 at the port of `appUrl` or `--port`, with the export's `404.html` for unknown paths, so a static export can be captured without a dev server. The demo site's `start` script calls it. |
+| **Portrait mobile frame sets** | `frames encode --mobile-src <dir>`, `encodeFrames()` in `lib/media.ts` | Phones get a separately composed portrait render instead of a downscaled crop of the landscape film. The two folders must hold the same number of frames, or encoding throws. Test: `test/media.test.ts`. |
+| **"Seen visible" tracking** | `inpageScrollThrough()` and `inpageMeasure()` in `scripts/checks/inpage.ts`; `window.__deosSeen` | The scroll-through records, in a `WeakSet`, every text element that was visible at some scroll position. `hidden-content` skips those, so a caption that crossfades out of a pinned scroll sequence is not reported as stuck. Text shown for less than one scroll step (0.7 viewport) is still reported. Test: "scrollytelling: content shown somewhere in the scroll is not stuck". |
+| **Upscaled-image checks on file pixels** | `inpageMeasure()` in `checks/inpage.ts` | The file's own pixel width comes from decoding `currentSrc` (with a `srcset`, `naturalWidth` is density-corrected and would mislead). For `object-fit: cover` the displayed width is the cover-cropped size (`max(box width, box height × aspect ratio)`), not the box width. An image is `upscaled` when its pixels are under 90% of that size × device pixel ratio; `contain` is exempt. Same test as above. |
+| **Audits wait for a steady state** | `inpageSettle()` in `checks/inpage.ts`, called by `capture.ts` before the audit | Waits (≤ 3 s) until no finite CSS transition or animation has run for 300 ms. Scroll-driven JS (an eased sequence) flips classes a few frames after the scroll, so axe would otherwise measure a caption mid-fade and report a contrast failure that no reader sees. Verified on the demo site (two captures green after it); the fixture in "scrollytelling…" did not reproduce the late flip, so that part has no automated regression yet. |
+| **`images-never-loaded` (blocker)** | `inpageMeasure()`; `findings.ts` (floor "content stuck hidden") | After a full scroll-through every lazy image has been near the viewport. One still pending is hidden from the browser's loader (a clip reveal or an opacity that never ran keeps it at zero visible area), so the reader never sees it. Planted in `fixtures/defects/`. |
+| **`verify --build` builds first** | `verify` in `deos.ts` | The build used to run after the capture, so `verify --build` graded the previous export. It now builds, stops with exit 2 if the build fails (an old export is not evidence), then captures. |
+| **Compressed static serving** | `serveStatic()` in `lib/server.ts`; `test/server.test.ts` | Text types are sent brotli (quality 5) or gzip by `Accept-Encoding`, like any production host; images, fonts and video as is. Without it Lighthouse measured uncompressed JS: the demo's mobile LCP read 5.2 s, then 2.9 s once compressed (same build). |
+| **LCP cause in perf reports** | `runOnce()` in `lib/perf.ts` | Each Lighthouse summary records the LCP element (selector and snippet) and the `lcp-breakdown-insight` subparts (TTFB, load delay, load duration, render delay; observed trace timings, not the simulated LCP), so a slow LCP names its cause. |
+| **Inner pages in `verify`** | `verify` in `deos.ts`; `state.pages` or `--pages /work/,/contact/` | Each listed path is captured at desktop and mobile (5 folds, same audit) into `runs/<id>/pages/<slug>/`; its findings join the receipt with the path in front, and count toward the floors. The critic can review more than the home page. |
+| **`repeated-images` (minor)** | `inpageMeasure()`; `findings.ts` | The same picture shown twice on one page at one viewport: images over 120×80 px grouped by file family (`name-640.avif` and `name-1440.webp` are one picture). Planted in `fixtures/defects/`. Found by the critic first (hero, spread and project second image were one render). |
+| **`bin/blender-exclusive`** | repo root | Runs one Blender job at a time on the machine: a `flock` on `/tmp/deos-blender.lock`, then a wait while any other `blender` process runs, then `exec`. Renders are RAM-bound; two scenes resident at once filled swap and got a third job OOM-killed (2026-11-09). Every render script and agent wraps its Blender calls in it. |
+| **Recipes test** | `scripts/test/recipes.test.ts` | See §11. Every recipe demo is rendered at three settings, and the recipe index is checked against the folders. |
+| **Blender scenery for the demo site** | `sites/atelier-north/design/assets/blender/` (`scenes.py`, `render-all.sh`) | Four procedural architectural scenes (pavilion, study, chapel, terraces) in Blender, wide and tall variants, plus 72-frame sequences, rendered with Cycles on CPU and seeded for determinism. Always invoked with `--python-exit-code 1`, because Blender otherwise exits 0 when the script raises. Outputs go to the gitignored `design/assets/raw/`, then through `bin/deos images optimize` and `frames encode`. |
+
+Known gap: `enforce.writeScopes` in `state.json` is declared (§2 principle 6) but no hook reads it; the build gate
+(`enforce.buildGate`, or `DEOS_GATES=off`) and the Stop check (`enforce.stopVerify`) are honoured. Wiring it means
+adding an opt-out to a guardrail hook (`.claude/hooks/guard.ts`); that is left as a human decision (2026-11-09).

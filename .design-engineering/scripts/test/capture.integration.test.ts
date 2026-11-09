@@ -27,7 +27,7 @@ test('defects fixture: every planted defect is detected', { timeout: 120_000 }, 
   const m = await run('defects');
   const f = deriveFindings(m);
   const checks = new Set(f.map((x) => x.check));
-  for (const expected of ['console-errors', 'page-errors', 'horizontal-overflow', 'hidden-content', 'placeholder-text', 'broken-images', 'placeholder-images', 'missing-alt', 'missing-lang', 'missing-viewport-meta', 'h1-count', 'main-landmark', 'fake-controls', 'sticky-obstruction', 'long-lines', 'tap-targets', 'axe:color-contrast', 'tell:indigo-violet-gradient', 'tell:default-typography', 'tell:eyebrow-labels', 'tell:repetitive-grid', 'tell:emoji-icons', 'tell:centered-everything', 'tell:weak-scale-contrast', 'off-token-colors']) {
+  for (const expected of ['console-errors', 'page-errors', 'horizontal-overflow', 'hidden-content', 'images-never-loaded', 'repeated-images', 'placeholder-text', 'broken-images', 'placeholder-images', 'missing-alt', 'missing-lang', 'missing-viewport-meta', 'h1-count', 'main-landmark', 'fake-controls', 'sticky-obstruction', 'long-lines', 'tap-targets', 'axe:color-contrast', 'tell:indigo-violet-gradient', 'tell:default-typography', 'tell:eyebrow-labels', 'tell:repetitive-grid', 'tell:emoji-icons', 'tell:centered-everything', 'tell:weak-scale-contrast', 'off-token-colors']) {
     assert.ok(checks.has(expected), `expected check "${expected}" to fire; got: ${[...checks].join(', ')}`);
   }
   const floors = deterministicFloors(f);
@@ -47,6 +47,7 @@ test('good fixture: no blockers, floors met, focus + nav + forms + reduced motio
   assert.equal(inter.mobileNav.opens, true, inter.mobileNav.note);
   assert.equal(inter.mobileNav.closesOnEscape, true);
   assert.equal(inter.focus.invisible.length, 0, JSON.stringify(inter.focus.invisible));
+  assert.equal(inter.focus.hiddenFocus.length, 0, `focus-revealed skip link must become visible on focus: ${JSON.stringify(inter.focus.hiddenFocus)}`);
   assert.ok(inter.focus.checked >= 4);
   assert.equal(inter.forms[0].validates, true);
   assert.equal(inter.anchors.missing.length, 0);
@@ -96,7 +97,21 @@ test('reference captures hide cookie-consent overlays without clicking them (the
   assert.ok(v.shots.folds.length >= 2, 'the scroll lock should be released');
 });
 
-test('scale contrast reads rendered display text, not only heading tags', { timeout: 60_000 }, async () => {
+test('scrollytelling: content shown somewhere in the scroll is not stuck; images are judged by file pixels and cover crop', { timeout: 60_000 }, async () => {
+  const m = await run('scrolly', { viewports: pickViewports(['mobile']), sections: false });
+  const C = m.viewports[0].measure!.content;
+  const hidden = C.hiddenContent.map((h) => h.text);
+  assert.ok(!hidden.some((t) => t.startsWith('Noon.')), `a crossfade caption visible mid-track is not stuck: ${JSON.stringify(C.hiddenContent)}`);
+  assert.ok(hidden.some((t) => t.startsWith('This paragraph waits')), `a paragraph that never shows is stuck: ${JSON.stringify(C.hiddenContent)}`);
+  const up = C.images.upscaled.map((u) => u.src);
+  assert.ok(!up.some((s) => s.includes('w1600')), `a 1600w file at 342 CSS px × DPR 2 is sharp: ${JSON.stringify(C.images.upscaled)}`);
+  assert.ok(up.some((s) => s.includes('w800')), `an 800w file cover-cropped into a 342×700 box is upscaled: ${JSON.stringify(C.images.upscaled)}`);
+  assert.deepEqual(C.images.neverLoaded, [], `a display:none fallback image is not a lazy image that never loaded: ${JSON.stringify(C.images.neverLoaded)}`);
+  const contrast = m.viewports[0].axe!.violations.find((v) => v.id === 'color-contrast');
+  assert.equal(contrast, undefined, `audits run after transitions settle, not mid-fade: ${JSON.stringify(contrast)}`);
+});
+
+test('scale contrast reads rendered display text, not only heading tags',{ timeout: 60_000 }, async () => {
   const m = await run('scale-display', { viewports: pickViewports(['desktop']), sections: false });
   const tells = m.viewports[0].measure!.tells.map((t) => t.id);
   assert.ok(!tells.includes('weak-scale-contrast'), `72px statement over 18px body is a 4× scale: ${JSON.stringify(m.viewports[0].measure!.tells)}`);

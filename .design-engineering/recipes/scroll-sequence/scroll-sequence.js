@@ -16,10 +16,13 @@
  *
  * @typedef {SequenceTier & { mobile?: SequenceTier }} SequenceManifest
  *
+ * @typedef {{ count: number, format: string, sets: Record<'desktop' | 'mobile', { width: number, height: number, files: string[] } | undefined> }} EngineManifest
+ *   What `deos frames encode|extract` writes (manifest.json); normalised to a SequenceManifest on load.
+ *
  * @typedef {(index: number, tier: SequenceTier, init: { signal: AbortSignal, priority: 'high' | 'low', baseURL: string }) => Promise<Blob>} FrameLoader
  *
  * @typedef {object} SequenceOptions
- * @property {SequenceManifest | string} manifest  Manifest object, or the URL of a manifest.json.
+ * @property {SequenceManifest | EngineManifest | string} manifest  Manifest object, or the URL of a manifest.json.
  * @property {FrameLoader} [loader]     Custom frame loader returning an encoded image Blob. Default: fetch().
  * @property {string} [mobileQuery]     Selects manifest.mobile once, at start. Default '(max-width: 767px)'.
  * @property {number} [stride]          Priority pass loads every Nth frame first. Default 8.
@@ -50,6 +53,20 @@ async function fetchFrame(index, tier, { signal, priority, baseURL }) {
   const res = await fetch(url, /** @type {RequestInit} */ ({ signal, priority }));
   if (!res.ok) throw new Error(`frame ${index}: HTTP ${res.status}`);
   return res.blob();
+}
+
+/**
+ * Accept the `deos frames` manifest ({ sets: { desktop, mobile } }) as well as the recipe's own shape.
+ * @param {SequenceManifest | EngineManifest} m
+ * @returns {SequenceManifest}
+ */
+function fromEngine(m) {
+  if (!('sets' in m)) return m;
+  /** @param {EngineManifest['sets']['desktop']} t */
+  const tier = (t) => t && { frames: t.files, width: t.width, height: t.height };
+  const desktop = tier(m.sets.desktop);
+  if (!desktop) throw new Error('manifest: no desktop set');
+  return { ...desktop, mobile: tier(m.sets.mobile) };
 }
 
 /**
@@ -97,6 +114,7 @@ export function mountSequence(section, options) {
   const failed = new Set();
   let decodeW = 0, decodeH = 0, decodeGen = 0, capacity = 0, decoding = 0;
   let target = 0, current = 0, drawn = -1, raf = 0, dir = 1, started = false, destroyed = false;
+  let matte = 'black'; // section background, read in sizeCanvas()
 
   const io = new IntersectionObserver(([entry]) => {
     if (entry.isIntersecting && !started) { started = true; start().finally(resolveReady); }
@@ -117,8 +135,9 @@ export function mountSequence(section, options) {
         baseURL = new URL(m, document.baseURI).href;
         const res = await fetch(baseURL, { signal });
         if (!res.ok) throw new Error(`manifest: HTTP ${res.status}`);
-        m = /** @type {SequenceManifest} */ (await res.json());
+        m = /** @type {SequenceManifest | EngineManifest} */ (await res.json());
       }
+      m = fromEngine(m);
       const mobile = Boolean(m.mobile) && matchMedia(o.mobileQuery).matches;
       tier = mobile && m.mobile ? m.mobile : m;
       stats.tier = mobile ? 'mobile' : 'desktop';
@@ -127,6 +146,7 @@ export function mountSequence(section, options) {
       section.style.setProperty('--seq-frames', String(count));
       sizeCanvas();
       ro.observe(stage);
+      ro.observe(canvas);
 
       // 1) Priority pass: every `stride`-th frame plus the last, so any scroll position has a near frame.
       const first = [];
@@ -148,6 +168,7 @@ export function mountSequence(section, options) {
     } catch (err) {
       if (signal.aborted) return;
       section.classList.add('is-error'); // the poster stays; the page is never gated on the sequence
+      captions.forEach((c) => c.setAttribute('data-active', '')); // and every caption is readable (the CSS unpins)
       console.warn('[scroll-sequence]', err);
     }
   }
@@ -173,7 +194,8 @@ export function mountSequence(section, options) {
   }
 
   function sizeCanvas() {
-    const r = stage.getBoundingClientRect();
+    // The canvas's own box, not the stage's: a site may inset it (a matted plate) with CSS.
+    const r = canvas.getBoundingClientRect();
     const dpr = Math.min(devicePixelRatio || 1, o.dprCap);
     const cw = Math.max(1, Math.round(r.width * dpr));
     const ch = Math.max(1, Math.round(r.height * dpr));
@@ -183,6 +205,9 @@ export function mountSequence(section, options) {
       ctx.imageSmoothingQuality = 'high';
       drawn = -1;
     }
+    // The canvas is opaque (cheaper to composite), so transparent frames (Blender RGBA, shadow catcher)
+    // are flattened onto the section's background (--seq-bg) instead of onto black and the previous frame.
+    matte = getComputedStyle(section).backgroundColor;
     // Decode at drawn size, never above intrinsic size: cover scale = max(cw/iw, ch/ih).
     const s = Math.min(1, Math.max(cw / tier.width, ch / tier.height));
     const w = Math.round(tier.width * s), h = Math.round(tier.height * s);
@@ -296,6 +321,8 @@ export function mountSequence(section, options) {
     const cw = canvas.width, ch = canvas.height;
     const s = Math.max(cw / bmp.width, ch / bmp.height); // cover-fit
     const dw = bmp.width * s, dh = bmp.height * s;
+    ctx.fillStyle = matte;
+    ctx.fillRect(0, 0, cw, ch);
     ctx.drawImage(bmp, (cw - dw) * o.focus.x, (ch - dh) * o.focus.y, dw, dh);
     drawn = k;
   }

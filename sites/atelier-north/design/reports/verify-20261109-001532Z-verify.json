@@ -1,0 +1,105 @@
+{
+  "site": "atelier-north",
+  "runId": "20261109-001532Z-verify",
+  "url": "http://localhost:3000",
+  "at": "2026-11-09T00:16:51.219Z",
+  "floorsFailed": [],
+  "findings": [],
+  "interact": {
+    "links": {
+      "checked": 6,
+      "broken": []
+    },
+    "anchors": {
+      "missing": []
+    },
+    "focus": {
+      "checked": 19,
+      "invisible": [],
+      "hiddenFocus": []
+    },
+    "mobileNav": {
+      "found": true,
+      "opens": true,
+      "closesOnEscape": true,
+      "note": ""
+    },
+    "forms": [],
+    "consoleErrors": [],
+    "reducedMotion": {
+      "animated": true,
+      "respects": true,
+      "note": "running animations 1 → 0 with reduce (infinite: 0 → 0); reduced-motion media rule present"
+    }
+  },
+  "perf": {
+    "mobile": {
+      "score": 0.81,
+      "lcp": 5146.449,
+      "cls": 0.003,
+      "tbt": 35
+    },
+    "desktop": {
+      "score": 0.99,
+      "lcp": 1010.478,
+      "cls": 0.002,
+      "tbt": 0
+    },
+    "details": {
+      "mobile": {
+        "score": 0.81,
+        "lcp": 5146.449,
+        "cls": 0.003,
+        "tbt": 35,
+        "fcp": 1200.966,
+        "si": 1200.966,
+        "bytes": 742392,
+        "categories": {
+          "performance": 0.81,
+          "accessibility": 1,
+          "best-practices": 1,
+          "seo": 1
+        },
+        "opportunities": [
+          {
+            "id": "unused-css-rules",
+            "title": "Reduce unused CSS"
+          },
+          {
+            "id": "unused-javascript",
+            "title": "Reduce unused JavaScript",
+            "savingsMs": 750
+          }
+        ]
+      },
+      "desktop": {
+        "score": 0.99,
+        "lcp": 1010.478,
+        "cls": 0.002,
+        "tbt": 0,
+        "fcp": 280.985,
+        "si": 280.985,
+        "bytes": 779524,
+        "categories": {
+          "performance": 0.99,
+          "accessibility": 1,
+          "best-practices": 1,
+          "seo": 1
+        },
+        "opportunities": [
+          {
+            "id": "unused-javascript",
+            "title": "Reduce unused JavaScript",
+            "savingsMs": 160
+          }
+        ]
+      }
+    }
+  },
+  "build": {
+    "build": "pass",
+    "lint": "skip",
+    "notes": []
+  },
+  "tells": []
+}

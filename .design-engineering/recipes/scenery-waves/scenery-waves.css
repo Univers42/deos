@@ -1,0 +1,25 @@
+/* scenery-waves.css — DEOS recipe. Host box for mountWaves(). The poster is a CSS gradient built from the same four
+   tokens: it shows while the canvas starts, alone when WebGL is unavailable or lost, and in print. */
+
+.scenery {
+  position: relative;
+  isolation: isolate;            /* the canvas sits under the content without escaping the box */
+  overflow: clip;
+  background:
+    radial-gradient(120% 80% at 28% 18%, color-mix(in oklch, var(--color-scenery-3) 45%, transparent), transparent 62%),
+    radial-gradient(80% 60% at 82% 88%, color-mix(in oklch, var(--color-scenery-4) 18%, transparent), transparent 66%),
+    linear-gradient(165deg, var(--color-scenery-1), var(--color-scenery-2));
+}
+
+.scenery__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scenery.is-fallback .scenery__canvas { display: none; }
+
+@media print { .scenery__canvas { display: none; } }

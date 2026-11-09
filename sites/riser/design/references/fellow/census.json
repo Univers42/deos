@@ -1,0 +1,252 @@
+{
+  "url": "https://fellowproducts.com/",
+  "capturedAt": "2026-11-09T00:45:09.565Z",
+  "census": {
+    "fontFamilies": [
+      {
+        "value": "sohne",
+        "count": 119
+      },
+      {
+        "value": "fellow solar",
+        "count": 10
+      },
+      {
+        "value": "open sans",
+        "count": 8
+      },
+      {
+        "value": "ui-sans-serif",
+        "count": 5
+      },
+      {
+        "value": "metropolis",
+        "count": 3
+      },
+      {
+        "value": "fellow solar - medium",
+        "count": 1
+      },
+      {
+        "value": "arial",
+        "count": 1
+      }
+    ],
+    "fontSizes": [
+      {
+        "value": "14px",
+        "count": 64
+      },
+      {
+        "value": "12px",
+        "count": 54
+      },
+      {
+        "value": "18px",
+        "count": 14
+      },
+      {
+        "value": "40px",
+        "count": 6
+      },
+      {
+        "value": "16px",
+        "count": 5
+      },
+      {
+        "value": "24px",
+        "count": 2
+      },
+      {
+        "value": "48px",
+        "count": 2
+      }
+    ],
+    "fontWeights": [
+      {
+        "value": "400",
+        "count": 134
+      },
+      {
+        "value": "500",
+        "count": 12
+      },
+      {
+        "value": "700",
+        "count": 1
+      }
+    ],
+    "textColors": [
+      {
+        "value": "#ffffff",
+        "count": 68
+      },
+      {
+        "value": "#1e1e1f",
+        "count": 56
+      },
+      {
+        "value": "#d0cfcb",
+        "count": 17
+      },
+      {
+        "value": "#000000",
+        "count": 5
+      },
+      {
+        "value": "#8a110d",
+        "count": 1
+      }
+    ],
+    "bgColors": [
+      {
+        "value": "#1e1e1f",
+        "count": 32
+      },
+      {
+        "value": "#ffffff",
+        "count": 11
+      },
+      {
+        "value": "#f5f5f5",
+        "count": 11
+      },
+      {
+        "value": "#e5e7eb",
+        "count": 8
+      },
+      {
+        "value": "#f9f9f9",
+        "count": 1
+      }
+    ],
+    "radii": [
+      {
+        "value": "33554400px",
+        "count": 13
+      },
+      {
+        "value": "2px",
+        "count": 11
+      },
+      {
+        "value": "1000px",
+        "count": 7
+      },
+      {
+        "value": "8px",
+        "count": 3
+      },
+      {
+        "value": "50px",
+        "count": 1
+      }
+    ],
+    "shadows": [
+      {
+        "value": "#0037ff38 0px 0px 0px 4px",
+        "count": 3
+      }
+    ],
+    "spacing": [
+      {
+        "value": "10px",
+        "count": 77
+      },
+      {
+        "value": "15px",
+        "count": 69
+      },
+      {
+        "value": "30px",
+        "count": 67
+      },
+      {
+        "value": "5px",
+        "count": 55
+      },
+      {
+        "value": "4px",
+        "count": 38
+      },
+      {
+        "value": "20px",
+        "count": 24
+      },
+      {
+        "value": "60px",
+        "count": 14
+      },
+      {
+        "value": "45px",
+        "count": 11
+      },
+      {
+        "value": "17px",
+        "count": 10
+      },
+      {
+        "value": "352px",
+        "count": 8
+      },
+      {
+        "value": "8px",
+        "count": 4
+      },
+      {
+        "value": "3px",
+        "count": 4
+      },
+      {
+        "value": "120px",
+        "count": 3
+      },
+      {
+        "value": "16px",
+        "count": 3
+      },
+      {
+        "value": "6px",
+        "count": 3
+      },
+      {
+        "value": "11px",
+        "count": 3
+      },
+      {
+        "value": "32px",
+        "count": 1
+      }
+    ],
+    "unique": {
+      "fontFamilies": 7,
+      "fontSizes": 7,
+      "textColors": 5,
+      "bgColors": 5,
+      "radii": 5,
+      "shadows": 1,
+      "spacing": 17
+    },
+    "bodySize": 14,
+    "maxHeading": 48,
+    "maxDisplay": 48,
+    "tokenAdherence": {
+      "colorUses": 0,
+      "offTokenUses": 0,
+      "offTokenRatio": null,
+      "offTokenColors": [],
+      "radiusUses": 0,
+      "offRadiusUses": 0
+    }
+  },
+  "tells": [
+    {
+      "id": "repetitive-grid",
+      "detail": "6 identical-size <div> items in div#shopify-section-sections--28112866377828__announcement-bar > core-carousel.color-scheme-2.bg-background > div.core-carousel-slides"
+    },
+    {
+      "id": "repetitive-grid",
+      "detail": "6 identical-size <div> items in div#shopify-section-sections--28112866377828__announcement-bar > core-carousel.color-scheme-2.bg-background > div.core-carousel-slides"
+    }
+  ]
+}

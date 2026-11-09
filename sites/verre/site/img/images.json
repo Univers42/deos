@@ -1,0 +1,398 @@
+{
+  "counter-tall": {
+    "width": 1440,
+    "height": 2160,
+    "variants": [
+      {
+        "file": "counter-tall-640.avif",
+        "width": 640,
+        "format": "avif",
+        "bytes": 13209
+      },
+      {
+        "file": "counter-tall-640.webp",
+        "width": 640,
+        "format": "webp",
+        "bytes": 22332
+      },
+      {
+        "file": "counter-tall-720.avif",
+        "width": 720,
+        "format": "avif",
+        "bytes": 15137
+      },
+      {
+        "file": "counter-tall-720.webp",
+        "width": 720,
+        "format": "webp",
+        "bytes": 24876
+      },
+      {
+        "file": "counter-tall-1080.avif",
+        "width": 1080,
+        "format": "avif",
+        "bytes": 23293
+      },
+      {
+        "file": "counter-tall-1080.webp",
+        "width": 1080,
+        "format": "webp",
+        "bytes": 41960
+      },
+      {
+        "file": "counter-tall-1440.avif",
+        "width": 1440,
+        "format": "avif",
+        "bytes": 32105
+      },
+      {
+        "file": "counter-tall-1440.webp",
+        "width": 1440,
+        "format": "webp",
+        "bytes": 58758
+      }
+    ]
+  },
+  "counter-wide": {
+    "width": 1920,
+    "height": 1200,
+    "variants": [
+      {
+        "file": "counter-wide-640.avif",
+        "width": 640,
+        "format": "avif",
+        "bytes": 7989
+      },
+      {
+        "file": "counter-wide-640.webp",
+        "width": 640,
+        "format": "webp",
+        "bytes": 12336
+      },
+      {
+        "file": "counter-wide-720.avif",
+        "width": 720,
+        "format": "avif",
+        "bytes": 9018
+      },
+      {
+        "file": "counter-wide-720.webp",
+        "width": 720,
+        "format": "webp",
+        "bytes": 14256
+      },
+      {
+        "file": "counter-wide-1080.avif",
+        "width": 1080,
+        "format": "avif",
+        "bytes": 13785
+      },
+      {
+        "file": "counter-wide-1080.webp",
+        "width": 1080,
+        "format": "webp",
+        "bytes": 22608
+      },
+      {
+        "file": "counter-wide-1440.avif",
+        "width": 1440,
+        "format": "avif",
+        "bytes": 18638
+      },
+      {
+        "file": "counter-wide-1440.webp",
+        "width": 1440,
+        "format": "webp",
+        "bytes": 31842
+      },
+      {
+        "file": "counter-wide-1600.avif",
+        "width": 1600,
+        "format": "avif",
+        "bytes": 20929
+      },
+      {
+        "file": "counter-wide-1600.webp",
+        "width": 1600,
+        "format": "webp",
+        "bytes": 36158
+      },
+      {
+        "file": "counter-wide-1920.avif",
+        "width": 1920,
+        "format": "avif",
+        "bytes": 25710
+      },
+      {
+        "file": "counter-wide-1920.webp",
+        "width": 1920,
+        "format": "webp",
+        "bytes": 46250
+      }
+    ]
+  },
+  "flight-backdrop": {
+    "width": 2048,
+    "height": 1024,
+    "variants": [
+      {
+        "file": "flight-backdrop-640.avif",
+        "width": 640,
+        "format": "avif",
+        "bytes": 4456
+      },
+      {
+        "file": "flight-backdrop-640.webp",
+        "width": 640,
+        "format": "webp",
+        "bytes": 6998
+      },
+      {
+        "file": "flight-backdrop-720.avif",
+        "width": 720,
+        "format": "avif",
+        "bytes": 5092
+      },
+      {
+        "file": "flight-backdrop-720.webp",
+        "width": 720,
+        "format": "webp",
+        "bytes": 8090
+      },
+      {
+        "file": "flight-backdrop-1080.avif",
+        "width": 1080,
+        "format": "avif",
+        "bytes": 7551
+      },
+      {
+        "file": "flight-backdrop-1080.webp",
+        "width": 1080,
+        "format": "webp",
+        "bytes": 13650
+      },
+      {
+        "file": "flight-backdrop-1440.avif",
+        "width": 1440,
+        "format": "avif",
+        "bytes": 10377
+      },
+      {
+        "file": "flight-backdrop-1440.webp",
+        "width": 1440,
+        "format": "webp",
+        "bytes": 19756
+      },
+      {
+        "file": "flight-backdrop-1600.avif",
+        "width": 1600,
+        "format": "avif",
+        "bytes": 11705
+      },
+      {
+        "file": "flight-backdrop-1600.webp",
+        "width": 1600,
+        "format": "webp",
+        "bytes": 21798
+      },
+      {
+        "file": "flight-backdrop-1920.avif",
+        "width": 1920,
+        "format": "avif",
+        "bytes": 13952
+      },
+      {
+        "file": "flight-backdrop-1920.webp",
+        "width": 1920,
+        "format": "webp",
+        "bytes": 27630
+      },
+      {
+        "file": "flight-backdrop-2048.avif",
+        "width": 2048,
+        "format": "avif",
+        "bytes": 15342
+      },
+      {
+        "file": "flight-backdrop-2048.webp",
+        "width": 2048,
+        "format": "webp",
+        "bytes": 29640
+      }
+    ]
+  },
+  "flight-poster-tall": {
+    "width": 720,
+    "height": 1080,
+    "variants": [
+      {
+        "file": "flight-poster-tall-640.avif",
+        "width": 640,
+        "format": "avif",
+        "bytes": 13260
+      },
+      {
+        "file": "flight-poster-tall-640.webp",
+        "width": 640,
+        "format": "webp",
+        "bytes": 22056
+      },
+      {
+        "file": "flight-poster-tall-720.avif",
+        "width": 720,
+        "format": "avif",
+        "bytes": 15143
+      },
+      {
+        "file": "flight-poster-tall-720.webp",
+        "width": 720,
+        "format": "webp",
+        "bytes": 25722
+      }
+    ]
+  },
+  "flight-poster-wide": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "file": "flight-poster-wide-640.avif",
+        "width": 640,
+        "format": "avif",
+        "bytes": 8100
+      },
+      {
+        "file": "flight-poster-wide-640.webp",
+        "width": 640,
+        "format": "webp",
+        "bytes": 12556
+      },
+      {
+        "file": "flight-poster-wide-720.avif",
+        "width": 720,
+        "format": "avif",
+        "bytes": 9284
+      },
+      {
+        "file": "flight-poster-wide-720.webp",
+        "width": 720,
+        "format": "webp",
+        "bytes": 14360
+      },
+      {
+        "file": "flight-poster-wide-1080.avif",
+        "width": 1080,
+        "format": "avif",
+        "bytes": 14077
+      },
+      {
+        "file": "flight-poster-wide-1080.webp",
+        "width": 1080,
+        "format": "webp",
+        "bytes": 22852
+      },
+      {
+        "file": "flight-poster-wide-1440.avif",
+        "width": 1440,
+        "format": "avif",
+        "bytes": 19167
+      },
+      {
+        "file": "flight-poster-wide-1440.webp",
+        "width": 1440,
+        "format": "webp",
+        "bytes": 31944
+      },
+      {
+        "file": "flight-poster-wide-1600.avif",
+        "width": 1600,
+        "format": "avif",
+        "bytes": 21262
+      },
+      {
+        "file": "flight-poster-wide-1600.webp",
+        "width": 1600,
+        "format": "webp",
+        "bytes": 35944
+      }
+    ]
+  },
+  "window-wide": {
+    "width": 1920,
+    "height": 1200,
+    "variants": [
+      {
+        "file": "window-wide-640.avif",
+        "width": 640,
+        "format": "avif",
+        "bytes": 9599
+      },
+      {
+        "file": "window-wide-640.webp",
+        "width": 640,
+        "format": "webp",
+        "bytes": 15006
+      },
+      {
+        "file": "window-wide-720.avif",
+        "width": 720,
+        "format": "avif",
+        "bytes": 10989
+      },
+      {
+        "file": "window-wide-720.webp",
+        "width": 720,
+        "format": "webp",
+        "bytes": 17406
+      },
+      {
+        "file": "window-wide-1080.avif",
+        "width": 1080,
+        "format": "avif",
+        "bytes": 17188
+      },
+      {
+        "file": "window-wide-1080.webp",
+        "width": 1080,
+        "format": "webp",
+        "bytes": 28342
+      },
+      {
+        "file": "window-wide-1440.avif",
+        "width": 1440,
+        "format": "avif",
+        "bytes": 22632
+      },
+      {
+        "file": "window-wide-1440.webp",
+        "width": 1440,
+        "format": "webp",
+        "bytes": 39938
+      },
+      {
+        "file": "window-wide-1600.avif",
+        "width": 1600,
+        "format": "avif",
+        "bytes": 25117
+      },
+      {
+        "file": "window-wide-1600.webp",
+        "width": 1600,
+        "format": "webp",
+        "bytes": 44958
+      },
+      {
+        "file": "window-wide-1920.avif",
+        "width": 1920,
+        "format": "avif",
+        "bytes": 30901
+      },
+      {
+        "file": "window-wide-1920.webp",
+        "width": 1920,
+        "format": "webp",
+        "bytes": 55274
+      }
+    ]
+  }
+}

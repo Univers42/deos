@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riser — concept B · Counter</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url(fonts/fraunces-latin-full-normal.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Fraunces"; src: url(fonts/fraunces-latin-full-italic.woff2) format("woff2"); font-weight: 100 900; font-style: italic; }
+@font-face { font-family: "Hanken Grotesk"; src: url(fonts/hanken-grotesk-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Hanken Grotesk"; src: url(fonts/hanken-grotesk-latin-500-normal.woff2) format("woff2"); font-weight: 500; }
+:root {
+  --stone: oklch(0.905 0.016 75);      /* limestone counter */
+  --stone-deep: oklch(0.86 0.02 70);
+  --walnut: oklch(0.28 0.03 50);       /* the handle in shade: ink */
+  --umber: oklch(0.48 0.03 55);
+  --cobalt: oklch(0.48 0.17 262);      /* the seal, used only for focus and the selected swatch ring */
+  --cream: oklch(0.985 0.006 80);
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Hanken Grotesk", system-ui, sans-serif;
+  --m: clamp(20px, 4vw, 64px);
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--stone); color: var(--walnut); font: 400 18px/1.6 var(--sans); }
+.tile-label { font: 500 12px/1.5 var(--sans); color: var(--umber); padding: 14px var(--m); border-bottom: 1px solid var(--stone-deep); display: flex; justify-content: space-between; }
+.hero { display: grid; grid-template-columns: 7fr 5fr; min-height: 860px; }
+.photo { position: relative; background: var(--stone); }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nav { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 26px var(--m); font-weight: 500; font-size: 15px; }
+.nav b { font: 600 30px/1 var(--serif); font-variation-settings: "SOFT" 60, "opsz" 72; letter-spacing: -0.01em; }
+.panel { background: var(--cream); padding: 96px var(--m) 64px; display: flex; flex-direction: column; gap: 28px; }
+h1 { font: 560 clamp(64px, 7.6vw, 128px)/0.9 var(--serif); font-variation-settings: "SOFT" 60, "WONK" 0, "opsz" 144; letter-spacing: -0.02em; }
+h1 em { font-style: italic; font-weight: 400; }
+.deck { max-width: 32ch; font-size: 19px; }
+fieldset { border: 0; padding: 0; }
+legend { font: 500 13px/1.4 var(--sans); color: var(--umber); margin-bottom: 12px; letter-spacing: .02em; }
+.opts { display: flex; gap: 14px; }
+.opt { display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 10px; border: 1px solid var(--stone-deep); border-radius: 999px; font-weight: 500; font-size: 15px; background: var(--cream); }
+.opt i { width: 26px; height: 26px; border-radius: 50%; display: block; }
+.opt.on { border-color: var(--walnut); box-shadow: 0 0 0 2px var(--cream), 0 0 0 4px var(--cobalt); }
+.price { font: 500 15px/1.5 var(--sans); color: var(--umber); }
+.btn { font: 500 17px/1 var(--sans); padding: 20px 30px; border-radius: 999px; border: 1px solid transparent; background: var(--walnut); color: var(--cream); }
+.btn.hover { background: oklch(0.36 0.035 50); }
+.btn.focus { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+.btn.disabled { background: var(--stone-deep); color: var(--umber); }
+.story { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; padding: 128px var(--m); align-items: end; }
+.story h2 { font: 520 64px/0.98 var(--serif); font-variation-settings: "SOFT" 60, "opsz" 144; letter-spacing: -0.02em; }
+.story p { max-width: 46ch; margin-top: 24px; }
+.story figure img { width: 100%; display: block; border-radius: 4px; }
+.story figcaption { font-size: 14px; color: var(--umber); margin-top: 10px; }
+.spec { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; padding: 96px var(--m); background: var(--cream); }
+.spec h3 { font: 500 13px/1.5 var(--sans); color: var(--umber); margin-bottom: 18px; }
+.row { display: grid; grid-template-columns: 120px 1fr; align-items: baseline; border-top: 1px solid var(--stone-deep); padding: 14px 0; }
+.small { font-size: 13px; color: var(--umber); }
+.swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.sw i { display: block; height: 72px; border-radius: 4px; border: 1px solid var(--stone-deep); }
+.sw div { padding: 8px 2px; font-size: 12px; line-height: 1.5; }
+.states { display: flex; gap: 14px; margin-top: 24px; flex-wrap: wrap; }
+@media (max-width: 760px) {
+  .tile-label { flex-direction: column; gap: 4px; }
+  .hero, .story, .spec { grid-template-columns: 1fr; }
+  .photo { aspect-ratio: 1; }
+  .panel { padding: 48px var(--m); }
+  h1 { font-size: 64px; }
+  .opts { flex-wrap: wrap; }
+  .story { padding: 72px var(--m); gap: 32px; } .story h2 { font-size: 44px; }
+}
+</style>
+</head>
+<body>
+<div class="tile-label"><span>RISER · concept B — “Counter”</span><span>The brewer at seven in the morning: low sun on a stone counter, chosen in the finish you want.</span><span>style tile · 2026-11-09</span></div>
+
+<section class="hero" aria-label="Hero crop">
+  <div class="photo">
+    <img src="img/b-hero.png" alt="Riser in steel and ash under low warm window light (draft Cycles render)">
+    <nav class="nav"><b>Riser</b><span>Brewing · Care · Parts</span></nav>
+  </div>
+  <div class="panel">
+    <h1>Riser, <em>in ash</em>.</h1>
+    <p class="deck">A stovetop brewer with a glass upper chamber. Choose the steel and the wood; turn it in the light.</p>
+    <fieldset><legend>Body</legend><div class="opts"><span class="opt on"><i style="background:oklch(0.78 0.005 250)"></i>Steel</span><span class="opt"><i style="background:oklch(0.3 0.005 250)"></i>Graphite</span></div></fieldset>
+    <fieldset><legend>Handle and knob</legend><div class="opts"><span class="opt"><i style="background:oklch(0.42 0.06 55)"></i>Walnut</span><span class="opt on"><i style="background:oklch(0.8 0.05 80)"></i>Ash</span></div></fieldset>
+    <p class="price">[PLACEHOLDER: price; owner: client] · [PLACEHOLDER: availability; owner: client]</p>
+    <div><button class="btn">Register interest in ash</button></div>
+  </div>
+</section>
+
+<section class="story" aria-label="Section sample">
+  <div>
+    <h2>Oiled wood, where your hand goes.</h2>
+    <p>The handle and the knob are turned from ash or walnut and oiled, so they stay cool on the hob and darken where you hold them. Both unscrew, and both are sold as spares.</p>
+  </div>
+  <figure><img src="img/b-hero.png" alt="" style="aspect-ratio:16/10;object-fit:cover;object-position:70% 52%"><figcaption>Draft render: steel body, ash handle, warm window light from the left.</figcaption></figure>
+</section>
+
+<section class="spec" aria-label="Type, palette and states">
+  <div>
+    <h3>Type — Fraunces (SOFT 60, opsz 144) · Hanken Grotesk 400 / 500</h3>
+    <div class="row"><span class="small">display 128</span><span style="font:560 76px/0.95 var(--serif);font-variation-settings:'SOFT' 60,'opsz' 144">In ash.</span></div>
+    <div class="row"><span class="small">h2 64</span><span style="font:520 44px/1 var(--serif);font-variation-settings:'SOFT' 60,'opsz' 144">Oiled wood.</span></div>
+    <div class="row"><span class="small">body 18</span><span>Fill the boiler to the valve, add the coffee, and set it on a low flame.</span></div>
+    <div class="row"><span class="small">label 13</span><span class="small">Body · Handle and knob</span></div>
+    <div class="states"><button class="btn">Default</button><button class="btn hover">Hover</button><button class="btn focus">Focus</button><button class="btn disabled">Disabled</button></div>
+  </div>
+  <div>
+    <h3>Palette — limestone, walnut, one cobalt for focus</h3>
+    <div class="swatches">
+      <div class="sw"><i style="background:var(--stone)"></i><div>stone #e6ded4<br>page</div></div>
+      <div class="sw"><i style="background:var(--walnut)"></i><div>walnut #35251b<br>11.07 : 1 on stone</div></div>
+      <div class="sw"><i style="background:var(--umber)"></i><div>umber #6b594e<br>4.96 on stone · 4.30 on stone-deep (fails)</div></div>
+      <div class="sw"><i style="background:var(--cream)"></i><div>cream #fcfaf6<br>panel</div></div>
+      <div class="sw"><i style="background:var(--stone-deep)"></i><div>stone-deep #dacfc3<br>borders</div></div>
+      <div class="sw"><i style="background:var(--cobalt)"></i><div>cobalt #2256bb<br>focus, selection</div></div>
+    </div>
+    <p class="small" style="margin-top:24px;max-width:58ch">Light: warm, low, hard window sun from the left. Material: wood and stone. Signature: choosing a finish re-lights the live model in that finish and the page ground follows it (stone for steel, slate for graphite).</p>
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "verre-site",
+  "private": true,
+  "description": "VERRE, a DEOS demonstration site: static HTML, CSS and ES modules, no build step.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "lint": "node scripts/check.mjs"
+  }
+}

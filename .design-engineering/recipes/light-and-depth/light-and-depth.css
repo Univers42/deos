@@ -1,0 +1,163 @@
+/* light-and-depth.css — DEOS recipe: a token-driven lighting system.
+   ONE light source (--shadow-light-angle) drives every drop shadow, rim highlight and bevel on the page.
+   Token names follow the DEOS convention --<group>-<path> (groups: color, shadow, radius, …).
+
+   Angle = where the light comes FROM, clockwise from straight up: 0deg top, -45deg top-left, 90deg right.
+   Shadows fall the opposite way: (dx, dy) = (−sin a, cos a). A rim highlight is an inset shadow with the
+   same (dx, dy): it lights the edge that faces the source.
+
+   Custom properties resolve where they are declared. The derived tokens are therefore declared on
+   :root AND on [data-light]: give a section its own light with
+   <section data-light style="--shadow-light-angle: 60deg">. */
+
+:root {
+  --shadow-light-angle: -38deg;                          /* top-left, a little above 45° */
+  --color-shadow: oklch(30% 0.035 60);                   /* hue-tinted to the page, never pure black */
+  --color-rim: oklch(100% 0 0 / 0.55);                   /* rim highlight on light surfaces */
+  --color-accent-glow: oklch(80% 0.13 75);               /* glow for one lit control, not for everything */
+  --color-accent-top: oklch(84% 0.12 78);
+  --color-accent-bottom: oklch(74% 0.13 70);
+  --color-on-accent: oklch(22% 0.03 60);
+  --radius-surface: 10px;
+
+  /* Light theme surfaces: higher = lighter and lifted by a larger, softer shadow. */
+  --color-surface-0: oklch(95.2% 0.012 80);
+  --color-surface-1: oklch(97.2% 0.009 80);
+  --color-surface-2: oklch(98.4% 0.006 80);
+  --color-surface-3: oklch(99.2% 0.004 80);
+  --color-surface-4: oklch(100% 0 0);
+  --color-ink: oklch(24% 0.012 60);
+  --color-ink-muted: oklch(48% 0.012 60);
+
+  /* Glass: the solid fill is the default; the translucent fill only exists inside @supports below. */
+  --color-glass-solid: oklch(96% 0.01 80);
+  --color-glass-tint: oklch(98% 0.01 80 / 0.58);
+  --color-glass-edge: oklch(100% 0 0 / 0.65);
+}
+
+[data-theme="dark"] {
+  /* Dark UI: shadows barely read, so elevation is carried by LIGHTNESS (+ a faint rim). */
+  --color-shadow: oklch(8% 0.02 60);
+  --color-rim: oklch(100% 0 0 / 0.075);
+  --color-surface-0: oklch(17% 0.01 60);
+  --color-surface-1: oklch(20.5% 0.011 60);
+  --color-surface-2: oklch(23.5% 0.012 60);
+  --color-surface-3: oklch(26.5% 0.013 60);
+  --color-surface-4: oklch(30% 0.014 60);
+  --color-ink: oklch(93% 0.01 75);
+  --color-ink-muted: oklch(72% 0.012 70);
+  --color-glass-solid: oklch(25% 0.012 60);
+  --color-glass-tint: oklch(26% 0.012 60 / 0.55);
+  --color-glass-edge: oklch(100% 0 0 / 0.12);
+}
+
+:root,
+[data-light],
+[data-theme] {
+  --shadow-dx: calc(sin(var(--shadow-light-angle)) * -1);
+  --shadow-dy: cos(var(--shadow-light-angle));
+  --shadow-c1: color-mix(in oklch, var(--color-shadow) 16%, transparent);
+  --shadow-c2: color-mix(in oklch, var(--color-shadow) 11%, transparent);
+  --shadow-c3: color-mix(in oklch, var(--color-shadow) 8%, transparent);
+
+  /* Layered elevations (after Josh Comeau's shadow palette): each layer doubles offset and blur,
+     opacity drops as elevation rises, so high surfaces cast softer, wider shadows. */
+  --shadow-elevation-1:
+    calc(var(--shadow-dx) * 0.5px) calc(var(--shadow-dy) * 1px) 1px var(--shadow-c1),
+    calc(var(--shadow-dx) * 1px) calc(var(--shadow-dy) * 2px) 3px var(--shadow-c2);
+  --shadow-elevation-2:
+    calc(var(--shadow-dx) * 0.5px) calc(var(--shadow-dy) * 1px) 1px var(--shadow-c1),
+    calc(var(--shadow-dx) * 1px) calc(var(--shadow-dy) * 2px) 2px var(--shadow-c2),
+    calc(var(--shadow-dx) * 2px) calc(var(--shadow-dy) * 4px) 5px var(--shadow-c2),
+    calc(var(--shadow-dx) * 4px) calc(var(--shadow-dy) * 8px) 10px var(--shadow-c3);
+  --shadow-elevation-3:
+    calc(var(--shadow-dx) * 0.5px) calc(var(--shadow-dy) * 1px) 1px var(--shadow-c2),
+    calc(var(--shadow-dx) * 1px) calc(var(--shadow-dy) * 2px) 2px var(--shadow-c2),
+    calc(var(--shadow-dx) * 2px) calc(var(--shadow-dy) * 4px) 4px var(--shadow-c2),
+    calc(var(--shadow-dx) * 4px) calc(var(--shadow-dy) * 8px) 9px var(--shadow-c3),
+    calc(var(--shadow-dx) * 8px) calc(var(--shadow-dy) * 16px) 18px var(--shadow-c3),
+    calc(var(--shadow-dx) * 12px) calc(var(--shadow-dy) * 24px) 32px var(--shadow-c3);
+  --shadow-elevation-4:
+    calc(var(--shadow-dx) * 0.5px) calc(var(--shadow-dy) * 1px) 1px var(--shadow-c2),
+    calc(var(--shadow-dx) * 1px) calc(var(--shadow-dy) * 2px) 2px var(--shadow-c3),
+    calc(var(--shadow-dx) * 2px) calc(var(--shadow-dy) * 4px) 4px var(--shadow-c3),
+    calc(var(--shadow-dx) * 4px) calc(var(--shadow-dy) * 8px) 8px var(--shadow-c3),
+    calc(var(--shadow-dx) * 8px) calc(var(--shadow-dy) * 16px) 16px var(--shadow-c3),
+    calc(var(--shadow-dx) * 16px) calc(var(--shadow-dy) * 32px) 34px var(--shadow-c3),
+    calc(var(--shadow-dx) * 24px) calc(var(--shadow-dy) * 48px) 64px var(--shadow-c3);
+  /* 1px rim on the lit edge; pair it with an elevation: box-shadow: var(--shadow-rim), var(--shadow-elevation-2). */
+  --shadow-rim: inset calc(var(--shadow-dx) * 1px) calc(var(--shadow-dy) * 1px) 0 0 var(--color-rim);
+  /* Pressed / inset wells: the shadow sits on the edge facing the light. */
+  --shadow-inset: inset calc(var(--shadow-dx) * 1px) calc(var(--shadow-dy) * 2px) 4px var(--shadow-c1);
+  --shadow-glow: 0 0 24px color-mix(in oklch, var(--color-accent-glow) 40%, transparent),
+                 0 0 64px color-mix(in oklch, var(--color-accent-glow) 22%, transparent);
+}
+
+/* ── Surfaces ─────────────────────────────────────────────────────────────── */
+.surface { background: var(--color-surface-1); color: var(--color-ink); border-radius: var(--radius-surface); }
+.surface[data-elevation="0"] { background: var(--color-surface-0); box-shadow: var(--shadow-inset); }
+.surface[data-elevation="1"] { background: var(--color-surface-1); box-shadow: var(--shadow-rim), var(--shadow-elevation-1); }
+.surface[data-elevation="2"] { background: var(--color-surface-2); box-shadow: var(--shadow-rim), var(--shadow-elevation-2); }
+.surface[data-elevation="3"] { background: var(--color-surface-3); box-shadow: var(--shadow-rim), var(--shadow-elevation-3); }
+.surface[data-elevation="4"] { background: var(--color-surface-4); box-shadow: var(--shadow-rim), var(--shadow-elevation-4); }
+
+/* Don't animate layered box-shadows (repaint every frame): fade a pseudo-element that carries the next level. */
+.surface--lift { position: relative; isolation: isolate; }
+.surface--lift::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: var(--shadow-elevation-4);
+  opacity: 0;
+  transition: opacity 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.surface--lift:hover::after,
+.surface--lift:focus-within::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .surface--lift::after { transition: none; } }
+
+/* ── Lit control: rim + one accent glow ───────────────────────────────────── */
+.lit-button {
+  background: linear-gradient(180deg, var(--color-accent-top), var(--color-accent-bottom)); /* lit from above */
+  color: var(--color-on-accent);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.45), var(--shadow-elevation-2), var(--shadow-glow);
+}
+
+/* ── Grain: SVG noise, desaturated, soft-light. Dithers gradient banding; > 0.5 opacity reads as static. ── */
+.grain { position: relative; isolation: isolate; }
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px;
+  mix-blend-mode: soft-light;
+  opacity: var(--grain-opacity, 0.4);
+}
+
+/* ── Glass done right: solid by default, translucent only where it works and is wanted. ── */
+.glass {
+  background: var(--color-glass-solid);
+  color: var(--color-ink);
+  border-radius: var(--radius-surface);
+  box-shadow: inset 0 0 0 1px var(--color-glass-edge), var(--shadow-rim), var(--shadow-elevation-3);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .glass {
+    background: var(--color-glass-tint);           /* alpha ≥ 0.55: text contrast must pass without the blur too */
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);    /* < 20px; cost grows with radius and area */
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .glass {
+    background: var(--color-glass-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

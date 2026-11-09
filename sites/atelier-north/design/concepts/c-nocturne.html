@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept C — Nocturne · Atelier North style tile</title>
+<meta name="description" content="Style tile for concept C, Nocturne: blue hour as the ground, a condensed serif and lit windows as the only colour.">
+<style>
+  @font-face { font-family: "Instrument Serif"; src: url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Instrument Serif"; src: url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Hanken Grotesk"; src: url(fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+  :root {
+    --night: oklch(0.19 0.022 250); --mist: oklch(0.90 0.01 240); --muted: oklch(0.70 0.018 245); --slate: oklch(0.62 0.02 245);
+    --lamp: oklch(0.78 0.11 70); --rule: oklch(0.32 0.02 250); --scrim: oklch(0.19 0.022 250 / 0.72);
+    --display: "Instrument Serif", "Iowan Old Style", Georgia, serif; --text: "Hanken Grotesk", system-ui, sans-serif;
+    --pad: clamp(20px, 4vw, 64px);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--night); color: var(--mist); font: 400 17px/1.65 var(--text); }
+  .board-head { display: flex; justify-content: space-between; gap: 24px; padding: 24px var(--pad); border-bottom: 1px solid var(--rule); font: 400 13px/1.4 var(--text); color: var(--muted); }
+  .board-head strong { font-weight: 500; color: var(--mist); }
+  .hero { position: relative; height: min(84vh, 820px); min-height: 540px; overflow: hidden; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+  .hero::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, var(--scrim)); }
+  .hero-copy { position: absolute; z-index: 1; left: var(--pad); bottom: clamp(32px, 7vh, 72px); }
+  .hero h1 { margin: 0 0 14px; font: 400 clamp(52px, 8vw, 136px)/0.92 var(--display); letter-spacing: -0.01em; max-width: 11ch; text-wrap: balance; }
+  .hero h1 em { color: var(--lamp); }
+  .hero p { margin: 0; font-size: 15px; color: var(--mist); max-width: 44ch; }
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; padding: clamp(56px, 8vw, 120px) var(--pad); }
+  .pair { grid-column: 1 / span 7; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .pair img { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
+  .pair figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .pair figure { margin: 0; }
+  .pair figure:nth-child(2) { margin-top: 72px; }
+  .txt { grid-column: 9 / span 4; align-self: center; }
+  .txt h2 { font: 400 clamp(40px, 4vw, 64px)/1 var(--display); margin: 0 0 18px; }
+  .txt h2 em { font-style: italic; }
+  .txt p { margin: 0 0 24px; color: var(--mist); }
+  .btn { display: inline-block; font: 500 15px/1 var(--text); padding: 15px 22px; border: 1px solid var(--lamp); color: var(--lamp); background: transparent; border-radius: 999px; }
+  .btn:hover { background: var(--lamp); color: var(--night); }
+  .btn:focus-visible { outline: 2px solid var(--mist); outline-offset: 4px; }
+  .spec { grid-column: 1 / span 6; border-top: 1px solid var(--rule); padding-top: 32px; }
+  .spec .d1 { font: 400 clamp(44px, 5vw, 80px)/1 var(--display); margin: 0 0 4px; }
+  .spec .d2 { font: 400 italic clamp(26px, 3vw, 40px)/1.1 var(--display); color: var(--lamp); margin: 0 0 18px; }
+  .sw-list { grid-column: 8 / span 5; border-top: 1px solid var(--rule); padding-top: 32px; display: grid; gap: 10px; }
+  .sw { display: grid; grid-template-columns: 48px 1fr; gap: 14px; align-items: center; font-size: 13px; }
+  .sw i { height: 48px; border: 1px solid var(--rule); }
+  .sw b { font-weight: 500; display: block; }
+  .sw span { color: var(--muted); }
+  .note { grid-column: 1 / -1; color: var(--muted); font-size: 14px; border-top: 1px solid var(--rule); padding-top: 24px; }
+  @media (max-width: 760px) {
+    .pair, .txt, .spec, .sw-list { grid-column: 1 / -1; }
+    .hero img { object-position: 64% 60%; }
+  }
+</style>
+</head>
+<body>
+<header class="board-head"><strong>Concept C — Nocturne</strong><span>The studio after dark: blue hour is the ground, and the only colour is a lit window.</span></header>
+<main>
+  <section class="hero" aria-label="Hero crop">
+    <img src="img/terraces.jpg" alt="Rendered study of a library of concrete terraces stepping down to a still lake at dusk, a lit tower doubled in the water" width="1800" height="1125">
+    <div class="hero-copy">
+      <h1>Buildings that <em>keep the light</em> after sunset.</h1>
+      <p>Study — Lysø Library, Funen · dusk, sun 2° above the horizon</p>
+    </div>
+  </section>
+  <div class="grid">
+    <div class="pair">
+      <figure><img src="img/terraces-tall.jpg" alt="Portrait study of the lakeside terraces at dusk" width="900" height="1350"><figcaption>Lysø Library · terraces, board-marked concrete</figcaption></figure>
+      <figure><img src="img/pavilion-tall.jpg" alt="Portrait study of the pavilion colonnade and lit room at blue hour" width="900" height="1350"><figcaption>Hald Pavilion · the room at blue hour</figcaption></figure>
+    </div>
+    <div class="txt">
+      <h2>Designed for the <em>long</em> northern evening.</h2>
+      <p>In June the sky over Funen stays blue until nearly midnight. We plan interiors for that hour first: which wall catches the lamp, which window doubles in the water.</p>
+      <a class="btn" href="#contact">Start a project conversation</a>
+    </div>
+    <div class="spec">
+      <p class="d1">Instrument Serif 400</p>
+      <p class="d2">italic, in lamp light only</p>
+      <p>Hanken Grotesk 17 px for reading on the dark ground, line height 1.65, never below 400 weight.</p>
+    </div>
+    <div class="sw-list" aria-label="Palette with measured contrast on night">
+      <div class="sw"><i style="background:var(--night)"></i><div><b>night #0c151d</b><span>ground (blue, never black)</span></div></div>
+      <div class="sw"><i style="background:var(--mist)"></i><div><b>mist #d8dfe4</b><span>text · 13.71:1</span></div></div>
+      <div class="sw"><i style="background:var(--muted)"></i><div><b>moon #96a0a9</b><span>captions · 6.92:1</span></div></div>
+      <div class="sw"><i style="background:var(--lamp)"></i><div><b>lamp #e5ab66</b><span>accent text and lit details · 9.06:1</span></div></div>
+      <div class="sw"><i style="background:var(--slate)"></i><div><b>slate #7d8892</b><span>secondary · 5.08:1</span></div></div>
+    </div>
+    <p class="note">Signature: the sequence runs from dusk into night and the building's rooms light up one by one as you scroll. Risk: dark "luxury" is a category cliché, and the brief's daylight story (morning to dusk) loses its first half.</p>
+  </div>
+</main>
+</body>
+</html>

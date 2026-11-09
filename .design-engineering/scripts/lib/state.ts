@@ -12,8 +12,9 @@ export type SiteState = {
   stack: string;
   appUrl: string;
   appDir: string;               // relative to the site dir
-  tokensOut: string[];          // extra destinations for generated CSS, relative to the site dir
+  tokensOut: string[];          // extra destinations for generated CSS, relative to the app dir (siteDir/appDir)
   enforce: { buildGate: boolean; stopVerify: boolean; writeScopes: boolean };
+  pages?: string[];              // inner pages `verify` also captures (paths under appUrl), e.g. ["/work/", "/contact/"]
   floors?: Partial<Record<string, number>>;
   approvals: Record<string, Approval>;
   lastSourceEdit?: { at: string; file: string };

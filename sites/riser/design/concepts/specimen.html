@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riser — design system specimen</title>
+<link rel="stylesheet" href="../build/tokens.css">
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url(fonts/schibsted-grotesk-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Schibsted Grotesk"; src: url(fonts/schibsted-grotesk-latin-500-normal.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: "Schibsted Grotesk"; src: url(fonts/schibsted-grotesk-latin-800-normal.woff2) format("woff2"); font-weight: 800; }
+@font-face { font-family: "Martian Mono"; src: url(fonts/martian-mono-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Martian Mono"; src: url(fonts/martian-mono-latin-500-normal.woff2) format("woff2"); font-weight: 500; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--color-surface-page); color: var(--color-text-primary); font: var(--weight-regular) var(--text-body)/var(--leading-body) var(--font-text); }
+.wrap { padding: var(--spacing-3xl) var(--spacing-margin); display: grid; gap: var(--spacing-4xl); }
+.label { font: var(--weight-regular) var(--text-caption)/var(--leading-data) var(--font-mono); letter-spacing: var(--tracking-mono); color: var(--color-text-secondary); }
+.row { display: grid; grid-template-columns: 180px 1fr; gap: var(--spacing-lg); align-items: baseline; padding-block: var(--spacing-md); border-top: var(--border-hair) solid var(--color-line-rule); }
+.h1 { font: var(--weight-heavy) var(--text-h1)/var(--leading-display) var(--font-display); letter-spacing: var(--tracking-display); }
+.h2 { font: var(--weight-heavy) var(--text-h2)/var(--leading-heading) var(--font-display); letter-spacing: var(--tracking-heading); }
+.h3 { font: var(--weight-medium) var(--text-h3)/var(--leading-h3) var(--font-display); letter-spacing: var(--tracking-h3); }
+.ui { font: var(--weight-medium) var(--text-ui)/var(--leading-ui) var(--font-text); }
+.data { font: var(--weight-regular) var(--text-data)/var(--leading-data) var(--font-mono); letter-spacing: var(--tracking-mono); font-variant-numeric: tabular-nums; }
+.readout { font: var(--weight-medium) var(--text-readout)/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.wordmark { font: var(--weight-heavy) 22px/1 var(--font-display); letter-spacing: var(--tracking-wordmark); }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--spacing-md); }
+.sw { border: var(--border-hair) solid var(--color-line-rule); }
+.sw i { display: block; height: 64px; }
+.sw div { padding: var(--spacing-xs) var(--spacing-sm); }
+.btns { display: flex; flex-wrap: wrap; gap: var(--spacing-md); align-items: center; }
+.btn { font: var(--weight-medium) var(--text-ui)/var(--leading-ui) var(--font-text); min-height: 52px; padding: 0 var(--spacing-lg); border-radius: var(--radius-hair); border: var(--border-hair) solid transparent; background: var(--color-accent-default); color: var(--color-text-on-accent); }
+.btn.hover { background: var(--color-accent-press); }
+.btn.focus { outline: var(--border-focus) solid var(--color-focus); outline-offset: var(--border-focus-offset); }
+.btn.disabled { background: var(--color-surface-sunken); color: var(--color-text-secondary); border-color: var(--color-line-rule); }
+.btn.sec { background: transparent; color: var(--color-text-primary); border-color: var(--color-text-primary); }
+.btn.sec.on { background: var(--color-text-primary); color: var(--color-surface-page); }
+.icon-btn { width: var(--size-tap); height: var(--size-tap); border: var(--border-hair) solid var(--color-line-control); border-radius: var(--radius-hair); background: transparent; display: inline-grid; place-items: center; color: var(--color-text-primary); }
+.icon-btn svg { width: 20px; height: 20px; }
+.link { color: var(--color-text-primary); text-decoration: underline var(--border-hair); text-underline-offset: 5px; font-weight: var(--weight-medium); }
+.link.hover { text-decoration-thickness: 2px; }
+fieldset { border: 0; padding: 0; display: flex; gap: var(--spacing-lg); align-items: center; }
+legend { float: left; min-width: 150px; margin-right: var(--spacing-md); }
+.radio { display: inline-flex; align-items: center; gap: var(--spacing-xs); }
+.radio i { width: var(--size-swatch); height: var(--size-swatch); border-radius: var(--radius-swatch); box-shadow: 0 0 0 1px var(--color-line-control); display: block; }
+.radio.on i { box-shadow: 0 0 0 2px var(--color-surface-page), 0 0 0 4px var(--color-accent-default); }
+.radio.on { font-weight: var(--weight-medium); }
+.field { display: grid; gap: var(--spacing-xs); max-width: 420px; }
+.input { height: 48px; border: var(--border-hair) solid var(--color-line-control); border-radius: var(--radius-hair); background: var(--color-surface-page); padding: 0 var(--spacing-sm); font: inherit; }
+.input.err { border-color: var(--color-status-danger); }
+.err-msg { display: flex; gap: var(--spacing-xs); align-items: center; font-size: var(--text-meta); }
+.err-msg b { width: 16px; height: 16px; border-radius: var(--radius-swatch); background: var(--color-status-danger); color: var(--color-text-on-accent); display: inline-grid; place-items: center; font-size: 11px; }
+.dim { position: relative; height: 240px; width: 220px; margin-top: var(--spacing-lg); }
+.dim .line { position: absolute; left: 160px; top: 0; bottom: 0; width: 1px; background: var(--color-line-measure); }
+.dim .line::before, .dim .line::after { content: ""; position: absolute; left: -6px; width: var(--size-tick); height: 1px; background: var(--color-line-measure); }
+.dim .line::before { top: 0; } .dim .line::after { bottom: 0; }
+.dim .label { position: absolute; left: 60px; top: 50%; transform: translateY(-50%); color: var(--color-text-primary); }
+.band { background: var(--color-surface-sunken); padding: var(--spacing-2xl) var(--spacing-lg); }
+.parts li { display: grid; grid-template-columns: 44px 1fr; gap: 2px var(--spacing-sm); padding-block: var(--spacing-md); border-top: var(--border-hair) solid var(--color-line-rule); list-style: none; }
+.parts ol { padding: 0; max-width: 520px; }
+.parts .n { font: var(--weight-regular) var(--text-meta)/1.5 var(--font-mono); color: var(--color-text-secondary); }
+.parts .n.on { color: var(--color-accent-default); }
+.parts .v { grid-column: 2; font: var(--weight-regular) var(--text-caption)/1.5 var(--font-mono); color: var(--color-text-secondary); }
+.ph { font: var(--weight-regular) var(--text-caption)/1.5 var(--font-mono); color: var(--color-text-secondary); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--spacing-2xl); }
+@media (max-width: 767px) { .row { grid-template-columns: 1fr; gap: var(--spacing-xs); } .swatches { grid-template-columns: 1fr 1fr; } header { flex-direction: column; gap: var(--spacing-xs); } .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:var(--border-hair) solid var(--color-line-rule);padding-bottom:var(--spacing-md)"><span class="wordmark">RISER</span><span class="label">design system specimen · tokens.css · 2026-11-09</span></header>
+
+  <section>
+    <p class="label">Type roles</p>
+    <div class="row"><span class="label">h1 · 800 · text-h1</span><span class="h1">A stovetop brewer you can see into.</span></div>
+    <div class="row"><span class="label">h2 · 800 · text-h2</span><span class="h2">Five parts. Every one unscrews.</span></div>
+    <div class="row"><span class="label">h3 · 500 · text-h3</span><span class="h3">Seal and filter plate</span></div>
+    <div class="row"><span class="label">body · 400 · text-body</span><span style="max-width:var(--size-measure)">Steam in the boiler pushes the water up through the coffee and out of the top of the column. Take it off the heat when it reaches the line you want.</span></div>
+    <div class="row"><span class="label">ui · 500 · text-ui</span><span class="ui">How to brew · Care and parts · Specification</span></div>
+    <div class="row"><span class="label">data · mono · text-data</span><span class="data">174.4 mm · 180.0 ml · 236.7 ml · 4.881 ml per mm</span></div>
+    <div class="row"><span class="label">readout · mono 500</span><span class="readout">150.0 ml</span></div>
+    <div class="row"><span class="label">caption · mono · 12</span><span class="label">Render — the five parts, lifted apart along the axis.</span></div>
+  </section>
+
+  <section>
+    <p class="label">Colour roles (contrast from `bin/deos tokens check riser`)</p>
+    <div class="swatches">
+      <div class="sw"><i style="background:var(--color-surface-page)"></i><div class="label">surface-page<br>oklch(0.955 0.004 250)</div></div>
+      <div class="sw"><i style="background:var(--color-surface-sunken)"></i><div class="label">surface-sunken<br>oklch(0.925 0.006 250)</div></div>
+      <div class="sw"><i style="background:var(--color-text-primary)"></i><div class="label">text-primary · 14.43 : 1</div></div>
+      <div class="sw"><i style="background:var(--color-text-secondary)"></i><div class="label">text-secondary · 5.98 : 1</div></div>
+      <div class="sw"><i style="background:var(--color-line-rule)"></i><div class="label">line-rule · decorative</div></div>
+      <div class="sw"><i style="background:var(--color-line-control)"></i><div class="label">line-control · 3.19 : 1</div></div>
+      <div class="sw"><i style="background:var(--color-accent-default)"></i><div class="label">accent (the seal) · 6.39 : 1</div></div>
+      <div class="sw"><i style="background:var(--color-accent-press)"></i><div class="label">accent-press · label 9.02 : 1</div></div>
+      <div class="sw"><i style="background:var(--color-status-danger)"></i><div class="label">status-danger · 5.75 : 1</div></div>
+      <div class="sw"><i style="background:var(--color-material-steel)"></i><div class="label">material-steel</div></div>
+      <div class="sw"><i style="background:var(--color-material-graphite)"></i><div class="label">material-graphite</div></div>
+      <div class="sw"><i style="background:var(--color-material-walnut)"></i><div class="label">material-walnut</div></div>
+      <div class="sw"><i style="background:var(--color-material-ash)"></i><div class="label">material-ash</div></div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div>
+      <p class="label">Buttons · default / hover / focus-visible / disabled · secondary / pressed toggle</p>
+      <div class="btns" style="margin-top:var(--spacing-md)">
+        <button class="btn">Register interest</button><button class="btn hover">Register interest</button><button class="btn focus">Register interest</button><button class="btn disabled" disabled>Registering…</button>
+      </div>
+      <div class="btns" style="margin-top:var(--spacing-md)">
+        <button class="btn sec" aria-pressed="false">Take it apart</button><button class="btn sec on" aria-pressed="true">Put it together</button>
+        <button class="icon-btn" aria-label="Turn left"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
+        <button class="icon-btn" aria-label="Turn right"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
+        <span class="label">45°</span>
+      </div>
+      <p style="margin-top:var(--spacing-md)"><a class="link" href="specimen.html">How to brew</a> &nbsp; <a class="link hover" href="specimen.html">Care and spare parts</a></p>
+      <div style="margin-top:var(--spacing-xl);display:grid;gap:var(--spacing-md)">
+        <fieldset><legend class="label">Body</legend><span class="radio on"><i style="background:var(--color-material-steel)"></i>Steel</span><span class="radio"><i style="background:var(--color-material-graphite)"></i>Graphite</span></fieldset>
+        <fieldset><legend class="label">Handle and knob</legend><span class="radio on"><i style="background:var(--color-material-walnut)"></i>Walnut</span><span class="radio"><i style="background:var(--color-material-ash)"></i>Ash</span></fieldset>
+        <p class="ph">Price [PLACEHOLDER: price; owner: client] · Available [PLACEHOLDER: availability date; owner: client]</p>
+      </div>
+      <div class="field" style="margin-top:var(--spacing-xl)"><label class="ui" for="e">Email</label><input id="e" class="input err" value="name@" aria-invalid="true"><span class="err-msg"><b aria-hidden="true">!</b>Enter an email address like name@example.com.</span></div>
+    </div>
+    <div>
+      <p class="label">Dimension line · parts list on the sunken band</p>
+      <div class="dim" aria-label="Dimension line specimen"><span class="line"></span><span class="label">174.4 mm</span></div>
+      <div class="band parts" style="margin-top:var(--spacing-lg)">
+        <ol>
+          <li><span class="n">01</span><b class="ui">Lid and knob</b><span class="v">stainless steel · walnut or ash · Ø 87.2 mm</span></li>
+          <li><span class="n on">02</span><b class="ui">Glass chamber</b><span class="v">borosilicate 2.2 mm · steel collar, rim, column · Ø 84.0 mm</span></li>
+          <li><span class="n">03</span><b class="ui">Seal and filter plate</b><span class="v">silicone · perforated stainless steel · Ø 83.6 mm</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenis + GSAP · native baseline · DEOS recipe</title>
+<style>
+:root {
+  --bg: oklch(16% 0.01 260);
+  --ink: oklch(93% 0.01 260);
+  --muted: oklch(72% 0.015 260);
+  --rule: oklch(30% 0.015 260);
+  --accent: oklch(80% 0.11 80);
+  --header-h: 4rem;
+  --pad: clamp(1.25rem, 4vw, 3rem);
+}
+/* The contract smooth-scroll.js keeps: native anchors and Lenis.scrollTo both stop below the sticky header. */
+html { scroll-padding-top: calc(var(--header-h) + 1rem); background: var(--bg); color: var(--ink); }
+* { box-sizing: border-box; }
+body { margin: 0; font: 400 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.skip { position: absolute; z-index: 3; top: 0.75rem; left: var(--pad); padding: 0.5rem 0.9rem; background: var(--ink); color: var(--bg);
+  opacity: 0; pointer-events: none; text-decoration: none; border-radius: 4px; }
+.skip:focus-visible { opacity: 1; pointer-events: auto; }
+header { position: sticky; top: 0; z-index: 2; height: var(--header-h); display: flex; align-items: center; gap: 1.25rem;
+  padding: 0 var(--pad); background: color-mix(in oklch, var(--bg) 92%, transparent); border-bottom: 1px solid var(--rule); }
+header strong { margin-right: auto; letter-spacing: 0.02em; }
+header a { color: var(--ink); text-underline-offset: 0.25em; }
+header a:focus-visible, main:focus-visible, section:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+main { max-width: 44rem; margin: 0 auto; padding: var(--pad); }
+section { min-height: 80svh; padding: 2rem 0; border-bottom: 1px solid var(--rule); }
+h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.1; margin: 0 0 1rem; }
+h2 { font-size: 1.4rem; margin: 0 0 0.75rem; }
+p, li { color: var(--muted); }
+code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <strong>Native baseline</strong>
+  <nav aria-label="Sections"><a href="#contract">Contract</a> · <a href="#adds">What Lenis adds</a> · <a href="#check">Check</a></nav>
+</header>
+<main id="main" tabindex="-1">
+  <h1>Lenis + GSAP: the page without them</h1>
+  <p>This page loads no library. It is the baseline that <code>smooth-scroll.js</code> must preserve, and it is exactly what
+    reduced-motion visitors get, because the recipe never creates Lenis for them. Lenis, GSAP and @gsap/react are not
+    installed in DEOS. The recipe was verified against the pinned packages in a separate /tmp harness (see the README).</p>
+
+  <section id="contract" tabindex="-1">
+    <h2>The contract</h2>
+    <ul>
+      <li>Anchors land below the sticky header (<code>scroll-padding-top</code> on <code>html</code>, which Lenis.scrollTo honours too).</li>
+      <li>A skip link moves focus. The next Tab continues from the target.</li>
+      <li>Keyboard, scrollbar and find-in-page scrolling stay native.</li>
+      <li>The URL hash updates on in-page links.</li>
+    </ul>
+  </section>
+
+  <section id="adds" tabindex="-1">
+    <h2>What Lenis adds, and only with a reason</h2>
+    <p>Eased wheel and trackpad input on GSAP's ticker, so ScrollTrigger scrubs read the same position on the same
+      frame. Touch stays native by default. Without scroll choreography that benefits from it, leave it out: jurors read a
+      default Lenis as a template tell.</p>
+  </section>
+
+  <section id="check" tabindex="-1">
+    <h2>Check it by hand</h2>
+    <p>Press Tab once, then Enter: focus lands on the content. Use the section links: each heading stops just below the
+      header. The live recipe must behave identically, only smoother.</p>
+  </section>
+</main>
+</body>
+</html>
