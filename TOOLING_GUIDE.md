@@ -217,6 +217,21 @@ The shadcn MCP reads registries from its own working directory, the repo root: t
 `"registries"`, or a root `components.json`. A per-site `components.json` serves the CLI only
 (`npx shadcn@4.23.0 add … -c sites/<site>`). See `community-sources.md` Recipe 1.
 
+### Free generators
+
+Hero media backends for the asset-first pipeline: free, and under the user's own account. They are recorded in
+`.design-engineering/research/11-free-cloud-generators.md` (fetched 2026-11-16), which also has the proposed
+`.mcp.json` entries; none is configured yet.
+
+Record the model licence for each asset in `design/assets/signature.json`. Never use FLUX.1 [dev]/Krea (non-commercial)
+or BRIA RMBG (CC BY-NC). Google Gemini, HF Inference Providers, Together and Pollinations have no usable free tier.
+
+| Backend | Free limits | Auth | Output licence | Data note |
+|---|---|---|---|---|
+| HF ZeroGPU Spaces: `Tongyi-MAI/Z-Image-Turbo` (stills, up to 2048x1152), `zerogpu-aoti/wan2-2-fp8da-aoti-faster` (image-to-video, ≤ 5 s, ≤ 832x480, 16 fps) | 5 GPU-min/day on a free account, then a hard stop; about 3 Wan clips a day | `HF_TOKEN` (Read) as `Authorization: Bearer`, or hub MCP OAuth via `/mcp` | Apache-2.0 (Z-Image-Turbo, Wan 2.2) | Inputs run in the Space owner's code. HF publishes no inference-retention terms. Send no client material to third-party Spaces. `gradio_client` telemetry is on unless `GRADIO_ANALYTICS_ENABLED=False`. |
+| Cloudflare Workers AI `@cf/black-forest-labs/flux-1-schnell` (REST only, no MCP) | 10,000 Neurons/day, about 100–170 images (derived), reset 00:00 UTC | `CLOUDFLARE_API_TOKEN` ("Workers AI" template) + `CLOUDFLARE_ACCOUNT_ID` | Apache-2.0; "You own … your Customer Content" | No training on inputs, no retention after the request |
+| Local `rembg` 2.0.87 with `birefnet-general` (cut-outs, CPU) | none (local) | none | MIT (rembg, BiRefNet) | Stays on the machine. Do not pick its `withoutbg`/`atlascloud` models, which are cloud APIs. |
+
 ## External tools
 
 **Blender (headless).** Always pass `--python-exit-code 1`; without it Blender exits 0 when the script raises
