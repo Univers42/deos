@@ -9,7 +9,14 @@ sites/*/design/assets/raw/
 .design-engineering/reports/mcp/
 .design-engineering/references/*/desktop/
 .design-engineering/references/*/mobile/
-# per-site reference captures: folds and section crops are reproducible; contact sheet, census and manifest stay tracked
+# reference captures are screenshots of third-party sites: they stay local (the repo is public). The written
+# analysis, census and manifest stay tracked.
+.design-engineering/references/**/*.png
+.design-engineering/references/**/*.jpg
+.design-engineering/references/**/*.webp
+sites/*/design/references/**/*.png
+sites/*/design/references/**/*.jpg
+sites/*/design/references/**/*.webp
 sites/*/design/references/*/desktop/
 sites/*/design/references/*/mobile/
 sites/*/design/references/*.BLOCKED-*/
@@ -25,3 +32,6 @@ sites/*/design/concepts/shots/*/mobile/
 .serena/
 # reproducible: deos spec export <site>
 sites/*/design/build/SPEC.md
+# Python bytecode
+__pycache__/
+*.pyc
