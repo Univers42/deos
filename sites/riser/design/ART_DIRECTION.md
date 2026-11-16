@@ -137,7 +137,7 @@ Sampled with the R3 method from the `assets/raw` draft renders (2026-11-09). Con
   This is hero-compositions.md's layer stack ("plate 0 → back-type 1 → subject 2 → front copy 3 → UI 4", l. 34) stretched over the whole home film.
 - **Anchors.** Each chapter's section declares its frame from the table below through a DOM anchor, and the scene derives the camera from the anchor's rect. `besideText` in `film.ts` keeps working for the text columns.
   - **New for chapter 01:** the camera is also fitted to the h1's rect. The glass band frames the two lines (rule O1).
-- **The object crosses boundaries.** The `sunken` band is ground: CSS, painted in the page's flow behind the display-type plane, never in WebGL. Its edges therefore pass *behind* the object and never slice it. During the 02 → 03 move the object passes over the band's top edge: half on page, half on sunken, with no seam, box or colour step around it, for ≥ 20% of a viewport of scroll. During 01 → 02 it travels across the column gutter from right to left.
+- **The object crosses boundaries.** The `sunken` band is ground: CSS, painted in the page's flow behind the display-type plane, never in WebGL. Its edges therefore pass *behind* the object and never slice it. During the 02 → 03 move the object passes over the band's top edge: half on page, half on sunken, with no seam, box or colour step around it, for ≥ 20% of a viewport of scroll. During 01 → 02 it travels across the column gutter from left to right, out to the right edge.
 
 ### Chapters (desktop, 1440 × 900; the framing at each chapter's hold)
 **Units:**
@@ -150,8 +150,8 @@ The numbers are targets for the builder to fit within ± 0.03 (position) and ± 
 | # | Chapter · anchor | Position | Scale | Camera | Style at the hold | Type relation | Background | Reduced-motion still |
 |---|---|---|---|---|---|---|---|---|
 | 01 | **Hero + configurator** `#stage` | **centre third, 0.57**: the object's body stands right of centre, on the word space "see \| into."; knob top 24 px under the header | **0.74** (the builder may raise it to 0.80 to satisfy O1; never shrink the h1), whole | K0: 0° · 10° · 30° (= poster) | arrives as a **drawing**, then the cut rises base → knob (on load); **settled: solid** | **h1 behind the object**: both lines pass behind the glass, between the rim and the handle (O1). The deck, finish radios, price line and actions are in cols 1–5 under the h1. "174.4 mm" dimension 32 px right of the handle tip. Control row under the object. | page | `poster-{body}-{wood}` alpha render at K0 framing, over the same DOM h1, with the 174.4 mm line |
-| 02 | **Watch it rise** `#rise` | **left, 0.19**; the glass's left wall may cross the left margin; cropped by the bottom edge (boiler out of frame); knob ≤ 24 px from the header | **1.12–1.15**, cropped (≥ 1.11 keeps ×1.5 over K0) | K1: printed lines facing the camera (≈ 0°) · 4° · 30° | solid; the coffee climbs 0 → 150 ml; DOF | **labels in front**: the four line labels form a ruler on the glass's right wall, and the readout rides the coffee surface beside them. The steps are beside, in cols 8–12. | page | `brew-150` alpha at K1 framing, the four labels, readout "150.0 ml" |
-| 03 | **Five parts** `#parts` | **right, 0.66** | **0.52** (the lifted stack spans 0.92), whole | K2: +70° · 14° · 30° | solid parts + **the ghost**: the assembled brewer's silhouette in hidden-line dashes, where the parts return to | **labels in front**: number + name on 1 px leaders running left, ending ≥ 24 px before the list. The list is beside, in cols 1–5. | **sunken** band, full bleed; the object enters across its top edge | `exploded-{body}-{wood}` alpha at K2 framing + `ghost-exploded` SVG |
+| 02 | **Watch it rise** `#rise` | **right, ≈ 0.81**. Mirrored, because with the printed lines facing the camera the handle always points right on this model (INTERACTIONS.md:291). The handle bleeds off the right edge. Cropped by the bottom edge (boiler out of frame); knob ≤ 24 px from the header. | **1.12–1.15**, cropped (≥ 1.11 keeps ×1.5 over K0) | K1: printed lines facing the camera (≈ 0°) · 4° · 30° | solid; the coffee climbs 0 → 150 ml; DOF | **labels in front**: the four line labels form a ruler on the glass's **left** wall, and the readout rides the coffee surface to their left. The steps are beside, in **cols 1–5**. | page | `brew-150` alpha at K1 framing, the four labels, readout "150.0 ml" |
+| 03 | **Five parts** `#parts` | **right, 0.66** | **0.52** (the lifted stack spans 0.92), whole | K2: 70° (the sign that sends the handle away to the right; −70° in the film's convention per INTERACTIONS.md) · 14° · 30° | solid parts + **the ghost**: the assembled brewer's silhouette in hidden-line dashes, where the parts return to | **labels in front**: number + name on 1 px leaders running left, ending ≥ 24 px before the list. The list is beside, in cols 1–5. | **sunken** band, full bleed; the object enters across its top edge | `exploded-{body}-{wood}` alpha at K2 framing + `ghost-exploded` SVG |
 | 04a | **Glass up close** `#glass` | **left, 0.30**; the rim may bleed past the left edge by ≤ 15% of its width | **2.0**, cropped: rim, glass and column top only | K3: +20° · **38°** (looking down into the chamber) · 30° | solid; DOF | **beside**: words in cols 8–12. **In front**: two dimensions on the rim, "2.2 mm" across the glass wall and "Ø 84.0 mm" across the rim's ellipse. | page | `detail-glass` alpha at K3 framing, with the two dimensions |
 | 04b | **Handle up close** `#handle` | **right, 0.70**; the handle's end may bleed past the right edge | **1.8**, cropped: handle, ferrule, collar, valve; lid out of frame | K4: the handle at 115° to the view axis (≈ −55°) · 6° · 30° | solid; DOF | **beside**: words + the compact finish radios in cols 1–5. **In front**: a "10°" arc dimension on the handle's tilt, and the labels "Walnut, 86.0 mm" and "Brass valve, 33.0 mm above the base". | page | `detail-handle` alpha at K4 framing, with the labels |
 | 05 | **Specification** `#specification` | **left, 0.27** | **0.62**, whole | K5: **Blender's front view** (the handle in profile pointing right, the printed lines facing the viewer: `riser.py:40` A_HANDLE 0°, A_TICKS −80°) · **0°** · **≤ 8°** (flattened to an elevation; the radius grows so the size stays continuous) | **line art**: on scroll, the cut sweeps knob → base (solid → drawing), then the dimensions draw | **dimensions in front**, as part of the drawing. "Specification." and the table are beside, in cols 8–12. | page | `drawing-elevation` SVG with every dimension, beside the table |
@@ -167,9 +167,9 @@ Pairs as specified:
 
 | Pair | Scale | Side | Angle | Style | Count |
 |---|---|---|---|---|---|
-| 01 → 02 | 0.74 → 1.12 (×1.51) ✓ | centre → left ✓ | Δel 6° ✗ | solid → solid ✗ | 2 |
-| 02 → 03 | 1.15 → 0.52 (÷2.2) ✓ | left → right ✓ | Δaz 70° ✓ | ✗ | 3 |
-| 03 → 04a | 0.52 → 2.0 (×3.8) ✓ | right → left ✓ | Δaz 50°, Δel 24° ✓ | ✗ | 3 |
+| 01 → 02 | 0.74 → 1.12 (×1.51) ✓ | centre → right ✓ | Δel 6° ✗ | solid → solid ✗ | 2 |
+| 02 → 03 | 1.15 → 0.52 (÷2.2) ✓ | right → right ✗ | Δaz 70° (K2 at 70°, the sign that sends the handle away to the right; −70° in the film's convention per INTERACTIONS.md) ✓ | ✗ | 2 |
+| 03 → 04a | 0.52 → 2.0 (×3.8) ✓ | right → left ✓ | Δaz 50° or 90°, depending on K3's +20° in the film's convention; Δel 24°; ≥ 30° either way ✓ | ✗ | 3 |
 | 04a → 04b | ✗ | left → right ✓ | Δaz ≈ 75°, Δel 32° ✓ | ✗ | 2 |
 | 04b → 05 | 1.8 → 0.62 (÷2.9) ✓ | right → left ✓ | Δel 6°, fov 30° → 8° | solid → line ✓ | 3 |
 
@@ -204,7 +204,7 @@ Inner pages are unchanged this round [open].
 | Leading edge (draw-on only) | `ink` | **2.5**, thinning to 1.5 within 160 ms | solid | the newest 6% of the reveal |
 | Hidden edge | `muted` | **1** | dashes **5 on / 4 off** | edges behind steel, wood or silicone: the funnel basket inside the boiler, the column below the collar, the far half of the base's ellipse |
 | Centre line | `muted` | 1 | dash-dot **16 / 4 / 2 / 4** | the turn axis, at K5 only, running 12 px past the knob and the base, marked "℄" in 12 px mono |
-| Dimension line | `ink` (`line-measure`) | 1 | solid, 13 px end ticks (`size.tick`) | one number + unit from `riser.model.json`, in 12 px Martian Mono, never overlapping an object line |
+| Dimension line | `ink` (`line-measure`) | 1 | solid, 13 px end ticks (`size.tick`) | one number from `riser.model.json`, in 12 px Martian Mono, never overlapping an object line. On the drawing (K5, the ghost) lengths are **bare numbers** ("174.4", "Ø 92.0"), and the caption states "dimensions in mm". Units stay on angles ("10°") and volumes ("50 ml"). The hero's standalone dimension keeps its unit, "174.4 mm", because it has no drawing caption. |
 | Extension line | `muted` | 1 | solid; 4 px gap from the object; 6 px past the dimension line | — |
 | Seam | `cobalt` | **2** | solid | the section contour at the cut height (a full ellipse at K0, a straight line at K5) |
 | Ghost (K2) | `muted` | 1 | dashes 5 / 4 | the assembled brewer's outer silhouette only, no inner edges, at the assembled position |
@@ -245,7 +245,7 @@ Over chapter 05's track:
 
 The motion-designer may move these boundaries by ± 0.1. Scrolling up plays the sequence in reverse.
 
-**The elevation's dimension set at 1440:**
+**The elevation's dimension set at 1440.** Lengths are bare numbers, set exactly as below. The caption "Drawing — front elevation, dimensions in mm." carries the unit; angles and volumes keep theirs.
 - **Overall:** height **174.4** (left, a full dimension line) and width with the handle **183.2** (below the base, from the spout's tip to the handle's tip).
 - **Diameters:** boiler **Ø 92.0** (below, inside the width) and glass **Ø 84.0** (above the rim).
 - **Glass:** height **71.6**, on the right of the glass above the handle.
@@ -275,7 +275,7 @@ The table beside it repeats every number (the drawing is `aria-hidden`; the tabl
 - **Dimension lines** (unchanged in principle): 1 px `ink`, 13 px end ticks, a number in mono. At K0: one vertical line 32 px right of the handle's tip, from the projected base to the top of the knob, labelled "174.4 mm" to its left, level with the top tick.
 - **No cards, boxes or rounded panels.** Lists are rows ruled by 1 px `rule` lines. Never three or more equal tiles in a row.
 - **Whitespace:** section padding 120–160 px desktop, 72–96 px mobile. One full-bleed tonal change per page (the `sunken` parts band).
-- **Pacing (home):** chapters 01–05 on the stage (table above), then the closing band "Tell me when it's ready." and the footer, off the stage. Every chapter's words scroll natively past the held object. The rhythm of scale is whole → crop → whole → crop → crop → whole; the side alternates; the angle climbs to 38° at the rim, then flattens to 0° for the drawing.
+- **Pacing (home):** chapters 01–05 on the stage (table above), then the closing band "Tell me when it's ready." and the footer, off the stage. Every chapter's words scroll natively past the held object. The rhythm of scale is whole → crop → whole → crop → crop → whole. The side changes at every hand-over except 02 → 03, which stays right and changes scale (÷2.2) and angle (70°) instead. The angle climbs to 38° at the rim, then flattens to 0° for the drawing.
 
 ## Imagery strategy (source ladder choice, shot list summary, treatment/grade) → ASSET_PLAN.md
 - **Source ladder:** rung 3, local 3D renders (Blender 5.2.2, Cycles CPU) from `design/assets/blender/riser.py`, plus the live GLB from the same script. Licence-clean and deterministic. Every still is captioned "Render — …"; every drawing "Drawing — …". Nothing is presented as a photograph.
@@ -312,9 +312,9 @@ The table beside it repeats every number (the drawing is `aria-hidden`; the tabl
     - It stops at 150, not 200: the boiler holds 180.0 ml of water and the grounds keep some of it. The measured yield of a real brew is `[PLACEHOLDER: yield from a full boiler; owner: client]`.
   - **Readout:**
     - a live mono figure, "0.0" → "150.0" with "ml" after it, computed from the model's rule (4.881 ml per mm of height);
-    - **its baseline rides the coffee surface** (± 4 px), to the right of the line labels;
-    - the four line labels (50 / 100 / 150 / 200 ml) sit at the glass's right wall, level with the projected printed lines (± 2 px).
-    - **The lane (measured):** "150.0" at 56 px Martian Mono 500 is 195 px, and "200 ml" at 12 px is 48 px. At 1440, the lane from the glass's right wall to 24 px before the steps column (x ≈ 523 → 819 with the axis at 0.19 and scale 1.12) holds labels (12 px gap), readout (16 px gap) and unit.
+    - **its baseline rides the coffee surface** (± 4 px), to the left of the line labels;
+    - the four line labels (50 / 100 / 150 / 200 ml) sit at the glass's left wall, level with the projected printed lines (± 2 px).
+    - **The lane (measured):** "150.0" at 56 px Martian Mono 500 is 195 px, and "200 ml" at 12 px is 48 px. At 1440, the lane runs from 24 px after the steps column (cols 1–5) to the glass's left wall: x ≈ 621 → 923 with the axis at 0.81 and scale 1.12. It holds, right to left, the labels (12 px from the wall), then the readout and its unit (16 px before the labels).
     - If a width cannot hold them, the readout may drop to 48 px. Below that, move the axis left (the glass may cross the margin) before shrinking the readout further.
   - **Reduced motion and no WebGL:** no pin, no scrub. The 150 ml still at K1 framing with its four labels and "150.0 ml", and the four steps in normal flow.
 
@@ -355,7 +355,7 @@ The table beside it repeats every number (the drawing is `aria-hidden`; the tabl
 | # | Phone frame (axis x ÷ w · scale ÷ 844) | Simplified |
 |---|---|---|
 | 01 | 0.36 · **0.38** whole (≈ 320 px), knob 16 px under the header; the handle (three-quarter) ends ≥ 16 px inside the right edge at K0 and may bleed when turned | **No type behind the object**: the h1 (48 px, 3 lines) starts ≥ 16 px under the contact shadow. A 145 px-wide glass would cut 3 lines of 48 px type into fragments. The 174.4 mm line stays. The arrival is unchanged. |
-| 02 | 0.62 · 0.75, cropped (boiler out), glass right of centre | The line labels move to the glass's **left** wall. The readout does not ride: it sits fixed at the band's top-left, 32 px. |
+| 02 | 0.62 · 0.75, cropped (boiler out), glass right of centre | The line labels sit on the glass's **left** wall, as on desktop. The readout does not ride: it sits fixed at the band's top-left, 32 px. |
 | 03 | 0.50 · 0.26, the stack fits the band | Part labels show the number only ("01"–"05"); the names stay in the list. The ghost stays. |
 | 04a / 04b | 0.36 · 1.3 / 0.64 · 1.2, cropped (left → right) | One in-front label each: "2.2 mm" / "10°". |
 | 05 | 0.34 · 0.33, the drawing fits the width | Dimensions reduced to 174.4, 183.2 and the four line ordinates. The table panel scrolls over the drawing. |
@@ -366,7 +366,7 @@ The table beside it repeats every number (the drawing is `aria-hidden`; the tabl
 - **A blue accent:** it is the product's silicone, sampled from the render. It never appears as a gradient, glow or large field (< 5% of any viewport). The seam is 2 px.
 - **(new) The big word behind the product** (the sneaker-site trope): kept, once. It is the real h1, solid ink, behind *glass*, so the glass's transparency is the point. It is never an outlined word, a word that isn't the h1, or a second instance on the page. This deliberately exceeds `layout/3d-composition.md`'s limit of "one word or one short line" behind the object. Two lines are allowed here because what stands over them is glass, which hides no glyph, and the steel takes ≤ 12 px of any glyph (rule 7).
 - **(new) The sticky 3D product film** (the Apple-page trope): kept, because every frame is a measured view with its numbers, and the framing changes by rule rather than a slow orbit.
-- **(new) The zig-zag of sides:** the side alternates, but scale, crop and angle change with it (pairs table), so it never reads as a left/right ping-pong of the same view.
+- **(new) The zig-zag of sides:** the side changes at every hand-over except 02 → 03, which stays right and changes scale (÷2.2) and angle (70°) instead. Scale, crop and angle change with the side (pairs table), so it never reads as a left/right ping-pong of the same view.
 - **Anti-references:**
   - a store template (promo bar, carousels, pill buttons, email modal: Fellow's shell);
   - a grey default 3D model spinning on a gradient;
@@ -400,7 +400,10 @@ Capture each chapter at its hold, at 1440 × 900, 1280 × 800, 1024 × 768 and 3
 12. Line-weight hierarchy: silhouettes are 2 px and visible creases 1.5 px (± 0.5), both solid `ink` (#192029 at the line's core pixels). The outlines of the boiler, glass and knob are drawn. Hidden edges are `muted`, 1 px, dashed 5 / 4. The column behind the glass is solid; the basket inside the boiler is dashed.
 13. Arrival frozen at 0.5: solid below a cut at 87.2 mm (half of 174.4, ± 4 px), drawing above it, a 2 px cobalt seam on the section contour. The h1 shows through both halves.
 14. K5 is an elevation: the rim and the base are straight horizontal lines; the boiler's sides are straight within 1° of the specified profile; the handle's tilt measures 10° (± 1°); the drawing's height ÷ its width with the handle = 174.4 ÷ 183.2 = 0.952 (± 0.02).
-15. Every dimension line is 1 px `ink` with 13 px end ticks, and carries a number + unit that matches `riser.model.json`. Spot-check: 174.4, 183.2, Ø 92.0, Ø 84.0, 71.6, 33.0, 80.7 / 91.0 / 101.2 / 111.5 with 50 / 100 / 150 / 200 ml, and 10°. Numbers never overlap an object line, and labels are ≥ 8 px apart.
+15. Every dimension line is 1 px `ink` with 13 px end ticks, and carries a number that matches `riser.model.json`.
+    - On the drawing (K5 and the ghost), lengths are bare numbers, with "dimensions in mm" in the drawing's caption. Angles carry "°" and volumes "ml". Spot-check: 174.4, 183.2, Ø 92.0, Ø 84.0, 71.6, 33.0, "80.7 — 50 ml" / "91.0 — 100 ml" / "101.2 — 150 ml" / "111.5 — 200 ml", and 10°.
+    - The hero's standalone line reads "174.4 mm", with its unit.
+    - Numbers never overlap an object line, and labels are ≥ 8 px apart.
 16. No fills, shading, hatching, grid, glow, crosshairs, coordinates, "FIG." numbers or invented title-block data. The drawing has no shadow. Its caption begins "Drawing —".
 
 **Light, colour, honesty**

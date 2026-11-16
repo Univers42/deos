@@ -1,9 +1,9 @@
 {
-  "runId": "20261109-020305Z",
+  "runId": "20261116-145748Z",
   "site": null,
   "url": "file://<repo>/sites/riser/design/concepts/specimen.html",
   "label": null,
-  "createdAt": "2026-11-09T02:03:13.664Z",
+  "createdAt": "2026-11-16T14:57:58.466Z",
   "browser": {
     "version": "158.0.8127.18",
     "executable": "playwright default"
@@ -28,17 +28,25 @@
       "height": 900,
       "dpr": 1,
       "mobile": false,
-      "docHeight": 2213,
+      "docHeight": 3629,
       "blocked": null,
       "loadTimedOut": false,
       "consentHidden": [],
+      "scene": {
+        "hooked": false,
+        "waits": 0,
+        "timeouts": 0,
+        "maxMs": 0
+      },
       "shots": {
         "folds": [
           "desktop/fold-01.png",
           "desktop/fold-02.png",
-          "desktop/fold-03.png"
+          "desktop/fold-03.png",
+          "desktop/fold-04.png",
+          "desktop/fold-05.png"
         ],
-        "full": null,
+        "full": "desktop/full.png",
         "sections": [],
         "motion": []
       },
@@ -48,7 +56,7 @@
       "httpErrors": [],
       "measure": null,
       "axe": null,
-      "ms": 3067
+      "ms": 3922
     },
     {
       "name": "mobile",
@@ -56,19 +64,28 @@
       "height": 844,
       "dpr": 2,
       "mobile": true,
-      "docHeight": 3737,
+      "docHeight": 6297,
       "blocked": null,
       "loadTimedOut": false,
       "consentHidden": [],
+      "scene": {
+        "hooked": false,
+        "waits": 0,
+        "timeouts": 0,
+        "maxMs": 0
+      },
       "shots": {
         "folds": [
           "mobile/fold-01.png",
           "mobile/fold-02.png",
           "mobile/fold-03.png",
           "mobile/fold-04.png",
-          "mobile/fold-05.png"
+          "mobile/fold-05.png",
+          "mobile/fold-06.png",
+          "mobile/fold-07.png",
+          "mobile/fold-08.png"
         ],
-        "full": null,
+        "full": "mobile/full.png",
         "sections": [],
         "motion": []
       },
@@ -78,7 +95,7 @@
       "httpErrors": [],
       "measure": null,
       "axe": null,
-      "ms": 4341
+      "ms": 5726
     }
   ]
 }

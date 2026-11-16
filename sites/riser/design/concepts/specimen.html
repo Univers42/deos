@@ -38,14 +38,15 @@ body { background: var(--color-surface-page); color: var(--color-text-primary); 
 .icon-btn svg { width: 20px; height: 20px; }
 .link { color: var(--color-text-primary); text-decoration: underline var(--border-hair); text-underline-offset: 5px; font-weight: var(--weight-medium); }
 .link.hover { text-decoration-thickness: 2px; }
-fieldset { border: 0; padding: 0; display: flex; gap: var(--spacing-lg); align-items: center; }
+fieldset { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--spacing-xs) var(--spacing-lg); align-items: center; min-inline-size: 0; }
+.grid2 > * { min-inline-size: 0; }
 legend { float: left; min-width: 150px; margin-right: var(--spacing-md); }
 .radio { display: inline-flex; align-items: center; gap: var(--spacing-xs); }
 .radio i { width: var(--size-swatch); height: var(--size-swatch); border-radius: var(--radius-swatch); box-shadow: 0 0 0 1px var(--color-line-control); display: block; }
 .radio.on i { box-shadow: 0 0 0 2px var(--color-surface-page), 0 0 0 4px var(--color-accent-default); }
 .radio.on { font-weight: var(--weight-medium); }
 .field { display: grid; gap: var(--spacing-xs); max-width: 420px; }
-.input { height: 48px; border: var(--border-hair) solid var(--color-line-control); border-radius: var(--radius-hair); background: var(--color-surface-page); padding: 0 var(--spacing-sm); font: inherit; }
+.input { inline-size: 100%; height: 48px; border: var(--border-hair) solid var(--color-line-control); border-radius: var(--radius-hair); background: var(--color-surface-page); padding: 0 var(--spacing-sm); font: inherit; }
 .input.err { border-color: var(--color-status-danger); }
 .err-msg { display: flex; gap: var(--spacing-xs); align-items: center; font-size: var(--text-meta); }
 .err-msg b { width: 16px; height: 16px; border-radius: var(--radius-swatch); background: var(--color-status-danger); color: var(--color-text-on-accent); display: inline-grid; place-items: center; font-size: 11px; }
@@ -62,22 +63,54 @@ legend { float: left; min-width: 150px; margin-right: var(--spacing-md); }
 .parts .v { grid-column: 2; font: var(--weight-regular) var(--text-caption)/1.5 var(--font-mono); color: var(--color-text-secondary); }
 .ph { font: var(--weight-regular) var(--text-caption)/1.5 var(--font-mono); color: var(--color-text-secondary); }
 .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--spacing-2xl); }
-@media (max-width: 767px) { .row { grid-template-columns: 1fr; gap: var(--spacing-xs); } .swatches { grid-template-columns: 1fr 1fr; } header { flex-direction: column; gap: var(--spacing-xs); } .grid2 { grid-template-columns: 1fr; } }
+/* 2026-11-16: display h1, line art, arrival, layers */
+.display { font: var(--weight-heavy) var(--text-display)/var(--leading-display) var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-text-primary); margin-top: var(--spacing-md); }
+.display span { display: inline; }
+@media (min-width: 1024px) { .display span { display: block; } .display span:first-child { padding-inline-start: 0.5em; } }
+.readout-row { display: flex; align-items: baseline; gap: var(--spacing-xs); }
+.readout-row .unit { font: var(--weight-regular) var(--text-caption)/1 var(--font-mono); letter-spacing: var(--tracking-mono); }
+.lines { display: grid; gap: 0; margin-top: var(--spacing-md); }
+.lines .row { grid-template-columns: 220px 1fr; align-items: center; }
+.lines svg { display: block; inline-size: 100%; max-inline-size: 280px; block-size: var(--spacing-xl); overflow: visible; }
+svg .l { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: butt; }
+.silhouette { stroke: var(--color-line-edge); stroke-width: var(--border-silhouette); }
+.edge { stroke: var(--color-line-edge); stroke-width: var(--border-edge); }
+.lead { stroke: var(--color-line-edge); stroke-width: var(--border-edge-lead); }
+.hidden { stroke: var(--color-line-hidden); stroke-width: var(--border-hair); stroke-dasharray: var(--stroke-hidden); }
+.centre { stroke: var(--color-line-hidden); stroke-width: var(--border-hair); stroke-dasharray: var(--stroke-centre); }
+.measure { stroke: var(--color-line-measure); stroke-width: var(--border-hair); }
+.ext { stroke: var(--color-line-hidden); stroke-width: var(--border-hair); }
+.seam { stroke: var(--color-line-seam); stroke-width: var(--border-seam); }
+.schematic { margin-top: var(--spacing-md); inline-size: 100%; max-inline-size: 360px; block-size: auto; }
+.lines .dimnum { font-family: var(--font-mono); font-size: var(--text-caption); fill: var(--color-text-primary); letter-spacing: var(--tracking-mono); }
+.lines .row > * { min-inline-size: 0; }
+.schematic text { font-family: var(--font-mono); font-size: var(--text-caption); fill: var(--color-text-secondary); letter-spacing: var(--tracking-mono); }
+.timeline { display: grid; grid-template-columns: 9fr 4fr 14fr; margin-top: var(--spacing-md); border-top: var(--border-hair) solid var(--color-line-measure); }
+.timeline div { min-inline-size: 0; padding: var(--spacing-xs) 0 0 var(--spacing-xs); border-inline-start: var(--border-hair) solid var(--color-line-measure); }
+.timeline b { display: block; font: var(--weight-medium) var(--text-data)/var(--leading-data) var(--font-mono); font-variant-numeric: tabular-nums; }
+.layers { margin-top: var(--spacing-md); padding: 0; max-width: 560px; }
+.layers li { display: grid; grid-template-columns: 140px 1fr; gap: var(--spacing-md); padding-block: var(--spacing-xs); border-top: var(--border-hair) solid var(--color-line-rule); list-style: none; }
+@media (max-width: 767px) { .row, .lines .row { grid-template-columns: 1fr; gap: var(--spacing-xs); } .swatches { grid-template-columns: 1fr 1fr; } header { flex-direction: column; gap: var(--spacing-xs); } .grid2 { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:var(--border-hair) solid var(--color-line-rule);padding-bottom:var(--spacing-md)"><span class="wordmark">RISER</span><span class="label">design system specimen · tokens.css · 2026-11-09</span></header>
+  <header style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:var(--border-hair) solid var(--color-line-rule);padding-bottom:var(--spacing-md)"><span class="wordmark">RISER</span><span class="label">design system specimen · tokens.css · 2026-11-16</span></header>
+
+  <section>
+    <p class="label">Display · home h1 · 800 · text-display (48 px at 390 → 136 px at 1440) · 2 lines at ≥ 1024, line 1 indented 0.5 em</p>
+    <h1 class="display"><span>A stovetop brewer</span> <span>you can see into.</span></h1>
+  </section>
 
   <section>
     <p class="label">Type roles</p>
-    <div class="row"><span class="label">h1 · 800 · text-h1</span><span class="h1">A stovetop brewer you can see into.</span></div>
+    <div class="row"><span class="label">h1 inner · 800 · text-h1</span><span class="h1">Care and spare parts.</span></div>
     <div class="row"><span class="label">h2 · 800 · text-h2</span><span class="h2">Five parts. Every one unscrews.</span></div>
     <div class="row"><span class="label">h3 · 500 · text-h3</span><span class="h3">Seal and filter plate</span></div>
     <div class="row"><span class="label">body · 400 · text-body</span><span style="max-width:var(--size-measure)">Steam in the boiler pushes the water up through the coffee and out of the top of the column. Take it off the heat when it reaches the line you want.</span></div>
     <div class="row"><span class="label">ui · 500 · text-ui</span><span class="ui">How to brew · Care and parts · Specification</span></div>
     <div class="row"><span class="label">data · mono · text-data</span><span class="data">174.4 mm · 180.0 ml · 236.7 ml · 4.881 ml per mm</span></div>
-    <div class="row"><span class="label">readout · mono 500</span><span class="readout">150.0 ml</span></div>
+    <div class="row"><span class="label">readout · mono 500 · text-readout (32 → 56 px) + unit in text-caption</span><span class="readout-row"><span class="readout">150.0</span><span class="unit">ml</span></span></div>
     <div class="row"><span class="label">caption · mono · 12</span><span class="label">Render — the five parts, lifted apart along the axis.</span></div>
   </section>
 
@@ -97,6 +130,62 @@ legend { float: left; min-width: 150px; margin-right: var(--spacing-md); }
       <div class="sw"><i style="background:var(--color-material-graphite)"></i><div class="label">material-graphite</div></div>
       <div class="sw"><i style="background:var(--color-material-walnut)"></i><div class="label">material-walnut</div></div>
       <div class="sw"><i style="background:var(--color-material-ash)"></i><div class="label">material-ash</div></div>
+      <div class="sw"><i style="background:var(--color-line-edge)"></i><div class="label">line-edge (= ink) · 14.43 : 1</div></div>
+      <div class="sw"><i style="background:var(--color-line-hidden)"></i><div class="label">line-hidden (= muted) · 5.98 : 1</div></div>
+      <div class="sw"><i style="background:var(--color-line-seam)"></i><div class="label">line-seam (= cobalt) · 6.39 : 1</div></div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div>
+      <p class="label">Line art · colour · weight · pattern (CSS px at any DPR, non-scaling stroke)</p>
+      <div class="lines">
+        <div class="row"><span class="label">silhouette · line-edge · border-silhouette 2</span><svg viewBox="0 0 280 32" aria-hidden="true"><path class="l silhouette" d="M0 16H280"/></svg></div>
+        <div class="row"><span class="label">visible edge · line-edge · border-edge 1.5</span><svg viewBox="0 0 280 32" aria-hidden="true"><path class="l edge" d="M0 16H280"/></svg></div>
+        <div class="row"><span class="label">leading edge · border-edge-lead 2.5, newest 6%</span><svg viewBox="0 0 280 32" aria-hidden="true"><path class="l edge" d="M0 16H263"/><path class="l lead" d="M263 16H280"/></svg></div>
+        <div class="row"><span class="label">hidden edge · line-hidden · 1 · stroke-hidden 5/4</span><svg viewBox="0 0 280 32" aria-hidden="true"><path class="l hidden" d="M0 16H280"/></svg></div>
+        <div class="row"><span class="label">centre line · line-hidden · 1 · stroke-centre 16/4/2/4</span><svg viewBox="0 0 280 32" aria-hidden="true"><path class="l centre" d="M0 16H280"/></svg></div>
+        <div class="row"><span class="label">dimension · line-measure 1 · tick 13 · extension lines line-hidden 1</span><svg viewBox="0 0 280 32" aria-hidden="true"><path class="l ext" d="M20 -6V28M260 -6V28"/><path class="l measure" d="M20 22H260M20 15.5V28.5M260 15.5V28.5"/><text x="140" y="16" text-anchor="middle" class="dimnum">183.2 mm</text></svg></div>
+        <div class="row"><span class="label">seam · line-seam · border-seam 2 · only while the cut moves</span><svg viewBox="0 0 280 32" aria-hidden="true"><path class="l seam" d="M0 16H280"/></svg></div>
+      </div>
+    </div>
+    <div>
+      <p class="label">Line hierarchy on a schematic cylinder (not the product; no dimensions)</p>
+      <svg class="schematic" viewBox="0 0 360 270" aria-hidden="true">
+        <path class="l centre" d="M150 14V256"/>
+        <path class="l hidden" d="M140 62V218M160 62V218M70 230A80 14 0 0 1 230 230"/>
+        <path class="l edge" d="M70 40A80 14 0 0 0 230 40"/>
+        <path class="l silhouette" d="M70 40A80 14 0 0 1 230 40M70 40V230M230 40V230M70 230A80 14 0 0 0 230 230"/>
+        <ellipse class="l seam" cx="150" cy="135" rx="80" ry="14"/>
+        <text x="158" y="16">℄</text>
+        <text x="242" y="30">silhouette 2</text>
+        <text x="242" y="58">edge 1.5</text>
+        <text x="242" y="139">seam 2</text>
+        <text x="242" y="200">hidden 1</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div>
+      <p class="label">Hero arrival · on load · settled at 2700 ms</p>
+      <div class="timeline">
+        <div><b>900</b><span class="label">draw</span></div>
+        <div><b>400</b><span class="label">dim</span></div>
+        <div><b>1400</b><span class="label">cut, base → knob</span></div>
+      </div>
+      <p class="label" style="margin-top:var(--spacing-sm)">duration-draw (hidden edges from duration-draw-hidden-delay 300; the lead thins in duration-edge-lead 160) · duration-dimension · duration-cut, smootherstep live, ease-cut in the 2D fallback · any input completes the rest in duration-complete 240 · reduced motion: none of it</p>
+    </div>
+    <div>
+      <p class="label">Layers · back to front</p>
+      <ol class="layers">
+        <li><span class="label">z-backtype 0</span><span class="ui">home h1</span></li>
+        <li><span class="label">z-stage 1</span><span class="ui">stage canvas, object, line art</span></li>
+        <li><span class="label">z-overlay 2</span><span class="ui">labels, dimensions, readout</span></li>
+        <li><span class="label">z-content 3</span><span class="ui">body text, lists, table, controls</span></li>
+        <li><span class="label">z-band 4</span><span class="ui">phone stage band</span></li>
+        <li><span class="label">z-header 50</span><span class="ui">header</span></li>
+      </ol>
     </div>
   </section>
 

@@ -99,7 +99,7 @@ async function captureViewport(browser: Awaited<ReturnType<typeof launch>>, vp: 
   const vpDir = path.join(o.outDir, vp.name);
   fs.mkdirSync(vpDir, { recursive: true });
   const rel = (f: string) => path.relative(o.outDir, f);
-  const shots = { folds: [] as string[], full: null as string | null, sections: [] as Array<{ name: string; file: string; y: number; h: number }>, motion: [] as string[] };
+  const shots = { folds: [] as string[], full: null as string | null, sections: [] as Array<{ name: string; file: string; y: number; h: number }>, motion: [] as string[], holds: [] as Array<{ id: string; y: number; file: string }> };
   // After each scroll: the fixed wait (CSS transitions started by the scroll), and, on pages that declare the
   // settle contract, until the damped scene has arrived. A shot taken mid-move is recorded as a timeout.
   const scene = { hooked: false, waits: 0, timeouts: 0, maxMs: 0 };
@@ -140,6 +140,27 @@ async function captureViewport(browser: Awaited<ReturnType<typeof launch>>, vp: 
         fs.mkdirSync(path.dirname(f), { recursive: true });
         await page.screenshot({ path: f, type: 'jpeg', quality: 70 });
         shots.motion.push(rel(f));
+      }
+    }
+    // The holds contract: a page with a scroll film may expose `window.deosHolds()` → { id: scrollY } (CSS px), the
+    // positions where each chapter holds its framing. One settled shot per hold, so the critic judges the framing of
+    // every chapter, not whatever the fold grid happens to land on.
+    if (vp.name === 'desktop' || vp.name === 'mobile') {
+      const holds = await page.evaluate(() => {
+        const f = (window as unknown as { deosHolds?: () => Record<string, number> }).deosHolds;
+        if (typeof f !== 'function') return null;
+        try {
+          const h = f();
+          return h && typeof h === 'object' ? Object.entries(h).filter(([, y]) => Number.isFinite(y)).map(([id, y]) => ({ id, y: Math.max(0, Math.round(y)) })) : null;
+        } catch { return null; }
+      });
+      for (const h of holds ?? []) {
+        await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior }), h.y);
+        await settle(o.freeze ? 60 : 380);
+        const f = path.join(vpDir, 'holds', `hold-${h.id.replace(/[^a-z0-9-]/gi, '_')}.png`);
+        fs.mkdirSync(path.dirname(f), { recursive: true });
+        await page.screenshot({ path: f, animations: o.freeze ? 'disabled' : 'allow' });
+        shots.holds.push({ id: h.id, y: h.y, file: rel(f) });
       }
     }
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }));
@@ -225,6 +246,28 @@ async function motionSheet(outDir: string, r: ViewportResult) {
   return file;
 }
 
+/** Holds sheet: every declared hold of one viewport side by side, labelled, so the framing rule (consecutive
+ *  chapters differ in ≥ 2 of scale, side, angle, style) can be judged from one image. */
+async function holdsSheet(outDir: string, r: ViewportResult) {
+  if (!r.shots.holds.length) return null;
+  const thumbW = r.mobile ? 180 : 360, cols = r.mobile ? 6 : 4, gap = 10, labelH = 26;
+  const thumbs = await Promise.all(r.shots.holds.map((h) => sharp(path.join(outDir, h.file)).resize({ width: thumbW }).jpeg({ quality: 78 }).toBuffer()));
+  const th = (await sharp(thumbs[0]).metadata()).height ?? 100;
+  const rows = Math.ceil(thumbs.length / cols);
+  const cellH = labelH + th + gap;
+  const composites: sharp.OverlayOptions[] = [];
+  r.shots.holds.forEach((h, i) => {
+    const x = gap + (i % cols) * (thumbW + gap), y = gap + Math.floor(i / cols) * cellH;
+    const label = `${h.id} · y ${h.y}`.replace(/[<&>]/g, '');
+    composites.push({ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${thumbW}" height="${labelH}"><text x="0" y="18" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#e9e7e3">${label}</text></svg>`), left: x, top: y });
+    composites.push({ input: thumbs[i], left: x, top: y + labelH });
+  });
+  const file = `holds-${r.name}.jpg`;
+  await sharp({ create: { width: cols * (thumbW + gap) + gap, height: rows * cellH + gap, channels: 3, background: '#111' } })
+    .composite(composites).jpeg({ quality: 82 }).toFile(path.join(outDir, file));
+  return file;
+}
+
 export async function capture(o: CaptureOptions) {
   fs.mkdirSync(o.outDir, { recursive: true });
   const exe = resolveExecutable();
@@ -239,11 +282,13 @@ export async function capture(o: CaptureOptions) {
   const sheet = o.screenshots ? await contactSheet(o.outDir, results) : null;
   const motionSheets: Record<string, string> = {};
   for (const r of results) { const m = await motionSheet(o.outDir, r); if (m) motionSheets[r.name] = m; }
+  const holdsSheets: Record<string, string> = {};
+  for (const r of results) { const h = await holdsSheet(o.outDir, r); if (h) holdsSheets[r.name] = h; }
   const manifest = {
     runId: o.runId, site: o.site ?? null, url: o.url, label: o.label ?? null, createdAt: new Date().toISOString(),
     browser: { version: browserVersion, executable: exe.note },
     options: { viewports: o.viewports.map((v) => v.name), freeze: o.freeze, reducedMotion: o.reducedMotion, audit: o.audit, axe: o.axe, motion: o.motion },
-    contactSheet: sheet, motionSheets,
+    contactSheet: sheet, motionSheets, holdsSheets,
     viewports: results,
   };
   writeJson(path.join(o.outDir, 'manifest.json'), manifest);

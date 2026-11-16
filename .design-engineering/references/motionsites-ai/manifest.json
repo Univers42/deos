@@ -1,0 +1,1191 @@
+{
+  "runId": "motionsites-ai",
+  "site": null,
+  "url": "https://motionsites.ai/",
+  "label": "reference",
+  "createdAt": "2026-11-16T14:54:07.054Z",
+  "browser": {
+    "version": "158.0.8127.18",
+    "executable": "playwright default"
+  },
+  "options": {
+    "viewports": [
+      "desktop",
+      "mobile"
+    ],
+    "freeze": false,
+    "reducedMotion": false,
+    "audit": true,
+    "axe": "none",
+    "motion": false
+  },
+  "contactSheet": "contact-sheet.png",
+  "motionSheets": {},
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "mobile": false,
+      "docHeight": 46798,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "scene": {
+        "hooked": false,
+        "waits": 0,
+        "timeouts": 0,
+        "maxMs": 0
+      },
+      "shots": {
+        "folds": [
+          "desktop/fold-01.png",
+          "desktop/fold-02.png",
+          "desktop/fold-03.png",
+          "desktop/fold-04.png",
+          "desktop/fold-05.png",
+          "desktop/fold-06.png",
+          "desktop/fold-07.png",
+          "desktop/fold-08.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-min-h-screen",
+            "file": "desktop/sections/01-min-h-screen.png",
+            "y": 0,
+            "h": 46622
+          },
+          {
+            "name": "02-relative",
+            "file": "desktop/sections/02-relative.png",
+            "y": 0,
+            "h": 472
+          },
+          {
+            "name": "03-w-full",
+            "file": "desktop/sections/03-w-full.png",
+            "y": 472,
+            "h": 46150
+          },
+          {
+            "name": "04-max-w-1200px",
+            "file": "desktop/sections/04-max-w-1200px.png",
+            "y": 46622,
+            "h": 162
+          }
+        ],
+        "motion": []
+      },
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 ()"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 403 ()"
+        },
+        {
+          "type": "warning",
+          "text": "Mixed Content: The page at 'https://motionsites.ai/' was loaded over HTTPS, but requested an insecure element 'http://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261028_013540_e274146a-4c32-4bf5-9e43-b69a8c7641f6.png"
+        },
+        {
+          "type": "warning",
+          "text": "Mixed Content: The page at 'https://motionsites.ai/' was loaded over HTTPS, but requested an insecure element 'http://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261028_013540_e274146a-4c32-4bf5-9e43-b69a8c7641f6.png"
+        },
+        {
+          "type": "warning",
+          "text": "Mixed Content: The page at 'https://motionsites.ai/' was loaded over HTTPS, but requested an insecure element 'http://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261028_013540_e274146a-4c32-4bf5-9e43-b69a8c7641f6.png"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 401 ()"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 401 ()"
+        }
+      ],
+      "pageErrors": [],
+      "failedRequests": [
+        {
+          "url": "https://cdn.prod.website-files.com/6350808bc45bd0c902af10e6/670d473fabc467c06f44417d_am-new-noise.avif",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://image.mux.com/iK2ACd5wEwi7ORN8i16kl59Cck01IREnB3hX6EnnqiUk/animated.webp?width=640&fps=15",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://image.mux.com/i9kUFJpB6GrWoe2UXRZG4lIP02g00LGulS1GTVrMMwZI00/animated.webp?width=640&fps=15",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://image.mux.com/imC5vQh9WbYUhhreIFOOONfNBnQI8AZznRfgZw8p2fA/animated.webp?width=640&fps=15",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://image.mux.com/ehPIuMBxzv1o1npbn92tO6tndB01L3uFuFD01q6f5PfiY/animated.webp?width=640&fps=15",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        }
+      ],
+      "httpErrors": [
+        {
+          "url": "https://motionsites.ai/cdn-cgi/trace",
+          "status": 404
+        },
+        {
+          "url": "https://stream.mux.com/Aa02T7oM1wH5Mk5EEVDYhbZ1ChcdhRsS2m1NYyx4Ua1g.m3u8",
+          "status": 403
+        },
+        {
+          "url": "https://res.cloudinary.com/dsdhxhhqh/image/upload/v1778221760/CleanShot_2026-05-08_at_13.28.55_2x_swwnfd.png",
+          "status": 401
+        },
+        {
+          "url": "https://res.cloudinary.com/dsdhxhhqh/image/upload/v1781539562/CleanShot_2026-06-15_at_15.31.34_2x_ckhjmj.png",
+          "status": 401
+        }
+      ],
+      "measure": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "width": 1440,
+          "height": 47706
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [],
+          "tapTargets": [],
+          "tapAdvisory": 0,
+          "stickyObstruction": [],
+          "longLines": [],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [],
+          "placeholderText": [],
+          "images": {
+            "broken": [
+              "https://image.mux.com/i9kUFJpB6GrWoe2UXRZG4lIP02g00LGulS1GTVrMMwZI00/animated.webp?width=6",
+              "https://res.cloudinary.com/dsdhxhhqh/image/upload/v1778221760/CleanShot_2026-05-08_at_13.2",
+              "https://image.mux.com/iK2ACd5wEwi7ORN8i16kl59Cck01IREnB3hX6EnnqiUk/animated.webp?width=640",
+              "https://image.mux.com/imC5vQh9WbYUhhreIFOOONfNBnQI8AZznRfgZw8p2fA/animated.webp?width=640&",
+              "https://image.mux.com/ehPIuMBxzv1o1npbn92tO6tndB01L3uFuFD01q6f5PfiY/animated.webp?width=64"
+            ],
+            "missingAlt": [
+              "https://t.co/1/i/adsct?bci=4&dv=Europe%2FMadrid%26en-US%26Google%20Inc.%26Linux%20x86_64%2",
+              "https://analytics.twitter.com/1/i/adsct?bci=4&dv=Europe%2FMadrid%26en-US%26Google%20Inc.%2",
+              "https://t.co/i/adsct?bci=4&cv=52%261&dv=Europe%2FMadrid%26en-US%26Google%20Inc.%26Linux%20",
+              "https://analytics.twitter.com/i/adsct?bci=4&cv=52%261&dv=Europe%2FMadrid%26en-US%26Google%"
+            ],
+            "upscaled": [],
+            "oversized": [
+              {
+                "src": "/assets/motionsites-logo-D88wrm0L.png",
+                "natural": 1920,
+                "needed": 183
+              },
+              {
+                "src": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+                "natural": 1280,
+                "needed": 339
+              },
+              {
+                "src": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+                "natural": 1280,
+                "needed": 339
+              },
+              {
+                "src": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+                "natural": 1280,
+                "needed": 339
+              },
+              {
+                "src": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+                "natural": 1280,
+                "needed": 339
+              },
+              {
+                "src": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+                "natural": 1280,
+                "needed": 339
+              },
+              {
+                "src": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+                "natural": 1280,
+                "needed": 339
+              },
+              {
+                "src": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+                "natural": 1920,
+                "needed": 339
+              },
+              {
+                "src": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+                "natural": 1920,
+                "needed": 340
+              },
+              {
+                "src": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+                "natural": 1280,
+                "needed": 339
+              },
+              {
+                "src": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+                "natural": 1280,
+                "needed": 339
+              },
+              {
+                "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/d4bb17cb-bcf0-490b-",
+                "natural": 1440,
+                "needed": 339
+              }
+            ],
+            "noDimensions": [
+              "/assets/motionsites-logo-D88wrm0L.png",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://image.mux.com/iY611PYuZ02AKpIzYB4Q1BMpl7W2O3UwqjQm9p01xlmVg/animated.webp?width=64",
+              "/assets/bolt-logo-DmqWnv7f.png",
+              "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/hero%20sections/animated%20(20).webp",
+              "/assets/hero-impressive-preview-BCJtlSs2.gif",
+              "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/hero%20sections/animated%20(22).webp",
+              "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/hero%20sections/animated%20(38).webp",
+              "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/hero%20sections/animated%20(21).webp"
+            ],
+            "placeholder": [],
+            "neverLoaded": [
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd2ol7oe51mr4n9.cloudfront",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront."
+            ],
+            "repeated": [
+              " ×64",
+              "animated ×7"
+            ]
+          },
+          "imageCount": 584
+        },
+        "semantics": {
+          "title": "MotionSites AI — Official Premium AI Website Prompts",
+          "description": "Discover MotionSites website prompts, motion designs and ready-to-build AI inspiration.",
+          "lang": "en",
+          "viewportMeta": "width=device-width, initial-scale=1.0",
+          "ogImage": "https://storage.googleapis.com/gpt-engineer-file-uploads/OzagiQ9ZfuQNatpgQBgKibiYrtm2/social-images/social-1772948036264-1social.webp",
+          "canonical": "https://motionsites.ai/",
+          "favicon": true,
+          "h1Count": 1,
+          "headingSkips": [
+            "h1 → h3 (\"Outfit Carousel\")"
+          ],
+          "landmarks": {
+            "main": 1,
+            "header": 0,
+            "nav": 1,
+            "footer": 1
+          },
+          "fakeButtons": []
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "-apple-system",
+              "count": 872
+            },
+            {
+              "value": "geist",
+              "count": 9
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "18px",
+              "count": 421
+            },
+            {
+              "value": "12px",
+              "count": 420
+            },
+            {
+              "value": "14px",
+              "count": 22
+            },
+            {
+              "value": "15px",
+              "count": 9
+            },
+            {
+              "value": "66px",
+              "count": 5
+            },
+            {
+              "value": "10px",
+              "count": 2
+            },
+            {
+              "value": "16px",
+              "count": 1
+            },
+            {
+              "value": "20px",
+              "count": 1
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "400",
+              "count": 429
+            },
+            {
+              "value": "700",
+              "count": 421
+            },
+            {
+              "value": "500",
+              "count": 24
+            },
+            {
+              "value": "900",
+              "count": 5
+            },
+            {
+              "value": "600",
+              "count": 2
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#f5f5f5",
+              "count": 423
+            },
+            {
+              "value": "#ababab",
+              "count": 421
+            },
+            {
+              "value": "#ffffffb8",
+              "count": 19
+            },
+            {
+              "value": "#edededa6",
+              "count": 7
+            },
+            {
+              "value": "#ffffff",
+              "count": 3
+            },
+            {
+              "value": "#ececec",
+              "count": 2
+            },
+            {
+              "value": "#09090b",
+              "count": 1
+            },
+            {
+              "value": "#ffffff99",
+              "count": 1
+            },
+            {
+              "value": "#121212",
+              "count": 1
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#303030",
+              "count": 379
+            },
+            {
+              "value": "#202020",
+              "count": 4
+            },
+            {
+              "value": "#121212",
+              "count": 1
+            },
+            {
+              "value": "#262626",
+              "count": 1
+            },
+            {
+              "value": "#171717",
+              "count": 1
+            },
+            {
+              "value": "#f5f5f5",
+              "count": 1
+            }
+          ],
+          "radii": [
+            {
+              "value": "33554400px",
+              "count": 7
+            },
+            {
+              "value": "999px",
+              "count": 1
+            },
+            {
+              "value": "24px",
+              "count": 1
+            },
+            {
+              "value": "16px",
+              "count": 1
+            },
+            {
+              "value": "20px",
+              "count": 1
+            }
+          ],
+          "shadows": [
+            {
+              "value": "#00000005 0px 0px 2px 0px, #00000008 0px 0px 6px 0px, #00000012 0px 6px 30px 0px, #00000005 0px 0px 0px 1px",
+              "count": 1
+            }
+          ],
+          "spacing": [
+            {
+              "value": "8px",
+              "count": 2113
+            },
+            {
+              "value": "12px",
+              "count": 1694
+            },
+            {
+              "value": "20px",
+              "count": 44
+            },
+            {
+              "value": "6px",
+              "count": 42
+            },
+            {
+              "value": "10px",
+              "count": 18
+            },
+            {
+              "value": "24px",
+              "count": 13
+            },
+            {
+              "value": "4px",
+              "count": 12
+            },
+            {
+              "value": "16px",
+              "count": 6
+            },
+            {
+              "value": "1px",
+              "count": 4
+            },
+            {
+              "value": "32px",
+              "count": 4
+            },
+            {
+              "value": "3px",
+              "count": 2
+            },
+            {
+              "value": "14px",
+              "count": 2
+            },
+            {
+              "value": "64px",
+              "count": 1
+            },
+            {
+              "value": "40px",
+              "count": 1
+            }
+          ],
+          "unique": {
+            "fontFamilies": 2,
+            "fontSizes": 8,
+            "textColors": 9,
+            "bgColors": 6,
+            "radii": 5,
+            "shadows": 1,
+            "spacing": 14
+          },
+          "bodySize": 16,
+          "maxHeading": 66,
+          "maxDisplay": 66,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "default-display-font",
+            "detail": "headings set in a default family: -apple-system"
+          },
+          {
+            "id": "repetitive-grid",
+            "detail": "149 identical-size <div> items in div.w-full.px-4:nth-of-type(2) > div.pb-6:nth-of-type(2) > div.flex.items-start > div.flex-1.min-w-0:nth-of-type(2)"
+          }
+        ],
+        "perf": {
+          "lcp": 53440,
+          "cls": 0.913,
+          "lcpElement": "video"
+        }
+      },
+      "axe": null,
+      "ms": 64660
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "docHeight": 57648,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "scene": {
+        "hooked": false,
+        "waits": 0,
+        "timeouts": 0,
+        "maxMs": 0
+      },
+      "shots": {
+        "folds": [
+          "mobile/fold-01.png",
+          "mobile/fold-02.png",
+          "mobile/fold-03.png",
+          "mobile/fold-04.png",
+          "mobile/fold-05.png",
+          "mobile/fold-06.png",
+          "mobile/fold-07.png",
+          "mobile/fold-08.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-min-h-screen",
+            "file": "mobile/sections/01-min-h-screen.png",
+            "y": 0,
+            "h": 57443
+          },
+          {
+            "name": "02-relative",
+            "file": "mobile/sections/02-relative.png",
+            "y": 0,
+            "h": 500
+          },
+          {
+            "name": "03-w-full",
+            "file": "mobile/sections/03-w-full.png",
+            "y": 500,
+            "h": 56943
+          },
+          {
+            "name": "04-max-w-1200px",
+            "file": "mobile/sections/04-max-w-1200px.png",
+            "y": 57443,
+            "h": 198
+          }
+        ],
+        "motion": []
+      },
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 ()"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 403 ()"
+        },
+        {
+          "type": "warning",
+          "text": "Mixed Content: The page at 'https://motionsites.ai/' was loaded over HTTPS, but requested an insecure element 'http://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261028_013540_e274146a-4c32-4bf5-9e43-b69a8c7641f6.png"
+        },
+        {
+          "type": "warning",
+          "text": "Mixed Content: The page at 'https://motionsites.ai/' was loaded over HTTPS, but requested an insecure element 'http://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261028_013540_e274146a-4c32-4bf5-9e43-b69a8c7641f6.png"
+        },
+        {
+          "type": "warning",
+          "text": "Mixed Content: The page at 'https://motionsites.ai/' was loaded over HTTPS, but requested an insecure element 'http://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261028_013540_e274146a-4c32-4bf5-9e43-b69a8c7641f6.png"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 401 ()"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 401 ()"
+        }
+      ],
+      "pageErrors": [],
+      "failedRequests": [
+        {
+          "url": "https://cdn.prod.website-files.com/6350808bc45bd0c902af10e6/670d473fabc467c06f44417d_am-new-noise.avif",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://image.mux.com/MSctoqC17nNR00ZSv5l7fTur9QOwcJHC01uL02uOFs1Vvs/animated.webp?width=640&fps=15",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://image.mux.com/a6HPc2D4wiAmo1102yX8WVFt01gzGYkOG1vPVysYykdao/animated.webp?width=640&fps=15",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://image.mux.com/iY611PYuZ02AKpIzYB4Q1BMpl7W2O3UwqjQm9p01xlmVg/animated.webp?width=640&fps=15",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://image.mux.com/iK2ACd5wEwi7ORN8i16kl59Cck01IREnB3hX6EnnqiUk/animated.webp?width=640&fps=15",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://image.mux.com/i9kUFJpB6GrWoe2UXRZG4lIP02g00LGulS1GTVrMMwZI00/animated.webp?width=640&fps=15",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://image.mux.com/imC5vQh9WbYUhhreIFOOONfNBnQI8AZznRfgZw8p2fA/animated.webp?width=640&fps=15",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        },
+        {
+          "url": "https://image.mux.com/ehPIuMBxzv1o1npbn92tO6tndB01L3uFuFD01q6f5PfiY/animated.webp?width=640&fps=15",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        }
+      ],
+      "httpErrors": [
+        {
+          "url": "https://motionsites.ai/cdn-cgi/trace",
+          "status": 404
+        },
+        {
+          "url": "https://stream.mux.com/Aa02T7oM1wH5Mk5EEVDYhbZ1ChcdhRsS2m1NYyx4Ua1g.m3u8",
+          "status": 403
+        },
+        {
+          "url": "https://res.cloudinary.com/dsdhxhhqh/image/upload/v1778221760/CleanShot_2026-05-08_at_13.28.55_2x_swwnfd.png",
+          "status": 401
+        },
+        {
+          "url": "https://res.cloudinary.com/dsdhxhhqh/image/upload/v1781539562/CleanShot_2026-06-15_at_15.31.34_2x_ckhjmj.png",
+          "status": 401
+        }
+      ],
+      "measure": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 57744
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [],
+          "tapTargets": [
+            {
+              "selector": "div.relative.z-10 > div:nth-of-type(1) > div.dk-topbar > a.active",
+              "w": 131,
+              "h": 20,
+              "text": ""
+            },
+            {
+              "selector": "div.rounded-3xl.overflow-visible:nth-of-type(1) > div.flex.flex-none:nth-of-type(2) > div.shrink-0.flex:nth-of-type(2) > button.flex.items-center",
+              "w": 20,
+              "h": 20,
+              "text": ""
+            },
+            {
+              "selector": "div.rounded-3xl.overflow-visible:nth-of-type(2) > div.flex.flex-none:nth-of-type(2) > div.shrink-0.flex:nth-of-type(2) > button.flex.items-center",
+              "w": 20,
+              "h": 20,
+              "text": ""
+            },
+            {
+              "selector": "div.rounded-3xl.overflow-visible:nth-of-type(3) > div.flex.flex-none:nth-of-type(2) > div.shrink-0.flex:nth-of-type(2) > button.flex.items-center",
+              "w": 20,
+              "h": 20,
+              "text": ""
+            },
+            {
+              "selector": "div.rounded-3xl.overflow-visible:nth-of-type(4) > div.flex.flex-none:nth-of-type(2) > div.shrink-0.flex:nth-of-type(2) > button.flex.items-center",
+              "w": 20,
+              "h": 20,
+              "text": ""
+            },
+            {
+              "selector": "div.rounded-3xl.overflow-visible:nth-of-type(5) > div.flex.flex-none:nth-of-type(2) > div.shrink-0.flex:nth-of-type(2) > button.flex.items-center",
+              "w": 20,
+              "h": 20,
+              "text": ""
+            },
+            {
+              "selector": "div.rounded-3xl.overflow-visible:nth-of-type(6) > div.flex.flex-none:nth-of-type(2) > div.shrink-0.flex:nth-of-type(2) > button.flex.items-center",
+              "w": 20,
+              "h": 20,
+              "text": ""
+            },
+            {
+              "selector": "div.rounded-3xl.overflow-visible:nth-of-type(7) > div.flex.flex-none:nth-of-type(2) > div.shrink-0.flex:nth-of-type(2) > button.flex.items-center",
+              "w": 20,
+              "h": 20,
+              "text": ""
+            },
+            {
+              "selector": "div.rounded-3xl.overflow-visible:nth-of-type(8) > div.flex.flex-none:nth-of-type(2) > div.shrink-0.flex:nth-of-type(2) > button.flex.items-center",
+              "w": 20,
+              "h": 20,
+              "text": ""
+            },
+            {
+              "selector": "div.rounded-3xl.overflow-visible:nth-of-type(9) > div.flex.flex-none:nth-of-type(2) > div.shrink-0.flex:nth-of-type(2) > button.flex.items-center",
+              "w": 20,
+              "h": 20,
+              "text": ""
+            },
+            {
+              "selector": "div.rounded-3xl.overflow-visible:nth-of-type(10) > div.flex.flex-none:nth-of-type(2) > div.shrink-0.flex:nth-of-type(2) > button.flex.items-center",
+              "w": 20,
+              "h": 20,
+              "text": ""
+            },
+            {
+              "selector": "div.rounded-3xl.overflow-visible:nth-of-type(11) > div.flex.flex-none:nth-of-type(2) > div.shrink-0.flex:nth-of-type(2) > button.flex.items-center",
+              "w": 20,
+              "h": 20,
+              "text": ""
+            }
+          ],
+          "tapAdvisory": 21,
+          "stickyObstruction": [],
+          "longLines": [],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [],
+          "placeholderText": [],
+          "images": {
+            "broken": [
+              "https://image.mux.com/iY611PYuZ02AKpIzYB4Q1BMpl7W2O3UwqjQm9p01xlmVg/animated.webp?width=64",
+              "https://image.mux.com/i9kUFJpB6GrWoe2UXRZG4lIP02g00LGulS1GTVrMMwZI00/animated.webp?width=6",
+              "https://res.cloudinary.com/dsdhxhhqh/image/upload/v1778221760/CleanShot_2026-05-08_at_13.2",
+              "https://res.cloudinary.com/dsdhxhhqh/image/upload/v1781539562/CleanShot_2026-06-15_at_15.3",
+              "https://image.mux.com/MSctoqC17nNR00ZSv5l7fTur9QOwcJHC01uL02uOFs1Vvs/animated.webp?width=6",
+              "https://image.mux.com/a6HPc2D4wiAmo1102yX8WVFt01gzGYkOG1vPVysYykdao/animated.webp?width=64",
+              "https://image.mux.com/iK2ACd5wEwi7ORN8i16kl59Cck01IREnB3hX6EnnqiUk/animated.webp?width=640",
+              "https://image.mux.com/imC5vQh9WbYUhhreIFOOONfNBnQI8AZznRfgZw8p2fA/animated.webp?width=640&",
+              "https://image.mux.com/ehPIuMBxzv1o1npbn92tO6tndB01L3uFuFD01q6f5PfiY/animated.webp?width=64"
+            ],
+            "missingAlt": [
+              "https://t.co/1/i/adsct?bci=4&dv=Europe%2FMadrid%26en-US%26Google%20Inc.%26Linux%20x86_64%2",
+              "https://analytics.twitter.com/1/i/adsct?bci=4&dv=Europe%2FMadrid%26en-US%26Google%20Inc.%2",
+              "https://t.co/i/adsct?bci=4&cv=53%261&dv=Europe%2FMadrid%26en-US%26Google%20Inc.%26Linux%20",
+              "https://analytics.twitter.com/i/adsct?bci=4&cv=53%261&dv=Europe%2FMadrid%26en-US%26Google%"
+            ],
+            "upscaled": [],
+            "oversized": [
+              {
+                "src": "/assets/motionsites-logo-D88wrm0L.png",
+                "natural": 1920,
+                "needed": 262
+              },
+              {
+                "src": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+                "natural": 1280,
+                "needed": 346
+              },
+              {
+                "src": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+                "natural": 1280,
+                "needed": 346
+              },
+              {
+                "src": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+                "natural": 1280,
+                "needed": 346
+              },
+              {
+                "src": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+                "natural": 1280,
+                "needed": 346
+              },
+              {
+                "src": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+                "natural": 1280,
+                "needed": 346
+              },
+              {
+                "src": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+                "natural": 1280,
+                "needed": 346
+              },
+              {
+                "src": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+                "natural": 1280,
+                "needed": 347
+              },
+              {
+                "src": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+                "natural": 1280,
+                "needed": 346
+              },
+              {
+                "src": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+                "natural": 1280,
+                "needed": 346
+              },
+              {
+                "src": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+                "natural": 1280,
+                "needed": 346
+              },
+              {
+                "src": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+                "natural": 1280,
+                "needed": 346
+              }
+            ],
+            "noDimensions": [
+              "/assets/motionsites-logo-D88wrm0L.png",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront."
+            ],
+            "placeholder": [],
+            "neverLoaded": [
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/hero%20sections/animated%20(46).webp",
+              "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.",
+              "/assets/hero-skyelite-preview-DHaZIgUv.gif",
+              "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/hero%20sections/animated%20(24).webp",
+              "/assets/hero-innovation-preview-BerBJHh1.gif",
+              "/assets/hero-velorah-preview-CJNTtbpd.gif"
+            ],
+            "repeated": [
+              " ×162",
+              "animated ×7"
+            ]
+          },
+          "imageCount": 584
+        },
+        "semantics": {
+          "title": "MotionSites AI — Official Premium AI Website Prompts",
+          "description": "Discover MotionSites website prompts, motion designs and ready-to-build AI inspiration.",
+          "lang": "en",
+          "viewportMeta": "width=device-width, initial-scale=1.0",
+          "ogImage": "https://storage.googleapis.com/gpt-engineer-file-uploads/OzagiQ9ZfuQNatpgQBgKibiYrtm2/social-images/social-1772948036264-1social.webp",
+          "canonical": "https://motionsites.ai/",
+          "favicon": true,
+          "h1Count": 1,
+          "headingSkips": [
+            "h1 → h3 (\"Outfit Carousel\")"
+          ],
+          "landmarks": {
+            "main": 1,
+            "header": 0,
+            "nav": 1,
+            "footer": 1
+          },
+          "fakeButtons": []
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "-apple-system",
+              "count": 881
+            },
+            {
+              "value": "geist",
+              "count": 1
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "18px",
+              "count": 427
+            },
+            {
+              "value": "12px",
+              "count": 426
+            },
+            {
+              "value": "14px",
+              "count": 19
+            },
+            {
+              "value": "48px",
+              "count": 5
+            },
+            {
+              "value": "10px",
+              "count": 2
+            },
+            {
+              "value": "15px",
+              "count": 1
+            },
+            {
+              "value": "16px",
+              "count": 1
+            },
+            {
+              "value": "20px",
+              "count": 1
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "400",
+              "count": 427
+            },
+            {
+              "value": "700",
+              "count": 427
+            },
+            {
+              "value": "500",
+              "count": 21
+            },
+            {
+              "value": "900",
+              "count": 5
+            },
+            {
+              "value": "600",
+              "count": 2
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#f5f5f5",
+              "count": 429
+            },
+            {
+              "value": "#ababab",
+              "count": 427
+            },
+            {
+              "value": "#ffffffb8",
+              "count": 17
+            },
+            {
+              "value": "#ffffff",
+              "count": 2
+            },
+            {
+              "value": "#ececec",
+              "count": 1
+            },
+            {
+              "value": "#09090b",
+              "count": 1
+            },
+            {
+              "value": "#ffffff99",
+              "count": 1
+            },
+            {
+              "value": "#121212",
+              "count": 1
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#303030",
+              "count": 329
+            },
+            {
+              "value": "#262626",
+              "count": 2
+            },
+            {
+              "value": "#202020",
+              "count": 2
+            },
+            {
+              "value": "#121212",
+              "count": 1
+            },
+            {
+              "value": "#171717",
+              "count": 1
+            },
+            {
+              "value": "#f5f5f5",
+              "count": 1
+            }
+          ],
+          "radii": [
+            {
+              "value": "33554400px",
+              "count": 4
+            },
+            {
+              "value": "999px",
+              "count": 2
+            },
+            {
+              "value": "24px",
+              "count": 1
+            },
+            {
+              "value": "16px",
+              "count": 1
+            },
+            {
+              "value": "20px",
+              "count": 1
+            }
+          ],
+          "shadows": [
+            {
+              "value": "#00000005 0px 0px 2px 0px, #00000008 0px 0px 6px 0px, #00000012 0px 6px 30px 0px, #00000005 0px 0px 0px 1px",
+              "count": 2
+            }
+          ],
+          "spacing": [
+            {
+              "value": "8px",
+              "count": 2145
+            },
+            {
+              "value": "12px",
+              "count": 1719
+            },
+            {
+              "value": "6px",
+              "count": 38
+            },
+            {
+              "value": "20px",
+              "count": 38
+            },
+            {
+              "value": "16px",
+              "count": 10
+            },
+            {
+              "value": "24px",
+              "count": 9
+            },
+            {
+              "value": "4px",
+              "count": 6
+            },
+            {
+              "value": "1px",
+              "count": 4
+            },
+            {
+              "value": "3px",
+              "count": 2
+            },
+            {
+              "value": "32px",
+              "count": 2
+            },
+            {
+              "value": "14px",
+              "count": 2
+            },
+            {
+              "value": "10px",
+              "count": 2
+            },
+            {
+              "value": "48px",
+              "count": 1
+            },
+            {
+              "value": "40px",
+              "count": 1
+            }
+          ],
+          "unique": {
+            "fontFamilies": 2,
+            "fontSizes": 8,
+            "textColors": 8,
+            "bgColors": 6,
+            "radii": 5,
+            "shadows": 1,
+            "spacing": 14
+          },
+          "bodySize": 16,
+          "maxHeading": 48,
+          "maxDisplay": 48,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "default-display-font",
+            "detail": "headings set in a default family: -apple-system"
+          },
+          {
+            "id": "repetitive-grid",
+            "detail": "297 identical-size <div> items in div.w-full.px-4:nth-of-type(2) > div.pb-6:nth-of-type(2) > div.flex.items-start > div.flex-1.min-w-0:nth-of-type(2)"
+          }
+        ],
+        "perf": {
+          "lcp": 65992,
+          "cls": 2.177,
+          "lcpElement": "img"
+        }
+      },
+      "axe": null,
+      "ms": 75126
+    }
+  ]
+}

@@ -122,6 +122,13 @@ test('settle contract: a damped scene is shot where it arrives, not mid-move; a 
   // fold 2 is scrolled one viewport down: the block's target is x 600–680; a fixed 380 ms wait leaves it ~140 px short
   assert.ok(pixel(path.join(tmp, 'settle', v.shots.folds[1]), 670, 340) < 300, 'the block should have arrived at its target before the shot');
   assert.ok(!deriveFindings(m).some((x) => x.check === 'scene-not-settled'));
+  // holds contract: one settled shot per declared hold, and one sheet that shows them side by side
+  assert.deepEqual(v.shots.holds.map((h) => h.id), ['rest', 'moved']);
+  const moved = v.shots.holds.find((h) => h.id === 'moved')!;
+  assert.equal(moved.y, 900);
+  assert.ok(pixel(path.join(tmp, 'settle', moved.file), 670, 340) < 300, 'the hold shot shows the scene arrived');
+  assert.ok(pixel(path.join(tmp, 'settle', v.shots.holds[0].file), 40, 340) < 300, 'at rest the block is at the left');
+  assert.ok(m.holdsSheets.desktop && fs.existsSync(path.join(tmp, 'settle', m.holdsSheets.desktop)));
 
   const never = await run('settle', { ...opts, url: `${srv.url}settle/?never`, outDir: path.join(tmp, 'settle-never'), settleCapMs: 400 });
   assert.ok(never.viewports[0].scene.timeouts >= 1, JSON.stringify(never.viewports[0].scene));

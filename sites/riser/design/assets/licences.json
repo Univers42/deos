@@ -291,6 +291,27 @@
       "licence_file": "design/concepts/fonts/LICENSE-schibsted-grotesk.txt"
     },
     {
+      "id": "font-schibsted-grotesk-800-woff",
+      "file": "public/fonts/schibsted-grotesk-latin-800-normal.woff",
+      "source": "font",
+      "url": "npm pack @fontsource/schibsted-grotesk@5.3.0 (files/schibsted-grotesk-latin-800-normal.woff)",
+      "author": "the font's designers (see LICENSE file)",
+      "licence": "SIL Open Font License 1.1",
+      "licence_url": "https://openfontlicense.org",
+      "retrieved": "2026-11-16",
+      "generator": null,
+      "modifications": "none (WOFF1 of the same release: the tarball's latin-800 WOFF2 is byte-identical to the shipped one, sha256 46876fbd…5292; its LICENSE is identical to public/fonts/LICENSE-schibsted-grotesk.txt)",
+      "sha256": "c10df167927d3478641f7c7daaac9d13a18f0c30f3b8d44d3a0c3cdf3b74c983",
+      "bytes": 30788,
+      "is_render": false,
+      "people_identifiable": false,
+      "trademarks_visible": false,
+      "attribution_required": false,
+      "used_in": "home 01: the h1 glyphs in the 3D scene (drei Text / troika-three-text 0.52.5 reads WOFF1, not WOFF2); not served to CSS",
+      "alt": null,
+      "licence_file": "public/fonts/LICENSE-schibsted-grotesk.txt"
+    },
+    {
       "id": "font-martian-mono",
       "file": "design/concepts/fonts/martian-mono-latin-*-normal.woff2 → public/fonts/",
       "source": "font",

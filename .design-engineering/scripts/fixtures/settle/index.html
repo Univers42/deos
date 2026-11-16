@@ -30,6 +30,8 @@
   const tick = () => { x += (target() - x) * 0.06; el.style.transform = `translateX(${x}px)`; requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
   window.deosSettled = () => !never && Math.abs(target() - x) < 0.5;
+  // the holds contract: named scroll positions where a chapter holds its framing (CSS px)
+  window.deosHolds = () => ({ rest: 0, moved: innerHeight });
 </script>
 </body>
 </html>

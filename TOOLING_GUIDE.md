@@ -52,7 +52,7 @@ Details and the worked example: [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
 ```
 capture <site> | --url <url> [--viewports desktop,mobile] [--folds 10] [--motion] [--full] [--freeze]
         [--reduced-motion] [--no-sections] [--no-audit] [--axe key|all|none] [--label x] [--out dir]
-        [--hide-consent]
+        [--hide-consent] [--settle-cap 6000]
 interact <site>|--url <url>
 perf <site>|--url <url> [--modes mobile,desktop]
 verify <site> [--build] [--perf] [--motion] [--pages /work/,/contact/] [--page-folds 5]
@@ -68,6 +68,16 @@ viewports, then every inner page from `--pages` or the site's `state.pages` at d
 
 **`capture`** navigates once per viewport, waits for DOM ready, a bounded wait for `load` (30 s), network idle and
 fonts, then scrolls through the page to trigger lazy and scroll-driven content.
+
+**Page contracts for scroll films and live scenes.** A page opts in by exposing these on `window`; the engine follows:
+
+| Hook | Contract | What the engine does |
+|---|---|---|
+| `deosSettled()` | Returns true once every damped value has arrived: camera, cuts, fills, reveals. | After every scroll (folds, sections, motion frames, holds) capture waits for it, bounded by `--settle-cap` (default 6 s; motion frames 2.5 s). A timeout raises the `scene-not-settled` finding (major), because those frames show the scene mid-move. Without the hook, capture uses the fixed wait. |
+| `deosHolds()` | Returns `{ id: scrollY }` (CSS px): where each chapter holds its framing. | At desktop and mobile, one settled shot per hold, `<viewport>/holds/hold-<id>.png`, plus `holds-<viewport>.jpg` with all holds side by side, so the framing rule can be judged from one image. |
+| `deosRenderFrame(i, n)` + `deosSceneReady` | Renders frame i of n deterministically, for offline sequences. | `frames render` drives it (`scripts/lib/media.ts`). |
+
+Tests: `test/capture.integration.test.ts` › "settle contract" (fixture `scripts/fixtures/settle/`).
 
 | Flag | Effect |
 |---|---|

@@ -299,6 +299,8 @@ const commands: Record<string, (a: Args) => Promise<number> | number> = {
       for (const v of m.viewports) console.log(`  ${v.name.padEnd(9)} ${v.width}×${v.height}  ${v.shots.folds.length} folds, ${v.shots.sections.length} sections${v.shots.motion.length ? `, ${v.shots.motion.length} motion frames` : ''}  ${c.dim(v.ms + 'ms')}`);
       if (m.contactSheet) console.log(`  contact sheet: ${path.relative(ROOT, path.join(outDir, m.contactSheet))}`);
       for (const [k, f] of Object.entries(m.motionSheets)) console.log(`  motion sheet (${k}): ${path.relative(ROOT, path.join(outDir, f))}`);
+      for (const [k, f] of Object.entries(m.holdsSheets)) console.log(`  holds sheet (${k}): ${path.relative(ROOT, path.join(outDir, f))}  (window.deosHolds(): one settled shot per chapter hold)`);
+      for (const v of m.viewports) if (v.scene.hooked) console.log(`  ${v.name}: settle contract — ${v.scene.waits} wait(s), max ${v.scene.maxMs} ms${v.scene.timeouts ? c.warn(`, ${v.scene.timeouts} timeout(s)`) : ''}`);
       const audited = m.viewports.some((v) => v.measure);
       // runtime errors are recorded even with --no-audit: never let them pass silently
       if (audited || findings.length) { console.log(''); printFindings(findings, floors); }
@@ -386,6 +388,7 @@ const commands: Record<string, (a: Args) => Promise<number> | number> = {
     updateState(site, (st) => { st.lastVerify = { runId, at: new Date().toISOString(), ok: floors.length === 0, receipt: path.relative(designDir(site), receipt) }; });
     out(a, { runId, floorsFailed: floors, findings }, () => {
       console.log(`${mark.info} run ${runId} · contact sheet ${path.relative(ROOT, path.join(outDir, m.contactSheet ?? ''))}`);
+      for (const [k, f] of Object.entries(m.holdsSheets)) console.log(`${mark.info} holds sheet (${k}): ${path.relative(ROOT, path.join(outDir, f))}`);
       printFindings(findings, floors);
       console.log(c.dim(`\nreceipt: ${path.relative(ROOT, receipt)} — next: /design-review (critic) then deos score ${site}`));
     });

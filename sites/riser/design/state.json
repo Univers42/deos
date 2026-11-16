@@ -25,9 +25,9 @@
       "by": "claude as ux-architect (delegated by dlesieur, 2026-11-09)"
     },
     "ART_DIRECTION.md": {
-      "sha": "9cb592819a38f45c555b2d3b142ad3bc0b55d690a70008dfbed18d065d59244b",
-      "at": "2026-11-16T14:45:21.162Z",
-      "by": "claude as creative-director (delegated by dlesieur, 2026-11-16: 'work on the harness so we can create the most dynamic 3D and beautiful website possible'; delta reviewed by the lead)"
+      "sha": "dc55984e9eea5a3dd9ddbae015be7cfb0c19c1ad47d7e89ccc7dc066107fffcf",
+      "at": "2026-11-16T15:23:26.636Z",
+      "by": "claude as lead for the doc owners (delegated by dlesieur, 2026-11-16: 'work on the harness so we can create the most dynamic 3D and beautiful website possible'; Riser 3D-composition delta, reviewed by the lead)"
     },
     "BRAND_DIRECTION.md": {
       "sha": "273b0c0307c607cdfbcd64463da1aa6d2f8fe58d0288c8bac316c86102637ad0",
@@ -45,19 +45,29 @@
       "by": "claude as ux-architect (delegated by dlesieur, 2026-11-09)"
     },
     "PAGE_SPECIFICATIONS.md": {
-      "sha": "c49448213bf402bf4607c4d4040e476425c2865c4fe1c47cc3326e2bdb7d4c42",
-      "at": "2026-11-09T02:25:01.937Z",
-      "by": "claude as ux-architect (delegated by dlesieur, 2026-11-09)"
+      "sha": "73991507fcb2f1c4e9b44420c947de8ac71b9ea712086a8c7001dbace18e3715",
+      "at": "2026-11-16T15:23:26.642Z",
+      "by": "claude as lead for the doc owners (delegated by dlesieur, 2026-11-16: 'work on the harness so we can create the most dynamic 3D and beautiful website possible'; Riser 3D-composition delta, reviewed by the lead)"
     },
     "DESIGN_SYSTEM.md": {
-      "sha": "21593e5f882d5594b81ddbb4c72ed1bde9ddf5b2976ea8664a4ca58bf3374ada",
-      "at": "2026-11-09T02:15:51.444Z",
-      "by": "claude as visual-designer (delegated by dlesieur, 2026-11-09)"
+      "sha": "3485abe65d5a53854a5f8aef0f660086e34bbdae568bc2391ec2a923b48a833f",
+      "at": "2026-11-16T15:23:26.637Z",
+      "by": "claude as lead for the doc owners (delegated by dlesieur, 2026-11-16: 'work on the harness so we can create the most dynamic 3D and beautiful website possible'; Riser 3D-composition delta, reviewed by the lead)"
     },
     "ACCEPTANCE_CRITERIA.md": {
-      "sha": "0b57884d6b82d3bd077371e233711674513206c6de94242c4388eb780ce9a1bf",
-      "at": "2026-11-09T10:13:47.714Z",
-      "by": "claude as ux-architect (direction chosen by dlesieur: Riser as the 3D flagship, 2026-11-09)"
+      "sha": "ad95520bdb0ef3a6c16496384f99c7c684e86ed30a1f3d33cb27f1c09a176a9c",
+      "at": "2026-11-16T15:23:26.643Z",
+      "by": "claude as lead for the doc owners (delegated by dlesieur, 2026-11-16: 'work on the harness so we can create the most dynamic 3D and beautiful website possible'; Riser 3D-composition delta, reviewed by the lead)"
+    },
+    "INTERACTIONS.md": {
+      "sha": "aaabf26ab5a19353e4e99b97f02ad74bd59e200301875919bd329dba53aeb9da",
+      "at": "2026-11-16T15:23:26.643Z",
+      "by": "claude as lead for the doc owners (delegated by dlesieur, 2026-11-16: 'work on the harness so we can create the most dynamic 3D and beautiful website possible'; Riser 3D-composition delta, reviewed by the lead)"
+    },
+    "ASSET_PLAN.md": {
+      "sha": "e75802f5540e7756fbac630af1d762ebcb749c746807b65e4a8d91a13e37cd9f",
+      "at": "2026-11-16T15:23:26.643Z",
+      "by": "claude as lead for the doc owners (delegated by dlesieur, 2026-11-16: 'work on the harness so we can create the most dynamic 3D and beautiful website possible'; Riser 3D-composition delta, reviewed by the lead)"
     }
   },
   "lastSourceEdit": {
