@@ -10,7 +10,8 @@
     },
     "shadcn": {
       "command": "npx",
-      "args": ["--yes", "shadcn@4.23.0", "mcp"]
+      "args": ["--yes", "shadcn@4.23.0", "mcp"],
+      "env": { "ALL_PROXY": "", "all_proxy": "" }
     },
     "context7": {
       "type": "http",

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line-art spike</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #eef0f3; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  #hud { position: fixed; left: 12px; bottom: 10px; font: 12px/1.4 monospace; color: #1c222b; }
+</style>
+<script type="importmap">{ "imports": { "three": "./three/build/three.module.js", "three/addons/": "./three/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="hud"></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { lineArt } from './line-art.js';
+
+const q = new URLSearchParams(location.search);
+const mode = q.get('mode') ?? 'lines';          // lines | mixed | solid
+const az = +(q.get('az') ?? 20), el = +(q.get('el') ?? 10);
+const cutF = +(q.get('cut') ?? 0.45);
+const naive = q.has('naive');
+const crease = +(q.get('crease') ?? 30);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.setSize(innerWidth, innerHeight);
+renderer.localClippingEnabled = true;
+renderer.toneMapping = THREE.AgXToneMapping;
+renderer.setClearColor(0xeef0f3);
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const gltf = await new GLTFLoader().loadAsync('./riser.glb');
+const root = gltf.scene;
+scene.add(root);
+const box = new THREE.Box3().setFromObject(root);
+const size = box.getSize(new THREE.Vector3());
+const ty = box.min.y + size.y * 0.5;
+const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.01, 10);
+const dist = (size.y * 0.5 / 0.78) / Math.tan(THREE.MathUtils.degToRad(15));
+const azr = THREE.MathUtils.degToRad(az), elr = THREE.MathUtils.degToRad(el);
+camera.position.set(Math.sin(azr) * Math.cos(elr) * dist, ty + Math.sin(elr) * dist, Math.cos(azr) * Math.cos(elr) * dist);
+camera.lookAt(0, ty, 0);
+
+const res = new THREE.Vector2(innerWidth, innerHeight);
+const t0 = performance.now();
+const art = mode === 'solid' ? null : lineArt(root, { resolution: res, naive, creaseDeg: crease });
+const buildMs = Math.round(performance.now() - t0);
+const yCut = mode === 'lines' ? box.min.y - 1 : mode === 'solid' ? box.max.y + 1 : box.min.y + size.y * cutF;
+if (art) { art.setCut(yCut); const t1 = performance.now(); art.update(camera); window.__updMs = Math.round(performance.now() - t1); }
+renderer.render(scene, camera);
+document.getElementById('hud').textContent = `${mode}${naive ? ' (naive edges)' : ''} · crease ${crease}° · az ${az} el ${el} · build ${buildMs} ms · silhouette update ${window.__updMs ?? '-'} ms · ${art ? art.segments : 0} segments · ${art ? art.items.reduce((s, i) => s + i.E.stats.tris, 0) : 0} tris`;
+window.deosSceneReady = true;
+window.deosSettled = () => true;
+</script>
+</body>
+</html>

@@ -179,18 +179,33 @@ matching file is touched: `components`, `styles`, `motion`, `tokens`, `design-do
 | shadcn | design-engineer | component registries | See the licence table below. |
 | context7 | any builder | current library docs | Queries go to Upstash. |
 
-Registry licences, from `research/07-creator-forensics.md` §6 (fetched 2026-11-08; re-check before use):
+Registry licences. First recorded in `research/07-creator-forensics.md` §6 (2026-11-08), re-verified from each
+licence file on the fetch date shown. Re-check before use. Uses, dependencies and trope risk are in
+`.design-engineering/knowledge/engineering/community-sources.md`.
 
-| Registry | Licence as recorded |
-|---|---|
-| @magicui | MIT |
-| @aceternity | custom "Aceternity License": client work allowed; no redistribution or resale of the source |
-| @react-bits | MIT + Commons Clause: use in apps and sites allowed; no selling or redistributing the components |
-| @motion-primitives | MIT |
-| 21st.dev | not in the official index; per-author licences |
+| Registry | Licence as recorded | Fetched | Source |
+|---|---|---|---|
+| @magicui | MIT | 2026-11-16 | https://github.com/magicuidesign/magicui/blob/main/LICENSE.md |
+| @aceternity | custom "Aceternity licence": unlimited end products for yourself or clients; no redistributing the source, no marketplace resale, no templates for sale | 2026-11-16 | https://ui.aceternity.com/licence |
+| @react-bits | MIT + Commons Clause: use in apps and sites allowed; no selling, sublicensing or redistributing the components (nor the tools, sounds or exports as packs) | 2026-11-16 | https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md |
+| @motion-primitives | MIT | 2026-11-16 | https://github.com/ibelick/motion-primitives/blob/main/LICENCE.md |
+| @threecn | MIT | 2026-11-16 | https://github.com/ln-dev7/threecn/blob/master/LICENSE |
+| @3d-viewer | MIT (GitHub licence field) | 2026-11-16 | https://github.com/michidk/shadcn-3d-viewer |
+| @skiper-ui | **not cleared**: no component licence found; the site ToS reserves all rights and forbids copying material | 2026-11-16 | https://skiper-ui.com/docs/terms-of-service |
+| @cult-ui | MIT | 2026-11-16 | https://github.com/nolly-studio/cult-ui/blob/main/LICENSE.md |
+| @animate-ui | MIT + Commons Clause: no selling or redistributing the components in their original form | 2026-11-16 | https://github.com/imskyleen/animate-ui/blob/main/LICENSE.md |
+| @smoothui | MIT | 2026-11-16 | https://github.com/educlopez/smoothui/blob/main/LICENSE |
+| @kokonutui | MIT | 2026-11-16 | https://github.com/kokonut-labs/kokonutui/blob/main/LICENSE |
+| @fancy-ui | MIT (some item names match @aceternity/@magicui items; provenance UNVERIFIED) | 2026-11-16 | https://github.com/RamaHerbin/fancy-ui/blob/main/LICENSE |
+| @eldoraui | MIT | 2026-11-16 | https://github.com/karthikmudunuri/eldoraui/blob/main/LICENSE.md |
+| 21st.dev | not in the official index; per-author licences | 2026-11-08 | `research/07` §6 |
 
 Registry effects are themselves recognisable "AI landing page" tropes (`research/07` §4 #7). Use them as parts,
 not as the design.
+
+The shadcn MCP reads registries from its own working directory, the repo root: the root `package.json` →
+`"registries"`, or a root `components.json`. A per-site `components.json` serves the CLI only
+(`npx shadcn@4.23.0 add … -c sites/<site>`). See `community-sources.md` Recipe 1.
 
 ## External tools
 

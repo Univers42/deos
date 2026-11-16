@@ -11,6 +11,7 @@ Load on demand. Each module follows the same shape: *Why it matters → Principl
 | Setting art direction (creative director) | `craft/brand-languages.md`, `foundations/color-and-light.md`, `foundations/typography.md` | `craft/imagery-and-art-direction.md`, `foundations/art-mathematics.md` |
 | Choosing the page frame | `layout/ui-shells.md` (*Choosing a shell from the brief*) | `ux/ia-navigation-conversion.md` |
 | Choosing the hero | `layout/hero-compositions.md` (*Decision table*) | `motion/scroll-and-3d.md` |
+| Composing a page around a 3D object (stage, layers, chapters) | `layout/3d-composition.md` (*The stage contract*, *The framing-change rule*) | `motion/3d-scroll-sites.md`, `layout/hero-compositions.md` (archetypes 9, 10) |
 | Sequencing the page | `layout/section-patterns.md` (*Pacing*) | `foundations/spacing-and-rhythm.md` |
 | Choosing a scale ratio, ramp or easing curve | `foundations/art-mathematics.md` | `engineering/design-tokens.md` |
 | Building tokens (visual designer) | `engineering/design-tokens.md`, `foundations/color-and-light.md` | `foundations/typography.md`, `foundations/spacing-and-rhythm.md` |
@@ -20,6 +21,7 @@ Load on demand. Each module follows the same shape: *Why it matters → Principl
 | Writing copy | `craft/copywriting.md` | `craft/brand-languages.md` |
 | Reviewing (visual critic) | the *Critic checks* section of every module relevant to the round, `craft/anti-patterns.md` | `../evaluations/rubric.json` anchors |
 | QA, accessibility, performance | `ux/accessibility.md`, `engineering/performance.md` | `ux/heuristics.md`, `ux/responsive.md` |
+| Pulling community components, 3D parts or free assets | `engineering/community-sources.md` | `../recipes/INDEX.md`, `motion/3d-scroll-sites.md`, `craft/anti-patterns.md` |
 
 ## Modules
 
@@ -38,6 +40,7 @@ Load on demand. Each module follows the same shape: *Why it matters → Principl
 | `ui-shells.md` | 15 page frames (single-page marketing, editorial, portfolio, e-commerce, docs, SaaS, dashboard, immersive canvas, split-screen, fullscreen slides, layered z-depth, command palette, map-first, chat, mobile app), z-scale tokens, glass layers, and how to choose from the brief |
 | `hero-compositions.md` | the hero catalogue — every composition archetype, defaults, failure modes, brief → 3 candidates table |
 | `section-patterns.md` | the section catalogue and pacing rules for a full page |
+| `3d-composition.md` | composing the page around a 3D object: one persistent stage with DOM anchors, type behind and labels in front, scale contrast, the framing-change rule, crossing sections, stylisation by brand (line art, white model, glass, toon, point cloud), light and lens, ground shifts, pointer, mobile, reduced-motion stills, the `deosSettled` settle contract, critic checks |
 
 ### craft/
 | Module | Covers |
@@ -63,6 +66,7 @@ Load on demand. Each module follows the same shape: *Why it matters → Principl
 | `react-next.md` | Next.js 16 architecture for marketing and editorial sites, static export, images, fonts |
 | `design-tokens.md` | W3C DTCG and the DEOS token engine (`bin/deos tokens`) |
 | `performance.md` | budgets for art-directed sites: LCP imagery, frame sequences, WebGL |
+| `community-sources.md` | shadcn registries (shortlist with verified licences, deps, trope risk), the registry procedure and `components.json`, drei and post-processing for 3D composition, Poly Haven (CC0 + API terms) fetch-and-self-host, the Figma call budget and ledger, headless Blender and blender-mcp |
 
 ### ux/
 | Module | Covers |
