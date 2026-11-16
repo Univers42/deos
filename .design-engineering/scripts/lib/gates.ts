@@ -7,8 +7,10 @@ import { loadState, approvalStatus, type SiteState } from './state.ts';
 import { loadBank, loadDiscovery, unresolvedVague, type Discovery } from './discovery.ts';
 import { readJson, mtimeMs, newestMtime } from './fsx.ts';
 import { checkTokens } from './tokens.ts';
+import { checkSignature } from './signature.ts';
 
-export type Check = { name: string; ok: boolean; detail: string };
+/** advisory: the check is reported (WARN) but not enforced for this site, e.g. a gate the site predates. */
+export type Check = { name: string; ok: boolean; detail: string; advisory?: boolean };
 export type GateResult = { gate: string; ok: boolean; checks: Check[] };
 export const GATES = ['discovery', 'direction', 'system', 'build', 'ship'] as const;
 export type Gate = (typeof GATES)[number];
@@ -67,6 +69,7 @@ export function evaluateGate(site: string, gate: Gate): GateResult {
       const built = path.join(dd, 'build', 'tokens.css');
       add({ name: 'tokens built after last edit', ok: mtimeMs(built) >= mtimeMs(tokFile), detail: fs.existsSync(built) ? (mtimeMs(built) >= mtimeMs(tokFile) ? 'fresh' : 'stale — run: deos tokens build') : 'not built — run: deos tokens build' });
     }
+    add(checkSignature(site, s));
     add({ name: 'INTERACTIONS.md written', ok: fs.existsSync(path.join(dd, 'INTERACTIONS.md')), detail: fs.existsSync(path.join(dd, 'INTERACTIONS.md')) ? 'present' : 'missing' });
   }
   if (gate === 'ship') {

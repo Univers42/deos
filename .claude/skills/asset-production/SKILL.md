@@ -8,6 +8,15 @@ argument-hint: <site>
 
 Delegate to the **asset-director** (load `knowledge/craft/imagery-and-art-direction.md` and `knowledge/motion/scroll-and-3d.md`).
 
+0. **The signature asset comes first** (asset first, `references/motionsites-ai/analysis.md`).
+   - Write `MEDIA_BRIEF.md` (template in `templates/project/`). Produce ≥ 3 variants into `design/assets/signature/variants/` with any backend:
+     - Blender: alpha renders give cut-outs for free;
+     - a live-scene capture;
+     - licensed stock;
+     - a **free** cloud generator under the user's own account (`research/11-free-cloud-generators.md`; paid only if the user names it).
+   - Run `bin/deos media sheet <site>`. The visual-critic chooses.
+   - Record `design/assets/signature.json` with source, licence and, for generators, model, prompt and seed.
+   - The video hero (`recipes/video-hero`) encodes with ffmpeg: WebM VP9 + MP4 H.264, a poster as LCP, a reduced-motion still.
 1. Use ASSET_PLAN.md: one row per asset (id, use, subject and framing, source, status) and one grade for the whole set.
 2. Produce each asset with the pipeline its source calls for:
    - **Photography**: `bin/deos images optimize <in> --out sites/<site>/public/images --formats avif,webp`.

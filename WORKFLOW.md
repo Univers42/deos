@@ -30,6 +30,7 @@ Each gate includes the checks of the ones before it, except that the discovery s
 | `tokens.json` has no errors | | | | x | x |
 | `design/build/tokens.css` newer than `tokens.json` | | | | x | x |
 | `INTERACTIONS.md` exists (approval not required) | | | | x | x |
+| signature asset chosen by the critic (`design/assets/signature.json`, ≥ 3 variants, licence recorded); WARN, not enforced, on sites that predate it | | | | x | x |
 | verification newer than the last source edit | | | | | x |
 | last verification had no floor failures | | | | | x |
 | scorecard exists for the verified run | | | | | x |
@@ -127,6 +128,29 @@ not captured; choose another reference.
 
 Concepts must differ in kind (type voice, light and material, composition signature, signature moment), not degree.
 Tiles are rendered with `bin/deos capture --url file://… --no-audit` and looked at before they are shown.
+
+### 3b. Signature asset (asset first)
+
+| | |
+|---|---|
+| Skills | `/creative-direction` steps 5–6, `/asset-production` step 0 |
+| Owners | `asset-director` (`MEDIA_BRIEF.md`, the variants), `visual-critic` (the choice) |
+| Gate | `build` checks it |
+| Outputs | `MEDIA_BRIEF.md`; ≥ 3 variants in `design/assets/signature/variants/`; `bin/deos media sheet <site>`; `design/assets/signature.json` |
+| Exit | the critic chose; the derived palette and composition are in ART_DIRECTION.md (re-approved) |
+
+The site is built around one high-end asset, chosen before layout. The palette and composition come from it, not
+the other way round. This is the main lesson of the motionsites.ai forensics
+(`.design-engineering/references/motionsites-ai/analysis.md`).
+
+Backends:
+- Blender (alpha cut-outs are free);
+- a live three.js capture;
+- licensed stock;
+- **free** cloud generators under the user's own account (`research/11-free-cloud-generators.md`).
+
+Paid generators are used only when the user names one. `bin/deos spec export <site>` packs everything into one file
+for any builder.
 
 ### 4a. UX architecture
 

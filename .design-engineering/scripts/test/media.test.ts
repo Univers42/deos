@@ -57,3 +57,22 @@ test('frames render fails fast with the scene error, and reports ms per frame', 
     await srv.close();
   }
 });
+
+test('media sheet: every variant side by side and labelled; a video variant shows a mid-clip frame; alpha on a checker', async () => {
+  const { variantsSheet } = await import('../lib/media.ts');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'deos-variants-'));
+  const dir = path.join(tmp, 'variants');
+  fs.mkdirSync(dir, { recursive: true });
+  await sharp({ create: { width: 160, height: 90, channels: 3, background: '#335' } }).png().toFile(path.join(dir, 'a.png'));
+  await sharp({ create: { width: 90, height: 160, channels: 3, background: '#533' } }).jpeg().toFile(path.join(dir, 'b.jpg'));
+  await sharp({ create: { width: 120, height: 120, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).png().toFile(path.join(dir, 'c-cutout.png'));
+  const { spawnSync } = await import('node:child_process');
+  const ff = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i', 'color=c=0x228844:s=160x90:d=2', '-c:v', 'libvpx-vp9', '-y', path.join(dir, 'd-loop.webm')]);
+  const r = await variantsSheet(dir, path.join(tmp, 'sheet.jpg'));
+  assert.deepEqual(r.items.map((i) => i.id), ff.status === 0 ? ['a', 'b', 'c-cutout', 'd-loop'] : ['a', 'b', 'c-cutout']);
+  assert.ok(fs.existsSync(path.join(tmp, 'sheet.jpg')));
+  assert.equal(r.items.find((i) => i.id === 'c-cutout')!.alpha, true);
+  if (ff.status === 0) assert.equal(r.items.find((i) => i.id === 'd-loop')!.kind, 'video');
+  const meta = await sharp(path.join(tmp, 'sheet.jpg')).metadata();
+  assert.ok((meta.width ?? 0) > 300);
+});

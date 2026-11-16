@@ -44,7 +44,9 @@ Assets        images optimize <in> --out <dir> [--widths 640,1024,1600,2400] [--
               frames extract <video> --out <dir> [--fps 24] [--width 1920] [--mobile-width 900] [--format webp] [--quality 72]
               frames encode <pngDir> --out <dir> [--width 1920] [--mobile-width 900] [--mobile-src <portraitPngDir>] [--every 1]
               frames render <scene.html|url> --out <dir> [--frames 120] [--size 1920x1080] [--transparent]
-Hygiene       lint <file…>   ·   checkpoint <site|all> "<message>"
+Asset first   media sheet <site> [--dir …] [--out …]   (signature-asset variants side by side for the critic)
+Spec          spec export <site>   (one-file build spec: docs + approval state + signature asset + tokens + contracts)
+Hygiene       lint <file…>   ·   checkpoint <site|harness|all> "<message>"
 `;
 
 const json = (a: Args) => a.json === true;
@@ -240,9 +242,36 @@ const commands: Record<string, (a: Args) => Promise<number> | number> = {
     const r = evaluateGate(site, g);
     out(a, r, () => {
       console.log(c.bold(`gate ${g} — ${r.ok ? c.ok('OPEN') : c.err('BLOCKED')}`));
-      for (const ch of r.checks) console.log(`  ${ch.ok ? mark.pass : mark.fail} ${ch.name} ${c.dim('— ' + ch.detail)}`);
+      for (const ch of r.checks) console.log(`  ${ch.advisory ? mark.warn : ch.ok ? mark.pass : mark.fail} ${ch.name} ${c.dim('— ' + ch.detail)}`);
     });
     return r.ok ? 0 : 1;
+  },
+
+  spec(a) {
+    if (a._[1] !== 'export') throw new UsageError('deos spec export <site>');
+    const site = (() => { const s = assertSiteName(a._[2]); if (!siteExists(s)) throw new UsageError(`unknown site "${s}"`); return s; })();
+    return import('./lib/spec.ts').then(({ exportSpec }) => {
+      const r = exportSpec(site);
+      out(a, { file: r.file, bytes: r.text.length }, () => console.log(`${mark.pass} build spec → ${path.relative(ROOT, r.file)} (${Math.round(r.text.length / 1024)} KB): every design doc with its approval state, the signature asset, contracts, tokens and page contracts`));
+      return 0;
+    });
+  },
+
+  media(a) {
+    if (a._[1] !== 'sheet') throw new UsageError('deos media sheet <site> [--dir design/assets/signature/variants] [--out …]');
+    const site = (() => { const s = assertSiteName(a._[2]); if (!siteExists(s)) throw new UsageError(`unknown site "${s}"`); return s; })();
+    const dir = path.resolve(str(a.dir) ?? path.join(designDir(site), 'assets', 'signature', 'variants'));
+    const outFile = path.resolve(str(a.out) ?? path.join(designDir(site), 'assets', 'signature', 'variants-sheet.jpg'));
+    return import('./lib/media.ts').then(async ({ variantsSheet }) => {
+      const r = await variantsSheet(dir, outFile);
+      out(a, r, () => {
+        console.log(`${mark.pass} variants sheet → ${path.relative(ROOT, r.out)}`);
+        for (const it of r.items) console.log(`  ${it.id.padEnd(18)} ${it.kind}${it.alpha ? ' · alpha' : ''} · ${it.width}×${it.height}`);
+        if (r.items.length < 3) console.log(c.warn(`  only ${r.items.length} variant(s): the signature gate needs ≥ 3 to choose from`));
+        console.log(c.dim('  next: the visual-critic chooses one and records it in design/assets/signature.json (chosenBy: "visual-critic …")'));
+      });
+      return 0;
+    });
   },
 
   tokens(a) {
@@ -534,8 +563,9 @@ const commands: Record<string, (a: Args) => Promise<number> | number> = {
   checkpoint(a) {
     const target = a._[1];
     const msg = a._.slice(2).join(' ').trim();
-    if (!target || !msg) throw new UsageError('deos checkpoint <site|all> "<message>"');
-    const paths = target === 'all' ? ['.'] : [path.relative(ROOT, siteDir(assertSiteName(target)))];
+    if (!target || !msg) throw new UsageError('deos checkpoint <site|harness|all> "<message>"');
+    // harness = everything outside sites/ (engine, knowledge, recipes, skills, docs) while a site build is in flight
+    const paths = target === 'all' ? ['.'] : target === 'harness' ? ['.', ':(exclude)sites'] : [path.relative(ROOT, siteDir(assertSiteName(target)))];
     const git = (...args: string[]) => spawnSync('git', ['-c', 'user.name=LESdylan', '-c', 'user.email=dev.pro.photo@gmail.com', ...args], { cwd: ROOT, encoding: 'utf8' });
     git('add', '--', ...paths);
     const r = git('commit', '-m', target === 'all' ? msg : `${target}: ${msg}`, '--author', 'LESdylan <dev.pro.photo@gmail.com>');

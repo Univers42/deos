@@ -13,7 +13,9 @@ export type SiteState = {
   appUrl: string;
   appDir: string;               // relative to the site dir
   tokensOut: string[];          // extra destinations for generated CSS, relative to the app dir (siteDir/appDir)
-  enforce: { buildGate: boolean; stopVerify: boolean; writeScopes: boolean };
+  // assetFirst: the build gate requires design/assets/signature.json (a critic-chosen signature asset). New sites get
+  // true; sites that predate the gate (no key) see the check as a visible NOT ENFORCED warning until their asset round.
+  enforce: { buildGate: boolean; stopVerify: boolean; writeScopes: boolean; assetFirst?: boolean };
   pages?: string[];              // inner pages `verify` also captures (paths under appUrl), e.g. ["/work/", "/contact/"]
   floors?: Partial<Record<string, number>>;
   approvals: Record<string, Approval>;
@@ -46,7 +48,7 @@ export function defaultState(site: string, stack = 'next'): SiteState {
     appUrl: 'http://localhost:3000',
     appDir: '.',
     tokensOut: ['src/styles'],
-    enforce: { buildGate: true, stopVerify: true, writeScopes: true },
+    enforce: { buildGate: true, stopVerify: true, writeScopes: true, assetFirst: true },
     approvals: {},
   };
 }

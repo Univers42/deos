@@ -23,3 +23,5 @@ sites/*/design/concepts/shots/*/mobile/
 *.tsbuildinfo
 # local MCP tool state (Serena project cache), per machine
 .serena/
+# reproducible: deos spec export <site>
+sites/*/design/build/SPEC.md

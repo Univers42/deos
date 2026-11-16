@@ -112,3 +112,56 @@ export async function renderScene(url: string, outDir: string, o: { frames: numb
   }
   return { frames: o.frames, dir: outDir, msPerFrame: Math.round(total / Math.max(1, o.frames)) };
 }
+
+/**
+ * Signature-asset variants side by side for the critic (asset first): every image or video in `dir`, labelled with
+ * its file stem. Videos show a frame from the middle of the clip (ffmpeg); images with alpha sit on a checkerboard
+ * so a cut-out reads as one.
+ */
+export async function variantsSheet(dir: string, out: string, o: { cell?: number; cols?: number } = {}) {
+  const cell = o.cell ?? 420, gap = 14, labelH = 28;
+  const files = fs.readdirSync(dir).filter((f) => /\.(png|jpe?g|webp|avif|mp4|webm|mov)$/i.test(f)).sort();
+  const items: Array<{ id: string; file: string; kind: 'image' | 'video'; alpha: boolean; width: number; height: number }> = [];
+  const thumbs: Buffer[] = [];
+  const checker = (w: number, h: number) => {
+    const s = 12, rects: string[] = [];
+    for (let y = 0; y < h; y += s) for (let x = 0; x < w; x += s) if (((x / s) + (y / s)) % 2 === 0) rects.push(`<rect x="${x}" y="${y}" width="${s}" height="${s}"/>`);
+    return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="#d9d9d9"/><g fill="#f2f2f2">${rects.join('')}</g></svg>`);
+  };
+  for (const f of files) {
+    const abs = path.join(dir, f);
+    const id = f.replace(/\.[^.]+$/, '');
+    let src: Buffer;
+    let kind: 'image' | 'video' = 'image';
+    if (/\.(mp4|webm|mov)$/i.test(f)) {
+      if (!hasBinary('ffmpeg') || !hasBinary('ffprobe')) continue;
+      const dur = parseFloat(spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', abs], { encoding: 'utf8' }).stdout) || 0;
+      const r = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-ss', String(Math.max(0, dur / 2)), '-i', abs, '-frames:v', '1', '-f', 'image2pipe', '-vcodec', 'png', '-'], { maxBuffer: 64 * 1024 * 1024 });
+      if (r.status !== 0 || !r.stdout?.length) continue;
+      src = r.stdout as Buffer;
+      kind = 'video';
+    } else src = fs.readFileSync(abs);
+    const meta = await sharp(src).metadata();
+    const alpha = !!meta.hasAlpha && (await sharp(src).stats()).channels[3]?.min < 255;
+    const fitted = await sharp(src).resize({ width: cell, height: cell, fit: 'inside' }).png().toBuffer();
+    const fm = await sharp(fitted).metadata();
+    const base = alpha ? sharp(checker(fm.width ?? cell, fm.height ?? cell)).composite([{ input: fitted }]) : sharp(fitted);
+    thumbs.push(await base.png().toBuffer());
+    items.push({ id, file: f, kind, alpha, width: meta.width ?? 0, height: meta.height ?? 0 });
+  }
+  if (!items.length) throw new Error(`no image or video variants in ${dir}`);
+  const cols = o.cols ?? Math.min(items.length, 3);
+  const rows = Math.ceil(items.length / cols);
+  const composites: sharp.OverlayOptions[] = [];
+  for (let i = 0; i < items.length; i++) {
+    const x = gap + (i % cols) * (cell + gap), y = gap + Math.floor(i / cols) * (cell + labelH + gap);
+    const it = items[i];
+    const label = `${it.id} · ${it.kind}${it.alpha ? ' · alpha' : ''} · ${it.width}×${it.height}`.replace(/[<&>]/g, '');
+    composites.push({ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${cell}" height="${labelH}"><text x="0" y="19" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#e9e7e3">${label}</text></svg>`), left: x, top: y });
+    composites.push({ input: thumbs[i], left: x, top: y + labelH });
+  }
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  await sharp({ create: { width: cols * (cell + gap) + gap, height: rows * (cell + labelH + gap) + gap, channels: 3, background: '#161616' } })
+    .composite(composites).jpeg({ quality: 85 }).toFile(out);
+  return { out, items };
+}
