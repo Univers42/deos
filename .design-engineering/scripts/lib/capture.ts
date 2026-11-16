@@ -4,7 +4,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import AxeBuilder from '@axe-core/playwright';
 import { launch, newContext, resolveExecutable, type Viewport } from './browser.ts';
-import { inpageMeasure, inpageInit, inpageSections, inpageScrollThrough, inpageSettle } from '../checks/inpage.ts';
+import { inpageMeasure, inpageInit, inpageSections, inpageScrollThrough, inpageSettle, inpageSceneSettle } from '../checks/inpage.ts';
 import { writeJson } from './fsx.ts';
 
 export type CaptureOptions = {
@@ -27,6 +27,7 @@ export type CaptureOptions = {
   tokenRadii: number[];
   loadTimeoutMs?: number;
   hideConsent?: boolean;    // reference captures only: hide cookie-consent overlays without clicking (no consent is given)   // bounded wait for the "load" event after DOM ready (default 30 s); a timeout is recorded, not fatal
+  settleCapMs?: number;     // settle contract: max wait per shot for window.deosSettled() (default 6 s); a timeout is recorded
 };
 
 export const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -99,6 +100,15 @@ async function captureViewport(browser: Awaited<ReturnType<typeof launch>>, vp: 
   fs.mkdirSync(vpDir, { recursive: true });
   const rel = (f: string) => path.relative(o.outDir, f);
   const shots = { folds: [] as string[], full: null as string | null, sections: [] as Array<{ name: string; file: string; y: number; h: number }>, motion: [] as string[] };
+  // After each scroll: the fixed wait (CSS transitions started by the scroll), and, on pages that declare the
+  // settle contract, until the damped scene has arrived. A shot taken mid-move is recorded as a timeout.
+  const scene = { hooked: false, waits: 0, timeouts: 0, maxMs: 0 };
+  const settle = async (fixedMs: number, capMs = o.settleCapMs ?? 6_000) => {
+    const [r] = await Promise.all([page.evaluate(inpageSceneSettle, { capMs }), page.waitForTimeout(fixedMs)]);
+    if (!r.hooked) return;
+    scene.hooked = true; scene.waits++; scene.maxMs = Math.max(scene.maxMs, r.ms);
+    if (r.timedOut) scene.timeouts++;
+  };
 
   // DOM ready is required; "load" can be held hostage by one stuck third-party request, so its wait is bounded and recorded.
   await page.goto(o.url, { waitUntil: 'domcontentloaded', timeout: 90_000 });
@@ -115,7 +125,7 @@ async function captureViewport(browser: Awaited<ReturnType<typeof launch>>, vp: 
     const folds = Math.min(o.maxFolds, Math.max(1, Math.ceil(docHeight / vp.height)));
     for (let i = 0; i < folds; i++) {
       await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior }), i * vp.height);
-      await page.waitForTimeout(o.freeze ? 60 : 380);
+      await settle(o.freeze ? 60 : 380);
       const f = path.join(vpDir, `fold-${String(i + 1).padStart(2, '0')}.png`);
       await page.screenshot({ path: f, animations: o.freeze ? 'disabled' : 'allow' });
       shots.folds.push(rel(f));
@@ -125,7 +135,7 @@ async function captureViewport(browser: Awaited<ReturnType<typeof launch>>, vp: 
       const depth = Math.min(docHeight - vp.height, vp.height * 6);
       for (let i = 0; i <= frames; i++) {
         await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior }), Math.round((depth * i) / frames));
-        await page.waitForTimeout(140);
+        await settle(140, Math.min(o.settleCapMs ?? 6_000, 2_500));
         const f = path.join(vpDir, 'motion', `m-${String(i).padStart(2, '0')}.jpg`);
         fs.mkdirSync(path.dirname(f), { recursive: true });
         await page.screenshot({ path: f, type: 'jpeg', quality: 70 });
@@ -143,7 +153,7 @@ async function captureViewport(browser: Awaited<ReturnType<typeof launch>>, vp: 
       const secs = await page.evaluate(inpageSections);
       for (const s of secs) {
         await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior }), Math.max(0, s.y));
-        await page.waitForTimeout(o.freeze ? 60 : 300);
+        await settle(o.freeze ? 60 : 300);
         const f = path.join(vpDir, 'sections', `${s.name}.png`);
         fs.mkdirSync(path.dirname(f), { recursive: true });
         await page.screenshot({ path: f, fullPage: true, clip: { x: 0, y: s.y, width: vp.width, height: Math.max(1, Math.min(s.h, vp.height * 3)) } });
@@ -170,7 +180,7 @@ async function captureViewport(browser: Awaited<ReturnType<typeof launch>>, vp: 
     }
   }
   await ctx.close();
-  return { name: vp.name, width: vp.width, height: vp.height, dpr: vp.dpr, mobile: vp.mobile, docHeight, blocked, loadTimedOut, consentHidden, shots, console: consoleMsgs, pageErrors, failedRequests, httpErrors, measure, axe, ms: Date.now() - t0 };
+  return { name: vp.name, width: vp.width, height: vp.height, dpr: vp.dpr, mobile: vp.mobile, docHeight, blocked, loadTimedOut, consentHidden, scene, shots, console: consoleMsgs, pageErrors, failedRequests, httpErrors, measure, axe, ms: Date.now() - t0 };
 }
 
 /** Compose a labelled overview: the first folds of each viewport side by side. */

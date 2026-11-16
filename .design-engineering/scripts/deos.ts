@@ -33,8 +33,9 @@ Tokens        tokens build <site>   ·   tokens check <site>
 Render        capture <site> | --url <url> [--viewports desktop,mobile] [--folds 10] [--motion] [--full] [--freeze]
                        [--reduced-motion] [--no-sections] [--no-audit] [--axe key|all|none] [--label x] [--out dir]
                        [--hide-consent]  (third-party URLs only: hide cookie dialogs, never click them)
+                       [--settle-cap 6000]  (pages exposing window.deosSettled(): max wait per shot for the scene to arrive)
               interact <site>|--url <url>   ·   perf <site>|--url <url> [--modes mobile,desktop]
-              verify <site> [--build] [--perf] [--motion] [--pages /work/,/contact/]   (capture+audit+interact → receipt; exit 2 on floor failure; pages default to state.pages)
+              verify <site> [--build] [--perf] [--motion] [--pages /work/,/contact/] [--settle-cap 6000]   (capture+audit+interact → receipt; exit 2 on floor failure; pages default to state.pages)
               diff <site> <runA> <runB> [--target <section>]
 Review        critique validate <site> <review.json>   ·   score <site> [--run <id>] [--review <file>]
 Serve         serve <site> [--port 3000] [--dir out]   (static export at the site's appUrl)
@@ -288,7 +289,7 @@ const commands: Record<string, (a: Args) => Promise<number> | number> = {
       url, outDir, runId, site, label: str(a.label), viewports: pickViewports(list(a.viewports)), screenshots: a.screenshots !== false,
       maxFolds: num(a.folds, 10), sections: a.sections !== false, full: a.full === true, motion: a.motion === true, audit: a.audit !== false,
       axe: (str(a.axe, 'key') as any), freeze: a.freeze === true, reducedMotion: a['reduced-motion'] === true, tokenColors: hints.colors, tokenRadii: hints.radii,
-      hideConsent: a['hide-consent'] === true,
+      hideConsent: a['hide-consent'] === true, settleCapMs: num(a['settle-cap'], 6_000),
     });
     const findings = deriveFindings(m);
     const floors = deterministicFloors(findings);
@@ -362,7 +363,7 @@ const commands: Record<string, (a: Args) => Promise<number> | number> = {
       }
     }
     console.log(c.dim(`capturing 5 viewports of ${url} …`));
-    const m = await capture({ url, outDir, runId, site, viewports: pickViewports(list(a.viewports)), screenshots: true, maxFolds: num(a.folds, 10), sections: true, full: false, motion: a.motion === true, audit: true, axe: 'key', freeze: false, reducedMotion: false, tokenColors: hints.colors, tokenRadii: hints.radii });
+    const m = await capture({ url, outDir, runId, site, viewports: pickViewports(list(a.viewports)), screenshots: true, maxFolds: num(a.folds, 10), sections: true, full: false, motion: a.motion === true, audit: true, axe: 'key', freeze: false, reducedMotion: false, tokenColors: hints.colors, tokenRadii: hints.radii, settleCapMs: num(a['settle-cap'], 6_000) });
     // Inner pages (--pages /work/,/contact/ or state.pages): desktop + mobile folds and the same audit, in
     // pages/<slug>/, so the critic and the floors see more than the home page.
     const pages = list(a.pages, s.pages ?? []).filter((p) => p && p !== '/');
@@ -370,7 +371,7 @@ const commands: Record<string, (a: Args) => Promise<number> | number> = {
     for (const pg of pages) {
       const slug = pg.replace(/^\/+|\/+$/g, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase() || 'home';
       console.log(c.dim(`capturing ${pg} (desktop, mobile) …`));
-      const pm = await capture({ url: new URL(pg, url).href, outDir: path.join(outDir, 'pages', slug), runId: `${runId}-${slug}`, site, viewports: pickViewports(['desktop', 'mobile']), screenshots: true, maxFolds: num(a['page-folds'], 5), sections: false, full: false, motion: false, audit: true, axe: 'key', freeze: false, reducedMotion: false, tokenColors: hints.colors, tokenRadii: hints.radii });
+      const pm = await capture({ url: new URL(pg, url).href, outDir: path.join(outDir, 'pages', slug), runId: `${runId}-${slug}`, site, viewports: pickViewports(['desktop', 'mobile']), screenshots: true, maxFolds: num(a['page-folds'], 5), sections: false, full: false, motion: false, audit: true, axe: 'key', freeze: false, reducedMotion: false, tokenColors: hints.colors, tokenRadii: hints.radii, settleCapMs: num(a['settle-cap'], 6_000) });
       for (const f of deriveFindings(pm)) pageFindings.push({ ...f, viewports: f.viewports.map((v) => `${pg} ${v}`), message: `${pg} — ${f.message}` });
     }
     console.log(c.dim('interacting (links, focus, mobile nav, forms, reduced motion) …'));

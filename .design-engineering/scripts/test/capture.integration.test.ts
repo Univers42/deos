@@ -111,6 +111,24 @@ test('scrollytelling: content shown somewhere in the scroll is not stuck; images
   assert.equal(contrast, undefined, `audits run after transitions settle, not mid-fade: ${JSON.stringify(contrast)}`);
 });
 
+test('settle contract: a damped scene is shot where it arrives, not mid-move; a scene that never settles is reported', { timeout: 90_000 }, async () => {
+  const { PNG } = await import('pngjs');
+  const pixel = (file: string, x: number, y: number) => { const p = PNG.sync.read(fs.readFileSync(file)); const i = (y * p.width + x) * 4; return p.data[i] + p.data[i + 1] + p.data[i + 2]; };
+  const opts = { viewports: pickViewports(['desktop']), sections: false, audit: false };
+  const m = await run('settle', opts);
+  const v = m.viewports[0];
+  assert.equal(v.scene.hooked, true, 'the page exposes window.deosSettled');
+  assert.equal(v.scene.timeouts, 0, JSON.stringify(v.scene));
+  // fold 2 is scrolled one viewport down: the block's target is x 600–680; a fixed 380 ms wait leaves it ~140 px short
+  assert.ok(pixel(path.join(tmp, 'settle', v.shots.folds[1]), 670, 340) < 300, 'the block should have arrived at its target before the shot');
+  assert.ok(!deriveFindings(m).some((x) => x.check === 'scene-not-settled'));
+
+  const never = await run('settle', { ...opts, url: `${srv.url}settle/?never`, outDir: path.join(tmp, 'settle-never'), settleCapMs: 400 });
+  assert.ok(never.viewports[0].scene.timeouts >= 1, JSON.stringify(never.viewports[0].scene));
+  const f = deriveFindings(never).find((x) => x.check === 'scene-not-settled');
+  assert.equal(f?.severity, 'major', 'frames shot before the scene arrived are evidence of nothing: report them');
+});
+
 test('scale contrast reads rendered display text, not only heading tags',{ timeout: 60_000 }, async () => {
   const m = await run('scale-display', { viewports: pickViewports(['desktop']), sections: false });
   const tells = m.viewports[0].measure!.tells.map((t) => t.id);

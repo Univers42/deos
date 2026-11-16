@@ -21,3 +21,5 @@ sites/*/design/references/*.BLOCKED-*/
 sites/*/design/concepts/shots/*/desktop/
 sites/*/design/concepts/shots/*/mobile/
 *.tsbuildinfo
+# local MCP tool state (Serena project cache), per machine
+.serena/

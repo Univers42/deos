@@ -391,6 +391,26 @@ export async function inpageSettle({ capMs, quietMs = 300 }: { capMs: number; qu
   return Math.round(performance.now() - t0);
 }
 
+/**
+ * The settle contract: a page whose scene is damped (a 3D camera easing toward its scroll target) exposes
+ * `window.deosSettled()` → true once every damped value has arrived. Wait for it, bounded by capMs.
+ * Pages without the hook return `hooked: false` and the caller keeps its fixed wait.
+ */
+export async function inpageSceneSettle({ capMs }: { capMs: number }) {
+  const w = window as unknown as { deosSettled?: () => boolean | Promise<boolean> };
+  if (typeof w.deosSettled !== 'function') return { hooked: false, ms: 0, timedOut: false };
+  const t0 = performance.now();
+  // two frames first: the scroll handler must have set the new target before "settled" means anything
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  while (performance.now() - t0 < capMs) {
+    let ok = false;
+    try { ok = (await w.deosSettled()) === true; } catch { ok = false; }
+    if (ok) return { hooked: true, ms: Math.round(performance.now() - t0), timedOut: false };
+    await new Promise((r) => setTimeout(r, 50));
+  }
+  return { hooked: true, ms: Math.round(performance.now() - t0), timedOut: true };
+}
+
 export async function inpageScrollThrough({ stepRatio, waitMs }: { stepRatio: number; waitMs: number }) {
   const step = Math.max(200, Math.floor(window.innerHeight * stepRatio));
   const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));

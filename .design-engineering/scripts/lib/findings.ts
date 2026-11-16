@@ -30,6 +30,8 @@ export function deriveFindings(m: Manifest, interact?: InteractResult | null): F
     const vp = v.name;
     if ((v as any).blocked) add('page-blocked', 'runtime_health', 'blocker', vp, `capture shows a bot wall, not the site: ${(v as any).blocked}`);
     if ((v as any).loadTimedOut) add('load-timeout', 'performance', 'major', vp, 'the load event did not fire in time (a request never finished); capture continued from DOM ready');
+    const sc = (v as any).scene;
+    if (sc?.timeouts) add('scene-not-settled', 'runtime_health', 'major', vp, `${sc.timeouts} of ${sc.waits} shot(s) were taken before window.deosSettled() returned true: those frames may show the scene mid-move (raise --settle-cap or fix the damping)`, [sc]);
     const errs = v.console.filter((c) => c.type === 'error');
     if (errs.length) add('console-errors', 'runtime_health', 'blocker', vp, `${errs.length} console error(s)`, errs.map((e) => e.text));
     if (v.pageErrors.length) add('page-errors', 'runtime_health', 'blocker', vp, `${v.pageErrors.length} uncaught page error(s)`, v.pageErrors);

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settle contract fixture</title>
+<style>
+  body { margin: 0; font: 18px/1.5 Georgia, serif; color: #1b1a17; background: #f4f1ea; }
+  main { padding: 24px; }
+  section { height: 100vh; }
+  /* the "scene": a fixed block damped toward a target that depends on the scroll, like a damped 3D camera */
+  #scene { position: fixed; top: 300px; left: 0; width: 80px; height: 80px; background: #8a3b12; will-change: transform; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Settle contract fixture</h1>
+  <section aria-label="Chapter one"><p>Chapter one. The block rests at the left.</p></section>
+  <section aria-label="Chapter two"><p>Chapter two. The block eases 600 px to the right.</p></section>
+  <section aria-label="Chapter three"><p>Chapter three.</p></section>
+</main>
+<div id="scene" aria-hidden="true"></div>
+<script>
+  // Damped like a scroll film: 6% of the remaining distance per frame (≈ 1.7 s to arrive), so a fixed 380 ms wait
+  // after an instant scroll catches it about a quarter of the way short. `?never` exposes a hook that never settles.
+  const never = location.search.includes('never');
+  const el = document.getElementById('scene');
+  let x = 0;
+  const target = () => (scrollY >= innerHeight * 0.5 ? 600 : 0);
+  const tick = () => { x += (target() - x) * 0.06; el.style.transform = `translateX(${x}px)`; requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+  window.deosSettled = () => !never && Math.abs(target() - x) < 0.5;
+</script>
+</body>
+</html>
