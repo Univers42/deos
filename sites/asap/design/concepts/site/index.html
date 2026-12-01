@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ASAP — one place for everyday work</title>
-<meta name="description" content="ASAP connects the applications your company already uses into one place for everyday work, without replacing them, without a migration, under your control.">
+<meta name="description" content="ASAP connects the applications your company already uses into one place for everyday work, without replacing them, without a migration, under your control. Built to think in milliseconds.">
 <link rel="icon" href="../brand/marks/through-line-icon.svg">
 <link rel="preload" as="image" imagesrcset="img/infra-glass-960.jpg 960w, img/infra-glass.jpg 1920w" imagesizes="(max-width: 900px) 140vw, 100vw">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="sections.css">
 <script>document.documentElement.classList.replace("no-js","js")</script>
 </head>
 <body>
@@ -20,7 +21,7 @@
       <span>ASAP</span>
     </a>
     <nav aria-label="Main">
-      <a href="#product">Product</a><a href="#infrastructure">Infrastructure</a><a href="#trust">Security</a><a href="#cta">Company</a><a href="#cta">Docs</a>
+      <a href="#product">Product</a><a href="#speed">Speed</a><a href="#extensions">Extensions</a><a href="#videos">Videos</a><a href="#loop">Changelog</a>
     </nav>
     <div class="nav-end"><a class="nav-link" href="#cta">Sign in</a><a class="pill sm" href="#cta">Get early access</a></div>
   </div>
@@ -30,9 +31,10 @@
   <section class="hero" id="top">
     <div class="hero-copy">
       <p class="kicker"><span class="dot" aria-hidden="true"></span>Early access is open to a first group of teams</p>
-      <h1>Do the everyday in ASAP.<br><span class="muted">Go deep in the tool built for it.</span></h1>
+      <h1>Do the everyday in ASAP.<br><span class="muted">Built to think in milliseconds.</span></h1>
       <p class="sub">ASAP connects the applications your company already uses into one place for everyday work — without replacing them, without a migration, under your control.</p>
-      <div class="ctas"><a class="pill" href="#cta">Get early access</a><a class="pill glass" href="#product">See the product</a></div>
+      <div class="ctas"><a class="pill" href="#cta">Get early access</a><a class="pill glass" href="#videos">Watch the tour</a></div>
+      <a class="readout" href="#speed"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd>K</kbd></span><span>to search results</span><b>12.4 ms</b><span class="tag">measured</span></a>
     </div>
     <figure class="hero-art" data-tilt>
       <img src="img/infra-glass.jpg" srcset="img/infra-glass-960.jpg 960w, img/infra-glass.jpg 1920w" sizes="(max-width: 900px) 140vw, 100vw" width="1920" height="1200"
@@ -43,13 +45,41 @@
 
   <section class="tools" aria-label="Works across">
     <p>Works across the tools a company already runs on</p>
-    <ul>
-      <li>Mail</li><li>Calendar</li><li>Documents</li><li>Contacts &amp; CRM</li><li>Databases</li><li>Your own computers</li>
+    <ul><li>Mail</li><li>Calendar</li><li>Documents</li><li>Contacts &amp; CRM</li><li>Databases</li><li>Your own computers</li></ul>
+  </section>
+
+  <!-- Speed: an interactive keyboard with ASAP's real shortcuts, and measured numbers -->
+  <section class="keys" id="speed">
+    <div class="keys-head" data-reveal>
+      <p class="eyebrow">Speed</p>
+      <h2>Your hands stay on the keys.</h2>
+      <p>Every everyday action in ASAP has a shortcut, and the screen answers inside a single frame. Click the keyboard, then try one.</p>
+    </div>
+    <div class="cmdbar" data-reveal>
+      <div class="cmd"><span class="combo" id="kb-combo"><kbd data-mod>Ctrl</kbd><kbd>K</kbd></span><span class="act" id="kb-act">Search pages or run a command</span></div>
+      <div class="meter" role="status" aria-live="polite"><span id="kb-note">Key to frame, on this page, in your browser</span><b id="kb-live">— ms</b></div>
+    </div>
+    <div class="board" id="board" tabindex="0" role="group" aria-label="Shortcut demo. Focus here and press a shortcut such as Control K or Control P." data-reveal></div>
+    <ul class="shortcuts" aria-label="ASAP keyboard shortcuts">
+      <li><button type="button" data-combo="mod+k"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd>K</kbd></span>Search</button></li>
+      <li><button type="button" data-combo="mod+p"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd>P</kbd></span>Go to page</button></li>
+      <li><button type="button" data-combo="mod+shift+p"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd>⇧</kbd><kbd>P</kbd></span>Command palette</button></li>
+      <li><button type="button" data-combo="mod+alt+n"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd data-alt>Alt</kbd><kbd>N</kbd></span>New page</button></li>
+      <li><button type="button" data-combo="mod+\"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd>\</kbd></span>Split pane</button></li>
+      <li><button type="button" data-combo="mod+b"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd>B</kbd></span>Side bar</button></li>
+      <li><button type="button" data-combo="mod+alt+m"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd data-alt>Alt</kbd><kbd>M</kbd></span>Conversations</button></li>
+      <li><button type="button" data-combo="mod+,"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd>,</kbd></span>Settings</button></li>
     </ul>
+    <div class="stats" data-reveal>
+      <div><b>12.4<small> ms</small></b><span>from the first keystroke to search results on screen</span></div>
+      <div><b>14.5<small> ms</small></b><span>from <kbd data-mod>Ctrl</kbd> <kbd>K</kbd> to a search field ready to type</span></div>
+      <div><b>76<small> / 0</small></b><span>engine checks passed / failed, across seven data sources</span></div>
+    </div>
+    <p class="method">Medians of 25 runs each in the ASAP development deployment, Acme demo workspace, 1 December 2026: Chromium 149 on a 16-thread AMD Ryzen workstation, timed from the key event to the next painted frame. Search runs on the device, so these are not network or database timings. Every shortcut can be rebound.</p>
   </section>
 
   <section class="product" id="product">
-    <div data-reveal class="head">
+    <div class="head" data-reveal>
       <h2>One place for the everyday.</h2>
       <p>The work that crosses tools — a table to check, a page to write, a decision to record — happens in one workspace, in panes side by side. When a job needs the specialist tool, ASAP gets out of the way.</p>
     </div>
@@ -68,41 +98,132 @@
     <p class="cap"><span class="st ok">Available</span> <span data-cap>An invoices table read live from SQL Server in the Acme demo workspace. A menu from SQLite sits in the next tab.</span></p>
   </section>
 
-  <section class="bento" aria-label="What ASAP does">
-    <article data-reveal class="card wide light-art">
-      <div class="txt"><h3>Your tools stay where they are.</h3><p>Mail, calendar, documents, contacts and databases keep their jobs. ASAP is where the quick actions across all of them happen — two clicks at most.</p></div>
-      <img src="img/infra-porcelain.jpg" alt="White studio render: frosted glass modules for each tool, wired by blue traces to a glass letter A." loading="lazy">
-    </article>
-    <article data-reveal class="card">
-      <h3>Agents that ask first.</h3>
-      <p>A database architect, a doc writer and an analyst are built in. Every write they propose waits for your approval.</p>
-      <div class="approve" aria-hidden="true"><span>Analyst wants to update 3 rows</span><b>Review</b></div>
-    </article>
-    <article data-reveal class="card">
-      <h3>Who sees what, in one matrix.</h3>
-      <p>Roles, clearance levels and field masks — and a live test that tells you what a person can do before they try.</p>
-      <div class="matrix" aria-hidden="true"><i class="f"></i><i></i><i class="h"></i><i></i><i class="f"></i><i class="h"></i><i></i><i class="f"></i><i></i><i class="h"></i><i class="f"></i><i></i></div>
-    </article>
-    <article data-reveal class="card dark">
-      <h3>Your machines, paired.</h3>
-      <p>Pair your own computers with the workspace. Their files and terminal open from ASAP; removing one asks you to confirm.</p>
-      <img src="img/crop-traces.jpg" alt="" loading="lazy">
-    </article>
-    <article data-reveal class="card">
-      <h3>Write next to the work.</h3>
-      <p>Pages, checklists and notes sit beside the tables they talk about. Headings and to-dos take the keys you already know.</p>
-      <div class="doc" aria-hidden="true"><b>Weekly operations review</b><span>☐ Chase the three largest open invoices</span><span>☐ Confirm stock for the new menu</span><span>☐ Review access for the new analyst</span></div>
-    </article>
+  <!-- Apple-style card carousel -->
+  <section class="know" id="know" aria-labelledby="know-h">
+    <div class="know-head">
+      <h2 id="know-h">Get to know ASAP.</h2>
+      <div class="arrows"><button type="button" class="arr" data-dir="-1" aria-label="Previous cards" aria-controls="rail">‹</button><button type="button" class="arr" data-dir="1" aria-label="Next cards" aria-controls="rail">›</button></div>
+    </div>
+    <ul class="rail" id="rail">
+      <li class="kcard light">
+        <p class="k-eyebrow">Connections</p><h3>Your tools stay where they are.</h3>
+        <p>Mail, calendar, documents, contacts and databases keep their jobs. ASAP is where the quick actions across all of them happen.</p>
+        <img src="img/infra-porcelain-960.jpg" alt="White studio render: frosted glass keys for each tool, wired by blue traces to a glass letter A." loading="lazy">
+      </li>
+      <li class="kcard">
+        <p class="k-eyebrow">Agents</p><h3>Agents that ask first.</h3>
+        <p>A database architect, a doc writer and an analyst are built in. Every write they propose waits for your approval.</p>
+        <div class="approve" aria-hidden="true"><span>Analyst wants to update 3 rows</span><b>Review</b></div>
+      </li>
+      <li class="kcard">
+        <p class="k-eyebrow">Permissions</p><h3>Who sees what, in one matrix.</h3>
+        <p>Roles, clearance levels and field masks — and a live test that tells you what a person can do before they try.</p>
+        <div class="matrix" aria-hidden="true"><i class="f"></i><i></i><i class="h"></i><i></i><i class="f"></i><i class="h"></i><i></i><i class="f"></i><i></i><i class="h"></i><i class="f"></i><i></i><i class="h"></i><i class="f"></i><i></i><i></i><i class="h"></i><i class="f"></i></div>
+      </li>
+      <li class="kcard dark">
+        <p class="k-eyebrow">Machines</p><h3>Your computers, paired.</h3>
+        <p>Open the files and terminal of a paired computer from ASAP. Removing one asks you to confirm.</p>
+        <img src="img/crop-traces.jpg" alt="" loading="lazy">
+      </li>
+      <li class="kcard">
+        <p class="k-eyebrow">Pages</p><h3>Write next to the work.</h3>
+        <p>Pages, checklists and notes sit beside the tables they talk about.</p>
+        <div class="doc" aria-hidden="true"><b>Weekly operations review</b><span>☐ Chase the three largest open invoices</span><span>☐ Confirm stock for the new menu</span><span>☐ Review access for the new analyst</span></div>
+      </li>
+      <li class="kcard">
+        <p class="k-eyebrow">Appearance</p><h3>Make it yours.</h3>
+        <p>A theme gallery with glass, paper and frost surfaces. Duplicate a theme, change it, export it as a file.</p>
+        <div class="themes" aria-hidden="true"><span style="--a:#2340C8;--b:#0B0C0F">Aurora</span><span style="--a:#3B7A8C;--b:#E8EEF0">Fjord</span><span style="--a:#9B4F96;--b:#F5EEF5">Orchid</span><span style="--a:#5E7B5A;--b:#EEF2EC">Sage</span><span style="--a:#C7794A;--b:#2A2430">Dusk</span></div>
+      </li>
+      <li class="kcard dark">
+        <p class="k-eyebrow">Phone <span class="st dev">In development</span></p><h3>Pocket-sized.</h3>
+        <p>On a phone, ASAP becomes bottom tabs and stacked pages, with real back navigation.</p>
+        <div class="phone" aria-hidden="true"><i></i><i></i><i></i><nav><b></b><b></b><b></b><b></b></nav></div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Extension store -->
+  <section class="ext" id="extensions">
+    <div class="ext-in">
+      <div class="ext-head" data-reveal>
+        <p class="eyebrow">Extensions</p>
+        <h2>Bring the tools you already run.</h2>
+        <p>Each extension carries its real status. Available means it works in ASAP today and has passed its checks.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter extensions by status">
+        <button type="button" aria-pressed="true" data-f="all">All</button>
+        <button type="button" aria-pressed="false" data-f="ok">Available</button>
+        <button type="button" aria-pressed="false" data-f="dev">In development</button>
+        <button type="button" aria-pressed="false" data-f="plan">Planned</button>
+      </div>
+      <ul class="store">
+        <li data-st="ok"><span class="ic">Pg</span><div><h3>PostgreSQL</h3><p>Query and edit tables where they live.</p></div><span class="st ok">Available</span></li>
+        <li data-st="ok"><span class="ic">My</span><div><h3>MySQL</h3><p>Read and write in place, no export.</p></div><span class="st ok">Available</span></li>
+        <li data-st="ok"><span class="ic">SQ</span><div><h3>SQLite</h3><p>Small databases, full views.</p></div><span class="st ok">Available</span></li>
+        <li data-st="ok"><span class="ic">SS</span><div><h3>SQL Server</h3><p>Finance and operations tables, live.</p></div><span class="st ok">Available</span></li>
+        <li data-st="ok"><span class="ic">Mg</span><div><h3>MongoDB</h3><p>Collections shown as tables.</p></div><span class="st ok">Available</span></li>
+        <li data-st="ok"><span class="ic">Dy</span><div><h3>DynamoDB</h3><p>Checked against the local emulator.</p></div><span class="st ok">Available</span></li>
+        <li data-st="ok"><span class="ic">{ }</span><div><h3>HTTP &amp; REST</h3><p>Use an API as a data source.</p></div><span class="st ok">Available</span></li>
+        <li data-st="ok"><span class="ic">Ag</span><div><h3>Agents</h3><p>Architect, writer, analyst. Writes wait for approval.</p></div><span class="st ok">Available</span></li>
+        <li data-st="ok"><span class="ic">MC</span><div><h3>MCP server</h3><p>Reach the workspace from AI tools that speak MCP.</p></div><span class="st ok">Available</span></li>
+        <li data-st="ok"><span class="ic">⌂</span><div><h3>Your machines</h3><p>Files and terminal of a paired computer.</p></div><span class="st ok">Available</span></li>
+        <li data-st="ok"><span class="ic">Wb</span><div><h3>Whiteboard</h3><p>A Rust and WebAssembly canvas, in a pane.</p></div><span class="st ok">Available</span></li>
+        <li data-st="ok"><span class="ic">Ms</span><div><h3>Messaging</h3><p>Channels, direct messages and reactions.</p></div><span class="st ok">Available</span></li>
+        <li data-st="ok"><span class="ic">Au</span><div><h3>Automations</h3><p>Rebind shortcuts; automate database views.</p></div><span class="st ok">Available</span></li>
+        <li data-st="dev"><span class="ic">GC</span><div><h3>Google Calendar</h3><p>Events on your pages.</p></div><span class="st dev">In development</span></li>
+        <li data-st="dev"><span class="ic">GM</span><div><h3>Gmail</h3><p>Threads into tasks and notes.</p></div><span class="st dev">In development</span></li>
+        <li data-st="dev"><span class="ic">GD</span><div><h3>Google Drive</h3><p>Search and embed files.</p></div><span class="st dev">In development</span></li>
+        <li data-st="dev"><span class="ic">Gc</span><div><h3>Google Contacts</h3><p>Mention people from your contacts.</p></div><span class="st dev">In development</span></li>
+        <li data-st="dev"><span class="ic">Vr</span><div><h3>Video rooms</h3><p>Meetings inside the workspace.</p></div><span class="st dev">In development</span></li>
+        <li data-st="dev"><span class="ic">@</span><div><h3>Mail &amp; Calendar apps</h3><p>Your mailbox and agenda in a pane.</p></div><span class="st dev">In development</span></li>
+        <li data-st="plan"><span class="ic">Sl</span><div><h3>Slack</h3><p>Threads and notifications.</p></div><span class="st plan">Planned</span></li>
+        <li data-st="plan"><span class="ic">Tm</span><div><h3>Microsoft Teams</h3><p>Share pages, get updates.</p></div><span class="st plan">Planned</span></li>
+        <li data-st="plan"><span class="ic">GH</span><div><h3>GitHub</h3><p>Issues and pull requests in pages.</p></div><span class="st plan">Planned</span></li>
+        <li data-st="plan"><span class="ic">Ln</span><div><h3>Linear</h3><p>Issues next to specs.</p></div><span class="st plan">Planned</span></li>
+        <li data-st="plan"><span class="ic">Ji</span><div><h3>Jira</h3><p>Issues and sprints inline.</p></div><span class="st plan">Planned</span></li>
+        <li data-st="plan"><span class="ic">Sf</span><div><h3>Salesforce</h3><p>Records and pipelines.</p></div><span class="st plan">Planned</span></li>
+        <li data-st="plan"><span class="ic">Hs</span><div><h3>HubSpot</h3><p>Contacts and deals.</p></div><span class="st plan">Planned</span></li>
+        <li data-st="plan"><span class="ic">St</span><div><h3>Stripe</h3><p>Payments and invoices.</p></div><span class="st plan">Planned</span></li>
+      </ul>
+      <p class="ext-note">Names are trademarks of their owners and appear only to say which tools an extension connects to.</p>
+    </div>
+  </section>
+
+  <!-- Video gallery -->
+  <section class="videos" id="videos">
+    <div class="v-head" data-reveal>
+      <h2>See it work.</h2>
+      <p>Screen recordings from the ASAP development deployment, in the Acme demo workspace. No mock-ups.</p>
+    </div>
+    <div class="vgrid">
+      <a class="vid feature" href="../motion/media/tour-1280.mp4" data-webm="../motion/media/tour-1280.webm" data-title="Product tour">
+        <img src="img/tour-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+        <span class="meta"><b>Product tour</b><span>Databases, graph, whiteboard, permissions, agents and calendar · 2:22</span></span>
+      </a>
+      <a class="vid" href="../motion/media/engines.mp4" data-webm="../motion/media/engines-960.webm" data-title="Two engines, one workspace"><img src="../motion/media/engines-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><b>Two engines, one workspace</b><span>0:22</span></span></a>
+      <a class="vid" href="../motion/media/graph.mp4" data-webm="../motion/media/graph-960.webm" data-title="9,980 records as one graph"><img src="../motion/media/graph-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><b>9,980 records as one graph</b><span>0:26</span></span></a>
+      <a class="vid" href="../motion/media/governance.mp4" data-webm="../motion/media/governance-960.webm" data-title="Permissions, tested live"><img src="../motion/media/governance-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><b>Permissions, tested live</b><span>0:23</span></span></a>
+      <a class="vid" href="../motion/media/whiteboard.mp4" data-webm="../motion/media/whiteboard-960.webm" data-title="Whiteboard"><img src="../motion/media/whiteboard-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><b>Whiteboard</b><span>0:22</span></span></a>
+      <a class="vid" href="../motion/media/assistant.mp4" data-webm="../motion/media/assistant-960.webm" data-title="Asking an agent"><img src="../motion/media/assistant-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><b>Asking an agent</b><span>0:17</span></span></a>
+      <a class="vid" href="../motion/media/calendar.mp4" data-webm="../motion/media/calendar-960.webm" data-title="Calendar (in development)"><img src="../motion/media/calendar-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><b>Calendar</b><span><span class="st dev">In development</span> 0:16</span></span></a>
+    </div>
+    <dialog class="player" aria-label="Video player">
+      <div class="p-in">
+        <div class="p-bar"><b class="p-title"></b><button type="button" class="p-close" aria-label="Close video">✕</button></div>
+        <video controls playsinline preload="metadata"></video>
+      </div>
+    </dialog>
   </section>
 
   <section class="infra" id="infrastructure">
     <div class="infra-in">
-      <div data-reveal class="copy">
+      <div class="copy" data-reveal>
         <h2>Your data stays in its engine.</h2>
         <p>ASAP reads and writes where your data already lives. No copy to keep in sync, no migration to plan. Before we say an engine works, we run the same battery of checks against it.</p>
         <a class="pill glass" href="#cta">Read how we test</a>
       </div>
-      <div data-reveal class="glasscard">
+      <div class="glasscard" data-reveal>
         <table>
           <caption>Conformance checks, run on 1 December 2026</caption>
           <thead><tr><th scope="col">Engine</th><th scope="col">Passed</th><th scope="col">Skipped</th><th scope="col">Failed</th></tr></thead>
@@ -122,16 +243,16 @@
   </section>
 
   <section class="trust" id="trust">
-    <h2>Built to be checked.</h2>
-    <div data-reveal class="cols">
+    <h2 data-reveal>Built to be checked.</h2>
+    <div class="cols" data-reveal>
       <div><h3>Status on every claim</h3><p>Each capability on this site is marked Available, In development or Planned — and only moves when it has passed its checks.</p></div>
+      <div><h3>Numbers we measured</h3><p>Every timing on this page comes with its method, date and machine. We re-run them before we change them.</p></div>
       <div><h3>Approval before any agent write</h3><p>Agents propose; people decide. Nothing an agent changes is saved until a person approves it.</p></div>
-      <div><h3>Your model, your key</h3><p>Bring your own AI provider key. Memory is only kept after you approve it.</p></div>
     </div>
   </section>
 
   <section class="cta" id="cta">
-    <div data-reveal class="cta-card">
+    <div class="cta-card" data-reveal>
       <h2>Get early access.</h2>
       <p>We are opening ASAP to a small number of teams first. Tell us which tools you use and we will show you what ASAP does with them.</p>
       <form class="ask" novalidate>
@@ -141,19 +262,46 @@
       <p class="formnote" role="status" aria-live="polite"></p>
     </div>
   </section>
+
+  <!-- Stay in the loop: product notes + real changelog -->
+  <section class="loop" id="loop">
+    <div class="loop-in">
+      <div class="loop-sub" data-reveal>
+        <h2>Stay in the loop.</h2>
+        <p>Product notes when something ships. Nothing else.</p>
+        <form class="ask light" novalidate>
+          <label class="sr" for="em2">Email for product notes</label><input id="em2" type="email" placeholder="you@company.com" autocomplete="email" required>
+          <button class="pill" type="submit">Subscribe</button>
+        </form>
+        <p class="formnote" role="status" aria-live="polite"></p>
+      </div>
+      <div class="log" data-reveal>
+        <h3>Latest changes <span class="tag">development build</span></h3>
+        <ol>
+          <li><time datetime="2026-11-28">28 Nov 2026</time><p>A phone layout: bottom tabs, stacked pages and real back navigation.</p></li>
+          <li><time datetime="2026-11-27">27 Nov 2026</time><p>One top bar for search, commands, settings, the assistant, people and help.</p></li>
+          <li><time datetime="2026-11-27">27 Nov 2026</time><p>A theme gallery: customise, duplicate, and import or export themes as files.</p></li>
+          <li><time datetime="2026-11-27">27 Nov 2026</time><p>Paired computers stay remembered for files and terminal — up to 12 hours idle, within 30 days.</p></li>
+          <li><time datetime="2026-11-27">27 Nov 2026</time><p>Familiar code-editor shortcuts, plus Go back and Go forward.</p></li>
+        </ol>
+        <a class="more" href="#loop">Full changelog →</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="foot">
   <div class="foot-in">
     <div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="a" d="M21 104 L50 16 H70 L99 104 H80.5 L60 41.5 L39.5 104 Z"/><rect class="l" x="10" y="66" width="100" height="14" rx="7"/><circle class="l" cx="10" cy="73" r="9.5"/><circle class="l" cx="110" cy="73" r="9.5"/></svg><span>ASAP</span></div>
-    <div><h4>Product</h4><a href="#product">Workspace</a><a href="#product">Databases</a><a href="#product">Agents</a><a href="#product">Whiteboard</a></div>
-    <div><h4>Infrastructure</h4><a href="#infrastructure">Engines</a><a href="#trust">Permissions</a><a href="#trust">Your machines</a></div>
-    <div><h4>Company</h4><a href="#cta">About</a><a href="#cta">Contact</a><a href="#cta">Early access</a></div>
+    <div><h4>Product</h4><a href="#product">Workspace</a><a href="#speed">Shortcuts</a><a href="#extensions">Extensions</a><a href="#videos">Videos</a></div>
+    <div><h4>Infrastructure</h4><a href="#infrastructure">Engines</a><a href="#trust">Permissions</a><a href="#know">Your machines</a></div>
+    <div><h4>Company</h4><a href="#cta">About</a><a href="#cta">Contact</a><a href="#loop">Changelog</a></div>
     <div><h4>Legal</h4><a href="#cta">Privacy</a><a href="#cta">Terms</a></div>
   </div>
-  <p class="small">Product images were captured on 1 December 2026 in the ASAP development deployment, using the Acme demo workspace; the product’s previous name was replaced with ASAP on screen and machine names were anonymised. 3D illustrations are renders, not photographs. Concept page — not yet approved.</p>
+  <p class="small">Product images and recordings were captured on 1 December 2026 in the ASAP development deployment, using the Acme demo workspace; the product’s previous name was replaced with ASAP on screen and machine names were anonymised. Timings were measured the same day (method beside each number). 3D illustrations are renders, not photographs. Concept page — not yet approved.</p>
 </footer>
 
 <script src="site.js" defer></script>
+<script src="keys.js" defer></script>
 </body>
 </html>

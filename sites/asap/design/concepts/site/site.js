@@ -1,4 +1,4 @@
-// ASAP homepage concept: small enhancements only. Everything works without this file.
+// ASAP homepage concept: small enhancements only. Everything readable works without this file.
 (() => {
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -10,7 +10,7 @@
 
   // Navigation glass switches tone when it sits over a dark section.
   const nav = document.querySelector('.nav');
-  const darks = [...document.querySelectorAll('.hero, .tools, .infra')];
+  const darks = [...document.querySelectorAll('.hero, .tools, .keys, .ext, .infra')];
   const tone = () => {
     const y = nav.getBoundingClientRect().bottom;
     const over = darks.some(el => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom >= y; });
@@ -41,7 +41,7 @@
   // Product tabs.
   const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
   const img = document.querySelector('#view img'), cap = document.querySelector('[data-cap]'), st = document.querySelector('.cap .st');
-  tabs.forEach(t => new Image().src = t.dataset.src);
+  tabs.forEach(t => { new Image().src = t.dataset.src; });
   const select = t => {
     tabs.forEach(o => { o.setAttribute('aria-selected', String(o === t)); o.tabIndex = o === t ? 0 : -1; });
     img.style.opacity = calm ? 1 : 0;
@@ -58,11 +58,66 @@
     });
   });
 
-  // Early-access form: concept only, nothing is sent from this page.
-  const form = document.querySelector('.ask'), note = document.querySelector('.formnote');
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const v = form.querySelector('input').value.trim();
-    note.textContent = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) ? 'Concept page: nothing was sent. The real form goes through the access gateway.' : 'Enter a work email, like name@company.com.';
+  // Card rail arrows.
+  const rail = document.getElementById('rail'), arrows = [...document.querySelectorAll('.arr')];
+  if (rail) {
+    const sync = () => {
+      arrows[0].disabled = rail.scrollLeft < 8;
+      arrows[1].disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 8;
+    };
+    arrows.forEach(a => a.addEventListener('click', () => {
+      const card = rail.querySelector('.kcard'); const step = card ? card.getBoundingClientRect().width + 20 : 380;
+      rail.scrollBy({ left: +a.dataset.dir * step * (innerWidth > 900 ? 2 : 1), behavior: calm ? 'auto' : 'smooth' });
+    }));
+    rail.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+  }
+
+  // Extension filters, with counts taken from the list itself.
+  const tiles = [...document.querySelectorAll('.store li')], filters = [...document.querySelectorAll('.filters [data-f]')];
+  const store = document.querySelector('.store');
+  if (store && tiles.length > 12) {
+    store.classList.add('clamp');
+    const more = Object.assign(document.createElement('button'), { type: 'button', className: 'more-ext', textContent: `Show all ${tiles.length} extensions` });
+    more.addEventListener('click', () => { store.classList.remove('clamp'); more.remove(); });
+    store.after(more);
+  }
+  filters.forEach(f => {
+    const n = f.dataset.f === 'all' ? tiles.length : tiles.filter(t => t.dataset.st === f.dataset.f).length;
+    f.insertAdjacentHTML('beforeend', `<span class="n">${n}</span>`);
+    f.addEventListener('click', () => {
+      filters.forEach(o => o.setAttribute('aria-pressed', String(o === f)));
+      store.classList.remove('clamp'); const m = document.querySelector('.more-ext'); if (m) m.remove();
+      tiles.forEach(t => { t.hidden = f.dataset.f !== 'all' && t.dataset.st !== f.dataset.f; });
+    });
+  });
+
+  // Video gallery: links open a player in place; without script they open the file.
+  const dlg = document.querySelector('.player');
+  if (dlg && typeof dlg.showModal === 'function') {
+    const video = dlg.querySelector('video'), title = dlg.querySelector('.p-title');
+    document.querySelectorAll('.vid').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      video.replaceChildren(
+        Object.assign(document.createElement('source'), { src: a.getAttribute('href'), type: 'video/mp4; codecs="avc1.640028"' }),
+        Object.assign(document.createElement('source'), { src: a.dataset.webm, type: 'video/webm; codecs="vp9"' }));
+      video.load(); title.textContent = a.dataset.title;
+      dlg.showModal(); video.play().catch(() => {});
+    }));
+    const close = () => dlg.close();
+    dlg.querySelector('.p-close').addEventListener('click', close);
+    dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+    dlg.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.replaceChildren(); video.load(); });
+  }
+
+  // Forms: concept only, nothing is sent from this page.
+  document.querySelectorAll('form.ask').forEach(form => {
+    const note = form.nextElementSibling;
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const v = form.querySelector('input').value.trim();
+      note.textContent = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)
+        ? 'Concept page: nothing was sent. The real form goes through the access gateway.'
+        : 'Enter an email address, like name@company.com.';
+    });
   });
 })();
