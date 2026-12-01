@@ -14,7 +14,10 @@ async function start() {
   const canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  // No graphics card: keep this keyboard (never swap it for the flat one mid-view), draw it lighter and let it sleep when still.
+  const glc = renderer.getContext(), dbg = glc.getExtension('WEBGL_debug_renderer_info');
+  const softGL = /llvmpipe|swiftshader|softpipe|software|basic render/i.test(String(dbg ? glc.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : glc.getParameter(glc.RENDERER)));
+  renderer.setPixelRatio(softGL ? 0.85 : Math.min(devicePixelRatio || 1, 2));
   if (document.fonts && document.fonts.load) await Promise.all([document.fonts.load('600 40px "Schibsted Grotesk"'), document.fonts.load('500 40px "Schibsted Grotesk"')]).catch(() => {});
 
   const scene = new THREE.Scene();
@@ -126,7 +129,7 @@ async function start() {
     if (!visible || document.hidden) { running = false; return; }
     const raw = now - last, dt = Math.min(raw / 1000, 1 / 30); last = now; const t = now / 1000;
     // A page about speed must not be slow itself: if this device cannot draw the keyboard smoothly, hand back the CSS one.
-    if (probe.n < 14) { if (probe.n++ > 1) probe.ms += raw; if (probe.n === 14 && probe.ms / 12 > 40 && !/[?&]gl=force/.test(location.search)) return bail(); }
+    if (probe.n < 14) { if (probe.n++ > 1) probe.ms += raw; if (probe.n === 14 && probe.ms / 12 > 40 && !softGL && !/[?&]gl=force/.test(location.search)) return bail(); }
     if (inside) { ray.setFromCamera(ndc, cam); const h = ray.intersectObjects(meshes, false)[0]; over = h ? h.object.userData.k : null; }
     canvas.style.cursor = over ? 'pointer' : '';
     while (ripples.length && t - ripples[0].t > 1.6) ripples.shift();
@@ -161,7 +164,7 @@ async function start() {
     renderer.render(scene, cam);
     // with reduced motion there is no idle movement, so stop drawing once everything is at rest
     quiet = (energy + ripples.length + Math.abs(wantLive - live) < 0.004) ? quiet + 1 : 0;
-    if (calm && quiet > 20) { running = false; return; }
+    if ((calm && quiet > 20) || (softGL && quiet > 50)) { running = false; return; }
     requestAnimationFrame(frame);
   }
   size();
