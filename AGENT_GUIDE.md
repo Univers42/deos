@@ -131,3 +131,8 @@ separation by procedure, because no hook will enforce it:
 Without the hooks you lose: write-scope denial, the build gate on writes, the stale-render Stop block, and the
 critic's SubagentStop check. You keep: the gates (`bin/deos gate`), approval hashes, `critique validate` (evidence
 rules), `score` (floors) and `lint`.
+
+## 3D and scroll-driven scenes
+
+Before building any WebGL scene, read `docs/IMMERSIVE_3D_PLAYBOOK.md`. Check first whether the machine has a graphics
+card (`ls /dev/dri`); if not, the browser draws on the processor and long Blender renders must run under `nice -n 19`.

@@ -263,3 +263,10 @@ WebP uses `quality` (`scripts/lib/media.ts`).
 test (fixtures in `scripts/fixtures/`: `good`, `defects`, `botwall`, `consent`, `scrolly`, `scale-display`) and
 `recipes.test.ts`, which renders every recipe's `demo.html` at desktop, mobile, and desktop with reduced motion and
 asserts zero console errors, no off-origin requests, and (reduced motion) no stuck-hidden content.
+
+## Immersive 3D (three.js, React Three Fiber, GLSL, Blender)
+
+The method, the performance rules and the pitfalls are in [docs/IMMERSIVE_3D_PLAYBOOK.md](docs/IMMERSIVE_3D_PLAYBOOK.md).
+`tools/immersive/` holds the Dockerfile of the asset tools image (Blender, ffmpeg, ImageMagick, glTF-Transform) and the
+measuring scripts: `frame-time.mjs`, `profile-parts.mjs`, `page-baseline.mjs`, `stills.mjs`. Set `PAGE=<url>` to point
+them at another page. Reference implementation: `sites/asap/design/concepts/journey-src/`.

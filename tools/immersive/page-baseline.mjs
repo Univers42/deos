@@ -1,0 +1,10 @@
+import { createRequire } from 'module';
+const require = createRequire(new URL('../../package.json', import.meta.url));
+const pw = require('playwright');
+const b = await pw.chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
+const raf = () => p.evaluate(() => new Promise(r => { const t = []; let l = performance.now(); const f = n => { t.push(n - l); l = n; t.length < 90 ? requestAnimationFrame(f) : r((t.slice(20).reduce((a, c) => a + c, 0) / 70).toFixed(1)); }; requestAnimationFrame(f); }));
+await p.goto('about:blank'); console.log('blank', await raf());
+await p.goto(`${process.env.PAGE || 'http://localhost:4400/site/index.html'}?static`); await p.waitForTimeout(4000); console.log('static page top', await raf());
+await p.evaluate(() => { document.querySelectorAll('canvas').forEach(c => c.remove()); }); console.log('static no canvases', await raf());
+await b.close();
