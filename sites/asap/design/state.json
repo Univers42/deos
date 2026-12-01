@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "site": "asap",
+  "createdAt": "2026-12-01T18:59:04.384Z",
+  "stack": "astro",
+  "appUrl": "http://localhost:4322",
+  "appDir": "../../../prismatica",
+  "tokensOut": [
+    "src/styles"
+  ],
+  "enforce": {
+    "buildGate": true,
+    "stopVerify": true,
+    "writeScopes": true,
+    "assetFirst": true
+  },
+  "approvals": {}
+}

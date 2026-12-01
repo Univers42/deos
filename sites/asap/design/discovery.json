@@ -1,0 +1,702 @@
+{
+  "depth": "standard",
+  "answers": {
+    "1": {
+      "answer": "ASAP creates one operational environment in which a company's applications, data, people and AI agents work together. It connects the applications a company already uses (CRM, ERP, mail, communication, databases, cloud services, internal apps, AI agents) through a workspace, connectors, a data backend (Grobase), collaboration and AI orchestration, without forcing a migration: existing applications keep doing their specialised jobs. AI is part of the orchestration layer (understand, analyse, coordinate), not a chat assistant. Sovereignty, interoperability and adaptability are architectural principles. What exists today is shown separately from what is being built. (brief §2-3; corrections 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:15:23.582Z"
+    },
+    "2": {
+      "answer": "Businesses run dozens of disconnected applications that rarely communicate; information fragments, workflows become needlessly complicated, and companies lose control over their own digital environment. ASAP exists to address that fragmentation. (brief §2)",
+      "source": "user",
+      "at": "2026-12-01T19:00:36.294Z"
+    },
+    "3": {
+      "answer": "Fragmentation across disconnected business systems, loss of control over data and infrastructure, and the forced choice between staying fragmented or migrating everything into one vendor's application. (brief §2, philosophy list)",
+      "source": "user",
+      "at": "2026-12-01T19:00:36.300Z"
+    },
+    "5": {
+      "answer": "Human's words (2026-12-01): ASAP is 'a whole place for documentation, agents, database management, project management, views, CRMs, managing the business, and integrating their tools inside the app so they can use them directly and grow the app as they need. The purpose is facilitating the process. What can be done in two clicks or really fast should be done within this ecosystem; any specific things should be done in their app.' Incumbent apps' business model is to hold most of the data; ASAP lets people update what they need quickly from one place. Working 5-second line (to confirm in playback): your everyday work across all your tools, in one place you control; the deep, specialised work stays in the tool built for it.",
+      "source": "user",
+      "at": "2026-12-01T19:10:22.856Z",
+      "followups": [
+        {
+          "question": "What does 'the analyzer' do, in 'we motorize the analyzer to render what people want to do in one place'?",
+          "answer": "Adopted interpretation (human, 2026-12-01): three responsibilities. Analyzer: understands what the user intends and which applications, data and capabilities are available, plus the permissions and infrastructure constraints. Orchestrator: coordinates the services, data, workflows and AI agents the task needs. Renderer: presents the relevant information, tools and workflows together in the workspace. Example: managing a customer project across Teams, Odoo CRM, Google Drive, GitHub and internal databases. The environment adapts to the user instead of the user adapting to a fixed application. Evidence (audit 2026-12-01): no analyzer or renderer component found in vault docs; Grobase's Go 'orchestrator' binary provisions infrastructure and is a different thing. Status: vision / in development, labelled as such on the site.",
+          "at": "2026-12-01T19:15:23.837Z"
+        }
+      ]
+    },
+    "6": {
+      "answer": "Competitors each own one layer: Microsoft 365/Teams (productivity, communication), Google Workspace (documents, cloud), Notion (workspace, knowledge, databases), Odoo (integrated ERP/CRM), Zapier/Make (automation pipelines between apps), Supabase (backend, auth, APIs). ASAP connects the layers instead of replacing one: (1) interoperability without migrating into one vendor; (2) data sovereignty: self-hosted, on-premise, hybrid, own databases; (3) AI agents that act across authorised systems within the company's permissions, not a chatbot; (4) a workspace shaped per team over the real operations; (5) progressive deployment sized to the hardware the company has; (6) Grobase abstracting heterogeneous databases and services. Central proposition: 'ASAP is the sovereign interoperability and orchestration layer for modern enterprises.' Brand idea: 'Instead of businesses adapting themselves to their software, their software environment should progressively adapt to their business.' Do not position ASAP as six products combined. (advisor answer adopted by the human)",
+      "source": "user",
+      "at": "2026-12-01T19:10:22.864Z",
+      "followups": [
+        {
+          "question": "Which companies does 'modern enterprises' mean?",
+          "answer": "Drop the word. Target: organisations of any size that operate through a combination of digital applications, services, data sources and infrastructure: SMEs on SaaS, growing companies with custom software, enterprises with complex IT, organisations mixing cloud and on-premise, technology teams running many tools, organisations introducing AI into workflows. The common denominator is digital fragmentation and the need for interoperability, not size, industry or maturity. Line: 'ASAP is designed for organizations of any size, adapting to their existing digital ecosystem, operational complexity and infrastructure capabilities.'",
+          "at": "2026-12-01T19:15:24.091Z"
+        }
+      ]
+    },
+    "7": {
+      "answer": "(1) ASAP does not replace the applications a business already uses; it makes the whole digital ecosystem work together, and quick everyday actions happen in one place. (2) Adoption is progressive: connect a few tools first, grow when needed, on the hardware you have. (3) The company keeps control of where data lives, who reaches it and which services process it. Underneath: show real engineering and the people building it. (human, 2026-12-01; wording to confirm in playback)",
+      "source": "user",
+      "at": "2026-12-01T19:10:22.870Z"
+    },
+    "8": {
+      "answer": "At least 3 to 5 companies actively testing ASAP in real business environments within six months of launch; a CTO leaving the site thinking 'this could change how we manage our digital infrastructure', not 'another SaaS product'. Registrations alone do not count as success. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:10:22.877Z"
+    },
+    "9": {
+      "answer": "Five failures: (1) looks like a template; (2) hard to follow, since the product is complex and the site must make it understandable; (3) slow on ordinary devices, because performance and accessibility are fundamental; (4) claims functionality the product cannot demonstrate; (5) looks futuristic but does not feel usable. Principles: no animation without a job; no 3D effect that costs performance; works on desktop, tablet and mobile; progressive loading; clear navigation and hierarchy; real product screenshots and demonstrations. 'The website should feel technologically advanced without requiring technologically advanced hardware to navigate it.' (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:15:24.349Z"
+    },
+    "10": {
+      "answer": "A rebrand and full redesign. The Prismatica website (previous digital identity; product formerly Osionos, originally SEAP) becomes the official site of ASAP, the new company and brand. The product already exists and keeps evolving; Osionos and Prismatica must no longer appear as current public brands. (brief §1, §3)",
+      "source": "user",
+      "at": "2026-12-01T19:00:36.306Z"
+    },
+    "13": {
+      "answer": "Never: generic AI-made SaaS aesthetics (purple/indigo gradients everywhere, excessive glassmorphism, a generic dashboard as the hero, random floating particles without meaning, overloaded animation, stock photography, futuristic cliches, complicated navigation); never an inaccessible cybersecurity company; never an overly technical developer tool. (brief §4, §11)",
+      "source": "user",
+      "at": "2026-12-01T19:00:36.313Z"
+    },
+    "14": {
+      "answer": "Decided: the name ASAP and the line 'Connected infrastructure. Sovereign by design. Built to evolve.'; the product principle 'Do the everyday in ASAP. Go deep in the tool built for it.' (one place to work; two clicks to action as a UX ambition, never overriding authentication or confirmation; specialised tools stay first-class and open without losing context); an 8-part structure (Home, Platform, Infrastructure, Sovereignty, Integrations, Use cases, About, Access); a 3D hero of a central infrastructure surrounded by modules; a progressive-integration demo in 5 levels; rendering tiers by device; CTA hierarchy Get Early Access, Explore the Platform, Sign in; honesty rules (Available / In development / Planned labels; no unverified integrations or certifications; illustrative data labelled). Open: visual identity and logo, headline wording, companion character (tested in concepts), pricing (dropped until confirmed). (brief; answers 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:15:24.599Z"
+    },
+    "15": {
+      "answer": "Ranked: (1) credibility with businesses, potential clients and strategic partners: what ASAP is, the problem, the architecture, why it matters; (2) qualified early-access requests from companies wanting to test, run pilots or connect their infrastructure; (3) product demonstration; (4) developer ecosystem: contributors, technical partners; (5) access to the existing application for people ready to use it. The site must read as a real engineering project, not an AI startup concept. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:10:22.883Z"
+    },
+    "16": {
+      "answer": "Primary action: Get Early Access, a request form (not straight to the existing sign-up). It collects name and work email, company and role, company size, main technologies or infrastructure in use, the goal with ASAP, and the interest type (pilot, partnership, technical evaluation). Hierarchy: primary Get Early Access; secondary Explore the Platform; tertiary 'Existing users? Sign in' (the current auth portal is kept). (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:10:22.890Z"
+    },
+    "17": {
+      "answer": "Ranked: (1) explore the platform: a product demonstration of workspace, integrations, workflows and AI orchestration that the visitor operates; (2) technical documentation: architecture, APIs, connectors, deployment models, security, infrastructure requirements; (3) request a business demo; (4) developer ecosystem and GitHub; (5) contact and partnerships (companies, investors, infrastructure providers); (6) sign-in for existing users. Newsletter deprioritised. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:10:22.896Z"
+    },
+    "20": {
+      "answer": "Before converting, visitors must understand: what works today versus what is in development or planned; that no full migration is required; that their data and infrastructure stay under their control; whether ASAP fits their hardware and budget; and who is behind it. (human, 2026-12-01, from the obstacles answer)",
+      "source": "user",
+      "at": "2026-12-01T19:10:22.903Z"
+    },
+    "21": {
+      "answer": "Five obstacles: (1) trust and maturity of a new company: who is behind it, is the technology real, will it last; (2) integration complexity: fear of migrating data, replacing apps or rebuilding workflows; (3) data security and sovereignty: ownership, access control, storage, privacy; (4) uncertainty about what the product does today; (5) infrastructure and resource requirements versus their hardware and budget. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:10:22.909Z"
+    },
+    "22": {
+      "answer": "Proof to show: a live product demonstration; architecture documentation; self-hosting documentation; an integration showcase; security and permissions documentation; real screenshots and product videos; a team page with real people; a roadmap; GitHub repositories. Every capability labelled Available today, In development or Planned. Technical credibility over marketing promises. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:10:22.915Z"
+    },
+    "25": {
+      "answer": "Six-month targets: 60-100 qualified enterprise access requests; 20-30 business demo requests; 3-5 companies in pilots; 5-10 active early-access organisations; 30-50 developer or technical-partner registrations; 5-10 qualified partnership discussions. Also tracked: visitor-to-request conversion, demo-to-pilot conversion, documentation visitors, product-demo engagement, returning visitors, most-explored integrations, sources of qualified leads. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:10:22.922Z"
+    },
+    "26": {
+      "answer": "Primary: the technical evaluator (CTO, IT lead, platform engineer), who decides whether ASAP is architecturally viable. Secondary: executive and operations leadership (CEO, COO, operations manager). Third: developers and strategic partners. The site is never only technical: the CTO asks how it works, whether it is secure, self-hostable and able to integrate existing systems; the CEO/COO asks which problems it solves, how much complexity it removes and what value it creates. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:18:04.002Z"
+    },
+    "27": {
+      "answer": "Real market exposure, not imagined personas: more than 100 conversations with CTOs, CEOs, CDOs, CSOs, banking-sector people, technology entrepreneurs, investors and potential partners, through Web Summit, the 42 network and business networks such as LinkedIn, including a technical discussion with a senior engineering leader at a major browser company who gave positive feedback (name withheld from this record; never cited publicly without written consent). Three groups stay distinct: people who discussed the problem; organisations that expressed interest; organisations testing or piloting. None of the first two is presented as a customer or pilot. Current position: market exposure and validation from practitioners, no structured pilots or commercial traction yet. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:19:40.028Z"
+    },
+    "28": {
+      "answer": "Mixed. Operations and executive visitors know their tools but not architecture; technical evaluators go deep. Plain explanation first, technical depth reachable immediately (one click), never buried under marketing sections. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:18:04.019Z"
+    },
+    "29": {
+      "answer": "Mostly discovering ASAP for the first time. Channels, all high: LinkedIn (CTOs, CEOs, executives, clients), GitHub (developers, technical partners), Web Summit and technology events (investors, entrepreneurs, executives), the 42 network (developers, collaborators), direct business outreach (enterprise prospects), referrals and personal introductions. The home page explains the product without assuming any knowledge of its history. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:19:40.040Z"
+    },
+    "30": {
+      "answer": "Tool fragmentation, data sovereignty, AI adoption without more fragmentation, and migration complexity. Key message: companies do not want another application; they want to reduce the complexity created by having too many applications. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:18:04.036Z"
+    },
+    "33": {
+      "answer": "A low-risk way in (a pilot, a few tools first), real demonstrations of the product, and control over their infrastructure and data. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:18:04.045Z"
+    },
+    "34": {
+      "answer": "Exaggerated AI claims and unclear product maturity above all; also vague promises, no visible people, no real product shots. ASAP must never look like a company selling an imaginary future; it must look like a serious engineering team building a real product with a credible vision. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:18:04.054Z"
+    },
+    "35": {
+      "answer": "Clarity (I understand what it does), relief (I do not have to migrate), confidence (real engineering, real people), possibility (it can grow with us). (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:18:04.064Z"
+    },
+    "36": {
+      "answer": "The real product visible within the first screens, real people, documentation, and transparent capability labels (Available, In development, Planned). Real conversations and technical feedback rather than manufactured testimonials. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:18:04.074Z"
+    },
+    "37": {
+      "answer": "Two audiences with different expectations, served without overwhelming either. Business audience: understand business value, explore use cases, request a demo, join a pilot, leading to adoption. Technical audience: understand the architecture, explore integrations, read documentation, explore GitHub, leading to technical validation. A CEO never needs database abstraction to see why ASAP matters; a CTO never wades through ten marketing sections to reach the architecture documentation. Plus developers and partners as a third audience. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:18:04.083Z"
+    },
+    "40": {
+      "answer": "Evaluation mostly on work laptops of ordinary power; first contact often on a phone from LinkedIn or a message link. Performance on ordinary hardware is non-negotiable. No visit data exists: the current site has a consent toggle for analytics but no analytics provider wired in code (audit 2026-12-01); a baseline must be established (Vercel dashboard or a provider) before the replacement goes live. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:18:04.091Z"
+    },
+    "41": {
+      "answer": "A senior engineer who communicates clearly, honestly and collaboratively: calm, precise, candid about what is done and what is not, ambitious without bragging. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:25:01.194Z"
+    },
+    "42": {
+      "answer": "Precise, modular, connected, calm, human. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:25:01.204Z"
+    },
+    "43": {
+      "answer": "Technical, architectural and editorial. Avoid luxury-brand aesthetics. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:25:04.518Z",
+      "followups": [
+        {
+          "question": "What does luxury-brand aesthetics rule out?",
+          "answer": "Luxury here means golden accents, visual extravagance and decoration for its own sake. The human defined the alternative in #240: quality of execution (spacing, typography, proportions, transitions, consistency).",
+          "at": "2026-12-01T19:25:04.776Z"
+        }
+      ]
+    },
+    "44": {
+      "answer": "Confidence, clarity, intelligence, possibility and relief. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:25:01.214Z"
+    },
+    "47": {
+      "answer": "None. ASAP is a completely new identity; the Prismatica themes and styles are not guidelines to follow. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:25:01.225Z"
+    },
+    "48": {
+      "answer": "No ASAP assets yet. A new logo is wanted: a standalone symbol with light and dark variants, no AI brain, robot or automotive imagery, reading as a connected ecosystem. The only visual input is the 22 reference images given with the brief (12 isometric system dioramas, 10 companion characters). (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:25:01.236Z"
+    },
+    "50": {
+      "answer": "All of these: purple or indigo AI gradients, excessive glass effects, a generic dashboard as the hero, particles without meaning, overloaded animation, stock photography, futuristic cliches, complicated navigation, golden accents, decorative animation. The word futuristic is dropped as a brand adjective. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:25:01.248Z"
+    },
+    "51": {
+      "answer": "An entirely new identity. One recognisable ASAP identity replaces the five Prismatica themes: one primary palette, one light theme and one dark theme as two expressions of the same identity, consistent typography, visual language and interaction patterns. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:25:01.259Z"
+    },
+    "52": {
+      "answer": "Less like a SaaS landing page, more like a carefully designed digital environment. Four qualities together: architectural precision (every element has a purpose), editorial clarity (information well structured and easy to follow), technological depth (complex systems shown through clear visualisations), human accessibility (never intimidating). (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:25:01.269Z"
+    },
+    "53": {
+      "answer": "Execution references, not brands to copy: Apple for attention to detail, Linear for clarity, Stripe for technical storytelling, Framer for visual experimentation, Vercel for engineering-oriented presentation; also Raycast and Nothing. ASAP needs its own recognisable identity. (human, brief section 11)",
+      "source": "user",
+      "at": "2026-12-01T19:25:01.278Z"
+    },
+    "54": {
+      "answer": "Apple, Linear, Stripe, Vercel, Framer, Raycast, Nothing. (human, brief section 11)",
+      "source": "user",
+      "at": "2026-12-01T19:25:01.287Z"
+    },
+    "55": {
+      "answer": "Apple: attention to detail. Linear: clarity. Stripe: technical storytelling. Framer: visual experimentation. Vercel: engineering-oriented presentation. (human, brief section 11)",
+      "source": "user",
+      "at": "2026-12-01T19:25:01.297Z"
+    },
+    "56": {
+      "answer": "No specific sites named. What fails: generic AI-made SaaS (purple gradients, glass, a dashboard as the hero, particles without meaning), template looks, sites that are hard to follow or slow on ordinary devices, claims the product cannot demonstrate, looking futuristic without being usable. (human, brief section 11 and #9)",
+      "source": "user",
+      "at": "2026-12-01T19:25:01.306Z"
+    },
+    "57": {
+      "answer": "Sparse surfaces, rich only where richness explains: the ecosystem scene and the architecture diagrams carry the visual density; the rest is typography and space. (draft from #52, #58, #240)",
+      "source": "assumed",
+      "at": "2026-12-01T19:25:01.315Z"
+    },
+    "58": {
+      "answer": "Restrained. Refinement comes from spacing, typography, proportions, transitions, consistency and attention to detail, not decoration. Forward-looking, grounded in what ships. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:25:01.325Z"
+    },
+    "59": {
+      "answer": "Structured, balanced compositions on a strict grid (architectural precision); asymmetry reserved for the hero composition and the ecosystem scene. (draft from #52)",
+      "source": "assumed",
+      "at": "2026-12-01T19:25:01.335Z"
+    },
+    "60": {
+      "answer": "Architectural, editorial and technological at once, and always accessible to people: architectural precision, editorial clarity, technological depth, human accessibility. Not commercial in tone. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:25:01.345Z"
+    },
+    "61": {
+      "answer": "Large type and generous space for the story (home, platform); denser, information-rich layouts where the technical evaluator works (architecture, capability tables, docs). (draft from #26, #37)",
+      "source": "assumed",
+      "at": "2026-12-01T19:25:01.355Z"
+    },
+    "62": {
+      "answer": "3D is central: an abstract, spatial picture of connected systems (architectural structures, nodes, depth, light) that explains the product, rendered by device tier. Real product screenshots are essential. No stock photography. Every visual element must say something about the product. (human, brief sections 4 and 11)",
+      "source": "user",
+      "at": "2026-12-01T19:25:01.364Z"
+    },
+    "63": {
+      "answer": "One consistent visual language across all pages: same palette, typography, visual language and interaction patterns. Light and dark are two expressions of the same identity. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:25:01.375Z"
+    },
+    "64": {
+      "answer": "Purple AI gradients, glass effects everywhere, a generic dashboard as the hero, particles without meaning, overloaded animation, stock photos, golden accents, decorative animation, the look of a conventional SaaS landing page, and visual elements that say nothing about the product. (human, brief section 11 and 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:25:01.387Z"
+    },
+    "65": {
+      "answer": "High creative freedom inside the guardrails (honesty, performance, one identity, the avoid list); directions are compared as concepts before one is chosen. (draft)",
+      "source": "assumed",
+      "at": "2026-12-01T19:25:01.398Z"
+    },
+    "66": {
+      "answer": "Brief section 9: Home, Platform, Infrastructure, Sovereignty, Integrations, Use Cases, About ASAP, Access / Get Started. Kept from the current site: /docs (vault), sign-in portal, legal pages. (human, brief section 9)",
+      "source": "user",
+      "at": "2026-12-01T19:31:01.484Z"
+    },
+    "67": {
+      "answer": "Home: the whole story in short, both paths. Platform: workspace, connectors, AI orchestration, workflow, by evidence label. Infrastructure: Grobase, engines, editions, hardware-aware deployment. Sovereignty: where data lives, who reaches it, self-hosting. Integrations: what connects today vs planned. Use Cases: business scenarios. About: team, mission, how ASAP is built. Access: the early-access request form.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.499Z"
+    },
+    "68": {
+      "answer": "Order of delivery approved: English homepage and Access page first, then Spanish and French, then the remaining pages from brief section 9. The first public release must be coherent, functional and technically credible. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:31:01.511Z"
+    },
+    "70": {
+      "answer": "5-second message, the ecosystem picture, the problem (too many applications), what ASAP does and does not replace, the real product, capability labels, sovereignty, progressive adoption, the real team, the two paths (business and technical), Get Early Access.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.523Z"
+    },
+    "72": {
+      "answer": "Few top-level items mapping to the two paths: Platform, Infrastructure, Sovereignty, Use Cases, Docs, About; right side: Sign in (secondary) and Get Early Access (primary). Architecture docs reachable in one click from anywhere.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.534Z"
+    },
+    "80": {
+      "answer": "Product pages, developer links (docs, GitHub), company (about, contact), legal (privacy, terms, cookies, consent settings), language switcher, capability-label legend, newsletter as a low-priority line.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.546Z"
+    },
+    "81": {
+      "answer": "Get Early Access: a qualified request (pilot, partnership or technical evaluation). (human, #15 and #16)",
+      "source": "user",
+      "at": "2026-12-01T19:31:01.558Z"
+    },
+    "82": {
+      "answer": "Business path: value, use cases, demo request, pilot. Technical path: architecture, integrations, docs, GitHub. Developer and partner path: repos, docs, partnership contact. Existing users: sign in.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.569Z"
+    },
+    "86": {
+      "answer": "Not knowing what exists today (fixed by labels), a long form (keep it to the agreed fields, optional where possible), unclear next step after submitting, 3D that delays reading on weak devices, technical depth hidden behind marketing.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.581Z"
+    },
+    "88": {
+      "answer": "Opens the Access page form; on submit: server-side validation, Turnstile, storage in Grobase, team notification; the visitor sees a plain confirmation saying what happens next and when, with no promise of a response time we cannot keep.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.593Z"
+    },
+    "90": {
+      "answer": "Inline, specific, calm: errors say what failed and how to fix it, loading shows progress without blocking reading, success states say what happens next, unexpected failures offer a fallback contact path. All states announced to assistive technology.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.605Z"
+    },
+    "97": {
+      "answer": "Headline and one sentence carrying the 5-second message (Do the everyday in ASAP. Go deep in the tool built for it.), Get Early Access, Explore the Platform, the ecosystem picture, Sign in in the header. The message must stand without WebGL, on weak devices, with reduced motion and on slow connections. (human, stage 1 and 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:31:01.616Z"
+    },
+    "98": {
+      "answer": "ASAP connects the applications a company already has into one place for everyday work, without replacing them or forcing a migration, under the company's control.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.628Z"
+    },
+    "99": {
+      "answer": "Hero; the problem (too many tools); what ASAP is (one layer, not six products); the two-click rule; the real product; sovereignty and control; progressive adoption (5 levels); hardware-aware deployment; what exists today vs what is being built; the team; get early access.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.640Z"
+    },
+    "100": {
+      "answer": "Follows the adopted story order: discover, the problem, the ecosystem, the technology in action, integrations, AI orchestration, sovereignty, confidence, action. Problem before product so the visitor recognises their own pain first; proof before the ask.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.651Z"
+    },
+    "101": {
+      "answer": "Product docs in prismatica vault/ with screenshots, Grobase service data, current site copy in en/es/ar (to be rewritten), the brief, positioning notes, the live app for screenshots. Missing: logo, team photos, roadmap, domain.",
+      "source": "inferred",
+      "at": "2026-12-01T19:31:01.665Z"
+    },
+    "103": {
+      "answer": "Editorial and technical: plain, precise sentences, concrete nouns, no hype; the voice of a senior engineer explaining to a peer (#41).",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.677Z"
+    },
+    "105": {
+      "answer": "Hero: the ecosystem scene. Platform: real screenshots. Infrastructure: architecture diagrams and the hardware-tier demonstration. Sovereignty: data-flow diagram. Team: real photographs when consented. Progressive adoption: a 5-level diagram.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.690Z"
+    },
+    "106": {
+      "answer": "Get Early Access. (human, #16)",
+      "source": "user",
+      "at": "2026-12-01T19:31:01.702Z"
+    },
+    "111": {
+      "answer": "A slim bar: logo, few path-based items, Sign in, Get Early Access.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.716Z"
+    },
+    "112": {
+      "answer": "Sticky, compact, opaque enough to read over any content; hides on scroll down and returns on scroll up on small screens.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.728Z"
+    },
+    "119": {
+      "answer": "Subtle: small shifts in colour, line or position that confirm the target; no bouncing.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.741Z"
+    },
+    "121": {
+      "answer": "Small, consistent radii; the concepts decide the exact value.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.755Z"
+    },
+    "124": {
+      "answer": "Both light and dark, respecting the system preference, as two expressions of the same identity. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:31:01.768Z"
+    },
+    "126": {
+      "answer": "Precise and architectural: a grotesk with engineered proportions for text and display, plus a monospace for technical labels. Decided in the concepts.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.780Z"
+    },
+    "127": {
+      "answer": "Sans-serif plus monospace; a serif only if a concept proves it serves editorial clarity.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.793Z"
+    },
+    "131": {
+      "answer": "One primary brand palette chosen in the concepts; no purple or indigo AI gradients, no gold accents (#50).",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.807Z"
+    },
+    "134": {
+      "answer": "A strict spacing scale; generous space for story sections, tighter rhythm for technical content.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.820Z"
+    },
+    "135": {
+      "answer": "Strict grid (#59).",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.834Z"
+    },
+    "137": {
+      "answer": "No unnecessary gradients or decorative effects (#240). Shadows only where they explain depth. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:31:01.847Z"
+    },
+    "141": {
+      "answer": "Calm, intentional, interaction-driven. Reduced motion is mandatory. The 3D experience is never a prerequisite for understanding ASAP. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:31:01.862Z"
+    },
+    "142": {
+      "answer": "Calm and intentional, driven by the visitor's interaction; one signature moment, the ecosystem assembling in the hero. Progressive enhancement, never progressive deterioration. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:31:01.877Z"
+    },
+    "143": {
+      "answer": "The message is readable first; the ecosystem assembles in the hero as the signature moment, only where the device tier and motion preference allow. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:31:01.892Z"
+    },
+    "145": {
+      "answer": "Short fades and reveals tied to scroll position; no experimental effects outside the hero scene.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.907Z"
+    },
+    "146": {
+      "answer": "No parallax on images; depth lives in the 3D scene only.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.922Z"
+    },
+    "152": {
+      "answer": "Yes where it explains: the ecosystem connecting tools as the visitor reads, the progressive-adoption levels, the hardware tiers. Each is complete without scroll effects.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.936Z"
+    },
+    "153": {
+      "answer": "The ecosystem assembling; the site detecting the device tier and saying so (running in medium mode on your device), demonstrating hardware awareness honestly.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.950Z"
+    },
+    "155": {
+      "answer": "Lighter: fewer moving parts, stills or a simplified scene by tier, no scroll-jacking.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:01.964Z"
+    },
+    "157": {
+      "answer": "Overloaded or decorative animation; particles without meaning; anything that delays reading. (human, brief section 11 and 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:31:01.978Z"
+    },
+    "158": {
+      "answer": "Work laptops of ordinary power for evaluation; phones for first contact from LinkedIn or message links. Performance on ordinary hardware is non-negotiable. (human, #40)",
+      "source": "user",
+      "at": "2026-12-01T19:31:01.992Z"
+    },
+    "159": {
+      "answer": "Its own composition where needed: stacked story, simplified diagrams, the hero still readable on a 360px screen.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:02.006Z"
+    },
+    "161": {
+      "answer": "A full-screen menu with the same items, Get Early Access always visible.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:02.019Z"
+    },
+    "166": {
+      "answer": "Diagrams re-laid vertically or simplified; the 3D scene drops to a still or a lighter scene by tier.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:02.032Z"
+    },
+    "169": {
+      "answer": "Astro 7 with TypeScript (prismatica package.json).",
+      "source": "inferred",
+      "at": "2026-12-01T19:31:02.046Z"
+    },
+    "171": {
+      "answer": "Existing repository: prismatica (Astro 7, SCSS, i18n, auth portal, Docker-only scripts), work on branch asap/redesign.",
+      "source": "inferred",
+      "at": "2026-12-01T19:31:02.061Z"
+    },
+    "175": {
+      "answer": "SCSS with two token layers (_brand-tokens.scss, _system-tokens.scss).",
+      "source": "inferred",
+      "at": "2026-12-01T19:31:02.079Z"
+    },
+    "188": {
+      "answer": "Three.js is the only new runtime library unless separately approved. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:31:02.094Z"
+    },
+    "190": {
+      "answer": "All inside Docker (scripts/container-only.mjs): pnpm dev, pnpm build, pnpm check, pnpm lint, pnpm test, pnpm audit:a11y, pnpm audit:csp, pnpm audit:all, plus bin/deos capture and verify.",
+      "source": "inferred",
+      "at": "2026-12-01T19:31:02.110Z"
+    },
+    "196": {
+      "answer": "Core Web Vitals good on a mid-range phone over 4G: LCP under 2.5 s, CLS under 0.1, INP under 200 ms; no 3D code on the critical path; Lighthouse performance 90+ on mobile.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:02.129Z"
+    },
+    "200": {
+      "answer": "WCAG 2.2 AA.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:02.144Z"
+    },
+    "206": {
+      "answer": "Yes: English (default), Spanish and French at launch; Arabic later with RTL kept in the architecture. (human, #2 stage 2)",
+      "source": "user",
+      "at": "2026-12-01T19:31:02.160Z"
+    },
+    "208": {
+      "answer": "Yes: GDPR consent (kept), privacy policy and consent text updated for the access-request data. (human, stage 1)",
+      "source": "user",
+      "at": "2026-12-01T19:31:02.175Z"
+    },
+    "210": {
+      "answer": "No. Real photographs of the team are wanted; consent is not yet confirmed; a short photography brief is to be prepared. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:31:02.190Z"
+    },
+    "212": {
+      "answer": "No placeholder identities or fake profiles. The team section shows confirmed information only until photographs and permissions exist. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:31:02.205Z"
+    },
+    "213": {
+      "answer": "Real product screenshots from runtime verification; 3D rendered live in three.js with Blender-rendered stills or lighter alternatives for low tiers; team photographs provided by the team. Stock photography and AI-generated people are prohibited. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:31:02.219Z"
+    },
+    "214": {
+      "answer": "One consistent treatment per type: screenshots framed in the identity's neutral surfaces; photographs natural and consistent (photography brief); renders as architectural illustrations, not photorealism.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:02.234Z"
+    },
+    "216": {
+      "answer": "None exist; the ecosystem scene is built for this project (three.js, Blender for stills).",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:02.248Z"
+    },
+    "220": {
+      "answer": "A serious, ambitious engineering company: a real product, a real team, a distinctive identity, an architecture that deserves confidence. Not another AI wrapper, SaaS dashboard or generic futuristic landing page. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:31:02.263Z"
+    },
+    "221": {
+      "answer": "Spacing, typography, proportions, transitions, consistency and attention to detail (#240); states handled; no layout shift; honest copy.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:02.278Z"
+    },
+    "231": {
+      "answer": "Before implementing the website: the human selects the visual concept. Also at each DEOS gate, before any push, before buying or configuring a domain, before new runtime libraries. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:31:02.292Z"
+    },
+    "232": {
+      "answer": "Composition, motion details, scene construction, code structure, copy drafts (reviewed after), tooling inside Docker.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:02.306Z"
+    },
+    "233": {
+      "answer": "Performance on ordinary hardware, reduced motion, progressive enhancement, honesty of claims, accessibility, one identity. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:31:02.322Z"
+    },
+    "235": {
+      "answer": "Honesty of every claim and capability label; the logo; performance on ordinary hardware; consistency of the one identity; no historical brands in public view. (draft from stages 1-3)",
+      "source": "assumed",
+      "at": "2026-12-01T19:25:01.409Z"
+    },
+    "236": {
+      "answer": "The 3D ecosystem scene, motion and transitions, layout and composition, the signature moment, the companion character concept. (draft)",
+      "source": "assumed",
+      "at": "2026-12-01T19:25:01.420Z"
+    },
+    "237": {
+      "answer": "Yes: three concepts as style tiles before choosing, one with a companion character and one without (session decision 2026-12-01). (draft)",
+      "source": "assumed",
+      "at": "2026-12-01T19:25:01.432Z"
+    },
+    "238": {
+      "answer": "Ambitious and grounded: forward-looking architecture, new interactions, clear visualisations of complex systems and responsive interfaces, with a sense of technological progress, but grounded in real functionality and never pretending the product does everything. Guiding sentence: ASAP should look like the infrastructure of tomorrow, engineered with the precision and honesty of today. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:25:01.442Z"
+    },
+    "239": {
+      "answer": "Gradients and glass used as decoration, stock imagery, misaligned spacing, mixed icon styles, inconsistent radii, fake client logos, invented numbers, motion that delays reading. (draft from #50, #64, #240)",
+      "source": "assumed",
+      "at": "2026-12-01T19:25:01.454Z"
+    },
+    "240": {
+      "answer": "Quality of execution, not visual extravagance. No unnecessary gradients, excessive glass effects, golden accents or decorative animation. It comes from spacing, typography, proportions, transitions, consistency and attention to detail. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:25:01.465Z"
+    },
+    "241": {
+      "answer": "Yes: challenge with a reason and an alternative, then follow the human's decision. (draft; the human has accepted challenged proposals throughout discovery)",
+      "source": "assumed",
+      "at": "2026-12-01T19:25:01.478Z"
+    },
+    "242": {
+      "answer": "Capabilities and their maturity labels, integrations, certifications and compliance, team identities and roles, prospect status (never customers or pilots), any number. (human, stages 1-2)",
+      "source": "user",
+      "at": "2026-12-01T19:31:02.337Z"
+    },
+    "243": {
+      "answer": "Metaphors, scene composition, illustrative diagrams (labelled when they show illustrative data), headline phrasing within the agreed message.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:02.352Z"
+    },
+    "244": {
+      "answer": "Never invent testimonials, statistics, client logos, certifications, product facts or team identities. Claude drafts copy; the human reviews it. Unconfirmed pricing, testimonials and compliance wording stay off the site. (human, session decision and 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:31:02.367Z"
+    },
+    "245": {
+      "answer": "ASAP (never expanded as an acronym), workspace, connectors, Grobase, orchestration, sovereignty, interoperability, progressive adoption, everyday work, specialised tools, Available / In development / Planned.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:02.382Z"
+    },
+    "246": {
+      "answer": "Osionos, Prismatica and SEAP as current brands; Notion-style; claims of replacing all your tools; customer or pilot language for prospects; enterprise-grade availability promises without the infrastructure behind them. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:31:02.396Z"
+    },
+    "247": {
+      "answer": "The hero only: headline, one sentence, two actions, the ecosystem picture; the next section's top edge visible to invite scrolling.",
+      "source": "assumed",
+      "at": "2026-12-01T19:31:02.412Z"
+    },
+    "253": {
+      "answer": "No: three.js only; anything else needs approval. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:31:02.428Z"
+    },
+    "255": {
+      "answer": "One step at a time in the approved order: capabilities, brand and direction, design system, English homepage and Access page, Spanish and French, remaining pages. (human, 2026-12-01)",
+      "source": "user",
+      "at": "2026-12-01T19:31:02.443Z"
+    }
+  },
+  "stages": {
+    "1": {
+      "confirmed": true,
+      "at": "2026-12-01T19:15:24.855Z",
+      "summary": "ASAP: one operational environment where a company's apps, data, people and AI agents work together, without forced migration. Principle: do the everyday in ASAP, go deep in the tool built for it. Analyzer/Orchestrator/Renderer is the vision (not yet evidenced). Goal: credibility, then qualified early-access requests (primary CTA Get Early Access). Audience: organisations of any size with digital fragmentation. Success: 3-5 companies testing in real use within 6 months. Never: template look, hard to follow, slow on ordinary devices, unprovable claims, futuristic but unusable."
+    },
+    "2": {
+      "confirmed": true,
+      "at": "2026-12-01T19:19:40.300Z",
+      "summary": "Primary audience: technical evaluator (CTO, IT lead, platform engineer); secondary: executive and operations leadership; third: developers and partners. Two paths: business value to adoption, architecture to technical validation, neither buried. Visitors mostly new to ASAP, from LinkedIn, GitHub, Web Summit, 42, outreach, referrals. Markets: Spain, France, then Europe; languages en (default), es, fr at launch, ar later. 100+ sector conversations, no pilots yet: never shown as customers. No analytics baseline exists. Never sell an imaginary future."
+    },
+    "3": {
+      "confirmed": true,
+      "at": "2026-12-01T19:31:10.086Z",
+      "summary": "Brand: a senior engineer explaining plainly; precise, modular, connected, calm, human; technical, architectural, editorial; new identity, one palette in light and dark, five themes retired; futuristic dropped for forward-looking, grounded in what ships; quality of execution over decoration; three concepts, one with a companion."
+    },
+    "4": {
+      "confirmed": true,
+      "at": "2026-12-01T19:31:10.353Z",
+      "summary": "Pages from brief section 9 plus docs, sign-in, legal; English homepage and Access page first; Get Early Access is the main journey through the existing auth gateway and Grobase; hero message stands without WebGL; never invent facts, people or numbers; no historical brands or Notion-style wording."
+    },
+    "5": {
+      "confirmed": true,
+      "at": "2026-12-01T19:31:10.616Z",
+      "summary": "Light and dark following the system; calm, interaction-driven motion with one signature moment in the hero; reduced motion mandatory; progressive enhancement; strict grid; sans plus mono; laptops for evaluation, phones for first contact."
+    },
+    "6": {
+      "confirmed": true,
+      "at": "2026-12-01T19:31:10.884Z",
+      "summary": "Prismatica Astro 7, SCSS, Docker-only commands, branch asap/redesign, no push; three.js only new library; Core Web Vitals good on mid-range phones; WCAG 2.2 AA; en, es, fr; real screenshots, Blender stills, consented photos only; stop for concept selection and at each gate."
+    }
+  },
+  "assumptionsApproved": {
+    "at": "2026-12-01T19:31:09.824Z",
+    "by": "dlesieur"
+  }
+}
