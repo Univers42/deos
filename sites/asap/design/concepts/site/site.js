@@ -2,11 +2,27 @@
 (() => {
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Concept review only: ?hero=night swaps the hero render for the frosted finish, to compare in place.
-  if (new URLSearchParams(location.search).get('hero') === 'night') {
-    const h = document.querySelector('.hero-art img');
-    h.srcset = 'img/infra-night-960.jpg 960w, img/infra-night.jpg 1920w'; h.src = 'img/infra-night.jpg';
-  }
+  // Hero film: a short seamless loop rendered in Blender. The still image is the page; the film is an enhancement.
+  // It never starts for visitors who ask for reduced motion or data saving, it pauses off screen, and it can be paused by hand.
+  const film = document.querySelector('.hero-art .film'), fig = film && film.closest('.hero-art'), toggle = document.querySelector('.film-toggle');
+  const saver = navigator.connection && navigator.connection.saveData;
+  // The 3D guide owns the hero when it can run (agent3d.js); the film is what shows when it cannot.
+  let filmOn = false;
+  window.asapFilm = () => {
+    if (filmOn || !(film && !calm && !saver && film.canPlayType)) return; filmOn = true;
+    const base = film.dataset.src + (innerWidth <= 700 ? '-960' : '');
+    for (const [ext, type] of [['.mp4', 'video/mp4; codecs="avc1.640028"'], ['.webm', 'video/webm; codecs="vp9"']]) {
+      const so = document.createElement('source'); so.src = base + ext; so.type = type; film.appendChild(so);
+    }
+    let wanted = true, seen = true;
+    const run = () => { if (wanted && seen && !document.hidden) film.play().catch(() => {}); else film.pause(); };
+    film.addEventListener('playing', () => { fig.classList.add('on'); toggle.hidden = false; }, { once: true });
+    toggle.addEventListener('click', () => { wanted = !wanted; toggle.setAttribute('aria-pressed', String(!wanted)); toggle.textContent = wanted ? 'Pause animation' : 'Play animation'; run(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { seen = en.isIntersecting; run(); }).observe(fig);
+    document.addEventListener('visibilitychange', run);
+    film.load(); run();
+  };
+  setTimeout(() => { if (!document.documentElement.classList.contains('mascot')) window.asapFilm(); }, 1500);
 
   // Navigation glass switches tone when it sits over a dark section.
   const nav = document.querySelector('.nav');

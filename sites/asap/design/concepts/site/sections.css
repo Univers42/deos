@@ -1,6 +1,8 @@
 /* ASAP homepage concept — section components: keyboard, carousel, extension store, videos, stay in the loop. */
 
 .eyebrow { font: 500 13px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--cobalt-lt); margin: 0 0 16px; }
+.product .eyebrow, .know .eyebrow, .videos .eyebrow, .trust .eyebrow, .loop .eyebrow { color: var(--cobalt); }
+.trust .eyebrow { text-align: center; }
 
 /* ---------- speed: keyboard ---------- */
 .keys { background: #000; color: var(--on-dark); padding: 40px var(--gutter) 120px; text-align: center; position: relative; overflow: hidden; }
@@ -40,6 +42,11 @@
 .kc.hit { color: #fff; background: linear-gradient(180deg, #3550E0 0%, #2038B8 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 calc(var(--u) * .07) 0 #13227A, 0 0 calc(var(--u) * .6) rgba(91, 120, 255, .55); }
 .kc.hit.down { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 calc(var(--u) * .015) 0 #13227A, 0 0 calc(var(--u) * .7) rgba(91, 120, 255, .7); }
+/* real-time keyboard (keyboard3d.js): the CSS one stays in the page as the fallback and the state holder */
+.board.gl { perspective: none; max-width: 1120px; margin-top: 6px; }
+.board.gl .kb { display: none; }
+.board canvas { display: block; width: 100%; touch-action: pan-y; border-radius: 24px; }
+.board.gl:focus-visible canvas { outline: 2px solid rgba(142, 162, 255, .7); outline-offset: -6px; }
 .board-hint { margin: 18px 0 0; font: 400 12.5px var(--mono); color: var(--on-dark-2); }
 
 .shortcuts { list-style: none; padding: 0; margin: 30px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 900px; }
@@ -109,9 +116,10 @@
 .more-ext { margin: 18px auto 0; display: block; font: 600 15px var(--sans); color: #fff; padding: 12px 20px; border-radius: 999px; border: 0; cursor: pointer;
   background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
 .more-ext:hover { background: rgba(255, 255, 255, .14); }
-.store .ic { grid-row: span 2; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font: 600 15px/1 var(--sans); color: #fff; letter-spacing: -.01em;
-  background: linear-gradient(160deg, #3A3E47 0%, #1D1F24 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 6px 14px -6px #000; }
-.store li[data-st="ok"] .ic { background: linear-gradient(160deg, #3450DA 0%, #1C2E99 100%); }
+.store .ic { grid-row: span 2; width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font: 600 15px/1 var(--sans); color: #C9D2FF; letter-spacing: -.01em;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .13) 0%, rgba(255, 255, 255, .03) 55%, rgba(35, 64, 200, .22) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 0 0 1px rgba(255, 255, 255, .08), inset 0 -8px 14px -8px rgba(91, 120, 255, .55), 0 8px 16px -8px #000; }
+.store li[data-st="ok"] .ic { color: #fff; background: linear-gradient(160deg, rgba(120, 145, 255, .55) 0%, rgba(35, 64, 200, .55) 60%, rgba(20, 34, 122, .8) 100%); }
 .store h3 { margin: 2px 0 2px; font-size: 16px; font-weight: 650; letter-spacing: -0.01em; }
 .store p { margin: 0; font-size: 14px; color: var(--on-dark-2); line-height: 1.4; }
 .store .st { font-size: 12px; margin: 0; }
@@ -198,3 +206,27 @@
   .store.clamp li:nth-child(n+9) { display: none; }
   .readout { gap: 8px; font-size: 12px; white-space: nowrap; } .readout .tag { display: none; }
 }
+
+/* ---------- the guide (agent3d.js): a full-window canvas above the page, the chip that speaks, the hero stage ---------- */
+.agent-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 30; pointer-events: none; }
+.agent-btn { position: fixed; left: 0; top: 0; z-index: 31; border: 0; padding: 0; background: none; border-radius: 999px; cursor: pointer; }
+.agent-btn:focus-visible { outline: 2px solid var(--cobalt-lt); outline-offset: 6px; }
+.agent-chip { position: fixed; right: 136px; bottom: 34px; z-index: 31; margin: 0; max-width: 300px; padding: 10px 14px; border-radius: 16px 16px 4px 16px; font-size: 13.5px; line-height: 1.35; color: var(--on-dark);
+  background: rgba(16, 18, 24, .78); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 18px 40px -18px rgba(0, 0, 0, .7);
+  opacity: 0; transform: translateY(8px) scale(.97); transform-origin: 100% 100%; transition: opacity .3s, transform .3s; pointer-events: none; }
+.agent-chip.on { opacity: 1; transform: none; }
+.agent-chip b, .agent-say b { display: block; font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--cobalt-lt); margin-bottom: 5px; }
+.agent-stage { display: none; }
+.mascot .hero-art .stage, .mascot .film-toggle { display: none; }
+.mascot .agent-stage { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 16px; aspect-ratio: 1 / .86; max-width: 640px; margin: 0 auto; padding-bottom: 4%; position: relative; }
+.mascot .agent-stage::before { content: ""; position: absolute; inset: 4% 4% 26%; border-radius: 50%; background: radial-gradient(50% 50% at 50% 50%, rgba(35, 64, 200, .34), rgba(35, 64, 200, 0) 70%); pointer-events: none; }
+.agent-say { margin: 0; min-height: 3.6em; max-width: 340px; text-align: center; font-size: 16px; color: var(--on-dark); position: relative; }
+.agent-pick { display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); position: relative; }
+.agent-pick button { border: 0; background: none; color: var(--on-dark-2); font: 500 14px var(--sans); padding: 9px 16px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; }
+.agent-pick button:hover { color: #fff; }
+.agent-pick button[aria-pressed="true"] { background: var(--cobalt); color: #fff; }
+@media (min-width: 1200px) { .mascot .hero-art { right: max(var(--gutter), calc(50% - 590px + var(--gutter))); width: min(46vw, 600px); translate: 0 -50%; } }
+@media (max-width: 700px) { .agent-chip { right: 86px; bottom: 16px; max-width: 220px; font-size: 12.5px; } .agent-chip span { display: none; } .agent-chip b { margin: 0; } .mascot .agent-stage { aspect-ratio: 1 / 1.05; margin-bottom: 56px; } .agent-pick button { padding: 8px 11px; font-size: 13px; } }
+.mascot .hero-art { z-index: 3; }
+@media (min-width: 1200px) { .mascot .hero-copy { pointer-events: none; } .mascot .hero-copy > * { pointer-events: auto; } }
+@media (max-width: 1199px) { .mascot .hero { padding-bottom: 70px; } }

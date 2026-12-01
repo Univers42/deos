@@ -6,7 +6,7 @@
 <title>ASAP — one place for everyday work</title>
 <meta name="description" content="ASAP connects the applications your company already uses into one place for everyday work, without replacing them, without a migration, under your control. Built to think in milliseconds.">
 <link rel="icon" href="../brand/marks/through-line-icon.svg">
-<link rel="preload" as="image" imagesrcset="img/infra-glass-960.jpg 960w, img/infra-glass.jpg 1920w" imagesizes="(max-width: 900px) 140vw, 100vw">
+<link rel="preload" as="image" imagesrcset="media/hero-film-poster-960.jpg 960w, media/hero-film-poster.jpg 1600w" imagesizes="(max-width: 900px) 140vw, 100vw">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="sections.css">
 <script>document.documentElement.classList.replace("no-js","js")</script>
@@ -28,7 +28,7 @@
 </header>
 
 <main id="main">
-  <section class="hero" id="top">
+  <section class="hero" data-agent="guide" id="top">
     <div class="hero-copy">
       <p class="kicker"><span class="dot" aria-hidden="true"></span>Early access is open to a first group of teams</p>
       <h1>Do the everyday in ASAP.<br><span class="muted">Built to think in milliseconds.</span></h1>
@@ -37,9 +37,18 @@
       <a class="readout" href="#speed"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd>K</kbd></span><span>to search results</span><b>12.4 ms</b><span class="tag">measured</span></a>
     </div>
     <figure class="hero-art" data-tilt>
-      <img src="img/infra-glass.jpg" srcset="img/infra-glass-960.jpg 960w, img/infra-glass.jpg 1920w" sizes="(max-width: 900px) 140vw, 100vw" width="1920" height="1200"
-        alt="A glass letter A stands on a dark platform. A thin blue line of light runs through it and on into circuit traces that connect six dark glass keys: mail, calendar, documents, contacts, databases and a computer.">
-      <span class="sheen" aria-hidden="true"></span>
+      <div class="stage">
+        <img src="media/hero-film-poster.jpg" srcset="media/hero-film-poster-960.jpg 960w, media/hero-film-poster.jpg 1600w" sizes="(max-width: 900px) 140vw, 100vw" width="1600" height="1000"
+          alt="A glass letter A stands on a dark platform. Twelve small glass keys feed six larger ones — mail, calendar, documents, contacts, databases and a computer — through lines of blue light that all run into the A. Above it floats one glass screen with a row for each tool.">
+        <video class="film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="media/hero-film" width="1600" height="1000"></video>
+      </div>
+      <div class="agent-stage">
+        <p class="agent-say" aria-live="polite"></p>
+        <div class="agent-pick" role="group" aria-label="Choose an agent">
+          <button type="button" data-form="guide" aria-pressed="true">Guide</button><button type="button" data-form="architect" aria-pressed="false">Architect</button><button type="button" data-form="writer" aria-pressed="false">Writer</button><button type="button" data-form="analyst" aria-pressed="false">Analyst</button>
+        </div>
+      </div>
+      <button class="film-toggle" type="button" hidden aria-pressed="false">Pause animation</button>
     </figure>
   </section>
 
@@ -49,7 +58,7 @@
   </section>
 
   <!-- Speed: an interactive keyboard with ASAP's real shortcuts, and measured numbers -->
-  <section class="keys" id="speed">
+  <section class="keys" data-agent="guide" data-say="Press a shortcut. I keep time." id="speed">
     <div class="keys-head" data-reveal>
       <p class="eyebrow">Speed</p>
       <h2>Your hands stay on the keys.</h2>
@@ -78,8 +87,9 @@
     <p class="method">Medians of 25 runs each in the ASAP development deployment, Acme demo workspace, 1 December 2026: Chromium 149 on a 16-thread AMD Ryzen workstation, timed from the key event to the next painted frame. Search runs on the device, so these are not network or database timings. Every shortcut can be rebound.</p>
   </section>
 
-  <section class="product" id="product">
+  <section class="product" data-agent="architect" id="product">
     <div class="head" data-reveal>
+      <p class="eyebrow">Product</p>
       <h2>One place for the everyday.</h2>
       <p>The work that crosses tools — a table to check, a page to write, a decision to record — happens in one workspace, in panes side by side. When a job needs the specialist tool, ASAP gets out of the way.</p>
     </div>
@@ -99,9 +109,9 @@
   </section>
 
   <!-- Apple-style card carousel -->
-  <section class="know" id="know" aria-labelledby="know-h">
+  <section class="know" data-agent="writer" id="know" aria-labelledby="know-h">
     <div class="know-head">
-      <h2 id="know-h">Get to know ASAP.</h2>
+      <div><p class="eyebrow">In detail</p><h2 id="know-h">Get to know ASAP.</h2></div>
       <div class="arrows"><button type="button" class="arr" data-dir="-1" aria-label="Previous cards" aria-controls="rail">‹</button><button type="button" class="arr" data-dir="1" aria-label="Next cards" aria-controls="rail">›</button></div>
     </div>
     <ul class="rail" id="rail">
@@ -113,12 +123,19 @@
       <li class="kcard">
         <p class="k-eyebrow">Agents</p><h3>Agents that ask first.</h3>
         <p>A database architect, a doc writer and an analyst are built in. Every write they propose waits for your approval.</p>
-        <div class="approve" aria-hidden="true"><span>Analyst wants to update 3 rows</span><b>Review</b></div>
+        <div class="approve" aria-hidden="true">
+          <p class="ap-h"><i>An</i><span><b>Analyst</b> proposes 3 changes to <b>Invoices</b></span></p>
+          <ul><li><span>#13 status</span><del>Open</del><ins>Paid</ins></li><li><span>#14 status</span><del>Open</del><ins>Paid</ins></li><li><span>#17 due</span><del>12 Dec</del><ins>19 Dec</ins></li></ul>
+          <p class="ap-f"><span>Nothing is saved yet</span><em>Reject</em><b>Approve</b></p>
+        </div>
       </li>
       <li class="kcard">
         <p class="k-eyebrow">Permissions</p><h3>Who sees what, in one matrix.</h3>
         <p>Roles, clearance levels and field masks — and a live test that tells you what a person can do before they try.</p>
-        <div class="matrix" aria-hidden="true"><i class="f"></i><i></i><i class="h"></i><i></i><i class="f"></i><i class="h"></i><i></i><i class="f"></i><i></i><i class="h"></i><i class="f"></i><i></i><i class="h"></i><i class="f"></i><i></i><i></i><i class="h"></i><i class="f"></i></div>
+        <div class="matrix" aria-hidden="true">
+          <table><thead><tr><th></th><th>Read</th><th>Write</th><th>Export</th><th>Share</th></tr></thead><tbody><tr><th>Owner</th><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td></tr><tr><th>Finance</th><td class="f"></td><td class="f"></td><td class="h"></td><td class=""></td></tr><tr><th>Analyst</th><td class="f"></td><td class="h"></td><td class=""></td><td class=""></td></tr><tr><th>Guest</th><td class="h"></td><td class=""></td><td class=""></td><td class=""></td></tr></tbody></table>
+          <p class="mx-test"><span>Can <b>Analyst</b> export <b>Invoices</b>?</span><em>No — field mask</em></p>
+        </div>
       </li>
       <li class="kcard dark">
         <p class="k-eyebrow">Machines</p><h3>Your computers, paired.</h3>
@@ -128,7 +145,7 @@
       <li class="kcard">
         <p class="k-eyebrow">Pages</p><h3>Write next to the work.</h3>
         <p>Pages, checklists and notes sit beside the tables they talk about.</p>
-        <div class="doc" aria-hidden="true"><b>Weekly operations review</b><span>☐ Chase the three largest open invoices</span><span>☐ Confirm stock for the new menu</span><span>☐ Review access for the new analyst</span></div>
+        <div class="doc" aria-hidden="true"><b>Weekly operations review</b><u></u><u></u><u class="s"></u><span>☐ Chase the three largest open invoices</span><span>☐ Confirm stock for the new menu</span><span>☐ Review access for the new analyst</span></div>
       </li>
       <li class="kcard">
         <p class="k-eyebrow">Appearance</p><h3>Make it yours.</h3>
@@ -144,7 +161,7 @@
   </section>
 
   <!-- Extension store -->
-  <section class="ext" id="extensions">
+  <section class="ext" data-agent="analyst" data-say="Every extension shows its real status." id="extensions">
     <div class="ext-in">
       <div class="ext-head" data-reveal>
         <p class="eyebrow">Extensions</p>
@@ -191,8 +208,9 @@
   </section>
 
   <!-- Video gallery -->
-  <section class="videos" id="videos">
+  <section class="videos" data-agent="guide" data-say="These are real screen recordings." id="videos">
     <div class="v-head" data-reveal>
+      <p class="eyebrow">Videos</p>
       <h2>See it work.</h2>
       <p>Screen recordings from the ASAP development deployment, in the Acme demo workspace. No mock-ups.</p>
     </div>
@@ -216,9 +234,10 @@
     </dialog>
   </section>
 
-  <section class="infra" id="infrastructure">
+  <section class="infra" data-agent="architect" data-say="Your data stays in its engine." id="infrastructure">
     <div class="infra-in">
       <div class="copy" data-reveal>
+        <p class="eyebrow">Infrastructure</p>
         <h2>Your data stays in its engine.</h2>
         <p>ASAP reads and writes where your data already lives. No copy to keep in sync, no migration to plan. Before we say an engine works, we run the same battery of checks against it.</p>
         <a class="pill glass" href="#cta">Read how we test</a>
@@ -242,7 +261,8 @@
     </div>
   </section>
 
-  <section class="trust" id="trust">
+  <section class="trust" data-agent="analyst" data-say="Every number here was measured." id="trust">
+    <p class="eyebrow" data-reveal>Trust</p>
     <h2 data-reveal>Built to be checked.</h2>
     <div class="cols" data-reveal>
       <div><h3>Status on every claim</h3><p>Each capability on this site is marked Available, In development or Planned — and only moves when it has passed its checks.</p></div>
@@ -251,7 +271,7 @@
     </div>
   </section>
 
-  <section class="cta" id="cta">
+  <section class="cta" data-agent="guide" data-say="Ready when you are." id="cta">
     <div class="cta-card" data-reveal>
       <h2>Get early access.</h2>
       <p>We are opening ASAP to a small number of teams first. Tell us which tools you use and we will show you what ASAP does with them.</p>
@@ -264,9 +284,10 @@
   </section>
 
   <!-- Stay in the loop: product notes + real changelog -->
-  <section class="loop" id="loop">
+  <section class="loop" data-agent="writer" data-say="I only write when something ships." id="loop">
     <div class="loop-in">
       <div class="loop-sub" data-reveal>
+        <p class="eyebrow">Changelog</p>
         <h2>Stay in the loop.</h2>
         <p>Product notes when something ships. Nothing else.</p>
         <form class="ask light" novalidate>
@@ -298,10 +319,13 @@
     <div><h4>Company</h4><a href="#cta">About</a><a href="#cta">Contact</a><a href="#loop">Changelog</a></div>
     <div><h4>Legal</h4><a href="#cta">Privacy</a><a href="#cta">Terms</a></div>
   </div>
-  <p class="small">Product images and recordings were captured on 1 December 2026 in the ASAP development deployment, using the Acme demo workspace; the product’s previous name was replaced with ASAP on screen and machine names were anonymised. Timings were measured the same day (method beside each number). 3D illustrations are renders, not photographs. Concept page — not yet approved.</p>
+  <p class="small">Product images and recordings were captured on 1 December 2026 in the ASAP development deployment, using the Acme demo workspace; the product’s previous name was replaced with ASAP on screen and machine names were anonymised. Timings were measured the same day (method beside each number). 3D illustrations are renders, not photographs. The guide character and its Architect, Writer and Analyst forms are illustrations of ASAP’s built-in agents, not people and not live agents on this page. Concept page — not yet approved.</p>
 </footer>
 
 <script src="site.js" defer></script>
 <script src="keys.js" defer></script>
+<script type="importmap">{"imports":{"three":"../motion/vendor/three.module.js"}}</script>
+<script type="module" src="keyboard3d.js"></script>
+<script type="module" src="agent3d.js"></script>
 </body>
 </html>

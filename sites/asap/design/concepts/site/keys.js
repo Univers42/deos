@@ -57,6 +57,7 @@
     kb.appendChild(r);
   }
   board.appendChild(kb);
+  board.kb = { rows: ROWS, caps, used };  // read by keyboard3d.js, which draws the same keyboard in WebGL
   const hint = document.createElement('p'); hint.className = 'board-hint';
   hint.textContent = 'Click the keyboard, then press a shortcut. Dots mark keys ASAP uses. Nothing leaves this page.';
   board.after(hint);
@@ -78,6 +79,7 @@
     if (source !== 'key') { codes.forEach(c => caps[c] && caps[c].classList.add('down')); setTimeout(() => codes.forEach(c => caps[c] && caps[c].classList.remove('down')), 170); }
     clearTimeout(hitTimer); hitTimer = setTimeout(() => Object.values(caps).forEach(c => c.classList.remove('hit')), 900);
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.combo === combo)));
+    if (source !== 'auto') board.dispatchEvent(new CustomEvent('asap:shortcut'));
     if (source === 'auto') { noteEl.textContent = 'Demo — click the keyboard and try it yourself'; liveEl.textContent = '— ms'; return; }
     noteEl.textContent = (source === 'key' ? 'Key' : 'Click') + ' to frame, on this page, in your browser';
     afterPaint(t1 => { liveEl.textContent = (t1 - t0).toFixed(1) + ' ms'; });
