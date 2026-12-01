@@ -1,6 +1,6 @@
 // ASAP homepage concept: the guide. One small character that stays with the visitor down the page and takes the form of
-// ASAP's built-in agents (database architect, doc writer, analyst). It grew out of the brand mark: the through-line's two
-// nodes are its eyes, the line is its bridge. Every form is the same body, reshaped, so one turns into the next.
+// ASAP's built-in agents (database architect, doc writer, analyst). A small robot: rounded head, dark glass visor, two lit
+// eyes, a smile, an antenna, ear pods, two floating hands. Every form is the same body, reshaped, so one turns into the next.
 // An illustration, not a person and not a live agent. Without WebGL the hero film shows instead.
 import * as THREE from 'three';
 import { RoomEnvironment } from '../motion/vendor/RoomEnvironment.js';
@@ -22,13 +22,13 @@ function start() {
 
   // ---- the four forms: same parts, different numbers ----
   const FORMS = {
-    guide:     { name: 'Guide',     e: 2.0, sy: 1.0,  shell: 0x15171d, rough: 0.22, metal: 0.1, iris: 0x8ea2ff, bridge: 0x4f6dff },
-    architect: { name: 'Architect', e: 5.0, sy: 0.94, shell: 0x39404d, rough: 0.3,  metal: 0.85, iris: 0x8ea2ff, bridge: 0x8ea2ff },
-    writer:    { name: 'Writer',    e: 2.0, sy: 1.14, shell: 0xf1f2ee, rough: 0.18, metal: 0.0, iris: 0x2340c8, bridge: 0x2340c8 },
-    analyst:   { name: 'Analyst',   e: 2.7, sy: 1.0,  shell: 0x2340c8, rough: 0.16, metal: 0.25, iris: 0xffffff, bridge: 0x8ea2ff },
+    guide:     { name: 'Guide',     e: 2.6, sy: 1.0,  shell: 0xeef0f5, rough: 0.24, metal: 0.0, iris: 0x7d95ff, bridge: 0x4f6dff },
+    architect: { name: 'Architect', e: 5.0, sy: 0.9, shell: 0x4a5261, rough: 0.3,  metal: 0.85, iris: 0x8ea2ff, bridge: 0x8ea2ff },
+    writer:    { name: 'Writer',    e: 2.1, sy: 1.14, shell: 0xcdd5ff, rough: 0.2, metal: 0.0, iris: 0xffffff, bridge: 0x2340c8 },
+    analyst:   { name: 'Analyst',   e: 3.2, sy: 1.0,  shell: 0x2340c8, rough: 0.16, metal: 0.25, iris: 0xffffff, bridge: 0x8ea2ff },
   };
   const ORDER = Object.keys(FORMS);
-  const cur = { e: 2, sy: 1, shell: new THREE.Color(FORMS.guide.shell), rough: 0.22, metal: 0.1, iris: new THREE.Color(FORMS.guide.iris), bridge: new THREE.Color(FORMS.guide.bridge) };
+  const cur = { e: 2.6, sy: 1, shell: new THREE.Color(FORMS.guide.shell), rough: 0.22, metal: 0.1, iris: new THREE.Color(FORMS.guide.iris), bridge: new THREE.Color(FORMS.guide.bridge) };
 
   const bot = new THREE.Group(), body = new THREE.Group(); bot.add(body); scene.add(bot);
   const R = 0.95, EX = 1.06;
@@ -49,17 +49,30 @@ function start() {
     }
     p.needsUpdate = n.needsUpdate = true;
   };
-  const eyes = [-1, 1].map(s => {
-    const g = new THREE.Group(); g.position.x = s * EX;
-    const geo = baseGeo.clone(); shape(geo, 2); const shell = new THREE.Mesh(geo, shellMat); g.add(shell);
+  // ---- the robot: one rounded head, a dark glass visor, two lit eyes, a smile, an antenna, ear pods and two floating hands ----
+  const HX = 1.72, HY = 1.2, HZ = 1.06;                                        // head proportions over the base radius
+  const headGeo = baseGeo.clone(); shape(headGeo, 2);
+  const head = new THREE.Mesh(headGeo, shellMat); head.scale.set(HX, HY, HZ); body.add(head);
+  const visor = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24), lensMat); visor.scale.set(1.27, 0.68, 0.3); visor.position.set(0, 0.03, 0.8); body.add(visor);
+  const whiteMat = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false });
+  const eyeShape = (() => { const w = 0.2, hh = 0.3, sh = new THREE.Shape(); sh.absarc(0, hh - w, w, 0, Math.PI, false); sh.absarc(0, -(hh - w), w, Math.PI, Math.PI * 2, false); return new THREE.ShapeGeometry(sh, 20); })();
+  const eyes = [-1, 1].map((sd, n) => {
+    const g = new THREE.Group(); g.position.set(sd * 0.56, 0.08, 0.3);
     const face = new THREE.Group(); face.position.z = R * 0.8; g.add(face);
-    const lens = new THREE.Mesh(new THREE.SphereGeometry(0.66, 40, 20), lensMat); lens.scale.z = 0.3; face.add(lens);
-    const look = new THREE.Group(); look.position.z = 0.2; face.add(look);
-    look.add(new THREE.Mesh(new THREE.RingGeometry(0.17, 0.33, 40), irisMat));
-    const dot = new THREE.Mesh(new THREE.CircleGeometry(0.07, 20), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false })); dot.position.set(-0.12, 0.13, 0.01); look.add(dot);
-    body.add(g); return { g, geo, face, look, lid: 1 };
+    const look = new THREE.Group(); face.add(look);
+    look.add(new THREE.Mesh(eyeShape, irisMat));
+    const dot = new THREE.Mesh(new THREE.CircleGeometry(0.06, 16), whiteMat); dot.position.set(-0.07, 0.14, 0.01); look.add(dot);
+    body.add(g); return { g, geo: n ? null : headGeo, face, look, lid: 1 };
   });
-  const bridge = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 1.3, 8, 20), bridgeMat); bridge.rotation.z = Math.PI / 2; body.add(bridge);
+  const smile = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.028, 8, 24, Math.PI), irisMat); smile.rotation.z = Math.PI; smile.position.set(0, -0.2, 1.1); body.add(smile);
+  const antenna = new THREE.Group(); antenna.position.y = R * HY - 0.04; body.add(antenna);
+  { const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.42, 12), shellMat); stem.position.y = 0.2; antenna.add(stem);
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 14), bridgeMat); tip.position.y = 0.48; antenna.add(tip); antenna.userData.tip = tip; }
+  [-1, 1].forEach(sd => {
+    const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.2, 32), shellMat); ear.rotation.z = Math.PI / 2; ear.position.set(sd * (R * HX + 0.02), 0, 0); body.add(ear);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.035, 8, 28), bridgeMat); ring.rotation.y = Math.PI / 2; ring.position.set(sd * (R * HX + 0.13), 0, 0); body.add(ring);
+  });
+  const hands = [-1, 1].map(sd => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.24, 24, 16), shellMat); m.scale.set(1, 1.15, 1); m.userData.sd = sd; bot.add(m); return m; });
 
   // ---- what each agent carries: grows out of the body when its form is on ----
   const accMat = new THREE.MeshPhysicalMaterial({ color: 0x8ea2ff, roughness: 0.2, metalness: 0.2, clearcoat: 1, emissive: 0x2340c8, emissiveIntensity: 0.35 });
@@ -149,7 +162,7 @@ function start() {
     const F = FORMS[form], q = calm ? 1 : Math.min(1, dt * 5);
     const e0 = cur.e; cur.e = lerp(cur.e, F.e, q); cur.sy = lerp(cur.sy, F.sy, q); cur.rough = lerp(cur.rough, F.rough, q); cur.metal = lerp(cur.metal, F.metal, q);
     cur.shell.lerp(new THREE.Color(F.shell), q); cur.iris.lerp(new THREE.Color(F.iris), q); cur.bridge.lerp(new THREE.Color(F.bridge), q);
-    if (Math.abs(cur.e - e0) > 0.0005 || !probe.shaped) { probe.shaped = true; eyes.forEach(ey => shape(ey.geo, cur.e)); }
+    if (Math.abs(cur.e - e0) > 0.0005 || !probe.shaped) { probe.shaped = true; shape(headGeo, cur.e); }
     shellMat.color.copy(cur.shell); shellMat.roughness = cur.rough; shellMat.metalness = cur.metal; irisMat.color.copy(cur.iris).lerp(new THREE.Color(0xffffff), st.flash * 0.7);
     bridgeMat.emissive.copy(cur.bridge); bridgeMat.emissiveIntensity = 1.5 + st.flash * 3;
     for (const n in acc) { const a = acc[n].userData, target = n === form ? 1 : 0;
@@ -176,9 +189,14 @@ function start() {
     if (t > st.blinkAt) st.blinkAt = t + 2.5 + Math.random() * 3.5;
     const blink = !calm && st.blinkAt - t < 0.13 ? 0.08 : 1; if (st.wink >= 0) { st.wink += dt; if (st.wink > 0.35) st.wink = -1; }
     eyes.forEach((ey, i) => {
-      ey.g.scale.y = cur.sy; ey.face.position.z = R * (0.8 + 0.2 * clamp((cur.e - 2) / 1.5, 0, 1)); ey.look.position.x = lx * 0.2; ey.look.position.y = -ly * 0.17;
+      ey.g.scale.y = cur.sy; ey.face.position.z = 0.8; ey.look.position.x = lx * 0.13; ey.look.position.y = -ly * 0.1;
       const want = st.wink >= 0 && i === 1 ? 0.08 : blink; ey.lid = lerp(ey.lid, want, Math.min(1, dt * 30)); ey.face.scale.y = ey.lid;
     });
+    { const busy = Math.max(acc.architect.userData.s, acc.writer.userData.s, acc.analyst.userData.s);   // the antenna makes room for what an agent carries
+      antenna.scale.setScalar(Math.max(0.001, 1 - clamp(busy, 0, 1))); antenna.rotation.z = calm ? 0 : -st.yaw * 0.25 + Math.sin(t * 2.2) * 0.05 - st.hopV * 0.01;
+      smile.scale.set(1 + st.flash * 0.35, eyes[0].lid < 0.5 ? 0.6 : 1 + st.flash * 0.5, 1);
+      hands.forEach(m => { const sd = m.userData.sd, wave = calm ? 0 : Math.sin(t * 1.7 + sd) * 0.07;
+        m.position.set(sd * (1.42 + st.squash * 0.3) + st.yaw * 0.25, -1.02 + wave + (sd > 0 ? st.flash * 0.55 : 0) - st.hop * 0.25, 0.75 - Math.abs(st.yaw) * 0.2); }); }
     acc.architect.rotation.y = t * 0.8; acc.analyst.userData.ring.rotation.z = t * (0.9 + st.ringBoost * 9);
     acc.writer.userData.pen.position.y = 0.1 + Math.sin(t * 30) * 0.12 * st.scrib; acc.writer.userData.pen.position.x = 2.5 + Math.sin(t * 9) * 0.25 * st.scrib;
     glow.material.opacity = 0.5 * h; rim.position.copy(bot.position).add(new THREE.Vector3(0, 1.5 * s, -3)); rim.intensity = 40 * s * s;
