@@ -41,7 +41,7 @@ export function Runs() {
     P.mat.uniforms.uGrow.value = ss(0.81, 0.875, S.p); P.med.opacity = ss(0.865, 0.885, S.p) * 0.55;
   });
   const scale = S.mobile ? 0.5 : 1;
-  return (<group name="runs" ref={grp} position={[S.mobile ? 0 : 1.9, S.mobile ? 0.25 : -1.2, Z]} scale={scale} visible={false}>
+  return (<group name="runs" ref={grp} position={[S.mobile ? 0 : 1.15, S.mobile ? 0.25 : -1.2, Z]} scale={scale} visible={false}>
     <instancedMesh ref={inst} args={[P.geo, P.mat, RUNS.length]} frustumCulled={false} />
     <mesh position={[0, MEDIAN * K, 0.12]} material={P.med}><planeGeometry args={[RUNS.length * STEP + 0.5, 0.012]} /></mesh>
   </group>);

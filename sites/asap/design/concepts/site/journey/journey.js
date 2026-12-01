@@ -19008,7 +19008,7 @@ function Uo() {
 		name: "runs",
 		ref: t,
 		position: [
-			M.mobile ? 0 : 1.9,
+			M.mobile ? 0 : 1.15,
 			M.mobile ? .25 : -1.2,
 			-116
 		],

@@ -18,7 +18,8 @@ Status of the ASAP site redesign at the end of the session of 1–2 December 202
 ## Not finished or not verified
 - **Speed on machines without a graphics card.** The school machine used has no GPU driver (no `/dev/dri`, browser draws with llvmpipe). Measured in headless Firefox at 1920×1080 and half resolution: picture alone 6–13 ms in most chapters, 25 ms in the eye chapter. After the owner asked for a sharper picture, the software path draws at full resolution (floor 0.8), so it is slower than that; not re-measured. The under-20 ms target is unverified on a real graphics card: check with `?fps` on one.
 - The guide character and keyboard canvases cost a lot on software rendering even when idle: page top 74.8 ms per frame with them, 16.9 ms without. They should stop drawing when off screen or idle.
-- Visual tuning still open: strength of the speed streaks, thickness of the line close to the camera, the mark made of particles, phone layout of the journey (not re-checked since integration).
+- Visual tuning still open: strength of the speed streaks, the mark made of particles, copy sitting over the particle mark in the line chapter. Checked in headless Firefox at 1440×900 and 390×844 after the last change: all chapters draw, no console errors.
+- The guide character now draws every second frame on machines without a graphics card; the gain was not measured.
 - Brand film: 155 of 480 frames rendered, frames are not in git (230 MB, were on the school machine only). Start again from `sites/asap/design/assets`:
   `docker run --rm -v $PWD:/w asap-tools:1 nice -n 19 blender -b -t 12 -P /w/src/infra_scene.py -- --variant glass --ad --anim 0:479 --out /w/renders/film/ad --samples 48 --res 1280x800`
   then from `sites/asap/design`: `docker run --rm -v "$PWD":/d -w /d/assets asap-tools:1 sh src/ad_encode.sh 20`
