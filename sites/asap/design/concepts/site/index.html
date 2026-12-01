@@ -27,7 +27,7 @@
     <nav aria-label="Main">
       <a href="#product">Product</a><a href="#speed">Speed</a><a href="#extensions">Extensions</a><a href="#videos">Videos</a><a href="#loop">Changelog</a>
     </nav>
-    <div class="nav-end"><a class="nav-link" href="#cta">Sign in</a><a class="pill sm" href="#cta">Get early access</a></div>
+    <div class="nav-end"><button type="button" class="nav-k" data-palette aria-label="Open the command bar"><span>Commands</span><kbd data-mod>Ctrl</kbd><kbd>K</kbd></button><a class="nav-link" href="#cta">Sign in</a><a class="pill sm" href="#cta">Get early access</a></div>
   </div>
 </header>
 
@@ -114,7 +114,8 @@
     <div class="keys-head" data-reveal>
       <p class="eyebrow">Speed</p>
       <h2>Your hands stay on the keys.</h2>
-      <p>Every everyday action in ASAP has a shortcut, and the screen answers inside a single frame. Click the keyboard, then try one.</p>
+      <p>Every everyday action in ASAP has a shortcut, and the screen answers inside a single frame. This page works the same way: press <kbd data-mod>Ctrl</kbd> <kbd>K</kbd> now and go anywhere without the mouse.</p>
+      <p class="keys-try"><button type="button" class="pill" data-palette>Open the command bar <kbd data-mod>Ctrl</kbd><kbd>K</kbd></button><span>or click the keyboard and press a shortcut</span></p>
     </div>
     <div class="cmdbar" data-reveal>
       <div class="cmd"><span class="combo" id="kb-combo"><kbd data-mod>Ctrl</kbd><kbd>K</kbd></span><span class="act" id="kb-act">Search pages or run a command</span></div>
@@ -376,6 +377,7 @@
 
 <script src="site.js" defer></script>
 <script src="keys.js" defer></script>
+<script src="palette.js" defer></script>
 <script type="importmap">{"imports":{"three":"../motion/vendor/three.module.js"}}</script>
 <script type="module" src="journey/journey.js"></script>
 <script type="module" src="keyboard3d.js"></script>

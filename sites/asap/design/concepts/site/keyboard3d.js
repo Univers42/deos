@@ -7,7 +7,7 @@ import { RoomEnvironment } from '../motion/vendor/RoomEnvironment.js';
 
 const board = document.getElementById('board');
 const src = board && board.kb;
-if (src) start().catch(() => board.classList.remove('gl'));
+if (src) start().catch(() => (board.classList.remove('gl'), board.classList.add('flat')));
 
 async function start() {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -120,7 +120,7 @@ async function start() {
   ['focus', 'blur'].forEach(n => board.addEventListener(n, wake));
 
   const probe = { n: 0, ms: 0 }; let dead = false;
-  const bail = () => { dead = true; running = false; board.classList.remove('gl'); canvas.remove(); renderer.dispose(); renderer.forceContextLoss(); };
+  const bail = () => { dead = true; running = false; (board.classList.remove('gl'), board.classList.add('flat')); canvas.remove(); renderer.dispose(); renderer.forceContextLoss(); };
   function frame(now) {
     if (dead) return;
     if (!visible || document.hidden) { running = false; return; }
