@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASAP — three concepts</title>
+<title>ASAP — concepts</title>
 <style>
 :root { --ink: #1D2126; --sec: #59616B; --line: #D5D8D2; --bg: #F4F5F2; }
 * { box-sizing: border-box; }
@@ -16,6 +16,8 @@ article { background: #fff; border: 1px solid var(--line); border-radius: 10px; 
 article img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); }
 .body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 h2 { margin: 0; font-size: 20px; }
+h3.sec { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--sec); margin: 48px 0 14px; }
+.old { opacity: .72; }
 .t { color: var(--sec); margin: 0; }
 .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 16px; padding-top: 10px; }
 a { color: #2340C8; }
@@ -24,9 +26,48 @@ a { color: #2340C8; }
 </head>
 <body>
 <main>
-  <h1>ASAP — three visual concepts</h1>
-  <p class="lede">Style tiles, not page designs. Each shows the hero crop, type, palette with contrast, button states, one section and the light/dark pair. Pick one direction, or ask for a remix. Nothing gets built until you choose.</p>
+  <h1>ASAP — design concepts</h1>
+  <p class="lede">Latest round first: a corporate homepage concept in the Apple / Raycast direction, the brand marks it uses, and the 3D renders behind it. Nothing is approved yet; pick a render variant and a logo direction.</p>
+  <h3 class="sec">Round 3 — corporate homepage</h3>
   <div class="grid">
+    <article>
+      <a href="site/"><img src="shots/site-desktop.png" alt="Homepage concept: black hero with a glass letter A on a platform wired to six tool modules"></a>
+      <div class="body">
+        <span class="rec">Latest</span>
+        <h2>Homepage concept</h2>
+        <p class="t">Black glass hero with the infrastructure render, real product screens in a window frame, bento cards, conformance table on glass, early-access form.</p>
+        <div class="links"><a href="site/">Open page</a><a href="shots/site-mobile.png">Mobile shot</a></div>
+      </div>
+    </article>
+    <article>
+      <a href="brand/"><img src="shots/brand-desktop.png" alt="Brand board: through-line mark, converge mark and ring mark, app icons, colours, type"></a>
+      <div class="body">
+        <h2>Brand board</h2>
+        <p class="t">Three mark directions (through-line recommended), app icon at every size, palette, type and voice.</p>
+        <div class="links"><a href="brand/">Open board</a></div>
+      </div>
+    </article>
+    <article>
+      <a href="site/img/infra-night.jpg"><img src="site/img/infra-night-960.jpg" alt="Night render of the ASAP infrastructure"></a>
+      <div class="body">
+        <h2>Infrastructure renders</h2>
+        <p class="t">Blender renders of the same scene in three finishes. Choose one for the hero.</p>
+        <div class="links"><a href="site/img/infra-night.jpg">Night</a><a href="site/img/infra-porcelain.jpg">Porcelain</a><a href="site/img/infra-glass.jpg">Glass</a></div>
+      </div>
+    </article>
+  </div>
+  <h3 class="sec">Round 2 — motion prototype (superseded)</h3>
+  <div class="grid old">
+    <article>
+      <div class="body">
+        <h2>3D motion prototype</h2>
+        <p class="t">Product clips on floating 3D planes. Replaced by the homepage concept after review; kept for reference.</p>
+        <div class="links"><a href="motion/">Open prototype</a><a href="motion/media/tour-1280.mp4">Product tour film</a></div>
+      </div>
+    </article>
+  </div>
+  <h3 class="sec">Round 1 — style tiles</h3>
+  <div class="grid old">
     <article>
       <a href="a-plan.html"><img src="shots/a-plan-desktop.png" alt="Concept A, Plan: porcelain ground, graphite line drawing of connected tools, cobalt paths"></a>
       <div class="body">

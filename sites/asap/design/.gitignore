@@ -2,3 +2,7 @@ runs/
 assets/raw/
 reports/evidence/live/
 concepts/captures/
+# Blender output: rebuild with assets/src/infra_scene.py (see its usage line). Web JPEGs live in concepts/site/img.
+assets/renders/
+# Superseded motion prototype footage (19 MB of screen recordings); kept locally only.
+concepts/motion/media/

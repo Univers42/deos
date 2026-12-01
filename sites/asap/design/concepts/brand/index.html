@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASAP — brand concept</title>
+<link rel="icon" href="marks/through-line-icon.svg">
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url("../fonts/schibsted-2.woff2") format("woff2"); font-weight: 400 900; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../fonts/plexmono-1.woff2") format("woff2"); font-weight: 400; }
+:root { --bg: #F2F3EF; --paper: #FBFBF9; --ink: #1D2126; --sec: #59616B; --line: #D9DCD5; --cobalt: #2340C8; --night: #15181C; --sans: "Schibsted Grotesk", Arial, sans-serif; --mono: "IBM Plex Mono", monospace; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #15181C; --paper: #1D2126; --ink: #ECEEEA; --sec: #A3AAB2; --line: #30353C; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.55 var(--sans); padding: 0 clamp(16px, 5vw, 72px) 120px; }
+header.top { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); }
+header.top .lock { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 22px; letter-spacing: -0.015em; }
+header.top .lock img { width: 30px; height: 30px; }
+header.top a { color: var(--sec); font-size: 15px; }
+.intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: center; padding: 72px 0 64px; }
+.intro h1 { font-size: clamp(40px, 5vw, 70px); line-height: 1.0; letter-spacing: -0.03em; margin: 0 0 22px; font-weight: 720; text-wrap: balance; }
+.intro p { color: var(--sec); font-size: 19px; max-width: 46ch; margin: 0 0 14px; }
+.mark-shot { margin: 0; border-radius: 22px; overflow: hidden; background: #000; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .45); }
+.mark-shot img { display: block; width: 100%; height: auto; }
+.fallback3d { display: none; }
+h2 { font-size: clamp(28px, 3vw, 40px); letter-spacing: -0.02em; line-height: 1.08; margin: 0 0 12px; font-weight: 700; }
+section { padding: 56px 0; border-top: 1px solid var(--line); }
+section > p.lead { color: var(--sec); max-width: 62ch; margin: 0 0 32px; }
+.dirs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.dir { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.dir.rec { outline: 2px solid var(--cobalt); outline-offset: -2px; }
+.dir .stage { display: grid; grid-template-columns: 1fr 1fr; }
+.dir .stage div { aspect-ratio: 1; display: grid; place-items: center; }
+.dir .stage .l { background: #F7F8F5; } .dir .stage .d { background: var(--night); }
+.dir .stage img { width: 56%; }
+.dir .body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.dir h3 { margin: 0; font-size: 21px; letter-spacing: -0.01em; }
+.dir .tag { font-size: 13px; color: var(--cobalt); font-weight: 650; }
+.dir p { margin: 0; color: var(--sec); font-size: 15.5px; }
+.dir .sizes { display: flex; align-items: flex-end; gap: 16px; padding-top: 6px; }
+.dir .sizes img { display: block; }
+.dir .lockups { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding-top: 8px; }
+.lockup { display: inline-flex; align-items: center; gap: 9px; font-weight: 750; letter-spacing: -0.015em; font-size: 24px; }
+.lockup img { width: 30px; height: 30px; }
+.dir .risk { font-size: 14px; border-top: 1px solid var(--line); padding-top: 10px; margin-top: auto; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.sw { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--paper); }
+.sw i { display: block; height: 84px; }
+.sw div { padding: 10px 12px; font-size: 14px; } .sw b { display: block; font-weight: 650; } .sw small { color: var(--sec); font: 12px var(--mono); }
+.type { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
+.type .d { font-size: 64px; font-weight: 750; letter-spacing: -0.03em; line-height: 1; }
+.type .m { font: 13px/1.6 var(--mono); color: var(--sec); }
+.voice { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.voice div { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; font-size: 15.5px; }
+.voice .no { color: var(--sec); text-decoration: line-through; text-decoration-thickness: 1px; margin-bottom: 8px; }
+.icons { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; }
+.icons figure { margin: 0; text-align: center; font-size: 13px; color: var(--sec); }
+.icons img { display: block; margin: 0 auto 8px; filter: drop-shadow(0 10px 18px rgba(20,24,28,.18)); }
+@media (max-width: 900px) { .intro, .dirs, .grid2, .voice { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="top"><span class="lock"><img src="marks/through-line.svg" alt="">ASAP</span><a href="../site/">Homepage concept →</a></header>
+
+<div class="intro">
+  <div>
+    <h1>One line that every tool passes through.</h1>
+    <p>ASAP is the place where your company’s tools meet. The brand draws that literally: a single line, the through-line, running through the letter A and out the other side, joining whatever sits at each end.</p>
+    <p>It is a working mark, not an ornament: it becomes the light rail in the 3D site, the progress line in the product, the underline under a link.</p>
+  </div>
+  <figure class="mark-shot"><img src="img/mark-night.jpg" srcset="img/mark-night-800.jpg 800w, img/mark-night.jpg 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1600" alt="The through-line mark as a glass object: a clear letter A on a dark plinth, with a thin blue filament of light running through it inside a glass tube, ending in two glass nodes."></figure>
+</div>
+
+<section>
+  <h2>Three directions for the mark</h2>
+  <p class="lead">Each one is drawn on a 120-unit grid and holds up at 16 pixels. Pick one, or ask for a mix. The recommendation is outlined.</p>
+  <div class="dirs">
+    <article class="dir rec">
+      <div class="stage"><div class="l"><img src="marks/through-line.svg" alt="Through-line mark on light"></div><div class="d"><img src="marks/through-line-dark.svg" alt="Through-line mark on dark"></div></div>
+      <div class="body">
+        <span class="tag">Recommended</span>
+        <h3>1 · Through-line</h3>
+        <p>An A without its crossbar; instead, one line runs through it and ends in two points. Two tools, one place between them.</p>
+        <div class="sizes"><img src="marks/through-line.svg" width="16" alt=""><img src="marks/through-line.svg" width="24" alt=""><img src="marks/through-line.svg" width="32" alt=""><img src="marks/through-line-icon.svg" width="56" alt=""></div>
+        <div class="lockups"><span class="lockup"><img src="marks/through-line.svg" alt="">ASAP</span></div>
+        <p class="risk">Risk: read as a currency sign at a glance. The two end points and the gap above the line keep it a letter.</p>
+      </div>
+    </article>
+    <article class="dir">
+      <div class="stage"><div class="l"><img src="marks/converge.svg" alt="Converge mark on light"></div><div class="d"><img src="marks/converge-dark.svg" alt="Converge mark on dark"></div></div>
+      <div class="body">
+        <h3>2 · Converge</h3>
+        <p>Three paths come in, one leaves, heavier. The tools you already use, joined into everyday work.</p>
+        <div class="sizes"><img src="marks/converge.svg" width="16" alt=""><img src="marks/converge.svg" width="24" alt=""><img src="marks/converge.svg" width="32" alt=""><img src="marks/converge-icon.svg" width="56" alt=""></div>
+        <div class="lockups"><span class="lockup"><img src="marks/converge.svg" alt="">ASAP</span></div>
+        <p class="risk">Risk: close to “merge” icons in developer tools; says “pipeline” more than “place”.</p>
+      </div>
+    </article>
+    <article class="dir">
+      <div class="stage"><div class="l"><img src="marks/ring-a.svg" alt="Ring-a mark on light"></div><div class="d"><img src="marks/ring-a-dark.svg" alt="Ring-a mark on dark"></div></div>
+      <div class="body">
+        <h3>3 · Ring a</h3>
+        <p>A lowercase a built from a ring and a stem, with a point above: a place, and someone arriving at it. The friendliest of the three.</p>
+        <div class="sizes"><img src="marks/ring-a.svg" width="16" alt=""><img src="marks/ring-a.svg" width="24" alt=""><img src="marks/ring-a.svg" width="32" alt=""><img src="marks/ring-a-icon.svg" width="56" alt=""></div>
+        <div class="lockups"><span class="lockup"><img src="marks/ring-a.svg" alt="">ASAP</span></div>
+        <p class="risk">Risk: soft for an infrastructure company; many “a” monograms exist.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>App icon</h2>
+  <p class="lead">Graphite tile, porcelain letter, cobalt line. The same tile in the dock, the browser tab and the login screen of the product.</p>
+  <div class="icons">
+    <figure><img src="marks/through-line-icon.svg" width="128" alt="App icon, 128 px">128</figure>
+    <figure><img src="marks/through-line-icon.svg" width="64" alt="App icon, 64 px">64</figure>
+    <figure><img src="marks/through-line-icon.svg" width="32" alt="App icon, 32 px">32</figure>
+    <figure><img src="marks/through-line-icon.svg" width="16" alt="App icon, 16 px">16</figure>
+  </div>
+</section>
+
+<section>
+  <h2>Colour</h2>
+  <p class="lead">One palette, light and dark. Cobalt is reserved for the line and for actions; everything else is porcelain, paper and graphite.</p>
+  <div class="swatches">
+    <div class="sw"><i style="background:#F2F3EF"></i><div><b>Porcelain</b><small>#F2F3EF · ground</small></div></div>
+    <div class="sw"><i style="background:#FBFBF9"></i><div><b>Paper</b><small>#FBFBF9 · surface</small></div></div>
+    <div class="sw"><i style="background:#1D2126"></i><div><b>Graphite</b><small>#1D2126 · ink 14.5:1</small></div></div>
+    <div class="sw"><i style="background:#59616B"></i><div><b>Slate</b><small>#59616B · secondary 5.6:1</small></div></div>
+    <div class="sw"><i style="background:#2340C8"></i><div><b>Cobalt</b><small>#2340C8 · the line 7.1:1</small></div></div>
+    <div class="sw"><i style="background:#15181C"></i><div><b>Night</b><small>#15181C · dark ground</small></div></div>
+    <div class="sw"><i style="background:#8EA2FF"></i><div><b>Cobalt light</b><small>#8EA2FF · the line on dark</small></div></div>
+  </div>
+</section>
+
+<section class="grid2">
+  <div class="type">
+    <div class="d">Do the everyday.</div>
+    <p>Schibsted Grotesk for everything people read: headlines tight, text open. One family, three weights.</p>
+    <p class="m">IBM Plex Mono only where the machine talks: readouts, versions, check results.</p>
+  </div>
+  <div>
+    <h2>Voice</h2>
+    <div class="voice" style="grid-template-columns:1fr">
+      <div><p class="no">Revolutionary AI-powered platform.</p>Connects the tools you already use. Agents ask before they write.</div>
+      <div><p class="no">Enterprise-grade security you can trust.</p>Roles, clearance levels and field masks in one matrix, with a live test.</div>
+      <div><p class="no">Lightning-fast performance.</p>14 checks passed on PostgreSQL, 0 failed. Run on 1 December 2026.</div>
+    </div>
+  </div>
+</section>
+</body>
+</html>
