@@ -19183,6 +19183,18 @@ function $o({ parts: t }) {
 			roughness: .3,
 			emissive: new e.Color(.36, .48, 1),
 			emissiveIntensity: 1.6
+		}),
+		rays: new e.ShaderMaterial({
+			transparent: !0,
+			depthWrite: !1,
+			blending: e.AdditiveBlending,
+			side: e.DoubleSide,
+			uniforms: {
+				uT: { value: 0 },
+				uG: { value: 1 }
+			},
+			vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }",
+			fragmentShader: "varying vec2 vUv; uniform float uT, uG;\n        void main(){ vec2 q = vec2(vUv.x - .5, vUv.y + .12); float a = atan(q.x, q.y), r = length(q);\n          float s = .5 + .5 * sin(a * 38. + sin(a * 9. + uT * .35) * 2.2); s = pow(s, 3.) * .75 + .25;\n          float f = smoothstep(1., .08, vUv.y) * smoothstep(.5, .12, abs(vUv.x - .5)) * smoothstep(0., .04, vUv.y);\n          gl_FragColor = vec4(vec3(.3, .42, 1.) * s * f * f * uG * .55, 1.); }"
 		})
 	}), []), o = (0, E.useMemo)(() => {
 		let n = new Ho().parse(Ko), r = {}, i = {};
@@ -19234,7 +19246,7 @@ function $o({ parts: t }) {
 			}
 			let s = 1 / Math.sqrt(a);
 			e.position.y = i + n * 2.4, e.scale.set(s, a, s), e.rotation.z = o + n * (t % 2 ? .5 : -.5);
-		}), a.line.emissiveIntensity = 1.4 + .3 * Math.sin(F.t * 1.6) + l * 1.1 + ja(F.flash) * 2, i.current && (i.current.intensity = 2.2 + l * 1.6);
+		}), a.line.emissiveIntensity = 1.4 + .3 * Math.sin(F.t * 1.6) + l * 1.1 + ja(F.flash) * 2, i.current && (i.current.intensity = 2.2 + l * 1.6), a.rays.uniforms.uT.value = F.t, a.rays.uniforms.uG.value = s * (.8 + l * .5);
 	}), /* @__PURE__ */ (0, D.jsx)("group", {
 		name: "mark",
 		ref: n,
@@ -19251,6 +19263,20 @@ function $o({ parts: t }) {
 					geometry: o.bar,
 					material: a.line,
 					"position-y": o.y
+				}),
+				/* @__PURE__ */ (0, D.jsx)("mesh", {
+					material: a.rays,
+					position: [
+						0,
+						o.y + o.k * 1.1,
+						-.09
+					],
+					scale: [
+						o.total * o.k * 1.9,
+						o.k * 2.2,
+						1
+					],
+					children: /* @__PURE__ */ (0, D.jsx)("planeGeometry", {})
 				}),
 				/* @__PURE__ */ (0, D.jsx)("pointLight", {
 					ref: i,

@@ -58,6 +58,14 @@ export function Mark({ parts }) {
   const M = useMemo(() => ({
     a: new THREE.MeshPhysicalMaterial({ color: 0xeef0f6, roughness: 0.28, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.1, envMapIntensity: 1.1 }),
     line: new THREE.MeshStandardMaterial({ color: 0x1a2a9a, roughness: 0.3, emissive: new THREE.Color(0.36, 0.48, 1), emissiveIntensity: 1.6 }),
+    // light of the line fanning up behind the word; the letters cut it into shafts
+    rays: new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { uT: { value: 0 }, uG: { value: 1 } },
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+      fragmentShader: `varying vec2 vUv; uniform float uT, uG;
+        void main(){ vec2 q = vec2(vUv.x - .5, vUv.y + .12); float a = atan(q.x, q.y), r = length(q);
+          float s = .5 + .5 * sin(a * 38. + sin(a * 9. + uT * .35) * 2.2); s = pow(s, 3.) * .75 + .25;
+          float f = smoothstep(1., .08, vUv.y) * smoothstep(.5, .12, abs(vUv.x - .5)) * smoothstep(0., .04, vUv.y);
+          gl_FragColor = vec4(vec3(.3, .42, 1.) * s * f * f * uG * .55, 1.); }` }),
   }), []);
   const W = useMemo(() => {
     const font = new FontLoader().parse(LETTERS), geo = {}, w = {};
@@ -89,10 +97,12 @@ export function Mark({ parts }) {
     });
     M.line.emissiveIntensity = 1.4 + 0.3 * Math.sin(S.t * 1.6) + glow * 1.1 + clamp(S.flash) * 2;
     if (lamp.current) lamp.current.intensity = 2.2 + glow * 1.6;
+    M.rays.uniforms.uT.value = S.t; M.rays.uniforms.uG.value = arrive * (0.8 + glow * 0.5);
   });
   return (<group name="mark" ref={grp} position={[0, -0.3, END.z]} visible={false}>
     <group position-y={13 / 60}>
       <mesh geometry={W.bar} material={M.line} position-y={W.y} />
+      <mesh material={M.rays} position={[0, W.y + W.k * 1.1, -0.09]} scale={[W.total * W.k * 1.9, W.k * 2.2, 1]}><planeGeometry /></mesh>
       <pointLight ref={lamp} position={[0, W.y - 0.02, 0.22]} color="#5b7bff" intensity={2.2} distance={1.6} decay={1.6} />
       <group position-y={W.y + 0.012} scale={W.k}>
         {WORD.map((c, i) => <mesh key={i} ref={el => (letters.current[i] = el)} geometry={W.geo[c]} material={M.a} position-x={W.xs[i]} />)}
