@@ -1,0 +1,1000 @@
+{
+  "runId": "nothing",
+  "site": null,
+  "url": "https://nothing.tech",
+  "label": "reference",
+  "createdAt": "2026-12-01T19:39:08.744Z",
+  "browser": {
+    "version": "158.0.8127.18",
+    "executable": "playwright default"
+  },
+  "options": {
+    "viewports": [
+      "desktop",
+      "mobile"
+    ],
+    "freeze": false,
+    "reducedMotion": false,
+    "audit": true,
+    "axe": "none",
+    "motion": false
+  },
+  "contactSheet": "contact-sheet.png",
+  "motionSheets": {},
+  "holdsSheets": {},
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "mobile": false,
+      "docHeight": 10140,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "scene": {
+        "hooked": false,
+        "waits": 0,
+        "timeouts": 0,
+        "maxMs": 0
+      },
+      "shots": {
+        "folds": [
+          "desktop/fold-01.png",
+          "desktop/fold-02.png",
+          "desktop/fold-03.png",
+          "desktop/fold-04.png",
+          "desktop/fold-05.png",
+          "desktop/fold-06.png",
+          "desktop/fold-07.png",
+          "desktop/fold-08.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-grid",
+            "file": "desktop/sections/01-grid.png",
+            "y": -86,
+            "h": 95
+          },
+          {
+            "name": "02-dark-bg-greyscale-dm-light",
+            "file": "desktop/sections/02-dark-bg-greyscale-dm-light.png",
+            "y": 0,
+            "h": 9238
+          },
+          {
+            "name": "03-flow-root",
+            "file": "desktop/sections/03-flow-root.png",
+            "y": 0,
+            "h": 9238
+          },
+          {
+            "name": "04-footer",
+            "file": "desktop/sections/04-footer.png",
+            "y": 9238,
+            "h": 902
+          }
+        ],
+        "motion": [],
+        "holds": []
+      },
+      "console": [
+        {
+          "type": "warning",
+          "text": "Error with Permissions-Policy header: Unrecognized feature: 'bluetooth'."
+        },
+        {
+          "type": "warning",
+          "text": "[bird-sdk] bird sdk not initialized for bots"
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "[bird-sdk] sdk has not been initialized yet and using it in this state can lead to unexpected behavior. did you forget to call 'init' method?"
+        },
+        {
+          "type": "warning",
+          "text": "[bird-sdk] sdk has not been initialized yet and using it in this state can lead to unexpected behavior. did you forget to call 'init' method?"
+        },
+        {
+          "type": "warning",
+          "text": "[bird-sdk] sdk has not been initialized yet and using it in this state can lead to unexpected behavior. did you forget to call 'init' method?"
+        },
+        {
+          "type": "warning",
+          "text": "Media Chrome: No style sheet found on style tag of JSHandle@node"
+        },
+        {
+          "type": "warning",
+          "text": "Media Chrome: No style sheet found on style tag of JSHandle@node"
+        },
+        {
+          "type": "warning",
+          "text": "Media Chrome: No style sheet found on style tag of JSHandle@node"
+        },
+        {
+          "type": "warning",
+          "text": "Media Chrome: No style sheet found on style tag of JSHandle@node"
+        }
+      ],
+      "pageErrors": [],
+      "failedRequests": [
+        {
+          "url": "https://www.googletagmanager.com/f5g5yinejk6eoib.js?id=G-QDSSV1BGDB&gtm=4e6bi0&cx=c",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        }
+      ],
+      "httpErrors": [],
+      "measure": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "width": 1440,
+          "height": 10140
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [
+            {
+              "selector": "h2#_r_2_",
+              "text": "Store locator"
+            }
+          ],
+          "tapTargets": [],
+          "tapAdvisory": 0,
+          "stickyObstruction": [],
+          "longLines": [],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [],
+          "placeholderText": [],
+          "images": {
+            "broken": [
+              "https://bat.bing.net/action/0?ti=343265322&tm=gtm002&Ver=2&mid=3e7fbb62-58c4-41c5-a301-25c"
+            ],
+            "missingAlt": [],
+            "upscaled": [],
+            "oversized": [],
+            "noDimensions": [],
+            "placeholder": [],
+            "neverLoaded": [],
+            "repeated": [
+              "thumbnail ×4"
+            ]
+          },
+          "imageCount": 15
+        },
+        "semantics": {
+          "title": "Nothing | UK",
+          "description": "Here at Nothing, we’re building a world where tech is fun again. Remember a time when every new product made you excited? We’re bringing that back.",
+          "lang": "en",
+          "viewportMeta": "width=device-width,initial-scale=1",
+          "ogImage": null,
+          "canonical": "https://nothing.tech/",
+          "favicon": true,
+          "h1Count": 1,
+          "headingSkips": [],
+          "landmarks": {
+            "main": 1,
+            "header": 1,
+            "nav": 3,
+            "footer": 1
+          },
+          "fakeButtons": []
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "geist mono variable",
+              "count": 32
+            },
+            {
+              "value": "ntype82-regular",
+              "count": 20
+            },
+            {
+              "value": "latteramonoll",
+              "count": 14
+            },
+            {
+              "value": "ndot-regular",
+              "count": 6
+            },
+            {
+              "value": "geist variable",
+              "count": 5
+            },
+            {
+              "value": "ndot-bold",
+              "count": 4
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "12px",
+              "count": 17
+            },
+            {
+              "value": "11px",
+              "count": 16
+            },
+            {
+              "value": "14px",
+              "count": 13
+            },
+            {
+              "value": "48px",
+              "count": 9
+            },
+            {
+              "value": "20px",
+              "count": 5
+            },
+            {
+              "value": "16px",
+              "count": 5
+            },
+            {
+              "value": "18px",
+              "count": 5
+            },
+            {
+              "value": "40px",
+              "count": 5
+            },
+            {
+              "value": "32px",
+              "count": 4
+            },
+            {
+              "value": "24px",
+              "count": 2
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "400",
+              "count": 76
+            },
+            {
+              "value": "57",
+              "count": 4
+            },
+            {
+              "value": "55",
+              "count": 1
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#040404",
+              "count": 32
+            },
+            {
+              "value": "#ffffff",
+              "count": 28
+            },
+            {
+              "value": "#595a5a",
+              "count": 12
+            },
+            {
+              "value": "#3c3c3c",
+              "count": 4
+            },
+            {
+              "value": "#d8d9d9",
+              "count": 3
+            },
+            {
+              "value": "#ffffffcc",
+              "count": 1
+            },
+            {
+              "value": "#b1b3b3",
+              "count": 1
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#6262620d",
+              "count": 9
+            },
+            {
+              "value": "#ffffff0d",
+              "count": 6
+            },
+            {
+              "value": "#040404",
+              "count": 5
+            },
+            {
+              "value": "#ffffff",
+              "count": 4
+            },
+            {
+              "value": "#ffc700",
+              "count": 3
+            },
+            {
+              "value": "#ffffffcc",
+              "count": 3
+            },
+            {
+              "value": "#3c3c3c99",
+              "count": 3
+            },
+            {
+              "value": "#f4f4f4",
+              "count": 2
+            },
+            {
+              "value": "#d7d9d980",
+              "count": 2
+            },
+            {
+              "value": "#000000",
+              "count": 1
+            },
+            {
+              "value": "#d8d9d9",
+              "count": 1
+            },
+            {
+              "value": "#3b3b3bbd",
+              "count": 1
+            }
+          ],
+          "radii": [
+            {
+              "value": "4px",
+              "count": 14
+            },
+            {
+              "value": "8px",
+              "count": 11
+            },
+            {
+              "value": "6px",
+              "count": 6
+            },
+            {
+              "value": "9999px",
+              "count": 2
+            }
+          ],
+          "shadows": [],
+          "spacing": [
+            {
+              "value": "8px",
+              "count": 122
+            },
+            {
+              "value": "16px",
+              "count": 99
+            },
+            {
+              "value": "32px",
+              "count": 29
+            },
+            {
+              "value": "10px",
+              "count": 26
+            },
+            {
+              "value": "144px",
+              "count": 17
+            },
+            {
+              "value": "40px",
+              "count": 16
+            },
+            {
+              "value": "12px",
+              "count": 16
+            },
+            {
+              "value": "24px",
+              "count": 12
+            },
+            {
+              "value": "20px",
+              "count": 10
+            },
+            {
+              "value": "28px",
+              "count": 10
+            },
+            {
+              "value": "6px",
+              "count": 6
+            },
+            {
+              "value": "96px",
+              "count": 3
+            },
+            {
+              "value": "64px",
+              "count": 3
+            },
+            {
+              "value": "80px",
+              "count": 2
+            },
+            {
+              "value": "2px",
+              "count": 2
+            },
+            {
+              "value": "4px",
+              "count": 2
+            },
+            {
+              "value": "249px",
+              "count": 2
+            },
+            {
+              "value": "56px",
+              "count": 2
+            },
+            {
+              "value": "18px",
+              "count": 1
+            },
+            {
+              "value": "100px",
+              "count": 1
+            }
+          ],
+          "unique": {
+            "fontFamilies": 6,
+            "fontSizes": 10,
+            "textColors": 7,
+            "bgColors": 12,
+            "radii": 4,
+            "shadows": 0,
+            "spacing": 21
+          },
+          "bodySize": 16,
+          "maxHeading": 48,
+          "maxDisplay": 48,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [],
+        "perf": {
+          "lcp": 4628,
+          "cls": 0,
+          "lcpElement": null
+        }
+      },
+      "axe": null,
+      "ms": 15443
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "docHeight": 8467,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "scene": {
+        "hooked": false,
+        "waits": 0,
+        "timeouts": 0,
+        "maxMs": 0
+      },
+      "shots": {
+        "folds": [
+          "mobile/fold-01.png",
+          "mobile/fold-02.png",
+          "mobile/fold-03.png",
+          "mobile/fold-04.png",
+          "mobile/fold-05.png",
+          "mobile/fold-06.png",
+          "mobile/fold-07.png",
+          "mobile/fold-08.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-grid",
+            "file": "mobile/sections/01-grid.png",
+            "y": -58,
+            "h": 90
+          },
+          {
+            "name": "02-dark-bg-greyscale-dm-light",
+            "file": "mobile/sections/02-dark-bg-greyscale-dm-light.png",
+            "y": 0,
+            "h": 7401
+          },
+          {
+            "name": "03-flow-root",
+            "file": "mobile/sections/03-flow-root.png",
+            "y": 0,
+            "h": 7401
+          },
+          {
+            "name": "04-footer",
+            "file": "mobile/sections/04-footer.png",
+            "y": 7401,
+            "h": 1066
+          }
+        ],
+        "motion": [],
+        "holds": []
+      },
+      "console": [
+        {
+          "type": "warning",
+          "text": "Error with Permissions-Policy header: Unrecognized feature: 'bluetooth'."
+        },
+        {
+          "type": "warning",
+          "text": "[bird-sdk] bird sdk not initialized for bots"
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "[bird-sdk] sdk has not been initialized yet and using it in this state can lead to unexpected behavior. did you forget to call 'init' method?"
+        },
+        {
+          "type": "warning",
+          "text": "[bird-sdk] sdk has not been initialized yet and using it in this state can lead to unexpected behavior. did you forget to call 'init' method?"
+        },
+        {
+          "type": "warning",
+          "text": "[bird-sdk] sdk has not been initialized yet and using it in this state can lead to unexpected behavior. did you forget to call 'init' method?"
+        }
+      ],
+      "pageErrors": [],
+      "failedRequests": [
+        {
+          "url": "https://www.googletagmanager.com/f5g5yinejk6eoib.js?id=G-QDSSV1BGDB&gtm=4e6bi0&cx=c",
+          "failure": "net::ERR_BLOCKED_BY_ORB"
+        }
+      ],
+      "httpErrors": [],
+      "measure": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 8467
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [
+            {
+              "selector": "h2#_r_2_",
+              "text": "Store locator"
+            }
+          ],
+          "tapTargets": [
+            {
+              "selector": "div.grid.grid-cols-6 > div.hide-scrollbar.col-span-full:nth-of-type(2) > div.group.flex:nth-of-type(1) > a.flex.w-fit:nth-of-type(2)",
+              "w": 85,
+              "h": 18,
+              "text": "Earbuds"
+            },
+            {
+              "selector": "div.grid.grid-cols-6 > div.hide-scrollbar.col-span-full:nth-of-type(2) > div.group.flex:nth-of-type(2) > a.flex.w-fit:nth-of-type(2)",
+              "w": 110,
+              "h": 18,
+              "text": "Headphones"
+            },
+            {
+              "selector": "div.grid.grid-cols-6 > div.hide-scrollbar.col-span-full:nth-of-type(2) > div.group.flex:nth-of-type(3) > a.flex.w-fit:nth-of-type(2)",
+              "w": 76,
+              "h": 18,
+              "text": "Phones"
+            },
+            {
+              "selector": "div.grid.grid-cols-6 > div.hide-scrollbar.col-span-full:nth-of-type(2) > div.group.flex:nth-of-type(4) > a.flex.w-fit:nth-of-type(2)",
+              "w": 51,
+              "h": 18,
+              "text": "CMF"
+            },
+            {
+              "selector": "div.grid.grid-cols-6 > div.hide-scrollbar.col-span-full:nth-of-type(2) > div.group.flex:nth-of-type(1) > a.flex.w-fit:nth-of-type(2)",
+              "w": 135,
+              "h": 18,
+              "text": "Headphone (a)"
+            },
+            {
+              "selector": "div.grid.grid-cols-6 > div.hide-scrollbar.col-span-full:nth-of-type(2) > div.group.flex:nth-of-type(2) > a.flex.w-fit:nth-of-type(2)",
+              "w": 144,
+              "h": 18,
+              "text": "Phone (4a) Pro"
+            },
+            {
+              "selector": "div.grid.grid-cols-6 > div.hide-scrollbar.col-span-full:nth-of-type(2) > div.group.flex:nth-of-type(3) > a.flex.w-fit:nth-of-type(2)",
+              "w": 93,
+              "h": 18,
+              "text": "Ear (3a)"
+            },
+            {
+              "selector": "div.flex.flex-col > div.flex.flex-col:nth-of-type(2) > div.flex.flex-col > a.flex.w-fit",
+              "w": 84,
+              "h": 16,
+              "text": "Discover"
+            },
+            {
+              "selector": "div.flex.flex-col > div.flex.flex-col:nth-of-type(2) > div.flex.flex-col > a.flex.w-fit",
+              "w": 84,
+              "h": 16,
+              "text": "Discover"
+            },
+            {
+              "selector": "input#_R_1b34l5_",
+              "w": 18,
+              "h": 18,
+              "text": ""
+            },
+            {
+              "selector": "div.flex.w-full:nth-of-type(2) > nav.type-callout.mt-16:nth-of-type(1) > div.flex.flex-col > a.py-2.transition-opacity:nth-of-type(4)",
+              "w": 39,
+              "h": 20,
+              "text": "Legal"
+            },
+            {
+              "selector": "div.flex.w-full:nth-of-type(2) > nav.type-callout.mt-16:nth-of-type(2) > div.flex.flex-col > a.py-2.transition-opacity:nth-of-type(3)",
+              "w": 8,
+              "h": 28,
+              "text": "X"
+            }
+          ],
+          "tapAdvisory": 27,
+          "stickyObstruction": [],
+          "longLines": [],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [],
+          "placeholderText": [],
+          "images": {
+            "broken": [
+              "https://bat.bing.net/action/0?ti=343265322&tm=gtm002&Ver=2&mid=2573a4f3-387b-4058-a274-5a6"
+            ],
+            "missingAlt": [],
+            "upscaled": [],
+            "oversized": [],
+            "noDimensions": [],
+            "placeholder": [],
+            "neverLoaded": [],
+            "repeated": [
+              "thumbnail ×4"
+            ]
+          },
+          "imageCount": 15
+        },
+        "semantics": {
+          "title": "Nothing | UK",
+          "description": "Here at Nothing, we’re building a world where tech is fun again. Remember a time when every new product made you excited? We’re bringing that back.",
+          "lang": "en",
+          "viewportMeta": "width=device-width,initial-scale=1",
+          "ogImage": null,
+          "canonical": "https://nothing.tech/",
+          "favicon": true,
+          "h1Count": 1,
+          "headingSkips": [],
+          "landmarks": {
+            "main": 1,
+            "header": 1,
+            "nav": 3,
+            "footer": 1
+          },
+          "fakeButtons": []
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "geist mono variable",
+              "count": 27
+            },
+            {
+              "value": "ntype82-regular",
+              "count": 20
+            },
+            {
+              "value": "latteramonoll",
+              "count": 14
+            },
+            {
+              "value": "ndot-regular",
+              "count": 6
+            },
+            {
+              "value": "geist variable",
+              "count": 5
+            },
+            {
+              "value": "ndot-bold",
+              "count": 4
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "12px",
+              "count": 17
+            },
+            {
+              "value": "11px",
+              "count": 16
+            },
+            {
+              "value": "16px",
+              "count": 12
+            },
+            {
+              "value": "32px",
+              "count": 10
+            },
+            {
+              "value": "14px",
+              "count": 8
+            },
+            {
+              "value": "20px",
+              "count": 5
+            },
+            {
+              "value": "40px",
+              "count": 5
+            },
+            {
+              "value": "24px",
+              "count": 3
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "400",
+              "count": 71
+            },
+            {
+              "value": "57",
+              "count": 4
+            },
+            {
+              "value": "55",
+              "count": 1
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#ffffff",
+              "count": 28
+            },
+            {
+              "value": "#040404",
+              "count": 27
+            },
+            {
+              "value": "#595a5a",
+              "count": 12
+            },
+            {
+              "value": "#3c3c3c",
+              "count": 4
+            },
+            {
+              "value": "#d8d9d9",
+              "count": 3
+            },
+            {
+              "value": "#ffffffcc",
+              "count": 1
+            },
+            {
+              "value": "#b1b3b3",
+              "count": 1
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#6262620d",
+              "count": 9
+            },
+            {
+              "value": "#ffffff0d",
+              "count": 6
+            },
+            {
+              "value": "#040404",
+              "count": 5
+            },
+            {
+              "value": "#ffffff",
+              "count": 4
+            },
+            {
+              "value": "#ffc700",
+              "count": 3
+            },
+            {
+              "value": "#ffffffcc",
+              "count": 3
+            },
+            {
+              "value": "#3c3c3c99",
+              "count": 3
+            },
+            {
+              "value": "#f4f4f4",
+              "count": 2
+            },
+            {
+              "value": "#d7d9d980",
+              "count": 2
+            },
+            {
+              "value": "#000000",
+              "count": 1
+            },
+            {
+              "value": "#d8d9d9",
+              "count": 1
+            },
+            {
+              "value": "#3b3b3bbd",
+              "count": 1
+            }
+          ],
+          "radii": [
+            {
+              "value": "4px",
+              "count": 14
+            },
+            {
+              "value": "8px",
+              "count": 11
+            },
+            {
+              "value": "6px",
+              "count": 6
+            },
+            {
+              "value": "9999px",
+              "count": 2
+            }
+          ],
+          "shadows": [],
+          "spacing": [
+            {
+              "value": "16px",
+              "count": 123
+            },
+            {
+              "value": "8px",
+              "count": 122
+            },
+            {
+              "value": "10px",
+              "count": 26
+            },
+            {
+              "value": "32px",
+              "count": 24
+            },
+            {
+              "value": "20px",
+              "count": 17
+            },
+            {
+              "value": "12px",
+              "count": 16
+            },
+            {
+              "value": "96px",
+              "count": 15
+            },
+            {
+              "value": "24px",
+              "count": 8
+            },
+            {
+              "value": "40px",
+              "count": 7
+            },
+            {
+              "value": "4px",
+              "count": 4
+            },
+            {
+              "value": "14px",
+              "count": 4
+            },
+            {
+              "value": "80px",
+              "count": 2
+            },
+            {
+              "value": "2px",
+              "count": 2
+            },
+            {
+              "value": "64px",
+              "count": 2
+            },
+            {
+              "value": "221px",
+              "count": 2
+            },
+            {
+              "value": "56px",
+              "count": 2
+            },
+            {
+              "value": "18px",
+              "count": 1
+            },
+            {
+              "value": "50px",
+              "count": 1
+            },
+            {
+              "value": "144px",
+              "count": 1
+            }
+          ],
+          "unique": {
+            "fontFamilies": 6,
+            "fontSizes": 8,
+            "textColors": 7,
+            "bgColors": 12,
+            "radii": 4,
+            "shadows": 0,
+            "spacing": 19
+          },
+          "bodySize": 16,
+          "maxHeading": 32,
+          "maxDisplay": 40,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [],
+        "perf": {
+          "lcp": 420,
+          "cls": 0,
+          "lcpElement": "img"
+        }
+      },
+      "axe": null,
+      "ms": 13871
+    }
+  ]
+}

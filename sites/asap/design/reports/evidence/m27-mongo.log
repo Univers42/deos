@@ -1,0 +1,95 @@
+ Image ghcr.io/univers42/grobase-mongo-init:latest Pulling 
+ dd051e1b8c92 Already exists 0B
+ c63ba052720d Pulling fs layer 0B
+ bc25940f7710 Pulling fs layer 0B
+ bc25940f7710 Downloading 1.378kB
+ bc25940f7710 Downloading 3.314kB
+ bc25940f7710 Verifying Checksum 0B
+ bc25940f7710 Download complete 0B
+ c63ba052720d Downloading 540.7kB
+ c63ba052720d Downloading 2.163MB
+ c63ba052720d Downloading 3.785MB
+ c63ba052720d Downloading 5.407MB
+ c63ba052720d Downloading 7.029MB
+ c63ba052720d Downloading 8.651MB
+ c63ba052720d Downloading 10.27MB
+ c63ba052720d Downloading 11.35MB
+ c63ba052720d Downloading 12.96MB
+ c63ba052720d Downloading 14.58MB
+ c63ba052720d Downloading 16.21MB
+ c63ba052720d Downloading 17.83MB
+ c63ba052720d Downloading 19.45MB
+ c63ba052720d Downloading 21.06MB
+ c63ba052720d Downloading 22.67MB
+ c63ba052720d Downloading 24.29MB
+ c63ba052720d Downloading 25.91MB
+ c63ba052720d Downloading 27.53MB
+ c63ba052720d Downloading 29.16MB
+ c63ba052720d Downloading 30.78MB
+ c63ba052720d Downloading 31.85MB
+ c63ba052720d Downloading 33.46MB
+ c63ba052720d Downloading 35.08MB
+ c63ba052720d Downloading 36.71MB
+ c63ba052720d Downloading 38.33MB
+ c63ba052720d Downloading 39.95MB
+ c63ba052720d Downloading 41.57MB
+ c63ba052720d Downloading 42.63MB
+ c63ba052720d Downloading 44.24MB
+ c63ba052720d Downloading 45.86MB
+ c63ba052720d Downloading 47.48MB
+ c63ba052720d Downloading 49.11MB
+ c63ba052720d Downloading 50.73MB
+ c63ba052720d Downloading 52.35MB
+ c63ba052720d Downloading 52.88MB
+ c63ba052720d Downloading 54.49MB
+ c63ba052720d Downloading 56.12MB
+ c63ba052720d Downloading 57.74MB
+ c63ba052720d Downloading 59.36MB
+ c63ba052720d Downloading 60.98MB
+ c63ba052720d Downloading 62.6MB
+ c63ba052720d Downloading 63.68MB
+ c63ba052720d Downloading 65.3MB
+ c63ba052720d Downloading 66.92MB
+ c63ba052720d Verifying Checksum 0B
+ c63ba052720d Download complete 0B
+ c63ba052720d Extracting 557.1kB
+ c63ba052720d Extracting 16.15MB
+ c63ba052720d Extracting 29.52MB
+ c63ba052720d Extracting 37.32MB
+ c63ba052720d Extracting 54.03MB
+ c63ba052720d Extracting 65.18MB
+ c63ba052720d Extracting 67.26MB
+ c63ba052720d Pull complete 0B
+ bc25940f7710 Extracting 3.314kB
+ bc25940f7710 Extracting 3.314kB
+ bc25940f7710 Pull complete 0B
+ Image ghcr.io/univers42/grobase-mongo-init:latest Pulled 
+ Container mini-baas-mongo-init Creating 
+ Container mini-baas-mongo-init Created 
+ Container mini-baas-mongo-init Starting 
+ Container mini-baas-mongo-init Started 
+mongo-init: exited 0
+[0;36m[M27] conformance: mongodb[0m
+── conformance: mongodb ──
+  PASS  crud
+  PASS  upsert
+  PASS  batch
+  PASS  aggregate
+  PASS  filtering
+  PASS  introspect
+  PASS  ddl_round_trip
+  PASS  type_round_trip
+  PASS  probe
+  PASS  honesty
+  PASS  route_honesty
+  SKIP  transactions (descriptor: transactions=false)
+  SKIP  fk_introspect (no foreign keys on this engine)
+  SKIP  view_introspect (views not listed for this engine)
+  SKIP  type_round_trip/c_int (integer is created as a 64-bit column and described as bigint)
+  SKIP  type_round_trip/c_date (BSON has no date-only type, stored as a midnight-UTC Date)
+  SKIP  type_round_trip/c_uuid (stored as a string field, described as text)
+  SKIP  type_round_trip/c_time (BSON has no time type, stored and described as text)
+  → 11 passed, 7 skipped, 0 failed
+[0;32m[M27] PASS: mongodb conformance green[0m
+[0;32m[M27] ALL GATES GREEN — 1 engine(s) conform to their descriptors[0m
+=== exit mongodb 0

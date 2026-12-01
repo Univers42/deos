@@ -1,0 +1,264 @@
+{
+  "url": "https://vercel.com",
+  "capturedAt": "2026-12-01T19:38:38.712Z",
+  "census": {
+    "fontFamilies": [
+      {
+        "value": "geistsans",
+        "count": 159
+      },
+      {
+        "value": "geist mono",
+        "count": 5
+      }
+    ],
+    "fontSizes": [
+      {
+        "value": "14px",
+        "count": 122
+      },
+      {
+        "value": "16px",
+        "count": 15
+      },
+      {
+        "value": "24px",
+        "count": 11
+      },
+      {
+        "value": "56px",
+        "count": 5
+      },
+      {
+        "value": "11px",
+        "count": 5
+      },
+      {
+        "value": "13px",
+        "count": 4
+      },
+      {
+        "value": "64px",
+        "count": 1
+      },
+      {
+        "value": "12px",
+        "count": 1
+      }
+    ],
+    "fontWeights": [
+      {
+        "value": "400",
+        "count": 106
+      },
+      {
+        "value": "500",
+        "count": 38
+      },
+      {
+        "value": "450",
+        "count": 19
+      },
+      {
+        "value": "600",
+        "count": 1
+      }
+    ],
+    "textColors": [
+      {
+        "value": "#4d4d4d",
+        "count": 97
+      },
+      {
+        "value": "#171717",
+        "count": 56
+      },
+      {
+        "value": "#ffffff",
+        "count": 6
+      },
+      {
+        "value": "#8f8f8f",
+        "count": 3
+      },
+      {
+        "value": "#0072f5",
+        "count": 1
+      },
+      {
+        "value": "#0070f3",
+        "count": 1
+      }
+    ],
+    "bgColors": [
+      {
+        "value": "#ffffff",
+        "count": 12
+      },
+      {
+        "value": "#171717",
+        "count": 6
+      },
+      {
+        "value": "#fafafa",
+        "count": 4
+      },
+      {
+        "value": "#52aeffcc",
+        "count": 3
+      },
+      {
+        "value": "#f9f9f980",
+        "count": 1
+      },
+      {
+        "value": "#0070f3",
+        "count": 1
+      }
+    ],
+    "radii": [
+      {
+        "value": "33554400px",
+        "count": 12
+      },
+      {
+        "value": "6px",
+        "count": 7
+      },
+      {
+        "value": "8px",
+        "count": 3
+      },
+      {
+        "value": "20px",
+        "count": 3
+      }
+    ],
+    "shadows": [
+      {
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, #00000014 0px 0px 0px 1px, #0000000a 0px 2px 2px 0px, #fafafa 0px 0px 0px 1px",
+        "count": 5
+      },
+      {
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, #ebebeb 0px 0px 0px 1px",
+        "count": 3
+      },
+      {
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, #ffffff 0px 0px 0px 2px, #0072f5 0px 0px 0px 4px",
+        "count": 1
+      },
+      {
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, #0000002e 0px 1px 2px 0px inset, #00000024 0px 0px 24px 0px inset",
+        "count": 1
+      },
+      {
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, #00000014 0px 0px 0px 1px, #fafafa 0px 0px 0px 1px",
+        "count": 1
+      }
+    ],
+    "spacing": [
+      {
+        "value": "2px",
+        "count": 496
+      },
+      {
+        "value": "6px",
+        "count": 206
+      },
+      {
+        "value": "12px",
+        "count": 53
+      },
+      {
+        "value": "8px",
+        "count": 22
+      },
+      {
+        "value": "20px",
+        "count": 21
+      },
+      {
+        "value": "16px",
+        "count": 21
+      },
+      {
+        "value": "4px",
+        "count": 18
+      },
+      {
+        "value": "40px",
+        "count": 12
+      },
+      {
+        "value": "24px",
+        "count": 11
+      },
+      {
+        "value": "32px",
+        "count": 6
+      },
+      {
+        "value": "44px",
+        "count": 6
+      },
+      {
+        "value": "1px",
+        "count": 6
+      },
+      {
+        "value": "10px",
+        "count": 6
+      },
+      {
+        "value": "3px",
+        "count": 4
+      },
+      {
+        "value": "208px",
+        "count": 2
+      },
+      {
+        "value": "256px",
+        "count": 2
+      },
+      {
+        "value": "276px",
+        "count": 2
+      },
+      {
+        "value": "80px",
+        "count": 1
+      }
+    ],
+    "unique": {
+      "fontFamilies": 2,
+      "fontSizes": 8,
+      "textColors": 6,
+      "bgColors": 6,
+      "radii": 4,
+      "shadows": 5,
+      "spacing": 18
+    },
+    "bodySize": 14,
+    "maxHeading": 64,
+    "maxDisplay": 64,
+    "tokenAdherence": {
+      "colorUses": 0,
+      "offTokenUses": 0,
+      "offTokenRatio": null,
+      "offTokenColors": [],
+      "radiusUses": 0,
+      "offRadiusUses": 0
+    }
+  },
+  "tells": [
+    {
+      "id": "repetitive-grid",
+      "detail": "7 identical-size <li> items in nav > div.grid.gap-x-6 > div:nth-of-type(1) > ul.list-none.m-0"
+    },
+    {
+      "id": "repetitive-grid",
+      "detail": "7 identical-size <li> items in nav > div.grid.gap-x-6 > div:nth-of-type(1) > ul.list-none.m-0"
+    }
+  ]
+}

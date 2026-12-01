@@ -1,0 +1,1442 @@
+{
+  "runId": "linear",
+  "site": null,
+  "url": "https://linear.app",
+  "label": "reference",
+  "createdAt": "2026-12-01T19:36:36.235Z",
+  "browser": {
+    "version": "158.0.8127.18",
+    "executable": "playwright default"
+  },
+  "options": {
+    "viewports": [
+      "desktop",
+      "mobile"
+    ],
+    "freeze": false,
+    "reducedMotion": false,
+    "audit": true,
+    "axe": "none",
+    "motion": false
+  },
+  "contactSheet": "contact-sheet.png",
+  "motionSheets": {},
+  "holdsSheets": {},
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "mobile": false,
+      "docHeight": 9990,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "scene": {
+        "hooked": false,
+        "waits": 0,
+        "timeouts": 0,
+        "maxMs": 0
+      },
+      "shots": {
+        "folds": [
+          "desktop/fold-01.png",
+          "desktop/fold-02.png",
+          "desktop/fold-03.png",
+          "desktop/fold-04.png",
+          "desktop/fold-05.png",
+          "desktop/fold-06.png",
+          "desktop/fold-07.png",
+          "desktop/fold-08.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-7bwwmq-root",
+            "file": "desktop/sections/01-7bwwmq-root.png",
+            "y": 72,
+            "h": 9394
+          }
+        ],
+        "motion": [],
+        "holds": []
+      },
+      "console": [
+        {
+          "type": "warning",
+          "text": "The resource https://linear.app/cdn-cgi/imagedelivery/fO02fVwohEs9s9UHFwon6A/ce0b6650-6ef4-432b-7cb9-fb127d79f700/f=auto,fit=scale-down,metadata=none was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/ndmC6VjV.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/assets/web/mobile/hero.BF2BA1D8-0B68-4533-A36E-2A77527FE022.jpg was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BgWy7Ry5.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/B_o0UWrp.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/C9H-Il4Q.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/8jnCDKiR.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/CSS5Uy7F.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/CEoxykIG.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/xUK-KbCA.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/wkjBWeRN.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BacnMdq2.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/CJHe2QFv.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/DBLOnC2O.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BIEHfukH.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/UXxUUSul.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/Bw5hprQC.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BG6SI31Y.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/1JB2_akh.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/fonts/Tiempos/tiempos-headline-regular.woff2 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/CwDqXFSr.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://linear.app/cdn-cgi/imagedelivery/fO02fVwohEs9s9UHFwon6A/6aa7e186-c801-441e-db51-962bda3d4700/f=auto,fit=scale-down,metadata=none was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/Ct485xq8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BZUgkuWn.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/DqZG-Kol.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://linear.app/cdn-cgi/imagedelivery/fO02fVwohEs9s9UHFwon6A/73b4dc1e-fe1a-4d5e-86f9-194c393c6200/f=auto,fit=scale-down,metadata=none was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/um6Z0REl.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/DUD7fUh-.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BidLeFPM.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BK-W7yF8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/me_tBAbq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/CQwFzDOQ.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BLwuA93h.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/CJbDCdGG.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/CbW7-ce6.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/DLqU4A0l.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BPfN_n-v.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BY9UWHDh.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/CLFYElM_.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BZhROxbd.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://linear.app/cdn-cgi/imagedelivery/fO02fVwohEs9s9UHFwon6A/ad21a883-22a3-4a32-17a2-f2647febc300/f=auto,fit=scale-down,metadata=none was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BcuWEN6k.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/C6C3dg78.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/C-MmMTrh.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/ALttkZKF.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BEnvDWxB.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        }
+      ],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "measure": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "width": 1440,
+          "height": 9990
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [
+            {
+              "selector": "div:nth-of-type(1) > div.QI8oKG_container.Fzcv4W_inset:nth-of-type(5) > h1.gzhKHg.Fzcv4W_insetLarge > span.Fzcv4W_visuallyHidden:nth-of-type(2)",
+              "text": "The product development system for teams and agents"
+            },
+            {
+              "selector": "div.Jmh1Wq_inner > div.Jmh1Wq_legal.hide-laptop:nth-of-type(9) > div.Jmh1Wq_legalLinks.Fzcv4W_inset > a.Fzcv4W_visuallyHidden.I_mUeq_root:nth-of-type(4)",
+              "text": "DPA"
+            },
+            {
+              "selector": "div.Jmh1Wq_inner > div.Jmh1Wq_legal.hide-laptop:nth-of-type(9) > div.Jmh1Wq_legalLinks.Fzcv4W_inset > a.Fzcv4W_visuallyHidden.I_mUeq_root:nth-of-type(5)",
+              "text": "AUP"
+            }
+          ],
+          "tapTargets": [],
+          "tapAdvisory": 0,
+          "stickyObstruction": [],
+          "longLines": [],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [],
+          "placeholderText": [
+            "todo"
+          ],
+          "images": {
+            "broken": [],
+            "missingAlt": [],
+            "upscaled": [],
+            "oversized": [],
+            "noDimensions": [
+              "/cdn-cgi/imagedelivery/fO02fVwohEs9s9UHFwon6A/4552f8d7-6f37-4319-68b4-12654bef4e00/f=auto,",
+              "/cdn-cgi/imagedelivery/fO02fVwohEs9s9UHFwon6A/4552f8d7-6f37-4319-68b4-12654bef4e00/f=auto,",
+              "/cdn-cgi/imagedelivery/fO02fVwohEs9s9UHFwon6A/4552f8d7-6f37-4319-68b4-12654bef4e00/f=auto,",
+              "/cdn-cgi/imagedelivery/fO02fVwohEs9s9UHFwon6A/d0a00c69-e4c9-4e2f-cff9-ec1178dd7700/f=auto,"
+            ],
+            "placeholder": [],
+            "neverLoaded": [],
+            "repeated": []
+          },
+          "imageCount": 39
+        },
+        "semantics": {
+          "title": "Linear – The system for product development",
+          "description": "Purpose-built for planning and building products with AI agents.",
+          "lang": "en",
+          "viewportMeta": "width=device-width, height=device-height, initial-scale=1, viewport-fit=cover",
+          "ogImage": "https://linear.app/api/og/main?title=Linear&v=4",
+          "canonical": "https://linear.app",
+          "favicon": true,
+          "h1Count": 1,
+          "headingSkips": [
+            "h1 → h3 (\"Faster app launch\")"
+          ],
+          "landmarks": {
+            "main": 1,
+            "header": 0,
+            "nav": 2,
+            "footer": 1
+          },
+          "fakeButtons": []
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "inter variable",
+              "count": 460
+            },
+            {
+              "value": "berkeley mono",
+              "count": 185
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "12px",
+              "count": 197
+            },
+            {
+              "value": "14px",
+              "count": 181
+            },
+            {
+              "value": "13px",
+              "count": 129
+            },
+            {
+              "value": "15px",
+              "count": 65
+            },
+            {
+              "value": "10px",
+              "count": 26
+            },
+            {
+              "value": "18px",
+              "count": 20
+            },
+            {
+              "value": "48px",
+              "count": 7
+            },
+            {
+              "value": "16px",
+              "count": 6
+            },
+            {
+              "value": "24px",
+              "count": 4
+            },
+            {
+              "value": "64px",
+              "count": 3
+            },
+            {
+              "value": "11px",
+              "count": 3
+            },
+            {
+              "value": "32px",
+              "count": 2
+            },
+            {
+              "value": "20px",
+              "count": 1
+            },
+            {
+              "value": "72px",
+              "count": 1
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "400",
+              "count": 479
+            },
+            {
+              "value": "510",
+              "count": 142
+            },
+            {
+              "value": "500",
+              "count": 12
+            },
+            {
+              "value": "590",
+              "count": 8
+            },
+            {
+              "value": "300",
+              "count": 4
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#8a8f98",
+              "count": 183
+            },
+            {
+              "value": "#62666d",
+              "count": 131
+            },
+            {
+              "value": "#d0d6e0",
+              "count": 106
+            },
+            {
+              "value": "#e2e4e7",
+              "count": 81
+            },
+            {
+              "value": "#f79ce0",
+              "count": 41
+            },
+            {
+              "value": "#f7f8f8",
+              "count": 27
+            },
+            {
+              "value": "#f7bf8b",
+              "count": 22
+            },
+            {
+              "value": "#ffdf9f",
+              "count": 10
+            },
+            {
+              "value": "#83dcdc",
+              "count": 9
+            },
+            {
+              "value": "#08090a",
+              "count": 8
+            },
+            {
+              "value": "#8fa6ff",
+              "count": 8
+            },
+            {
+              "value": "#626366",
+              "count": 5
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#ffffff14",
+              "count": 36
+            },
+            {
+              "value": "#0f1011",
+              "count": 34
+            },
+            {
+              "value": "#00ff0a1a",
+              "count": 15
+            },
+            {
+              "value": "#ffffff05",
+              "count": 9
+            },
+            {
+              "value": "#08090a",
+              "count": 6
+            },
+            {
+              "value": "#2e2e32",
+              "count": 5
+            },
+            {
+              "value": "#000000",
+              "count": 5
+            },
+            {
+              "value": "#161718",
+              "count": 4
+            },
+            {
+              "value": "#4ea7fc",
+              "count": 4
+            },
+            {
+              "value": "#f54e4e1a",
+              "count": 4
+            },
+            {
+              "value": "#2aaa4712",
+              "count": 4
+            },
+            {
+              "value": "#ffffff0d",
+              "count": 3
+            }
+          ],
+          "radii": [
+            {
+              "value": "9999px",
+              "count": 49
+            },
+            {
+              "value": "50px",
+              "count": 28
+            },
+            {
+              "value": "9px",
+              "count": 18
+            },
+            {
+              "value": "12px",
+              "count": 16
+            },
+            {
+              "value": "8px",
+              "count": 15
+            },
+            {
+              "value": "4px",
+              "count": 9
+            },
+            {
+              "value": "2px",
+              "count": 8
+            },
+            {
+              "value": "6px",
+              "count": 8
+            },
+            {
+              "value": "16px",
+              "count": 3
+            },
+            {
+              "value": "22px",
+              "count": 2
+            },
+            {
+              "value": "24px",
+              "count": 1
+            },
+            {
+              "value": "3px",
+              "count": 1
+            }
+          ],
+          "shadows": [
+            {
+              "value": "#00000033 0px 0px 0px 1px",
+              "count": 8
+            },
+            {
+              "value": "#00000033 0px 0px 12px 0px inset",
+              "count": 7
+            },
+            {
+              "value": "#00000040 0px 2px 32px 0px",
+              "count": 5
+            },
+            {
+              "value": "#ffffff14 0px 0px 0px 0.5px inset",
+              "count": 5
+            },
+            {
+              "value": "#ffffff0d 0px 0px 0px 1px inset",
+              "count": 4
+            },
+            {
+              "value": "#23252a 0px 0px 0px 1px inset",
+              "count": 3
+            }
+          ],
+          "spacing": [
+            {
+              "value": "8px",
+              "count": 293
+            },
+            {
+              "value": "4px",
+              "count": 222
+            },
+            {
+              "value": "6px",
+              "count": 188
+            },
+            {
+              "value": "32px",
+              "count": 164
+            },
+            {
+              "value": "12px",
+              "count": 101
+            },
+            {
+              "value": "10px",
+              "count": 72
+            },
+            {
+              "value": "7px",
+              "count": 43
+            },
+            {
+              "value": "14px",
+              "count": 33
+            },
+            {
+              "value": "2px",
+              "count": 28
+            },
+            {
+              "value": "16px",
+              "count": 27
+            },
+            {
+              "value": "24px",
+              "count": 23
+            },
+            {
+              "value": "11px",
+              "count": 22
+            },
+            {
+              "value": "5px",
+              "count": 21
+            },
+            {
+              "value": "1px",
+              "count": 16
+            },
+            {
+              "value": "28px",
+              "count": 15
+            },
+            {
+              "value": "36px",
+              "count": 15
+            },
+            {
+              "value": "20px",
+              "count": 14
+            },
+            {
+              "value": "3px",
+              "count": 12
+            },
+            {
+              "value": "19px",
+              "count": 10
+            },
+            {
+              "value": "48px",
+              "count": 9
+            }
+          ],
+          "unique": {
+            "fontFamilies": 2,
+            "fontSizes": 14,
+            "textColors": 18,
+            "bgColors": 32,
+            "radii": 12,
+            "shadows": 14,
+            "spacing": 51
+          },
+          "bodySize": 15,
+          "maxHeading": 72,
+          "maxDisplay": 72,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "color-noise",
+            "detail": "10 saturated boxes across 4 hue families"
+          },
+          {
+            "id": "repetitive-grid",
+            "detail": "6 identical-size <div> items in section.b-30Va_root.b-30Va_rootHomepage:nth-of-type(2) > div.b-30Va_footer.hide-mobile:nth-of-type(3) > div.Fzcv4W_inset.b-30Va_footerContent:nth-of-type(2) > div.M31rWW_ingredients:nth-of-type(2)"
+          }
+        ],
+        "perf": {
+          "lcp": 22400,
+          "cls": 0,
+          "lcpElement": "img"
+        }
+      },
+      "axe": null,
+      "ms": 24892
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "docHeight": 5936,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "scene": {
+        "hooked": false,
+        "waits": 0,
+        "timeouts": 0,
+        "maxMs": 0
+      },
+      "shots": {
+        "folds": [
+          "mobile/fold-01.png",
+          "mobile/fold-02.png",
+          "mobile/fold-03.png",
+          "mobile/fold-04.png",
+          "mobile/fold-05.png",
+          "mobile/fold-06.png",
+          "mobile/fold-07.png",
+          "mobile/fold-08.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-7bwwmq-root",
+            "file": "mobile/sections/01-7bwwmq-root.png",
+            "y": 64,
+            "h": 4934
+          }
+        ],
+        "motion": [],
+        "holds": []
+      },
+      "console": [
+        {
+          "type": "warning",
+          "text": "The resource https://linear.app/cdn-cgi/imagedelivery/fO02fVwohEs9s9UHFwon6A/ce0b6650-6ef4-432b-7cb9-fb127d79f700/f=auto,fit=scale-down,metadata=none was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/ndmC6VjV.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BgWy7Ry5.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/B_o0UWrp.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/C9H-Il4Q.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/8jnCDKiR.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/CSS5Uy7F.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/CEoxykIG.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/wkjBWeRN.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/xUK-KbCA.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BacnMdq2.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/CJHe2QFv.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/DBLOnC2O.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BIEHfukH.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/UXxUUSul.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/Bw5hprQC.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BG6SI31Y.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/1JB2_akh.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/fonts/Tiempos/tiempos-headline-regular.woff2 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/CwDqXFSr.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://linear.app/cdn-cgi/imagedelivery/fO02fVwohEs9s9UHFwon6A/6aa7e186-c801-441e-db51-962bda3d4700/f=auto,fit=scale-down,metadata=none was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/Ct485xq8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BZUgkuWn.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://linear.app/cdn-cgi/imagedelivery/fO02fVwohEs9s9UHFwon6A/73b4dc1e-fe1a-4d5e-86f9-194c393c6200/f=auto,fit=scale-down,metadata=none was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/um6Z0REl.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/DUD7fUh-.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BidLeFPM.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BK-W7yF8.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/me_tBAbq.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/CQwFzDOQ.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BLwuA93h.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/CJbDCdGG.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/CbW7-ce6.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/DLqU4A0l.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/assets/web/mobile/hero@2x.AEB6F0F0-AEE7-4B23-927B-DCD35EB3E984.jpg was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BPfN_n-v.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BY9UWHDh.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/CLFYElM_.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BZhROxbd.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://linear.app/cdn-cgi/imagedelivery/fO02fVwohEs9s9UHFwon6A/ad21a883-22a3-4a32-17a2-f2647febc300/f=auto,fit=scale-down,metadata=none was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BcuWEN6k.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/C6C3dg78.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/C-MmMTrh.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/ALttkZKF.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://static.linear.app/web/_next/static/css/BEnvDWxB.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        }
+      ],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "measure": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 5936
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [
+            {
+              "selector": "div:nth-of-type(1) > div.QI8oKG_container.Fzcv4W_inset:nth-of-type(5) > h1.gzhKHg.Fzcv4W_insetLarge > span.Fzcv4W_visuallyHidden:nth-of-type(2)",
+              "text": "The product development system for teams and agents"
+            }
+          ],
+          "tapTargets": [
+            {
+              "selector": "button#base-ui-_R_1lcla90qt9j6l5a_",
+              "w": 49,
+              "h": 14,
+              "text": "Linear"
+            },
+            {
+              "selector": "nav.Mmx1Wq_sidebar > div.ImRUSq_root.ImRUSq_align-center:nth-of-type(1) > div.ImRUSq_root > button.Mmx1Wq_searchButton:nth-of-type(1)",
+              "w": 14,
+              "h": 14,
+              "text": ""
+            },
+            {
+              "selector": "nav.Mmx1Wq_sidebar > div.ImRUSq_root.ImRUSq_align-center:nth-of-type(1) > div.ImRUSq_root > button.Mmx1Wq_newIssueButton:nth-of-type(2)",
+              "w": 14,
+              "h": 14,
+              "text": ""
+            },
+            {
+              "selector": "nav.Mmx1Wq_sidebar > div:nth-of-type(3) > div.Mmx1Wq_navItems:nth-of-type(1) > button.Mmx1Wq_navItem:nth-of-type(1)",
+              "w": 104,
+              "h": 14,
+              "text": "Pulse"
+            },
+            {
+              "selector": "nav.Mmx1Wq_sidebar > div:nth-of-type(3) > div.Mmx1Wq_navItems:nth-of-type(1) > button.Mmx1Wq_navItem:nth-of-type(2)",
+              "w": 104,
+              "h": 14,
+              "text": "Inbox"
+            },
+            {
+              "selector": "nav.Mmx1Wq_sidebar > div:nth-of-type(3) > div.Mmx1Wq_navItems:nth-of-type(1) > button.Mmx1Wq_navItem:nth-of-type(3)",
+              "w": 104,
+              "h": 14,
+              "text": "My issues"
+            },
+            {
+              "selector": "nav.Mmx1Wq_sidebar > div:nth-of-type(3) > div.Mmx1Wq_navItems:nth-of-type(1) > button.Mmx1Wq_navItem:nth-of-type(4)",
+              "w": 104,
+              "h": 14,
+              "text": "Reviews"
+            },
+            {
+              "selector": "div.WS84WW_frame > nav.Mmx1Wq_sidebar > div:nth-of-type(3) > button.Mmx1Wq_navItem.Mmx1Wq_collapsible:nth-of-type(1)",
+              "w": 104,
+              "h": 12,
+              "text": "Workspace"
+            },
+            {
+              "selector": "nav.Mmx1Wq_sidebar > div:nth-of-type(3) > div.Mmx1Wq_navItems:nth-of-type(3) > button.Mmx1Wq_navItem:nth-of-type(1)",
+              "w": 104,
+              "h": 14,
+              "text": "Initiatives"
+            },
+            {
+              "selector": "nav.Mmx1Wq_sidebar > div:nth-of-type(3) > div.Mmx1Wq_navItems:nth-of-type(3) > button.Mmx1Wq_navItem:nth-of-type(2)",
+              "w": 104,
+              "h": 14,
+              "text": "Projects"
+            },
+            {
+              "selector": "nav.Mmx1Wq_sidebar > div:nth-of-type(3) > div.Mmx1Wq_navItems:nth-of-type(3) > button.Mmx1Wq_navItem:nth-of-type(3)",
+              "w": 104,
+              "h": 14,
+              "text": "More"
+            },
+            {
+              "selector": "div.WS84WW_frame > nav.Mmx1Wq_sidebar > div:nth-of-type(3) > button.Mmx1Wq_navItem.Mmx1Wq_collapsible:nth-of-type(2)",
+              "w": 104,
+              "h": 12,
+              "text": "Favorites"
+            }
+          ],
+          "tapAdvisory": 55,
+          "stickyObstruction": [],
+          "longLines": [],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [],
+          "placeholderText": [
+            "todo"
+          ],
+          "images": {
+            "broken": [],
+            "missingAlt": [],
+            "upscaled": [],
+            "oversized": [],
+            "noDimensions": [
+              "/cdn-cgi/imagedelivery/fO02fVwohEs9s9UHFwon6A/4552f8d7-6f37-4319-68b4-12654bef4e00/f=auto,"
+            ],
+            "placeholder": [],
+            "neverLoaded": [
+              "/cdn-cgi/imagedelivery/fO02fVwohEs9s9UHFwon6A/c8aeedda-7726-4a4f-226a-f573f85d8d00/f=auto,",
+              "/cdn-cgi/imagedelivery/fO02fVwohEs9s9UHFwon6A/580cd9c0-2770-4fe4-1ad2-95c76fc6f000/f=auto,"
+            ],
+            "repeated": [
+              "f=auto,fit=scale-down,metadata=none ×3"
+            ]
+          },
+          "imageCount": 39
+        },
+        "semantics": {
+          "title": "Linear – The system for product development",
+          "description": "Purpose-built for planning and building products with AI agents.",
+          "lang": "en",
+          "viewportMeta": "width=device-width, height=device-height, initial-scale=1, viewport-fit=cover",
+          "ogImage": "https://linear.app/api/og/main?title=Linear&v=4",
+          "canonical": "https://linear.app",
+          "favicon": true,
+          "h1Count": 1,
+          "headingSkips": [
+            "h1 → h3 (\"Faster app launch\")"
+          ],
+          "landmarks": {
+            "main": 1,
+            "header": 0,
+            "nav": 2,
+            "footer": 1
+          },
+          "fakeButtons": []
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "inter variable",
+              "count": 197
+            },
+            {
+              "value": "berkeley mono",
+              "count": 5
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "12px",
+              "count": 75
+            },
+            {
+              "value": "13px",
+              "count": 71
+            },
+            {
+              "value": "15px",
+              "count": 19
+            },
+            {
+              "value": "14px",
+              "count": 9
+            },
+            {
+              "value": "24px",
+              "count": 9
+            },
+            {
+              "value": "38px",
+              "count": 6
+            },
+            {
+              "value": "11px",
+              "count": 5
+            },
+            {
+              "value": "16px",
+              "count": 4
+            },
+            {
+              "value": "10px",
+              "count": 3
+            },
+            {
+              "value": "20px",
+              "count": 1
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "400",
+              "count": 123
+            },
+            {
+              "value": "510",
+              "count": 63
+            },
+            {
+              "value": "590",
+              "count": 8
+            },
+            {
+              "value": "500",
+              "count": 4
+            },
+            {
+              "value": "300",
+              "count": 4
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#8a8f98",
+              "count": 70
+            },
+            {
+              "value": "#d0d6e0",
+              "count": 50
+            },
+            {
+              "value": "#62666d",
+              "count": 38
+            },
+            {
+              "value": "#f7f8f8",
+              "count": 25
+            },
+            {
+              "value": "#08090a",
+              "count": 11
+            },
+            {
+              "value": "#949496",
+              "count": 3
+            },
+            {
+              "value": "#ffffff",
+              "count": 1
+            },
+            {
+              "value": "#27a644",
+              "count": 1
+            },
+            {
+              "value": "#f34e52",
+              "count": 1
+            },
+            {
+              "value": "#555557",
+              "count": 1
+            },
+            {
+              "value": "#6d78d5",
+              "count": 1
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#ffffff05",
+              "count": 6
+            },
+            {
+              "value": "#0f1011",
+              "count": 5
+            },
+            {
+              "value": "#ffffff14",
+              "count": 5
+            },
+            {
+              "value": "#161718",
+              "count": 4
+            },
+            {
+              "value": "#000000",
+              "count": 4
+            },
+            {
+              "value": "#ffffff0d",
+              "count": 3
+            },
+            {
+              "value": "#08090a",
+              "count": 2
+            },
+            {
+              "value": "#5e6ad2",
+              "count": 2
+            },
+            {
+              "value": "#e5e5e6",
+              "count": 2
+            },
+            {
+              "value": "#090a0b",
+              "count": 1
+            },
+            {
+              "value": "#101112",
+              "count": 1
+            },
+            {
+              "value": "#121414",
+              "count": 1
+            }
+          ],
+          "radii": [
+            {
+              "value": "9999px",
+              "count": 11
+            },
+            {
+              "value": "8px",
+              "count": 8
+            },
+            {
+              "value": "6px",
+              "count": 8
+            },
+            {
+              "value": "50px",
+              "count": 7
+            },
+            {
+              "value": "12px",
+              "count": 3
+            },
+            {
+              "value": "4px",
+              "count": 3
+            },
+            {
+              "value": "16px",
+              "count": 3
+            },
+            {
+              "value": "2px",
+              "count": 2
+            },
+            {
+              "value": "9px",
+              "count": 2
+            },
+            {
+              "value": "24px",
+              "count": 1
+            }
+          ],
+          "shadows": [
+            {
+              "value": "#ffffff0d 0px 0px 0px 1px inset",
+              "count": 4
+            },
+            {
+              "value": "#00000033 0px 0px 0px 1px",
+              "count": 4
+            },
+            {
+              "value": "rgba(0, 0, 0, 0) 0px 8px 2px 0px, #00000003 0px 5px 2px 0px, #0000000a 0px 3px 2px 0px, #00000012 0px 1px 1px 0px, #00000014 0px 0px 1px 0px",
+              "count": 2
+            },
+            {
+              "value": "#0000000f 0px 4px 4px -1px, #0000001f 0px 1px 1px 0px",
+              "count": 2
+            },
+            {
+              "value": "#00000033 0px 0px 0px 2px",
+              "count": 1
+            },
+            {
+              "value": "#00000040 0px 2px 32px 0px",
+              "count": 1
+            }
+          ],
+          "spacing": [
+            {
+              "value": "8px",
+              "count": 134
+            },
+            {
+              "value": "6px",
+              "count": 80
+            },
+            {
+              "value": "4px",
+              "count": 50
+            },
+            {
+              "value": "7px",
+              "count": 39
+            },
+            {
+              "value": "12px",
+              "count": 36
+            },
+            {
+              "value": "16px",
+              "count": 33
+            },
+            {
+              "value": "2px",
+              "count": 28
+            },
+            {
+              "value": "24px",
+              "count": 20
+            },
+            {
+              "value": "30px",
+              "count": 17
+            },
+            {
+              "value": "10px",
+              "count": 14
+            },
+            {
+              "value": "20px",
+              "count": 13
+            },
+            {
+              "value": "1px",
+              "count": 12
+            },
+            {
+              "value": "3px",
+              "count": 12
+            },
+            {
+              "value": "5px",
+              "count": 12
+            },
+            {
+              "value": "40px",
+              "count": 11
+            },
+            {
+              "value": "28px",
+              "count": 10
+            },
+            {
+              "value": "11px",
+              "count": 9
+            },
+            {
+              "value": "14px",
+              "count": 7
+            },
+            {
+              "value": "48px",
+              "count": 5
+            },
+            {
+              "value": "23px",
+              "count": 4
+            }
+          ],
+          "unique": {
+            "fontFamilies": 2,
+            "fontSizes": 10,
+            "textColors": 11,
+            "bgColors": 20,
+            "radii": 10,
+            "shadows": 10,
+            "spacing": 37
+          },
+          "bodySize": 15,
+          "maxHeading": 38,
+          "maxDisplay": 38,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "repetitive-grid",
+            "detail": "6 identical-size <li> items in div.Jmh1Wq_wrapper > div.Jmh1Wq_inner > div.Jmh1Wq_section:nth-of-type(2) > ul.Jmh1Wq_sectionList"
+          }
+        ],
+        "perf": {
+          "lcp": 16456,
+          "cls": 0,
+          "lcpElement": "img"
+        }
+      },
+      "axe": null,
+      "ms": 17432
+    }
+  ]
+}

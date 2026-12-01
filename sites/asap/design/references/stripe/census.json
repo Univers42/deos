@@ -1,0 +1,380 @@
+{
+  "url": "https://stripe.com",
+  "capturedAt": "2026-12-01T19:38:09.970Z",
+  "census": {
+    "fontFamilies": [
+      {
+        "value": "sohne-var",
+        "count": 691
+      },
+      {
+        "value": "sourcecodepro",
+        "count": 40
+      }
+    ],
+    "fontSizes": [
+      {
+        "value": "16px",
+        "count": 196
+      },
+      {
+        "value": "10px",
+        "count": 193
+      },
+      {
+        "value": "11px",
+        "count": 82
+      },
+      {
+        "value": "14px",
+        "count": 57
+      },
+      {
+        "value": "12px",
+        "count": 45
+      },
+      {
+        "value": "9px",
+        "count": 38
+      },
+      {
+        "value": "26px",
+        "count": 26
+      },
+      {
+        "value": "8px",
+        "count": 23
+      },
+      {
+        "value": "22px",
+        "count": 20
+      },
+      {
+        "value": "18px",
+        "count": 12
+      },
+      {
+        "value": "32px",
+        "count": 11
+      },
+      {
+        "value": "8.5px",
+        "count": 5
+      },
+      {
+        "value": "13px",
+        "count": 5
+      },
+      {
+        "value": "44px",
+        "count": 4
+      },
+      {
+        "value": "48px",
+        "count": 4
+      },
+      {
+        "value": "34px",
+        "count": 4
+      },
+      {
+        "value": "15px",
+        "count": 3
+      },
+      {
+        "value": "56px",
+        "count": 1
+      },
+      {
+        "value": "21px",
+        "count": 1
+      },
+      {
+        "value": "20px",
+        "count": 1
+      }
+    ],
+    "fontWeights": [
+      {
+        "value": "300",
+        "count": 424
+      },
+      {
+        "value": "400",
+        "count": 271
+      },
+      {
+        "value": "500",
+        "count": 35
+      },
+      {
+        "value": "700",
+        "count": 1
+      }
+    ],
+    "textColors": [
+      {
+        "value": "#061b31",
+        "count": 215
+      },
+      {
+        "value": "#50617a",
+        "count": 199
+      },
+      {
+        "value": "#64748d",
+        "count": 82
+      },
+      {
+        "value": "#ffffff",
+        "count": 53
+      },
+      {
+        "value": "#533afd",
+        "count": 44
+      },
+      {
+        "value": "#273951",
+        "count": 16
+      },
+      {
+        "value": "#3c4f69",
+        "count": 16
+      },
+      {
+        "value": "#1a2c44",
+        "count": 14
+      },
+      {
+        "value": "#f2f7fe",
+        "count": 13
+      },
+      {
+        "value": "#3f3f3f",
+        "count": 8
+      },
+      {
+        "value": "#7d8ba4",
+        "count": 7
+      },
+      {
+        "value": "#108c3d",
+        "count": 7
+      }
+    ],
+    "bgColors": [
+      {
+        "value": "#ffffff",
+        "count": 43
+      },
+      {
+        "value": "#f8fafd",
+        "count": 17
+      },
+      {
+        "value": "#e5edf5",
+        "count": 16
+      },
+      {
+        "value": "#533afd",
+        "count": 13
+      },
+      {
+        "value": "#2c2484",
+        "count": 9
+      },
+      {
+        "value": "#14be5533",
+        "count": 7
+      },
+      {
+        "value": "#fffafd",
+        "count": 4
+      },
+      {
+        "value": "#122054",
+        "count": 4
+      },
+      {
+        "value": "#f8fbfd73",
+        "count": 3
+      },
+      {
+        "value": "#ffffff61",
+        "count": 3
+      },
+      {
+        "value": "#e2e4ff",
+        "count": 3
+      },
+      {
+        "value": "#e8e9ff",
+        "count": 3
+      }
+    ],
+    "radii": [
+      {
+        "value": "4px",
+        "count": 100
+      },
+      {
+        "value": "6px",
+        "count": 68
+      },
+      {
+        "value": "16px",
+        "count": 3
+      },
+      {
+        "value": "5px",
+        "count": 3
+      },
+      {
+        "value": "10px",
+        "count": 1
+      }
+    ],
+    "shadows": [
+      {
+        "value": "#04042840 0px 14.088px 21.132px -14.088px, #0000001a 0px 8.453px 16.906px -8.453px",
+        "count": 5
+      },
+      {
+        "value": "#34345c40 0px 30px 45px -30px, #0000001a 0px 18px 36px -18px",
+        "count": 4
+      },
+      {
+        "value": "#1a1a1a14 0px 15px 35px 0px",
+        "count": 3
+      },
+      {
+        "value": "#1111110f 0px 3px 6px 0px",
+        "count": 3
+      },
+      {
+        "value": "#0000001a 0px 2px 5px 0px",
+        "count": 3
+      },
+      {
+        "value": "#31315a1f 0px 16px 32px 0px",
+        "count": 2
+      }
+    ],
+    "spacing": [
+      {
+        "value": "8px",
+        "count": 281
+      },
+      {
+        "value": "16px",
+        "count": 247
+      },
+      {
+        "value": "12px",
+        "count": 136
+      },
+      {
+        "value": "6px",
+        "count": 118
+      },
+      {
+        "value": "4px",
+        "count": 103
+      },
+      {
+        "value": "24px",
+        "count": 100
+      },
+      {
+        "value": "32px",
+        "count": 80
+      },
+      {
+        "value": "10px",
+        "count": 41
+      },
+      {
+        "value": "64px",
+        "count": 36
+      },
+      {
+        "value": "20px",
+        "count": 35
+      },
+      {
+        "value": "2px",
+        "count": 35
+      },
+      {
+        "value": "11px",
+        "count": 27
+      },
+      {
+        "value": "14px",
+        "count": 26
+      },
+      {
+        "value": "40px",
+        "count": 24
+      },
+      {
+        "value": "15px",
+        "count": 23
+      },
+      {
+        "value": "1px",
+        "count": 20
+      },
+      {
+        "value": "18px",
+        "count": 18
+      },
+      {
+        "value": "7px",
+        "count": 16
+      },
+      {
+        "value": "5px",
+        "count": 12
+      },
+      {
+        "value": "96px",
+        "count": 11
+      }
+    ],
+    "unique": {
+      "fontFamilies": 2,
+      "fontSizes": 20,
+      "textColors": 33,
+      "bgColors": 34,
+      "radii": 5,
+      "shadows": 13,
+      "spacing": 38
+    },
+    "bodySize": 18,
+    "maxHeading": 56,
+    "maxDisplay": 56,
+    "tokenAdherence": {
+      "colorUses": 0,
+      "offTokenUses": 0,
+      "offTokenRatio": null,
+      "offTokenColors": [],
+      "radiusUses": 0,
+      "offRadiusUses": 0
+    }
+  },
+  "tells": [
+    {
+      "id": "color-noise",
+      "detail": "30 saturated boxes across 4 hue families"
+    },
+    {
+      "id": "repetitive-grid",
+      "detail": "36 identical-size <li> items in div.section-container.hero-logo-section:nth-of-type(3) > div.logo-carousel > div.logo-carousel__marquee-container > ul.logo-carousel__marquee"
+    },
+    {
+      "id": "repetitive-grid",
+      "detail": "36 identical-size <li> items in div.section-container.hero-logo-section:nth-of-type(3) > div.logo-carousel > div.logo-carousel__marquee-container > ul.logo-carousel__marquee"
+    }
+  ]
+}

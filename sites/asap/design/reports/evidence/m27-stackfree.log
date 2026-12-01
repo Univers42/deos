@@ -1,0 +1,105 @@
+=== sqlite
+[0;36m[M27] conformance: sqlite[0m
+── conformance: sqlite ──
+  PASS  crud
+  PASS  upsert
+  PASS  batch
+  PASS  aggregate
+  PASS  filtering
+  PASS  introspect
+  PASS  fk_introspect
+  PASS  ddl_round_trip
+  PASS  type_round_trip
+  PASS  probe
+  PASS  honesty
+  PASS  route_honesty
+  SKIP  transactions (descriptor: transactions=false)
+  SKIP  view_introspect (views not listed for this engine)
+  SKIP  type_round_trip/c_big (SQLite stores it under a type affinity, so the described type is the affinity)
+  SKIP  type_round_trip/c_bool (SQLite stores it under a type affinity, so the described type is the affinity)
+  SKIP  type_round_trip/c_date (SQLite stores it under a type affinity, so the described type is the affinity)
+  SKIP  type_round_trip/c_ts (SQLite stores it under a type affinity, so the described type is the affinity)
+  SKIP  type_round_trip/c_json (SQLite stores it under a type affinity, so the described type is the affinity)
+  SKIP  type_round_trip/c_uuid (SQLite stores it under a type affinity, so the described type is the affinity)
+  SKIP  type_round_trip/c_time (SQLite stores it under a type affinity, so the described type is the affinity)
+  → 12 passed, 9 skipped, 0 failed
+[0;32m[M27] PASS: sqlite conformance green[0m
+[0;32m[M27] ALL GATES GREEN — 1 engine(s) conform to their descriptors[0m
+=== exit sqlite 0
+=== http
+Unable to find image 'python:3.12-alpine' locally
+3.12-alpine: Pulling from library/python
+881fc932939e: Already exists
+aa121b1b1cdb: Pulling fs layer
+113b91713f05: Pulling fs layer
+cc36311dc778: Pulling fs layer
+cc36311dc778: Verifying Checksum
+cc36311dc778: Download complete
+aa121b1b1cdb: Verifying Checksum
+aa121b1b1cdb: Pull complete
+113b91713f05: Verifying Checksum
+113b91713f05: Download complete
+113b91713f05: Pull complete
+cc36311dc778: Pull complete
+Digest: sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89
+Status: Downloaded newer image for python:3.12-alpine
+[0;36m[M27] conformance: http[0m
+── conformance: http ──
+  PASS  crud
+  PASS  upsert
+  PASS  filtering
+  PASS  probe
+  PASS  honesty
+  PASS  route_honesty
+  SKIP  batch (descriptor: batch=false)
+  SKIP  aggregate (descriptor: aggregate=false)
+  SKIP  transactions (descriptor: transactions=false)
+  SKIP  introspect (descriptor: introspect=false)
+  SKIP  ddl_round_trip (descriptor: schema_ddl or introspect=false)
+  SKIP  type_round_trip (descriptor: schema_ddl or introspect=false)
+  → 6 passed, 6 skipped, 0 failed
+[0;32m[M27] PASS: http conformance green[0m
+[0;32m[M27] ALL GATES GREEN — 1 engine(s) conform to their descriptors[0m
+=== exit http 0
+=== dynamodb
+Unable to find image 'amazon/dynamodb-local:latest' locally
+latest: Pulling from amazon/dynamodb-local
+7234d0a9b6ba: Pulling fs layer
+911d6da19f57: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+98f6bd69f95b: Pulling fs layer
+98f6bd69f95b: Waiting
+4f4fb700ef54: Verifying Checksum
+4f4fb700ef54: Download complete
+98f6bd69f95b: Verifying Checksum
+98f6bd69f95b: Download complete
+7234d0a9b6ba: Verifying Checksum
+7234d0a9b6ba: Download complete
+7234d0a9b6ba: Pull complete
+911d6da19f57: Verifying Checksum
+911d6da19f57: Download complete
+911d6da19f57: Pull complete
+4f4fb700ef54: Pull complete
+98f6bd69f95b: Pull complete
+Digest: sha256:6ada631ec7aa5fc83446855eb17233e3dad184fec47477e8140c6c569cfe0c86
+Status: Downloaded newer image for amazon/dynamodb-local:latest
+[0;36m[M27] conformance: dynamodb[0m
+── conformance: dynamodb ──
+  PASS  crud
+  PASS  upsert
+  PASS  batch
+  PASS  filtering
+  PASS  transactions
+  PASS  introspect
+  PASS  probe
+  PASS  honesty
+  PASS  route_honesty
+  SKIP  aggregate (descriptor: aggregate=false)
+  SKIP  fk_introspect (no foreign keys on this engine)
+  SKIP  view_introspect (views not listed for this engine)
+  SKIP  ddl_round_trip (descriptor: schema_ddl or introspect=false)
+  SKIP  type_round_trip (descriptor: schema_ddl or introspect=false)
+  → 9 passed, 5 skipped, 0 failed
+[0;32m[M27] PASS: dynamodb conformance green[0m
+[0;32m[M27] ALL GATES GREEN — 1 engine(s) conform to their descriptors[0m
+=== exit dynamodb 0

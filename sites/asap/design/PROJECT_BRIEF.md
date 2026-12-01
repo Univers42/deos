@@ -66,23 +66,30 @@ look like a serious engineering team building a real product, with a credible vi
   People who discussed the problem or expressed interest are never presented as customers or pilots.
 
 ## The product, by evidence
-Status labels the site will use: **Available** (documented in the product docs with real screenshots), **In
-development** (code or docs exist, maturity unknown), **Planned / vision** (no evidence yet).
+**[confirmed by verification, 2026-12-01]** Full record: `reports/capability-verification.md`. Each capability was
+checked by reading the code (A) and running it (B). The labels:
+- **Available**: passed a runtime check;
+- **In development**: code and UI exist, but it is not proven end-to-end;
+- **Planned / vision**: no implementation;
+- **No claim**: cannot be verified from what is visible.
 
-| Capability | Evidence (prismatica `vault/`, audit 2026-12-01) | Label |
+| Capability | Runtime evidence | Label |
 |---|---|---|
-| Workspace: block editor, page tree, tabbed and splittable grid, command palette | `vault/editor`, `vault/workspace`, `vault/tour.xmd` with screenshots of the running app | Available **[assumption: docs reflect the shipped app]** |
-| Databases: grid, board, charts, map views over 6 engines (Postgres, MySQL, SQLite, SQL Server, MongoDB, DynamoDB) | `vault/databases/supported-engines.xmd` | Available **[assumption]** |
-| Grobase: Go control plane, Rust data plane, 8 adapters, permission engine (ABAC/RBAC), row-level security, editions from `lean` to `full` | `vault/backend/*`, `src/data/grobase-services.ts` (compose snapshot 2026-10-20) | Available **[assumption]** |
-| Collaboration: channels, direct messages, threads, video rooms, realtime | `vault/messenger/*`, `vault/collab/*` | Available **[assumption]** |
-| Deployment shapes: native desktop with no Docker (data on the user's disk), Electron + Docker, Tauri, server stack | `vault/desktop/*` | Available **[assumption]** |
-| Connectors to external apps | Gmail and Calendar bridges only (`vault/architecture/application-plane.xmd`) | Gmail/Calendar: In development; everything else: Planned |
-| AI: agents in the workspace, `ai-service` in Grobase | `vault/tour.xmd`, `grobase-services.ts` | In development |
-| Analyzer → Orchestrator → Renderer (understand intent and resources, coordinate, render the workspace) | no component found; Grobase's Go `orchestrator` provisions infrastructure, a different thing | Planned / vision |
-| Enterprise packages (`sso`, `scim`, `audit`, `compliance`, `cmek`) | package names in `vault/backend/go-control-plane.xmd` only | No claim until verified |
-
-**[open]** The product code is not in this checkout. Each "Available" row needs a confirmation from the human (or a
-look at the running app) before it ships as copy.
+| Workspace: pages, page tree, tabs and split panes, command bar, page canvas | live app, read-only tour | **Available** |
+| Database views: table, chart (plus 8 more types in code), filter, sort, automations | live app | **Available** |
+| Engines through the Grobase data plane: PostgreSQL, MySQL, SQLite, SQL Server, MongoDB, DynamoDB, plus HTTP sources | grobase engine-conformance suite (m27): every engine green, 0 failures; the live app UI offers PostgreSQL, MongoDB, JSON and CSV | **Available** |
+| Permissions: a role × resource matrix, field masks, live decision testing (ABAC) | live app, Settings → Permissions | **Available** |
+| Messaging: channels, DMs, attachments, reactions, notifications | live app | **Available** |
+| Whiteboard (collaborative canvas, Rust + WASM) | live app | **Available** |
+| AI assistant: built-in agents, reasoning model, write approval, memory with approval, skills, MCP server | live app | **Available** at assistant scope |
+| Your own machines paired to the workspace (files, terminal) | live app, Settings → Machines | **Available** |
+| Google Calendar, Gmail, Drive, Contacts (OAuth) | marked LIVE in the app, not tested end-to-end | **In development** |
+| Mail and Calendar apps | preview / local only | **In development** |
+| Video rooms | LiveKit client present, not tested | **In development** |
+| Agents acting across external systems; Slack, Teams and other connectors | placeholders | **Planned** |
+| Analyzer → Orchestrator → Renderer | none | **Planned / vision** |
+| Desktop apps (native, Electron, Tauri) | code not in public repos | **No claim** |
+| Enterprise: SSO, SCIM, audit, compliance, CMEK | Go code, flag-gated off by default | **No claim** |
 
 ## Differentiation (vs. named competitors)
 **[confirmed]** Each competitor owns one layer; ASAP connects the layers.
@@ -151,8 +158,8 @@ advanced without requiring technologically advanced hardware to navigate it."*
 
 ## Open questions
 1. Delivery of early-access and demo requests: a backend, an inbox, or a service the human chooses.
-2. Verify each "Available" capability against the running product: the workspace; each of the six database engines,
-   one by one; Grobase; messaging; the desktop editions. This blocks approval.
+2. Capability verification is done (2026-12-01, `reports/capability-verification.md`). Approval waits for the human
+   to freeze the brief.
 3. Team page content (names, roles, photos with consent) and a roadmap.
 4. The domain, and whether a live demo environment exists.
 5. Deadline and budget.

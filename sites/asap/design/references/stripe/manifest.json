@@ -1,0 +1,1332 @@
+{
+  "runId": "stripe",
+  "site": null,
+  "url": "https://stripe.com",
+  "label": "reference",
+  "createdAt": "2026-12-01T19:38:09.970Z",
+  "browser": {
+    "version": "158.0.8127.18",
+    "executable": "playwright default"
+  },
+  "options": {
+    "viewports": [
+      "desktop",
+      "mobile"
+    ],
+    "freeze": false,
+    "reducedMotion": false,
+    "audit": true,
+    "axe": "none",
+    "motion": false
+  },
+  "contactSheet": "contact-sheet.png",
+  "motionSheets": {},
+  "holdsSheets": {},
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "mobile": false,
+      "docHeight": 15521,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "scene": {
+        "hooked": false,
+        "waits": 0,
+        "timeouts": 0,
+        "maxMs": 0
+      },
+      "shots": {
+        "folds": [
+          "desktop/fold-01.png",
+          "desktop/fold-02.png",
+          "desktop/fold-03.png",
+          "desktop/fold-04.png",
+          "desktop/fold-05.png",
+          "desktop/fold-06.png",
+          "desktop/fold-07.png",
+          "desktop/fold-08.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-hds-color-mode",
+            "file": "desktop/sections/01-hds-color-mode.png",
+            "y": 112,
+            "h": 685
+          },
+          {
+            "name": "02-hds-color-mode-2",
+            "file": "desktop/sections/02-hds-color-mode-2.png",
+            "y": 797,
+            "h": 2266
+          },
+          {
+            "name": "03-hds-color-mode-3",
+            "file": "desktop/sections/03-hds-color-mode-3.png",
+            "y": 3063,
+            "h": 560
+          },
+          {
+            "name": "04-hds-color-mode-4",
+            "file": "desktop/sections/04-hds-color-mode-4.png",
+            "y": 3623,
+            "h": 963
+          },
+          {
+            "name": "05-hds-color-mode-5",
+            "file": "desktop/sections/05-hds-color-mode-5.png",
+            "y": 4586,
+            "h": 4780
+          },
+          {
+            "name": "06-hds-color-mode-6",
+            "file": "desktop/sections/06-hds-color-mode-6.png",
+            "y": 9366,
+            "h": 2521
+          },
+          {
+            "name": "07-hds-color-mode-7",
+            "file": "desktop/sections/07-hds-color-mode-7.png",
+            "y": 11888,
+            "h": 1889
+          },
+          {
+            "name": "08-hds-color-mode-8",
+            "file": "desktop/sections/08-hds-color-mode-8.png",
+            "y": 13777,
+            "h": 408
+          }
+        ],
+        "motion": [],
+        "holds": []
+      },
+      "console": [
+        {
+          "type": "warning",
+          "text": "[.WebGL-0x381402327e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+        },
+        {
+          "type": "warning",
+          "text": "[.WebGL-0x381402327e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+        },
+        {
+          "type": "warning",
+          "text": "[.WebGL-0x381402327e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+        },
+        {
+          "type": "warning",
+          "text": "[.WebGL-0x381402327e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+        }
+      ],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "measure": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "width": 1440,
+          "height": 15521
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [
+            {
+              "selector": "div.radar-bento-graphic__panel > dl.radar-bento-graphic__fields > div.radar-bento-graphic__field:nth-of-type(3) > dt.radar-bento-graphic__field-label--hidden",
+              "text": "Fecha"
+            },
+            {
+              "selector": "div.radar-bento-graphic__panel > dl.radar-bento-graphic__fields > div.radar-bento-graphic__field:nth-of-type(4) > dt.radar-bento-graphic__field-label--hidden",
+              "text": "CVC"
+            },
+            {
+              "selector": "div.lazy-animation.lazy-animation--loaded:nth-of-type(2) > div.developer-systems-animation > figure.developer-systems-animation__figure > figcaption.sr-only",
+              "text": "Diagrama interactivo que muestra cómo Stripe se conecta con "
+            },
+            {
+              "selector": "div.developer-systems-animation__figure--chart-center:nth-of-type(2) > div.developer-systems-animation__psp-container.developer-systems-animation__psp-container--multiple:nth-of-type(6) > div.developer-systems-animation__psp-app-container:nth-of-type(1) > div.developer-systems-animation__psp-app",
+              "text": "PSP"
+            },
+            {
+              "selector": "div.developer-systems-animation__figure--chart-center:nth-of-type(2) > div.developer-systems-animation__psp-container.developer-systems-animation__psp-container--multiple:nth-of-type(6) > div.developer-systems-animation__psp-app-container:nth-of-type(2) > div.developer-systems-animation__psp-app",
+              "text": "PSP"
+            },
+            {
+              "selector": "div.developer-systems-animation__figure--chart-center:nth-of-type(2) > div.developer-systems-animation__psp-container.developer-systems-animation__psp-container--multiple:nth-of-type(6) > div.developer-systems-animation__psp-app-container:nth-of-type(3) > div.developer-systems-animation__psp-app",
+              "text": "PSP"
+            },
+            {
+              "selector": "div.developer-systems-animation__figure--chart-center:nth-of-type(2) > div.developer-systems-animation__psp-container.developer-systems-animation__psp-container--multiple:nth-of-type(6) > div.developer-systems-animation__psp-app-container:nth-of-type(4) > div.developer-systems-animation__psp-app",
+              "text": "PSP"
+            },
+            {
+              "selector": "div.section-container.events-section-container > div.section-row.section-row-gap > section.section-row.section-row-gap > div.sr-only:nth-of-type(2)",
+              "text": "Artículo 1 de 8: Las empresas que usan Stripe generaron 1,9 "
+            }
+          ],
+          "tapTargets": [],
+          "tapAdvisory": 0,
+          "stickyObstruction": [],
+          "longLines": [
+            {
+              "selector": "aside.hds-color-mode.announcement-bar > div.announcement-bar__clip > div.announcement-bar__layout > p.hds-text.announcement-bar__copy",
+              "chars": 163
+            }
+          ],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [
+            {
+              "selector": "div#detail-customer-content-URBN > div.customer-stories__customer-data:nth-of-type(2) > div.customer-stories__customer-data-stat:nth-of-type(1) > div.hds-text.hds-text--md",
+              "text": "marcas de consumo en su cartera de comercio minori",
+              "opacity": 1
+            },
+            {
+              "selector": "div.customer-stories__customer-data:nth-of-type(2) > div.customer-stories__customer-data-stat:nth-of-type(1) > div.hds-text.hds-text--md > p.hds-text.hds-text--md",
+              "text": "Más de 5",
+              "opacity": 1
+            },
+            {
+              "selector": "div#detail-customer-content-URBN > div.customer-stories__customer-data:nth-of-type(2) > div.customer-stories__customer-data-stat:nth-of-type(2) > div.hds-text.hds-text--md",
+              "text": "tiendas físicas",
+              "opacity": 1
+            },
+            {
+              "selector": "div.customer-stories__customer-data:nth-of-type(2) > div.customer-stories__customer-data-stat:nth-of-type(2) > div.hds-text.hds-text--md > p.hds-text.hds-text--md",
+              "text": "Más de 700",
+              "opacity": 1
+            },
+            {
+              "selector": "div#detail-customer-content-URBN > div.customer-stories__customer-data:nth-of-type(2) > div.customer-stories__customer-data-stat:nth-of-type(3) > div.hds-text.hds-text--md",
+              "text": "Payments, Terminal, Connect, Stripe Sigma, Radar y",
+              "opacity": 1
+            },
+            {
+              "selector": "div.customer-stories__customer-data:nth-of-type(2) > div.customer-stories__customer-data-stat:nth-of-type(3) > div.hds-text.hds-text--md > p.hds-text.hds-text--md",
+              "text": "Productos utilizados",
+              "opacity": 1
+            },
+            {
+              "selector": "div#detail-customer-content-Instacart > div.customer-stories__customer-data:nth-of-type(2) > div.customer-stories__customer-data-stat:nth-of-type(1) > div.hds-text.hds-text--md",
+              "text": "compradores",
+              "opacity": 1
+            },
+            {
+              "selector": "div.customer-stories__customer-data:nth-of-type(2) > div.customer-stories__customer-data-stat:nth-of-type(1) > div.hds-text.hds-text--md > p.hds-text.hds-text--md",
+              "text": "Más de 600 mil",
+              "opacity": 1
+            },
+            {
+              "selector": "div#detail-customer-content-Instacart > div.customer-stories__customer-data:nth-of-type(2) > div.customer-stories__customer-data-stat:nth-of-type(2) > div.hds-text.hds-text--md",
+              "text": "Comercios minoristas socios en casi 100 mil tienda",
+              "opacity": 1
+            },
+            {
+              "selector": "div.customer-stories__customer-data:nth-of-type(2) > div.customer-stories__customer-data-stat:nth-of-type(2) > div.hds-text.hds-text--md > p.hds-text.hds-text--md",
+              "text": "1,8 mil",
+              "opacity": 1
+            },
+            {
+              "selector": "div#detail-customer-content-Instacart > div.customer-stories__customer-data:nth-of-type(2) > div.customer-stories__customer-data-stat:nth-of-type(3) > div.hds-text.hds-text--md",
+              "text": "Payments, Connect, Data Pipeline y Issuing",
+              "opacity": 1
+            },
+            {
+              "selector": "div.customer-stories__customer-data:nth-of-type(2) > div.customer-stories__customer-data-stat:nth-of-type(3) > div.hds-text.hds-text--md > p.hds-text.hds-text--md",
+              "text": "Productos utilizados",
+              "opacity": 1
+            }
+          ],
+          "placeholderText": [
+            "todo"
+          ],
+          "images": {
+            "broken": [],
+            "missingAlt": [],
+            "upscaled": [],
+            "oversized": [],
+            "noDimensions": [
+              "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/media/wave-fallback-desktop-1x"
+            ],
+            "placeholder": [],
+            "neverLoaded": [
+              "https://images.stripeassets.com/fzn2n1nzq965/1UE1lPgwbfQRH586XfTWKM/f90bfc79f87b3e60a4189c",
+              "https://images.stripeassets.com/fzn2n1nzq965/6BTjJGdjfGVA8brPwj7p3M/fcf084ff85142366e118fe",
+              "https://images.stripeassets.com/fzn2n1nzq965/37wKFanVluouT2iEZUbD0H/f75e77141e1330ad81ea18",
+              "https://images.stripeassets.com/fzn2n1nzq965/1v5hJ2NWvKpQfVbMqOzCpE/c900b9ed4c288f7cf0a0dc",
+              "https://images.stripeassets.com/fzn2n1nzq965/5AQ9A87KzwpPy4CD3uPz5C/4afd1a1e9d6e1d698c4c7c"
+            ],
+            "repeated": []
+          },
+          "imageCount": 39
+        },
+        "semantics": {
+          "title": "Stripe | Infraestructura financiera para tu negocio",
+          "description": "Stripe es una plataforma de servicios financieros que ayuda a todo tipo de empresas a aceptar pagos, crear modelos de facturación flexibles y gestionar el movimiento de dinero.",
+          "lang": "es-ES",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "ogImage": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/media/stripe.37119086.jpg",
+          "canonical": "https://stripe.com/es",
+          "favicon": true,
+          "h1Count": 2,
+          "headingSkips": [],
+          "landmarks": {
+            "main": 1,
+            "header": 0,
+            "nav": 1,
+            "footer": 1
+          },
+          "fakeButtons": []
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "sohne-var",
+              "count": 691
+            },
+            {
+              "value": "sourcecodepro",
+              "count": 40
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "16px",
+              "count": 196
+            },
+            {
+              "value": "10px",
+              "count": 193
+            },
+            {
+              "value": "11px",
+              "count": 82
+            },
+            {
+              "value": "14px",
+              "count": 57
+            },
+            {
+              "value": "12px",
+              "count": 45
+            },
+            {
+              "value": "9px",
+              "count": 38
+            },
+            {
+              "value": "26px",
+              "count": 26
+            },
+            {
+              "value": "8px",
+              "count": 23
+            },
+            {
+              "value": "22px",
+              "count": 20
+            },
+            {
+              "value": "18px",
+              "count": 12
+            },
+            {
+              "value": "32px",
+              "count": 11
+            },
+            {
+              "value": "8.5px",
+              "count": 5
+            },
+            {
+              "value": "13px",
+              "count": 5
+            },
+            {
+              "value": "44px",
+              "count": 4
+            },
+            {
+              "value": "48px",
+              "count": 4
+            },
+            {
+              "value": "34px",
+              "count": 4
+            },
+            {
+              "value": "15px",
+              "count": 3
+            },
+            {
+              "value": "56px",
+              "count": 1
+            },
+            {
+              "value": "21px",
+              "count": 1
+            },
+            {
+              "value": "20px",
+              "count": 1
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "300",
+              "count": 424
+            },
+            {
+              "value": "400",
+              "count": 271
+            },
+            {
+              "value": "500",
+              "count": 35
+            },
+            {
+              "value": "700",
+              "count": 1
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#061b31",
+              "count": 215
+            },
+            {
+              "value": "#50617a",
+              "count": 199
+            },
+            {
+              "value": "#64748d",
+              "count": 82
+            },
+            {
+              "value": "#ffffff",
+              "count": 53
+            },
+            {
+              "value": "#533afd",
+              "count": 44
+            },
+            {
+              "value": "#273951",
+              "count": 16
+            },
+            {
+              "value": "#3c4f69",
+              "count": 16
+            },
+            {
+              "value": "#1a2c44",
+              "count": 14
+            },
+            {
+              "value": "#f2f7fe",
+              "count": 13
+            },
+            {
+              "value": "#3f3f3f",
+              "count": 8
+            },
+            {
+              "value": "#7d8ba4",
+              "count": 7
+            },
+            {
+              "value": "#108c3d",
+              "count": 7
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#ffffff",
+              "count": 43
+            },
+            {
+              "value": "#f8fafd",
+              "count": 17
+            },
+            {
+              "value": "#e5edf5",
+              "count": 16
+            },
+            {
+              "value": "#533afd",
+              "count": 13
+            },
+            {
+              "value": "#2c2484",
+              "count": 9
+            },
+            {
+              "value": "#14be5533",
+              "count": 7
+            },
+            {
+              "value": "#fffafd",
+              "count": 4
+            },
+            {
+              "value": "#122054",
+              "count": 4
+            },
+            {
+              "value": "#f8fbfd73",
+              "count": 3
+            },
+            {
+              "value": "#ffffff61",
+              "count": 3
+            },
+            {
+              "value": "#e2e4ff",
+              "count": 3
+            },
+            {
+              "value": "#e8e9ff",
+              "count": 3
+            }
+          ],
+          "radii": [
+            {
+              "value": "4px",
+              "count": 100
+            },
+            {
+              "value": "6px",
+              "count": 68
+            },
+            {
+              "value": "16px",
+              "count": 3
+            },
+            {
+              "value": "5px",
+              "count": 3
+            },
+            {
+              "value": "10px",
+              "count": 1
+            }
+          ],
+          "shadows": [
+            {
+              "value": "#04042840 0px 14.088px 21.132px -14.088px, #0000001a 0px 8.453px 16.906px -8.453px",
+              "count": 5
+            },
+            {
+              "value": "#34345c40 0px 30px 45px -30px, #0000001a 0px 18px 36px -18px",
+              "count": 4
+            },
+            {
+              "value": "#1a1a1a14 0px 15px 35px 0px",
+              "count": 3
+            },
+            {
+              "value": "#1111110f 0px 3px 6px 0px",
+              "count": 3
+            },
+            {
+              "value": "#0000001a 0px 2px 5px 0px",
+              "count": 3
+            },
+            {
+              "value": "#31315a1f 0px 16px 32px 0px",
+              "count": 2
+            }
+          ],
+          "spacing": [
+            {
+              "value": "8px",
+              "count": 281
+            },
+            {
+              "value": "16px",
+              "count": 247
+            },
+            {
+              "value": "12px",
+              "count": 136
+            },
+            {
+              "value": "6px",
+              "count": 118
+            },
+            {
+              "value": "4px",
+              "count": 103
+            },
+            {
+              "value": "24px",
+              "count": 100
+            },
+            {
+              "value": "32px",
+              "count": 80
+            },
+            {
+              "value": "10px",
+              "count": 41
+            },
+            {
+              "value": "64px",
+              "count": 36
+            },
+            {
+              "value": "20px",
+              "count": 35
+            },
+            {
+              "value": "2px",
+              "count": 35
+            },
+            {
+              "value": "11px",
+              "count": 27
+            },
+            {
+              "value": "14px",
+              "count": 26
+            },
+            {
+              "value": "40px",
+              "count": 24
+            },
+            {
+              "value": "15px",
+              "count": 23
+            },
+            {
+              "value": "1px",
+              "count": 20
+            },
+            {
+              "value": "18px",
+              "count": 18
+            },
+            {
+              "value": "7px",
+              "count": 16
+            },
+            {
+              "value": "5px",
+              "count": 12
+            },
+            {
+              "value": "96px",
+              "count": 11
+            }
+          ],
+          "unique": {
+            "fontFamilies": 2,
+            "fontSizes": 20,
+            "textColors": 33,
+            "bgColors": 34,
+            "radii": 5,
+            "shadows": 13,
+            "spacing": 38
+          },
+          "bodySize": 18,
+          "maxHeading": 56,
+          "maxDisplay": 56,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "color-noise",
+            "detail": "30 saturated boxes across 4 hue families"
+          },
+          {
+            "id": "repetitive-grid",
+            "detail": "36 identical-size <li> items in div.section-container.hero-logo-section:nth-of-type(3) > div.logo-carousel > div.logo-carousel__marquee-container > ul.logo-carousel__marquee"
+          }
+        ],
+        "perf": {
+          "lcp": 596,
+          "cls": 0.019,
+          "lcpElement": "img"
+        }
+      },
+      "axe": null,
+      "ms": 45212
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "docHeight": 21791,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "scene": {
+        "hooked": false,
+        "waits": 0,
+        "timeouts": 0,
+        "maxMs": 0
+      },
+      "shots": {
+        "folds": [
+          "mobile/fold-01.png",
+          "mobile/fold-02.png",
+          "mobile/fold-03.png",
+          "mobile/fold-04.png",
+          "mobile/fold-05.png",
+          "mobile/fold-06.png",
+          "mobile/fold-07.png",
+          "mobile/fold-08.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-hds-color-mode",
+            "file": "mobile/sections/01-hds-color-mode.png",
+            "y": 152,
+            "h": 519
+          },
+          {
+            "name": "02-hds-color-mode-2",
+            "file": "mobile/sections/02-hds-color-mode-2.png",
+            "y": 671,
+            "h": 3511
+          },
+          {
+            "name": "03-hds-color-mode-3",
+            "file": "mobile/sections/03-hds-color-mode-3.png",
+            "y": 4182,
+            "h": 656
+          },
+          {
+            "name": "04-hds-color-mode-4",
+            "file": "mobile/sections/04-hds-color-mode-4.png",
+            "y": 4838,
+            "h": 788
+          },
+          {
+            "name": "05-hds-color-mode-5",
+            "file": "mobile/sections/05-hds-color-mode-5.png",
+            "y": 5626,
+            "h": 6698
+          },
+          {
+            "name": "06-hds-color-mode-6",
+            "file": "mobile/sections/06-hds-color-mode-6.png",
+            "y": 12324,
+            "h": 3346
+          },
+          {
+            "name": "07-hds-color-mode-7",
+            "file": "mobile/sections/07-hds-color-mode-7.png",
+            "y": 15670,
+            "h": 2226
+          },
+          {
+            "name": "08-hds-color-mode-8",
+            "file": "mobile/sections/08-hds-color-mode-8.png",
+            "y": 17896,
+            "h": 775
+          }
+        ],
+        "motion": [],
+        "holds": []
+      },
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "measure": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 21791
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [
+            {
+              "selector": "div.lazy-animation.lazy-animation--loaded:nth-of-type(2) > div.developer-systems-animation > figure.developer-systems-animation__figure > figcaption.sr-only",
+              "text": "Diagrama interactivo que muestra cómo Stripe se conecta con "
+            },
+            {
+              "selector": "div.developer-systems-animation__figure--chart-center:nth-of-type(2) > div.developer-systems-animation__psp-container.developer-systems-animation__psp-container--multiple:nth-of-type(6) > div.developer-systems-animation__psp-app-container:nth-of-type(1) > div.developer-systems-animation__psp-app",
+              "text": "PSP"
+            },
+            {
+              "selector": "div.developer-systems-animation__figure--chart-center:nth-of-type(2) > div.developer-systems-animation__psp-container.developer-systems-animation__psp-container--multiple:nth-of-type(6) > div.developer-systems-animation__psp-app-container:nth-of-type(2) > div.developer-systems-animation__psp-app",
+              "text": "PSP"
+            },
+            {
+              "selector": "div.developer-systems-animation__figure--chart-center:nth-of-type(2) > div.developer-systems-animation__psp-container.developer-systems-animation__psp-container--multiple:nth-of-type(6) > div.developer-systems-animation__psp-app-container:nth-of-type(3) > div.developer-systems-animation__psp-app",
+              "text": "PSP"
+            },
+            {
+              "selector": "div.developer-systems-animation__figure--chart-center:nth-of-type(2) > div.developer-systems-animation__psp-container.developer-systems-animation__psp-container--multiple:nth-of-type(6) > div.developer-systems-animation__psp-app-container:nth-of-type(4) > div.developer-systems-animation__psp-app",
+              "text": "PSP"
+            },
+            {
+              "selector": "div.section-container.events-section-container > div.section-row.section-row-gap > section.section-row.section-row-gap > div.sr-only:nth-of-type(2)",
+              "text": "Artículo 1 de 8: Las empresas que usan Stripe generaron 1,9 "
+            }
+          ],
+          "tapTargets": [
+            {
+              "selector": "div.columns.columns--auto > div.feature-detail:nth-of-type(1) > div.feature-detail__footer:nth-of-type(3) > a.hds-link.hds-link--callout",
+              "w": 103,
+              "h": 21,
+              "text": "Ver servicios"
+            },
+            {
+              "selector": "div.columns.columns--auto > div.feature-detail:nth-of-type(2) > div.feature-detail__footer:nth-of-type(3) > a.hds-link.hds-link--callout",
+              "w": 126,
+              "h": 21,
+              "text": "Nuestros socios"
+            },
+            {
+              "selector": "div.columns.columns--auto > div.feature-detail:nth-of-type(3) > div.feature-detail__footer:nth-of-type(3) > a.hds-link.hds-link--callout",
+              "w": 149,
+              "h": 21,
+              "text": "Consulta los planes"
+            },
+            {
+              "selector": "div.columns.columns--auto:nth-of-type(2) > div.feature-detail:nth-of-type(1) > div.feature-detail__footer:nth-of-type(3) > a.hds-link.hds-link--callout",
+              "w": 87,
+              "h": 21,
+              "text": "Lee la guía"
+            },
+            {
+              "selector": "div.columns.columns--auto:nth-of-type(2) > div.feature-detail:nth-of-type(2) > div.feature-detail__footer:nth-of-type(3) > a.hds-link.hds-link--callout",
+              "w": 87,
+              "h": 21,
+              "text": "Lee la guía"
+            },
+            {
+              "selector": "div.columns.columns--auto:nth-of-type(2) > div.feature-detail:nth-of-type(3) > div.feature-detail__footer:nth-of-type(3) > a.hds-link.hds-link--callout",
+              "w": 87,
+              "h": 21,
+              "text": "Lee la guía"
+            },
+            {
+              "selector": "div:nth-of-type(1) > div.testimonial-carousel__cards > div.testimonial-card.testimonial-carousel__card:nth-of-type(1) > a.hds-link.hds-link--callout",
+              "w": 143,
+              "h": 21,
+              "text": "Conoce su historia"
+            },
+            {
+              "selector": "div:nth-of-type(1) > div.testimonial-carousel__cards > div.testimonial-card.testimonial-carousel__card:nth-of-type(2) > a.hds-link.hds-link--callout",
+              "w": 143,
+              "h": 21,
+              "text": "Conoce su historia"
+            },
+            {
+              "selector": "div:nth-of-type(1) > div.testimonial-carousel__cards > div.testimonial-card.testimonial-carousel__card:nth-of-type(3) > a.hds-link.hds-link--callout",
+              "w": 143,
+              "h": 21,
+              "text": "Conoce su historia"
+            },
+            {
+              "selector": "div:nth-of-type(1) > div.testimonial-carousel__cards > div.testimonial-card.testimonial-carousel__card:nth-of-type(4) > a.hds-link.hds-link--callout",
+              "w": 143,
+              "h": 21,
+              "text": "Conoce su historia"
+            },
+            {
+              "selector": "div.no-code-graphic__messages-wrapper:nth-of-type(1) > div.no-code-graphic__messages > div.no-code-graphic__message.no-code-graphic__message--sent-link:nth-of-type(3) > a.hds-link",
+              "w": 158,
+              "h": 11,
+              "text": "https://buy.stripe.com/test_eV"
+            },
+            {
+              "selector": "div.columns.columns-row-gap:nth-of-type(2) > div.feature-detail:nth-of-type(1) > div.feature-detail__footer:nth-of-type(3) > a.hds-link.hds-link--callout",
+              "w": 307,
+              "h": 21,
+              "text": "Descubre nuestras herramientas"
+            }
+          ],
+          "tapAdvisory": 42,
+          "stickyObstruction": [],
+          "longLines": [],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [
+            {
+              "selector": "div.carousel__inner > div.events-mobile-carousel-card > div.events-mobile-carousel-card__title:nth-of-type(2) > span.hds-heading.hds-heading--md:nth-of-type(1)",
+              "text": "Más de 150 mil usuarios tienen su mejor día en Str",
+              "opacity": 0
+            },
+            {
+              "selector": "div.carousel__inner > div.events-mobile-carousel-card > div.events-mobile-carousel-card__title:nth-of-type(2) > span.hds-heading.squeezy-carousel__itemDescription:nth-of-type(2)",
+              "text": "Desde el Black Friday hasta el Cyber Monday de 202",
+              "opacity": 0
+            },
+            {
+              "selector": "div.newsletter-signup__input-group > div.newsletter-signup__buttons-container:nth-of-type(2) > span.newsletter-signup__button.newsletter-signup__subscribed-button > p.hds-text.hds-text--md",
+              "text": "Suscrito",
+              "opacity": 1
+            }
+          ],
+          "placeholderText": [
+            "todo"
+          ],
+          "images": {
+            "broken": [],
+            "missingAlt": [],
+            "upscaled": [
+              {
+                "src": "https://images.stripeassets.com/fzn2n1nzq965/5dQAw5oJf3TOO1Jt6IKDRH/f391594c11f38d821259ac",
+                "natural": 816,
+                "needed": 2464
+              }
+            ],
+            "oversized": [],
+            "noDimensions": [
+              "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/media/wave-fallback-mobile-2x.",
+              "data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024",
+              "https://images.stripeassets.com/fzn2n1nzq965/6LO6myJhBdv3wjuyLy9OPH/317f992790647c42aebcff"
+            ],
+            "placeholder": [],
+            "neverLoaded": [
+              "https://images.stripeassets.com/fzn2n1nzq965/1UE1lPgwbfQRH586XfTWKM/f90bfc79f87b3e60a4189c",
+              "https://images.stripeassets.com/fzn2n1nzq965/6BTjJGdjfGVA8brPwj7p3M/fcf084ff85142366e118fe",
+              "https://images.stripeassets.com/fzn2n1nzq965/1NiQJZA0rKbwXZ7mD4BCrM/0abdaba77e564f858a3324",
+              "https://images.stripeassets.com/fzn2n1nzq965/1hreJwxuVJ5ucPtuA7pRKH/3c5630387bca898d01ae17",
+              "https://images.stripeassets.com/fzn2n1nzq965/1k7ckFceNFlxqF47hWJUlM/eaa4d8b3f8e4b76ba3dd7d",
+              "https://images.stripeassets.com/fzn2n1nzq965/7EVLwfXmG3pl1vhBssMrFB/b6d8612b1f567922c1355d"
+            ],
+            "repeated": []
+          },
+          "imageCount": 41
+        },
+        "semantics": {
+          "title": "Stripe | Infraestructura financiera para tu negocio",
+          "description": "Stripe es una plataforma de servicios financieros que ayuda a todo tipo de empresas a aceptar pagos, crear modelos de facturación flexibles y gestionar el movimiento de dinero.",
+          "lang": "es-ES",
+          "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "ogImage": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/media/stripe.37119086.jpg",
+          "canonical": "https://stripe.com/es",
+          "favicon": true,
+          "h1Count": 2,
+          "headingSkips": [],
+          "landmarks": {
+            "main": 1,
+            "header": 0,
+            "nav": 1,
+            "footer": 1
+          },
+          "fakeButtons": []
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "sohne-var",
+              "count": 682
+            },
+            {
+              "value": "sourcecodepro",
+              "count": 40
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "16px",
+              "count": 224
+            },
+            {
+              "value": "10px",
+              "count": 182
+            },
+            {
+              "value": "12px",
+              "count": 84
+            },
+            {
+              "value": "11px",
+              "count": 73
+            },
+            {
+              "value": "20px",
+              "count": 34
+            },
+            {
+              "value": "8px",
+              "count": 27
+            },
+            {
+              "value": "9px",
+              "count": 25
+            },
+            {
+              "value": "14px",
+              "count": 11
+            },
+            {
+              "value": "22px",
+              "count": 11
+            },
+            {
+              "value": "18px",
+              "count": 10
+            },
+            {
+              "value": "9.5px",
+              "count": 8
+            },
+            {
+              "value": "13px",
+              "count": 8
+            },
+            {
+              "value": "28px",
+              "count": 8
+            },
+            {
+              "value": "7px",
+              "count": 5
+            },
+            {
+              "value": "26px",
+              "count": 4
+            },
+            {
+              "value": "34px",
+              "count": 3
+            },
+            {
+              "value": "15px",
+              "count": 3
+            },
+            {
+              "value": "24px",
+              "count": 1
+            },
+            {
+              "value": "21px",
+              "count": 1
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "300",
+              "count": 424
+            },
+            {
+              "value": "400",
+              "count": 262
+            },
+            {
+              "value": "500",
+              "count": 35
+            },
+            {
+              "value": "700",
+              "count": 1
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#061b31",
+              "count": 228
+            },
+            {
+              "value": "#50617a",
+              "count": 208
+            },
+            {
+              "value": "#64748d",
+              "count": 58
+            },
+            {
+              "value": "#ffffff",
+              "count": 57
+            },
+            {
+              "value": "#533afd",
+              "count": 43
+            },
+            {
+              "value": "#273951",
+              "count": 16
+            },
+            {
+              "value": "#3c4f69",
+              "count": 16
+            },
+            {
+              "value": "#1a2c44",
+              "count": 14
+            },
+            {
+              "value": "#f2f7fe",
+              "count": 13
+            },
+            {
+              "value": "#ff6118",
+              "count": 12
+            },
+            {
+              "value": "#108c3d",
+              "count": 7
+            },
+            {
+              "value": "#667691",
+              "count": 4
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#ffffff",
+              "count": 47
+            },
+            {
+              "value": "#7f7dfc",
+              "count": 31
+            },
+            {
+              "value": "#e5edf5",
+              "count": 27
+            },
+            {
+              "value": "#f8fafd",
+              "count": 17
+            },
+            {
+              "value": "#533afd",
+              "count": 11
+            },
+            {
+              "value": "#2c2484",
+              "count": 9
+            },
+            {
+              "value": "#14be5533",
+              "count": 7
+            },
+            {
+              "value": "#ffe6f533",
+              "count": 4
+            },
+            {
+              "value": "#122054",
+              "count": 4
+            },
+            {
+              "value": "#0d1738",
+              "count": 3
+            },
+            {
+              "value": "#182659",
+              "count": 3
+            },
+            {
+              "value": "#e3ecf7",
+              "count": 3
+            }
+          ],
+          "radii": [
+            {
+              "value": "4px",
+              "count": 93
+            },
+            {
+              "value": "6px",
+              "count": 76
+            },
+            {
+              "value": "1px",
+              "count": 31
+            },
+            {
+              "value": "5px",
+              "count": 9
+            },
+            {
+              "value": "16px",
+              "count": 2
+            },
+            {
+              "value": "2px",
+              "count": 1
+            },
+            {
+              "value": "10px",
+              "count": 1
+            },
+            {
+              "value": "36px",
+              "count": 1
+            },
+            {
+              "value": "28px",
+              "count": 1
+            }
+          ],
+          "shadows": [
+            {
+              "value": "#04042840 0px 14.088px 21.132px -14.088px, #0000001a 0px 8.453px 16.906px -8.453px",
+              "count": 5
+            },
+            {
+              "value": "#34345c40 0px 30px 45px -30px, #0000001a 0px 18px 36px -18px",
+              "count": 4
+            },
+            {
+              "value": "#0000001a 0px 2px 5px 0px",
+              "count": 3
+            },
+            {
+              "value": "#1a1a1a14 0px 15px 35px 0px",
+              "count": 2
+            },
+            {
+              "value": "#1111110f 0px 3px 6px 0px",
+              "count": 2
+            },
+            {
+              "value": "#31315a1f 0px 16px 32px 0px",
+              "count": 2
+            }
+          ],
+          "spacing": [
+            {
+              "value": "8px",
+              "count": 263
+            },
+            {
+              "value": "16px",
+              "count": 230
+            },
+            {
+              "value": "12px",
+              "count": 138
+            },
+            {
+              "value": "24px",
+              "count": 128
+            },
+            {
+              "value": "6px",
+              "count": 115
+            },
+            {
+              "value": "4px",
+              "count": 102
+            },
+            {
+              "value": "32px",
+              "count": 65
+            },
+            {
+              "value": "14px",
+              "count": 45
+            },
+            {
+              "value": "10px",
+              "count": 35
+            },
+            {
+              "value": "40px",
+              "count": 33
+            },
+            {
+              "value": "2px",
+              "count": 32
+            },
+            {
+              "value": "11px",
+              "count": 26
+            },
+            {
+              "value": "1px",
+              "count": 24
+            },
+            {
+              "value": "20px",
+              "count": 23
+            },
+            {
+              "value": "15px",
+              "count": 18
+            },
+            {
+              "value": "13px",
+              "count": 18
+            },
+            {
+              "value": "7px",
+              "count": 16
+            },
+            {
+              "value": "56px",
+              "count": 15
+            },
+            {
+              "value": "18px",
+              "count": 15
+            },
+            {
+              "value": "5px",
+              "count": 12
+            }
+          ],
+          "unique": {
+            "fontFamilies": 2,
+            "fontSizes": 19,
+            "textColors": 29,
+            "bgColors": 35,
+            "radii": 9,
+            "shadows": 14,
+            "spacing": 34
+          },
+          "bodySize": 16,
+          "maxHeading": 34,
+          "maxDisplay": 34,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "repetitive-grid",
+            "detail": "36 identical-size <li> items in div.section-container.hero-logo-section:nth-of-type(3) > div.logo-carousel > div.logo-carousel__marquee-container > ul.logo-carousel__marquee"
+          }
+        ],
+        "perf": {
+          "lcp": 552,
+          "cls": 0.034,
+          "lcpElement": "img"
+        }
+      },
+      "axe": null,
+      "ms": 47197
+    }
+  ]
+}

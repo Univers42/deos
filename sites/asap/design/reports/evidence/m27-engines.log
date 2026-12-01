@@ -1,0 +1,125 @@
+ Container mini-baas-postgres Creating 
+ Container mini-baas-mysql Creating 
+ Container mini-baas-mongo Creating 
+ Container mini-baas-mssql Creating 
+ Container mini-baas-postgres Created 
+ Container mini-baas-mssql Created 
+ Container mini-baas-mysql Created 
+ Container mini-baas-mongo Created 
+ Container mini-baas-mysql Starting 
+ Container mini-baas-postgres Starting 
+ Container mini-baas-mongo Starting 
+ Container mini-baas-mssql Starting 
+ Container mini-baas-postgres Started 
+ Container mini-baas-mysql Started 
+ Container mini-baas-mssql Started 
+ Container mini-baas-mongo Started 
+mini-baas-mongo Up 7 seconds (healthy)
+mini-baas-mongo-keyfile Exited (0) 15 seconds ago
+mini-baas-mssql Up 2 minutes (healthy)
+mini-baas-mysql Up 2 minutes (healthy)
+mini-baas-postgres Up 2 minutes (healthy)
+=== postgresql
+[0;36m[M27] conformance: postgresql[0m
+── conformance: postgresql ──
+  PASS  crud
+  PASS  upsert
+  PASS  batch
+  PASS  aggregate
+  PASS  filtering
+  PASS  transactions
+  PASS  introspect
+  PASS  fk_introspect
+  PASS  view_introspect
+  PASS  ddl_round_trip
+  PASS  type_round_trip
+  PASS  probe
+  PASS  honesty
+  PASS  route_honesty
+  SKIP  type_round_trip/c_int (integer is created as a 64-bit column and described as bigint)
+  → 14 passed, 1 skipped, 0 failed
+[0;32m[M27] PASS: postgresql conformance green[0m
+[0;32m[M27] ALL GATES GREEN — 1 engine(s) conform to their descriptors[0m
+=== exit postgresql 0
+=== mysql
+[0;36m[M27] conformance: mysql[0m
+── conformance: mysql ──
+  PASS  crud
+  PASS  upsert
+  PASS  batch
+  PASS  aggregate
+  PASS  filtering
+  PASS  transactions
+  PASS  introspect
+  PASS  fk_introspect
+  PASS  view_introspect
+  PASS  ddl_round_trip
+  PASS  type_round_trip
+  PASS  probe
+  PASS  honesty
+  PASS  route_honesty
+  SKIP  type_round_trip/c_int (integer is created as a 64-bit column and described as bigint)
+  SKIP  type_round_trip/c_ts (the datetime bind is type-blind: an RFC 3339 string is refused (ERROR 1292))
+  SKIP  type_round_trip/c_json (MariaDB JSON is an alias of LONGTEXT, described as text)
+  SKIP  type_round_trip/c_uuid (created as CHAR(36), described as text)
+  → 14 passed, 4 skipped, 0 failed
+[0;32m[M27] PASS: mysql conformance green[0m
+[0;32m[M27] ALL GATES GREEN — 1 engine(s) conform to their descriptors[0m
+=== exit mysql 0
+=== mongodb
+[0;36m[M27] conformance: mongodb[0m
+── conformance: mongodb ──
+  PASS  honesty
+  PASS  route_honesty
+  SKIP  transactions (descriptor: transactions=false)
+  SKIP  fk_introspect (no foreign keys on this engine)
+  SKIP  view_introspect (views not listed for this engine)
+  FAIL  crud: insert: backend error: mongo backend: Kind: Server selection timeout: None of the available servers suitable for criteria ReadPreference(Primary). Topology: { Type: Unknown, Servers: [ { Address: mongo:27017, Type: RsGhost, Average RTT: 1.478845ms, Last Update Time: 2026-12-01 19:44:53.105 +00:00:00, Max Wire Version: 21, Min Wire Version: 0 } ] }, labels: {}, source: None, server response: None
+  FAIL  upsert: upsert-insert: backend error: mongo backend: Kind: Server selection timeout: None of the available servers suitable for criteria ReadPreference(Primary). Topology: { Type: Unknown, Servers: [ { Address: mongo:27017, Type: RsGhost, Average RTT: 1.478845ms, Last Update Time: 2026-12-01 19:44:53.105 +00:00:00, Max Wire Version: 21, Min Wire Version: 0 } ] }, labels: {}, source: None, server response: None
+  FAIL  batch: get o1: backend error: mongo backend: Kind: Server selection timeout: None of the available servers suitable for criteria ReadPreference(Primary). Topology: { Type: Unknown, Servers: [ { Address: mongo:27017, Type: RsGhost, Average RTT: 1.019366ms, Last Update Time: 2026-12-01 19:45:13.123 +00:00:00, Max Wire Version: 21, Min Wire Version: 0 } ] }, labels: {}, source: None, server response: None
+  FAIL  aggregate: agg insert: backend error: mongo backend: Kind: Server selection timeout: None of the available servers suitable for criteria ReadPreference(Primary). Topology: { Type: Unknown, Servers: [ { Address: mongo:27017, Type: RsGhost, Average RTT: 1.019366ms, Last Update Time: 2026-12-01 19:45:13.123 +00:00:00, Max Wire Version: 21, Min Wire Version: 0 } ] }, labels: {}, source: None, server response: None
+  FAIL  filtering: filter insert: backend error: mongo backend: Kind: Server selection timeout: None of the available servers suitable for criteria ReadPreference(Primary). Topology: { Type: Unknown, Servers: [ { Address: mongo:27017, Type: RsGhost, Average RTT: 899.65µs, Last Update Time: 2026-12-01 19:45:23.131 +00:00:00, Max Wire Version: 21, Min Wire Version: 0 } ] }, labels: {}, source: None, server response: None
+  FAIL  introspect: describe_schema: backend error: mongo backend: Kind: Server selection timeout: None of the available servers suitable for criteria ReadPreference(Primary). Topology: { Type: Unknown, Servers: [ { Address: mongo:27017, Type: RsGhost, Average RTT: 899.65µs, Last Update Time: 2026-12-01 19:45:23.131 +00:00:00, Max Wire Version: 21, Min Wire Version: 0 } ] }, labels: {}, source: None, server response: None
+  FAIL  ddl_round_trip: CreateTable: backend error: mongo backend: Kind: Server selection timeout: None of the available servers suitable for criteria ReadPreference(Primary). Topology: { Type: Unknown, Servers: [ { Address: mongo:27017, Type: RsGhost, Average RTT: 821.098µs, Last Update Time: 2026-12-01 19:45:33.141 +00:00:00, Max Wire Version: 21, Min Wire Version: 0 } ] }, labels: {}, source: None, server response: None
+  FAIL  type_round_trip: create conf_types: CreateTable: backend error: mongo backend: Kind: Server selection timeout: None of the available servers suitable for criteria ReadPreference(Primary). Topology: { Type: Unknown, Servers: [ { Address: mongo:27017, Type: RsGhost, Average RTT: 744.176µs, Last Update Time: 2026-12-01 19:45:43.147 +00:00:00, Max Wire Version: 21, Min Wire Version: 0 } ] }, labels: {}, source: None, server response: None
+  FAIL  probe: mongodb named no server version: unknown
+  → 2 passed, 3 skipped, 9 failed
+thread 'engine_conformance' (39) panicked at crates/engine-conformance/tests/conformance.rs:73:5:
+── conformance: mongodb ──
+  PASS  honesty
+  PASS  route_honesty
+  SKIP  transactions (descriptor: transactions=false)
+  SKIP  fk_introspect (no foreign keys on this engine)
+  SKIP  view_introspect (views not listed for this engine)
+  FAIL  crud: insert: backend error: mongo backend: Kind: Server selection timeout: None of the available servers suitable for criteria ReadPreference(Primary). Topology: { Type: Unknown, Servers: [ { Address: mongo:27017, Type: RsGhost, Average RTT: 1.478845ms, Last Update Time: 2026-12-01 19:44:53.105 +00:00:00, Max Wire Version: 21, Min Wire Version: 0 } ] }, labels: {}, source: None, server response: None
+  FAIL  upsert: upsert-insert: backend error: mongo backend: Kind: Server selection timeout: None of the available servers suitable for criteria ReadPreference(Primary). Topology: { Type: Unknown, Servers: [ { Address: mongo:27017, Type: RsGhost, Average RTT: 1.478845ms, Last Update Time: 2026-12-01 19:44:53.105 +00:00:00, Max Wire Version: 21, Min Wire Version: 0 } ] }, labels: {}, source: None, server response: None
+  FAIL  batch: get o1: backend error: mongo backend: Kind: Server selection timeout: None of the available servers suitable for criteria ReadPreference(Primary). Topology: { Type: Unknown, Servers: [ { Address: mongo:27017, Type: RsGhost, Average RTT: 1.019366ms, Last Update Time: 2026-12-01 19:45:13.123 +00:00:00, Max Wire Version: 21, Min Wire Version: 0 } ] }, labels: {}, source: None, server response: None
+  FAIL  aggregate: agg insert: backend error: mongo backend: Kind: Server selection timeout: None of the available servers suitable for criteria ReadPreference(Primary). Topology: { Type: Unknown, Servers: [ { Address: mongo:27017, Type: RsGhost, Average RTT: 1.019366ms, Last Update Time: 2026-12-01 19:45:13.123 +00:00:00, Max Wire Version: 21, Min Wire Version: 0 } ] }, labels: {}, source: None, server response: None
+  FAIL  filtering: filter insert: backend error: mongo backend: Kind: Server selection timeout: None of the available servers suitable for criteria ReadPreference(Primary). Topology: { Type: Unknown, Servers: [ { Address: mongo:27017, Type: RsGhost, Average RTT: 899.65µs, Last Update Time: 2026-12-01 19:45:23.131 +00:00:00, Max Wire Version: 21, Min Wire Version: 0 } ] }, labels: {}, source: None, server response: None
+  FAIL  introspect: describe_schema: backend error: mongo backend: Kind: Server selection timeout: None of the available servers suitable for criteria ReadPreference(Primary). Topology: { Type: Unknown, Servers: [ { Address: mongo:27017, Type: RsGhost, Average RTT: 899.65µs, Last Update Time: 2026-12-01 19:45:23.131 +00:00:00, Max Wire Version: 21, Min Wire Version: 0 } ] }, labels: {}, source: None, server response: None
+  FAIL  ddl_round_trip: CreateTable: backend error: mongo backend: Kind: Server selection timeout: None of the available servers suitable for criteria ReadPreference(Primary). Topology: { Type: Unknown, Servers: [ { Address: mongo:27017, Type: RsGhost, Average RTT: 821.098µs, Last Update Time: 2026-12-01 19:45:33.141 +00:00:00, Max Wire Version: 21, Min Wire Version: 0 } ] }, labels: {}, source: None, server response: None
+  FAIL  type_round_trip: create conf_types: CreateTable: backend error: mongo backend: Kind: Server selection timeout: None of the available servers suitable for criteria ReadPreference(Primary). Topology: { Type: Unknown, Servers: [ { Address: mongo:27017, Type: RsGhost, Average RTT: 744.176µs, Last Update Time: 2026-12-01 19:45:43.147 +00:00:00, Max Wire Version: 21, Min Wire Version: 0 } ] }, labels: {}, source: None, server response: None
+  FAIL  probe: mongodb named no server version: unknown
+  → 2 passed, 3 skipped, 9 failed
+=== exit mongodb 101
+=== mssql
+[0;36m[M27] conformance: mssql[0m
+── conformance: mssql ──
+  PASS  crud
+  PASS  upsert
+  PASS  batch
+  PASS  aggregate
+  PASS  filtering
+  PASS  introspect
+  PASS  fk_introspect
+  PASS  probe
+  PASS  honesty
+  PASS  route_honesty
+  SKIP  transactions (descriptor: transactions=false)
+  SKIP  view_introspect (views not listed for this engine)
+  SKIP  ddl_round_trip (descriptor: schema_ddl or introspect=false)
+  SKIP  type_round_trip (descriptor: schema_ddl or introspect=false)
+  → 10 passed, 4 skipped, 0 failed
+[0;32m[M27] PASS: mssql conformance green[0m
+[0;32m[M27] ALL GATES GREEN — 1 engine(s) conform to their descriptors[0m
+=== exit mssql 0

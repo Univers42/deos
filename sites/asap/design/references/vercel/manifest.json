@@ -1,0 +1,935 @@
+{
+  "runId": "vercel",
+  "site": null,
+  "url": "https://vercel.com",
+  "label": "reference",
+  "createdAt": "2026-12-01T19:38:38.712Z",
+  "browser": {
+    "version": "158.0.8127.18",
+    "executable": "playwright default"
+  },
+  "options": {
+    "viewports": [
+      "desktop",
+      "mobile"
+    ],
+    "freeze": false,
+    "reducedMotion": false,
+    "audit": true,
+    "axe": "none",
+    "motion": false
+  },
+  "contactSheet": "contact-sheet.png",
+  "motionSheets": {},
+  "holdsSheets": {},
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "mobile": false,
+      "docHeight": 5930,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "scene": {
+        "hooked": false,
+        "waits": 0,
+        "timeouts": 0,
+        "maxMs": 0
+      },
+      "shots": {
+        "folds": [
+          "desktop/fold-01.png",
+          "desktop/fold-02.png",
+          "desktop/fold-03.png",
+          "desktop/fold-04.png",
+          "desktop/fold-05.png",
+          "desktop/fold-06.png",
+          "desktop/fold-07.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-max-w-ds-page-width-with-margin",
+            "file": "desktop/sections/01-max-w-ds-page-width-with-margin.png",
+            "y": 64,
+            "h": 5020
+          }
+        ],
+        "motion": [],
+        "holds": []
+      },
+      "console": [
+        {
+          "type": "warning",
+          "text": "Deprecated API for given entry type."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 403 ()"
+        },
+        {
+          "type": "warning",
+          "text": "Hero shader unavailable. WebGPU adapter unavailable."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/0b0grmrd4rv1w.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/0tkjxsm6ckk4p.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/07xyivgmntaeg.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/2-2twikf-gfr1.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/1b5bgunohalos.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/371qd6vth43u2.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/3s7txngqjqjxf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/20l_ur1s6vlwt.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/3g5pveuevbcqd.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/0xoavhxawo-lz.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/4416df5k5txri.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        }
+      ],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [
+        {
+          "url": "https://vercel.com/api/jwt",
+          "status": 403
+        }
+      ],
+      "measure": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "width": 1440,
+          "height": 5930
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [
+            {
+              "selector": "div.flex.items-center > div.flex.items-center > fieldset.isolate.flex > legend.sr-only",
+              "text": "Select a display theme:"
+            },
+            {
+              "selector": "fieldset.isolate.flex > span.h-full:nth-of-type(1) > label.group.rounded-full > span.sr-only:nth-of-type(1)",
+              "text": "system"
+            },
+            {
+              "selector": "fieldset.isolate.flex > span.h-full:nth-of-type(2) > label.group.rounded-full > span.sr-only:nth-of-type(1)",
+              "text": "light"
+            },
+            {
+              "selector": "fieldset.isolate.flex > span.h-full:nth-of-type(3) > label.group.rounded-full > span.sr-only:nth-of-type(1)",
+              "text": "dark"
+            }
+          ],
+          "tapTargets": [],
+          "tapAdvisory": 0,
+          "stickyObstruction": [
+            {
+              "selector": "div.flex.min-w-0:nth-of-type(2) > div.@container.flex-1 > div.pointer-events-none.fixed:nth-of-type(1)",
+              "heightPct": 93
+            }
+          ],
+          "longLines": [],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [],
+          "placeholderText": [],
+          "images": {
+            "broken": [],
+            "missingAlt": [],
+            "upscaled": [],
+            "oversized": [
+              {
+                "src": "https://lishhsx6kmthaacj.public.blob.vercel-storage.com/notion-desktop-light.webp",
+                "natural": 2721,
+                "needed": 921
+              },
+              {
+                "src": "https://lishhsx6kmthaacj.public.blob.vercel-storage.com/mintlify-desktop-light.webp",
+                "natural": 2784,
+                "needed": 921
+              }
+            ],
+            "noDimensions": [],
+            "placeholder": [],
+            "neverLoaded": [],
+            "repeated": []
+          },
+          "imageCount": 23
+        },
+        "semantics": {
+          "title": "Agentic Infrastructure - Vercel",
+          "description": "The autonomous stack for every app and agent.",
+          "lang": "en",
+          "viewportMeta": "width=device-width, initial-scale=1, maximum-scale=1",
+          "ogImage": "https://lishhsx6kmthaacj.public.blob.vercel-storage.com/og-home-not-x.png",
+          "canonical": "https://vercel.com",
+          "favicon": true,
+          "h1Count": 1,
+          "headingSkips": [],
+          "landmarks": {
+            "main": 1,
+            "header": 0,
+            "nav": 3,
+            "footer": 1
+          },
+          "fakeButtons": []
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "geistsans",
+              "count": 159
+            },
+            {
+              "value": "geist mono",
+              "count": 5
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "14px",
+              "count": 122
+            },
+            {
+              "value": "16px",
+              "count": 15
+            },
+            {
+              "value": "24px",
+              "count": 11
+            },
+            {
+              "value": "56px",
+              "count": 5
+            },
+            {
+              "value": "11px",
+              "count": 5
+            },
+            {
+              "value": "13px",
+              "count": 4
+            },
+            {
+              "value": "64px",
+              "count": 1
+            },
+            {
+              "value": "12px",
+              "count": 1
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "400",
+              "count": 106
+            },
+            {
+              "value": "500",
+              "count": 38
+            },
+            {
+              "value": "450",
+              "count": 19
+            },
+            {
+              "value": "600",
+              "count": 1
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#4d4d4d",
+              "count": 97
+            },
+            {
+              "value": "#171717",
+              "count": 56
+            },
+            {
+              "value": "#ffffff",
+              "count": 6
+            },
+            {
+              "value": "#8f8f8f",
+              "count": 3
+            },
+            {
+              "value": "#0072f5",
+              "count": 1
+            },
+            {
+              "value": "#0070f3",
+              "count": 1
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#ffffff",
+              "count": 12
+            },
+            {
+              "value": "#171717",
+              "count": 6
+            },
+            {
+              "value": "#fafafa",
+              "count": 4
+            },
+            {
+              "value": "#52aeffcc",
+              "count": 3
+            },
+            {
+              "value": "#f9f9f980",
+              "count": 1
+            },
+            {
+              "value": "#0070f3",
+              "count": 1
+            }
+          ],
+          "radii": [
+            {
+              "value": "33554400px",
+              "count": 12
+            },
+            {
+              "value": "6px",
+              "count": 7
+            },
+            {
+              "value": "8px",
+              "count": 3
+            },
+            {
+              "value": "20px",
+              "count": 3
+            }
+          ],
+          "shadows": [
+            {
+              "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, #00000014 0px 0px 0px 1px, #0000000a 0px 2px 2px 0px, #fafafa 0px 0px 0px 1px",
+              "count": 5
+            },
+            {
+              "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, #ebebeb 0px 0px 0px 1px",
+              "count": 3
+            },
+            {
+              "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, #ffffff 0px 0px 0px 2px, #0072f5 0px 0px 0px 4px",
+              "count": 1
+            },
+            {
+              "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, #0000002e 0px 1px 2px 0px inset, #00000024 0px 0px 24px 0px inset",
+              "count": 1
+            },
+            {
+              "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, #00000014 0px 0px 0px 1px, #fafafa 0px 0px 0px 1px",
+              "count": 1
+            }
+          ],
+          "spacing": [
+            {
+              "value": "2px",
+              "count": 496
+            },
+            {
+              "value": "6px",
+              "count": 206
+            },
+            {
+              "value": "12px",
+              "count": 53
+            },
+            {
+              "value": "8px",
+              "count": 22
+            },
+            {
+              "value": "20px",
+              "count": 21
+            },
+            {
+              "value": "16px",
+              "count": 21
+            },
+            {
+              "value": "4px",
+              "count": 18
+            },
+            {
+              "value": "40px",
+              "count": 12
+            },
+            {
+              "value": "24px",
+              "count": 11
+            },
+            {
+              "value": "32px",
+              "count": 6
+            },
+            {
+              "value": "44px",
+              "count": 6
+            },
+            {
+              "value": "1px",
+              "count": 6
+            },
+            {
+              "value": "10px",
+              "count": 6
+            },
+            {
+              "value": "3px",
+              "count": 4
+            },
+            {
+              "value": "208px",
+              "count": 2
+            },
+            {
+              "value": "256px",
+              "count": 2
+            },
+            {
+              "value": "276px",
+              "count": 2
+            },
+            {
+              "value": "80px",
+              "count": 1
+            }
+          ],
+          "unique": {
+            "fontFamilies": 2,
+            "fontSizes": 8,
+            "textColors": 6,
+            "bgColors": 6,
+            "radii": 4,
+            "shadows": 5,
+            "spacing": 18
+          },
+          "bodySize": 14,
+          "maxHeading": 64,
+          "maxDisplay": 64,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "repetitive-grid",
+            "detail": "7 identical-size <li> items in nav > div.grid.gap-x-6 > div:nth-of-type(1) > ul.list-none.m-0"
+          }
+        ],
+        "perf": {
+          "lcp": 13076,
+          "cls": 0,
+          "lcpElement": "img"
+        }
+      },
+      "axe": null,
+      "ms": 13714
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "docHeight": 6905,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "scene": {
+        "hooked": false,
+        "waits": 0,
+        "timeouts": 0,
+        "maxMs": 0
+      },
+      "shots": {
+        "folds": [
+          "mobile/fold-01.png",
+          "mobile/fold-02.png",
+          "mobile/fold-03.png",
+          "mobile/fold-04.png",
+          "mobile/fold-05.png",
+          "mobile/fold-06.png",
+          "mobile/fold-07.png",
+          "mobile/fold-08.png"
+        ],
+        "full": null,
+        "sections": [
+          {
+            "name": "01-max-w-ds-page-width-with-margin",
+            "file": "mobile/sections/01-max-w-ds-page-width-with-margin.png",
+            "y": 64,
+            "h": 4883
+          }
+        ],
+        "motion": [],
+        "holds": []
+      },
+      "console": [
+        {
+          "type": "warning",
+          "text": "Deprecated API for given entry type."
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 403 ()"
+        },
+        {
+          "type": "warning",
+          "text": "Hero shader unavailable. WebGPU adapter unavailable."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/0b0grmrd4rv1w.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/0tkjxsm6ckk4p.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/07xyivgmntaeg.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/2-2twikf-gfr1.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/1b5bgunohalos.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/371qd6vth43u2.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/3s7txngqjqjxf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/20l_ur1s6vlwt.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/3g5pveuevbcqd.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/0xoavhxawo-lz.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/4416df5k5txri.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        }
+      ],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [
+        {
+          "url": "https://vercel.com/api/jwt",
+          "status": 403
+        }
+      ],
+      "measure": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 6905
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [
+            {
+              "selector": "div.group/hero.relative > header.relative.z-10 > p.text-copy-16.text-gray-900 > span.sr-only:nth-of-type(3)",
+              "text": "For coding agents to ship apps and agents automated by agent"
+            },
+            {
+              "selector": "div.flex.items-center > div.flex.items-center > fieldset.isolate.flex > legend.sr-only",
+              "text": "Select a display theme:"
+            },
+            {
+              "selector": "fieldset.isolate.flex > span.h-full:nth-of-type(1) > label.group.rounded-full > span.sr-only:nth-of-type(1)",
+              "text": "system"
+            },
+            {
+              "selector": "fieldset.isolate.flex > span.h-full:nth-of-type(2) > label.group.rounded-full > span.sr-only:nth-of-type(1)",
+              "text": "light"
+            },
+            {
+              "selector": "fieldset.isolate.flex > span.h-full:nth-of-type(3) > label.group.rounded-full > span.sr-only:nth-of-type(1)",
+              "text": "dark"
+            }
+          ],
+          "tapTargets": [
+            {
+              "selector": "div:nth-of-type(4) > ul.list-none.m-0 > li.text-gray-900.py-0.5:nth-of-type(6) > a.cursor-pointer.focus-visible:outline-2",
+              "w": 21,
+              "h": 24,
+              "text": "v0"
+            },
+            {
+              "selector": "div:nth-of-type(12) > ul.list-none.m-0 > li.text-gray-900.py-0.5:nth-of-type(2) > a.cursor-pointer.focus-visible:outline-2",
+              "w": 12,
+              "h": 24,
+              "text": "X"
+            }
+          ],
+          "tapAdvisory": 88,
+          "stickyObstruction": [],
+          "longLines": [],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [],
+          "placeholderText": [],
+          "images": {
+            "broken": [],
+            "missingAlt": [],
+            "upscaled": [],
+            "oversized": [],
+            "noDimensions": [],
+            "placeholder": [],
+            "neverLoaded": [],
+            "repeated": []
+          },
+          "imageCount": 23
+        },
+        "semantics": {
+          "title": "Agentic Infrastructure - Vercel",
+          "description": "The autonomous stack for every app and agent.",
+          "lang": "en",
+          "viewportMeta": "width=device-width, initial-scale=1, maximum-scale=1",
+          "ogImage": "https://lishhsx6kmthaacj.public.blob.vercel-storage.com/og-home-not-x.png",
+          "canonical": "https://vercel.com",
+          "favicon": true,
+          "h1Count": 1,
+          "headingSkips": [],
+          "landmarks": {
+            "main": 1,
+            "header": 0,
+            "nav": 3,
+            "footer": 1
+          },
+          "fakeButtons": []
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "geistsans",
+              "count": 144
+            },
+            {
+              "value": "geist mono",
+              "count": 7
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "14px",
+              "count": 115
+            },
+            {
+              "value": "16px",
+              "count": 11
+            },
+            {
+              "value": "24px",
+              "count": 9
+            },
+            {
+              "value": "32px",
+              "count": 5
+            },
+            {
+              "value": "11px",
+              "count": 5
+            },
+            {
+              "value": "20px",
+              "count": 2
+            },
+            {
+              "value": "13px",
+              "count": 2
+            },
+            {
+              "value": "48px",
+              "count": 1
+            },
+            {
+              "value": "12px",
+              "count": 1
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "400",
+              "count": 99
+            },
+            {
+              "value": "500",
+              "count": 35
+            },
+            {
+              "value": "450",
+              "count": 16
+            },
+            {
+              "value": "600",
+              "count": 1
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#4d4d4d",
+              "count": 92
+            },
+            {
+              "value": "#171717",
+              "count": 49
+            },
+            {
+              "value": "#ffffff",
+              "count": 5
+            },
+            {
+              "value": "#8f8f8f",
+              "count": 3
+            },
+            {
+              "value": "#0072f5",
+              "count": 1
+            },
+            {
+              "value": "#0070f3",
+              "count": 1
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#ffffff",
+              "count": 7
+            },
+            {
+              "value": "#171717",
+              "count": 5
+            },
+            {
+              "value": "#fafafa",
+              "count": 4
+            },
+            {
+              "value": "#52aeffcc",
+              "count": 3
+            },
+            {
+              "value": "#0070f3",
+              "count": 1
+            }
+          ],
+          "radii": [
+            {
+              "value": "33554400px",
+              "count": 11
+            },
+            {
+              "value": "6px",
+              "count": 4
+            },
+            {
+              "value": "8px",
+              "count": 3
+            },
+            {
+              "value": "20px",
+              "count": 1
+            }
+          ],
+          "shadows": [
+            {
+              "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, #00000014 0px 0px 0px 1px, #0000000a 0px 2px 2px 0px, #fafafa 0px 0px 0px 1px",
+              "count": 2
+            },
+            {
+              "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, #ffffff 0px 0px 0px 2px, #0072f5 0px 0px 0px 4px",
+              "count": 1
+            },
+            {
+              "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, #ebebeb 0px 0px 0px 1px",
+              "count": 1
+            },
+            {
+              "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, #0000002e 0px 1px 2px 0px inset, #00000024 0px 0px 24px 0px inset",
+              "count": 1
+            },
+            {
+              "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, #00000014 0px 0px 0px 1px, #fafafa 0px 0px 0px 1px",
+              "count": 1
+            }
+          ],
+          "spacing": [
+            {
+              "value": "2px",
+              "count": 496
+            },
+            {
+              "value": "6px",
+              "count": 184
+            },
+            {
+              "value": "12px",
+              "count": 47
+            },
+            {
+              "value": "4px",
+              "count": 42
+            },
+            {
+              "value": "20px",
+              "count": 18
+            },
+            {
+              "value": "8px",
+              "count": 16
+            },
+            {
+              "value": "16px",
+              "count": 14
+            },
+            {
+              "value": "40px",
+              "count": 13
+            },
+            {
+              "value": "24px",
+              "count": 10
+            },
+            {
+              "value": "48px",
+              "count": 7
+            },
+            {
+              "value": "44px",
+              "count": 6
+            },
+            {
+              "value": "1px",
+              "count": 6
+            },
+            {
+              "value": "10px",
+              "count": 6
+            },
+            {
+              "value": "80px",
+              "count": 3
+            },
+            {
+              "value": "160px",
+              "count": 2
+            },
+            {
+              "value": "212px",
+              "count": 2
+            },
+            {
+              "value": "32px",
+              "count": 1
+            }
+          ],
+          "unique": {
+            "fontFamilies": 2,
+            "fontSizes": 9,
+            "textColors": 6,
+            "bgColors": 5,
+            "radii": 4,
+            "shadows": 5,
+            "spacing": 17
+          },
+          "bodySize": 14,
+          "maxHeading": 48,
+          "maxDisplay": 48,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "repetitive-grid",
+            "detail": "7 identical-size <li> items in nav > div.grid.gap-x-6 > div:nth-of-type(1) > ul.list-none.m-0"
+          }
+        ],
+        "perf": {
+          "lcp": 13484,
+          "cls": 0,
+          "lcpElement": "img"
+        }
+      },
+      "axe": null,
+      "ms": 14204
+    }
+  ]
+}
