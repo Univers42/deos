@@ -1,0 +1,35 @@
+# ASAP redesign: status and how to continue
+
+No GitHub command-line tool or token was available on the machine, so this file stands in for the issue. Paste it into a new issue on Univers42/deos if you want it tracked there.
+
+Status of the ASAP site redesign at the end of the session of 1–2 December 2026, so the work can be picked up from any machine.
+
+## Where things are
+- Design record and concept site: this repository, `sites/asap/design/`. Concept page: `concepts/site/index.html` (serve `concepts/` with any static server, open `/site/`).
+- App code: `Univers42/prismatica`, branch `asap/redesign`. The concept has **not** been ported into the Astro app yet.
+- Method and tools for 3D work: `docs/IMMERSIVE_3D_PLAYBOOK.md`, `tools/immersive/` (Dockerfile for Blender/ffmpeg/ImageMagick/glTF-Transform, and four measuring scripts).
+
+## Done
+- Scroll-driven opening ("the journey"): an eye opens, the camera goes through the pupil into a particle cloud, follows the through-line, passes the tools and the hosting place, reaches the measured-speed chapter and ends on the ASAP mark. React Three Fiber + three.js r170 + GLSL, mark exported from Blender (`assets/src/journey_assets.py`). Source: `concepts/journey-src/`, build with `npm install && npx vite build`.
+- Fallback without WebGL, with reduced motion or with `?static`: same chapters as stacked sections with still pictures.
+- Frame governor (resolution, bloom, particle density), software-renderer path, shader warm-up, debug switches (`?fps`, `?p=`, `?s=`, `?q=`, `?prof`, `?soft`).
+- 3D keyboard, 3D guide character, product footage of the real app (demo data only).
+
+## Not finished or not verified
+- **Speed on machines without a graphics card.** The school machine used has no GPU driver (no `/dev/dri`, browser draws with llvmpipe). Measured in headless Firefox at 1920×1080 and half resolution: picture alone 6–13 ms in most chapters, 25 ms in the eye chapter. After the owner asked for a sharper picture, the software path draws at full resolution (floor 0.8), so it is slower than that; not re-measured. The under-20 ms target is unverified on a real graphics card: check with `?fps` on one.
+- The guide character and keyboard canvases cost a lot on software rendering even when idle: page top 74.8 ms per frame with them, 16.9 ms without. They should stop drawing when off screen or idle.
+- Visual tuning still open: strength of the speed streaks, thickness of the line close to the camera, the mark made of particles, phone layout of the journey (not re-checked since integration).
+- Brand film: 155 of 480 frames rendered, frames are not in git (230 MB, were on the school machine only). Start again from `sites/asap/design/assets`:
+  `docker run --rm -v $PWD:/w asap-tools:1 nice -n 19 blender -b -t 12 -P /w/src/infra_scene.py -- --variant glass --ad --anim 0:479 --out /w/renders/film/ad --samples 48 --res 1280x800`
+  then from `sites/asap/design`: `docker run --rm -v "$PWD":/d -w /d/assets asap-tools:1 sh src/ad_encode.sh 20`
+- `concepts/shots` and the gallery tile text were not refreshed after the journey went in.
+
+## Next steps
+1. Check the journey on a machine with a graphics card; tune the look.
+2. Design tokens into the Astro app, then the English homepage and the Access page, then Spanish and French, then the remaining pages.
+3. Open choices for the owner: logo direction, which concept is the one to build.
+
+## Housekeeping
+- A password for the development account was pasted in a chat during the session. It is stored nowhere in the repositories; change it.
+- In the development account: delete the test pages "Untitled (2)", "(3)", "(4)" and the shapes on the "Launch plan" whiteboard.
+- Domain and contact inbox on the concept page are placeholders.
