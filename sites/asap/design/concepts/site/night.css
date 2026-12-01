@@ -1,0 +1,80 @@
+/* One continuous night canvas. The page used to switch between black and paper sections; after the 3D opening that
+   read as two sites. Everything below now sits on one near-black ground, with cards as faint panes of glass, hairline
+   borders and light that comes from the brand cobalt. Loaded last: it only re-colours, layout stays in site.css. */
+:root {
+  --paper: #07080A; --mist: #07080A; --white: #101216; --night: #07080A;
+  --ink: #F4F5F7; --ink-2: #9A9DA6; --line: rgba(255, 255, 255, .08);
+  --ok: #4FD08A; --dev: #F0B24A;
+  --pane: rgba(255, 255, 255, .04); --pane-hi: rgba(255, 255, 255, .07); --edge: rgba(255, 255, 255, .08);
+  --pane-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 0 0 1px var(--edge), 0 30px 60px -40px rgba(0, 0, 0, .9);
+  color-scheme: dark;
+}
+body { background: #07080A; }
+
+/* ---------- navigation: one floating bar, the same over every section ---------- */
+.nav, .nav[data-over="dark"], .nav[data-over="light"] { top: calc(12px + env(safe-area-inset-top, 0px)); left: 50%; right: auto; transform: translateX(-50%); padding-top: 0;
+  width: min(var(--max), calc(100% - 24px)); border-radius: 16px; border: 1px solid var(--edge); color: var(--on-dark);
+  background: rgba(12, 13, 17, .66); backdrop-filter: saturate(160%) blur(18px); -webkit-backdrop-filter: saturate(160%) blur(18px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 20px 40px -24px rgba(0, 0, 0, .9); }
+.soft .nav, .soft .nav[data-over] { background: #0C0D11; }
+.nav-in { height: 52px; padding: 0 12px 0 18px; }
+.nav .logo .l { fill: var(--cobalt-lt); }
+
+/* ---------- section rhythm: a hairline that fades at both ends, and a breath of cobalt under it ---------- */
+.keys, .product, .know, .ext, .videos, .trust, .loop { position: relative; background: transparent; border-top: 0; }
+.product::before, .ext::before, .videos::before, .trust::before, .loop::before, .keys::before {
+  content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: min(1100px, 92%); height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .14) 30%, rgba(142, 162, 255, .38) 50%, rgba(255, 255, 255, .14) 70%, transparent); }
+.product::after, .videos::after, .ext::after {
+  content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: min(900px, 90%); height: 260px; pointer-events: none;
+  background: radial-gradient(60% 100% at 50% 0%, rgba(35, 64, 200, .20), transparent 70%); }
+.product > *, .videos > *, .ext > * { position: relative; z-index: 1; }
+.tools { background: transparent; margin-top: 0; padding-top: 40px; }
+.product .eyebrow, .know .eyebrow, .videos .eyebrow, .trust .eyebrow, .loop .eyebrow { color: var(--cobalt-lt); }
+h2 { letter-spacing: -0.03em; }
+
+/* ---------- panes ---------- */
+.tabs { background: var(--pane); box-shadow: inset 0 0 0 1px var(--edge); }
+.tabs button { color: var(--ink-2); }
+.tabs button[aria-selected="true"] { background: var(--pane-hi); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 0 1px var(--edge); }
+/* the product window: a dark bezel, light bleeding out from under it */
+.window { background: #0D0E12; padding: 6px; border-radius: 18px; overflow: visible; position: relative;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 0 0 1px var(--edge), 0 60px 120px -50px rgba(35, 64, 200, .55), 0 30px 60px -30px rgba(0, 0, 0, .9); }
+.window::before { content: ""; position: absolute; inset: auto 8% -34px 8%; height: 80px; z-index: -1; border-radius: 50%; background: rgba(60, 90, 255, .38); filter: blur(46px); }
+.soft .window::before { display: none; }
+.window .bar { background: transparent; border-bottom: 0; color: var(--on-dark-2); height: 32px; }
+.window img, .window video { border-radius: 12px; }
+.arr { color: var(--ink); background: var(--pane-hi); box-shadow: inset 0 0 0 1px var(--edge); }
+.arr:hover { background: rgba(255, 255, 255, .13); }
+.kcard, .kcard.light { background: linear-gradient(180deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .02)); box-shadow: var(--pane-shadow); color: var(--ink); }
+.kcard:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 0 1px rgba(142, 162, 255, .35), 0 40px 80px -40px rgba(35, 64, 200, .5); }
+.approve, .log, .ask.light { background: #0E1014; box-shadow: var(--pane-shadow); color: var(--ink); }
+.approve .ap-f, .matrix .mx-test, .doc { background: rgba(255, 255, 255, .04); }
+.approve .ap-f em { background: transparent; }
+.approve ins, .log .tag { color: var(--cobalt-lt); background: rgba(142, 162, 255, .12); }
+.log .more { color: var(--cobalt-lt); }
+.doc u { background: rgba(255, 255, 255, .10); }
+.ask.light input { color: #fff; }
+.themes span { box-shadow: 0 0 0 1px var(--edge); }
+kbd { color: #fff; background: linear-gradient(#2B2E35, #1B1D22); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 -1px 0 rgba(0, 0, 0, .5), 0 0 0 1px rgba(0, 0, 0, .6); }
+.vid { box-shadow: var(--pane-shadow); }
+.vid:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 0 1px rgba(142, 162, 255, .35), 0 40px 80px -40px rgba(35, 64, 200, .5); }
+.cta { background: transparent; }
+.foot { background: transparent; border-top: 1px solid var(--edge); }
+.trust li, .trust .pillars > * { border-color: rgba(142, 162, 255, .5); }
+::selection { background: rgba(142, 162, 255, .35); }
+.matrix td { background: rgba(255, 255, 255, .06); }
+.matrix td.h { background: rgba(142, 162, 255, .30); }
+.kcard img { border-radius: 0 0 inherit inherit; }
+/* seams between the old black sections and the ground */
+.tools { background: linear-gradient(#000, rgba(0, 0, 0, 0)); }
+.jr .tools { margin-top: 0; }
+.infra { -webkit-mask-image: linear-gradient(transparent, #000 90px, #000 calc(100% - 90px), transparent); mask-image: linear-gradient(transparent, #000 90px, #000 calc(100% - 90px), transparent); background-color: transparent; }
+.cols h3 { border-top: 0; position: relative; }
+.cols h3::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, var(--cobalt-lt), rgba(142, 162, 255, 0)); }
+.cta-card { box-shadow: var(--pane-shadow); background: radial-gradient(70% 110% at 50% 118%, rgba(35, 64, 200, .6) 0%, rgba(35, 64, 200, 0) 62%), rgba(255, 255, 255, .025); }
+/* cards and stats lift a little toward the pointer; nothing moves for people who ask for less motion */
+.stats > *, .store li, .log { transition: box-shadow .3s, transform .3s cubic-bezier(.2, .7, .2, 1); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .stats > *:hover, .store li:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 0 0 1px rgba(142, 162, 255, .3), 0 30px 60px -40px rgba(35, 64, 200, .6); }
+}

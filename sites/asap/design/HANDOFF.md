@@ -34,3 +34,11 @@ Status of the ASAP site redesign at the end of the session of 1–2 December 202
 - A password for the development account was pasted in a chat during the session. It is stored nowhere in the repositories; change it.
 - In the development account: delete the test pages "Untitled (2)", "(3)", "(4)" and the shapes on the "Launch plan" whiteboard.
 - Domain and contact inbox on the concept page are placeholders.
+
+## Night canvas (2026-12-02, after the Raycast study)
+
+- `concepts/site/night.css` is loaded last and turns the whole page into one dark canvas: token overrides, floating pill navigation, glass panes, product window with glow. Remove the `<link>` in `index.html` to get the earlier light lower page back.
+- Study and measured values: `references/raycast.md`, `references/raycast/census.json`.
+- Checked in Firefox at 1440×900 and 390×844 (journey mode and `?static`): no console errors.
+- Not checked: Safari/Chrome, infra table legibility over the glass image, frame time on a real GPU.
+- Efficiency on the software path (`html.soft`): blur and glows are off, `agent3d` is throttled to ~40 fps. Not re-measured after night.css.
