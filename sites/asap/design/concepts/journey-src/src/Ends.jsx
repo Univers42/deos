@@ -2,6 +2,9 @@
 import { useMemo, useRef } from 'react';
 import { useFrame, useLoader } from '@react-three/fiber';
 import * as THREE from 'three';
+import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js';
+import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js';
+import LETTERS from './asap-letters.json';
 import * as G from './shaders.js';
 import { S, BASE, SCREENS, RUNS, MEDIAN, END, linePoint, ss, damp, lerp, clamp } from './state.js';
 
@@ -47,24 +50,53 @@ export function Runs() {
   </group>);
 }
 
-// The mark, built in Blender. The line the visitor followed runs into the middle of its bar.
+// The word the line ends under. Four letters, each hopping as the light of the line passes beneath it, lit from
+// below by that line. Glyph outlines: helvetiker bold (three.js examples, only A S P kept).
+const WORD = ['A', 'S', 'A', 'P'], GAP = 0.09, PERIOD = 3.4, AIR = 0.62, LAND = 0.26;
 export function Mark({ parts }) {
-  const grp = useRef();
+  const grp = useRef(), letters = useRef([]), lamp = useRef();
   const M = useMemo(() => ({
-    a: new THREE.MeshPhysicalMaterial({ color: 0xf2f3ef, roughness: 0.2, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.1 }),
+    a: new THREE.MeshPhysicalMaterial({ color: 0xeef0f6, roughness: 0.28, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.1, envMapIntensity: 1.1 }),
     line: new THREE.MeshStandardMaterial({ color: 0x1a2a9a, roughness: 0.3, emissive: new THREE.Color(0.36, 0.48, 1), emissiveIntensity: 1.6 }),
   }), []);
+  const W = useMemo(() => {
+    const font = new FontLoader().parse(LETTERS), geo = {}, w = {};
+    for (const c of new Set(WORD)) {
+      const g = new TextGeometry(c, { font, size: 1, depth: 0.3, curveSegments: 8, bevelEnabled: true, bevelThickness: 0.035, bevelSize: 0.028, bevelSegments: 3 });
+      g.computeBoundingBox(); const b = g.boundingBox; g.translate(-(b.min.x + b.max.x) / 2, -b.min.y, -0.15); w[c] = b.max.x - b.min.x; geo[c] = g;
+    }
+    const total = WORD.reduce((t, c) => t + w[c], 0) + GAP * (WORD.length - 1); let x = -total / 2;
+    const xs = WORD.map(c => { const cx = x + w[c] / 2; x += w[c] + GAP; return cx; });
+    parts.Rod.computeBoundingBox(); const rb = parts.Rod.boundingBox, rw = rb.max.x - rb.min.x;
+    return { geo, xs, total, k: rw / total, y: (rb.min.y + rb.max.y) / 2, bar: new THREE.BoxGeometry(rw * 1.06, 0.018, 0.05) };
+  }, [parts]);
   useFrame((_, raw) => {
     const g = grp.current; g.visible = S.p > 0.84; if (!g.visible) return;
     const arrive = ss(0.88, 1, S.p), dt = Math.min(raw, 0.05);
-    g.rotation.y = damp(g.rotation.y, lerp(-1.25, -0.3, arrive) + S.sx * 0.35 + Math.sin(S.t * 0.5) * 0.05, 4, dt);
-    g.rotation.x = damp(g.rotation.x, -S.sy * 0.16, 4, dt);
-    g.scale.setScalar(END.k * lerp(0.55, 1, arrive)); M.line.emissiveIntensity = 1.3 + 0.5 * Math.sin(S.t * 1.6) + clamp(S.flash) * 2;
+    g.rotation.y = damp(g.rotation.y, lerp(-1.1, -0.22, arrive) + S.sx * 0.3 + Math.sin(S.t * 0.5) * 0.04, 4, dt);
+    g.rotation.x = damp(g.rotation.x, -S.sy * 0.14, 4, dt);
+    g.scale.setScalar(END.k * lerp(0.55, 1, arrive));
+    let glow = 0;
+    letters.current.forEach((m, i) => {
+      if (!m) return;
+      const drop = 1 - ss(0.86 + i * 0.022, 0.93 + i * 0.022, S.p);                 // each letter falls into place on arrival
+      const t = ((S.t - i * 0.17) % PERIOD + PERIOD) % PERIOD;
+      let y = 0, sy = 1, tilt = 0;
+      if (t < AIR) { const u = t / AIR, h = 4 * u * (1 - u); y = 0.42 * h; sy = 1 + 0.16 * h; tilt = (0.5 - u) * 0.16; }
+      else if (t < AIR + LAND) { const u = (t - AIR) / LAND; sy = 1 - 0.2 * Math.sin(Math.PI * u) * (1 - u * 0.4); glow += Math.sin(Math.PI * u); }
+      const sx = 1 / Math.sqrt(sy);
+      m.position.y = y + drop * 2.4; m.scale.set(sx, sy, sx); m.rotation.z = tilt + drop * (i % 2 ? 0.5 : -0.5);
+    });
+    M.line.emissiveIntensity = 1.4 + 0.3 * Math.sin(S.t * 1.6) + glow * 1.1 + clamp(S.flash) * 2;
+    if (lamp.current) lamp.current.intensity = 2.2 + glow * 1.6;
   });
   return (<group name="mark" ref={grp} position={[0, -0.3, END.z]} visible={false}>
     <group position-y={13 / 60}>
-      <mesh geometry={parts.A} material={M.a} />
-      <mesh geometry={parts.Rod} material={M.line} /><mesh geometry={parts.NodeL} material={M.line} position={parts.nl} /><mesh geometry={parts.NodeR} material={M.line} position={parts.nr} />
+      <mesh geometry={W.bar} material={M.line} position-y={W.y} />
+      <pointLight ref={lamp} position={[0, W.y - 0.02, 0.22]} color="#5b7bff" intensity={2.2} distance={1.6} decay={1.6} />
+      <group position-y={W.y + 0.012} scale={W.k}>
+        {WORD.map((c, i) => <mesh key={i} ref={el => (letters.current[i] = el)} geometry={W.geo[c]} material={M.a} position-x={W.xs[i]} />)}
+      </group>
     </group>
   </group>);
 }
