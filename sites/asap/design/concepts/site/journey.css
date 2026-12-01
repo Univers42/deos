@@ -27,7 +27,8 @@
 .jr .jc.in, .jr .jc-hero:not([style]) { visibility: visible; opacity: 1; }
 .jr .jc-in { position: relative; max-width: 780px; pointer-events: none; will-change: transform; }
 .jr .jc.on a, .jr .jc.on button { pointer-events: auto; }
-.jr .jc-in::before { content: ""; position: absolute; inset: -70px -110px; z-index: -1; background: radial-gradient(closest-side, rgba(0, 0, 0, .62), rgba(0, 0, 0, 0)); }
+.jr .jc-in::before { content: ""; position: absolute; inset: -70px -110px; z-index: -1; background: radial-gradient(closest-side, rgba(3, 4, 10, .86), rgba(3, 4, 10, .6) 55%, rgba(3, 4, 10, 0)); }
+.jr .jc-in h1, .jr .jc-in h2, .jr .jc-in p { text-shadow: 0 1px 18px rgba(0, 0, 0, .9); }
 .jr .jc-in > p:not([class]) { margin-left: auto; margin-right: auto; }
 .jr .jc h2 { text-shadow: 0 2px 34px rgba(0, 0, 0, .7); }
 .jr .jc.left { text-align: left; align-items: center; justify-content: flex-start; padding-bottom: 0; padding-top: 56px; }

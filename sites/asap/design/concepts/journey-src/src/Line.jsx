@@ -14,7 +14,7 @@ export function Line() {
   const P = useMemo(() => {
     const pts = []; for (let z = Z0; z >= Z1; z -= 2) pts.push(linePoint(z));
     const curve = new THREE.CatmullRomCurve3(pts);
-    return { core: new THREE.TubeGeometry(curve, 420, 0.03, 8), halo: new THREE.TubeGeometry(curve, 420, 0.13, 8), coreMat: beamMat(1.5, 260, false), haloMat: beamMat(0.11, 260, true) };
+    return { core: new THREE.TubeGeometry(curve, 420, 0.022, 8), halo: new THREE.TubeGeometry(curve, 420, 0.1, 8), coreMat: beamMat(1.5, 260, false), haloMat: beamMat(0.1, 260, true) };
   }, []);
   const tip = useRef(), v = useMemo(() => new THREE.Vector3(), []);
   useFrame(() => {

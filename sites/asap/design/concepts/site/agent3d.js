@@ -127,10 +127,11 @@ function start() {
   function frame(now) {
     if (dead) return; requestAnimationFrame(frame);
     if (document.hidden || root.classList.contains('in-journey')) { last = now; return; }   // asleep while the journey fills the screen
+    const soft = root.classList.contains('soft'); if (soft && now - last < 24) return;   // no graphics card: draw every second frame
     const raw = now - last, dt = Math.min(raw / 1000, 1 / 30), t = now / 1000; last = now;
     // A slow machine keeps the character and gets a softer picture: the drawing resolution steps down until frames are quick.
     // It is only given up when WebGL itself is lost.
-    if (raw < 400 && ++probe.n > 6) { probe.ms += raw; if (probe.n === 30) { if (probe.ms / 24 > 30 && pr > 0.5) { pr = Math.max(0.5, pr * 0.66); renderer.setPixelRatio(pr); size(); } probe.n = 6; probe.ms = 0; } }
+    if (raw < 400 && ++probe.n > 6) { probe.ms += raw; if (probe.n === 30) { if (probe.ms / 24 > (soft ? 44 : 30) && pr > 0.5) { pr = Math.max(0.5, pr * 0.66); renderer.setPixelRatio(pr); size(); } probe.n = 6; probe.ms = 0; } }
 
     // where on the page it lives: large on its stage in the hero, then it flies to the corner and stays
     const sr = stage ? stage.getBoundingClientRect() : { top: -1e5, left: 0, width: 0, height: 0 }, dockW = W < 700 ? 64 : 92, m = W < 700 ? 14 : 30;

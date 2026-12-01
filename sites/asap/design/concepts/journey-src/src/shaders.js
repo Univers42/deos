@@ -125,14 +125,15 @@ export const dust = {
 
 // A line of light that draws itself up to uHead and carries pulses.
 export const beam = {
-  vertexShader: UV,
+  vertexShader: `varying vec2 vUv; varying float vD; void main() { vUv = uv; vec4 mv = modelViewMatrix * vec4(position, 1.); vD = -mv.z; gl_Position = projectionMatrix * mv; }`,
   fragmentShader: `
-    uniform float uTime, uHead, uGain, uFlow; uniform vec3 uCol; varying vec2 vUv;
+    uniform float uTime, uHead, uGain, uFlow; uniform vec3 uCol; varying vec2 vUv; varying float vD;
     void main() {
-      if (vUv.x > uHead) discard;
+      if (vUv.x > uHead || vD < 3.) discard;                       // never a fat tube right under the camera
+      float nearFade = smoothstep(3., 16., vD);
       float tip = smoothstep(.035, 0., uHead - vUv.x);
       float pulse = pow(.5 + .5 * sin(vUv.x * uFlow - uTime * 3.2), 10.);
-      gl_FragColor = vec4(uCol * (uGain * (.75 + 1.3 * pulse) + tip * 3.), 1.);${END}
+      gl_FragColor = vec4(uCol * (uGain * (.75 + 1.3 * pulse) + tip * 3.) * (.05 + .95 * nearFade), 1.);${END}
     }`,
 };
 
@@ -162,5 +163,5 @@ export const bar = {
       gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(p, 1.); }`,
   fragmentShader: `
     varying vec2 vUv; varying float vH;
-    void main() { vec3 c = mix(vec3(.05, .1, .5), vec3(.5, .62, 1.) * 1.7, pow(vUv.y, 2.2)); gl_FragColor = vec4(c * vH, 1.);${END} }`,
+    void main() { vec3 c = mix(vec3(.03, .06, .34), vec3(.5, .62, 1.) * 1.5, pow(vUv.y, 2.6)); c += vec3(.8, .9, 1.4) * smoothstep(.985, 1., vUv.y); c *= .82 + .18 * smoothstep(0., .12, vUv.x) * smoothstep(1., .88, vUv.x); gl_FragColor = vec4(c * vH, 1.);${END} }`,
 };
