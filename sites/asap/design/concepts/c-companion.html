@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASAP — Concept C · Companion (style tile)</title>
+<style>
+@font-face { font-family: "Bricolage Grotesque"; src: url(fonts/bricolage-1.woff2) format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; }
+@font-face { font-family: "Figtree"; src: url(fonts/figtree-1.woff2) format("woff2"); font-weight: 300 900; }
+:root {
+  --fog: #E7EDF1; --surface: #FFFFFF; --ink: #1B2A3A; --sec: #4E6273; --line: #C9D4DC; --soft: #D3DDE4;
+  --sun: #FFD23F; --sun-hi: #FFE07A; --on-sun: #1B2A3A;
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; --text: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --s2: 8px; --s3: 16px; --s4: 24px; --s5: 40px; --s6: 64px; --s7: 112px; --r: 18px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fog); color: var(--ink); font: 400 17px/1.6 var(--text); }
+.tile-head { display: flex; gap: 24px; justify-content: space-between; padding: var(--s4) var(--s6); font-size: 14px; color: var(--sec); border-bottom: 1px solid var(--line); }
+.tile-head b { color: var(--ink); }
+.hero { padding: 0 var(--s6) var(--s6); }
+nav { display: flex; align-items: center; gap: var(--s5); height: 80px; }
+.mark { font: 800 22px var(--display); display: flex; align-items: center; gap: 10px; }
+.mark i { width: 22px; height: 22px; border-radius: 8px; background: var(--ink); position: relative; }
+.mark i::after { content: ""; position: absolute; left: 5px; top: 7px; width: 12px; height: 6px; border-radius: 2px; background: linear-gradient(90deg, var(--sun) 40%, transparent 40% 60%, var(--sun) 60%); }
+nav ul { display: flex; gap: var(--s4); list-style: none; margin: 0; padding: 0; font-size: 15px; color: var(--sec); }
+nav .end { margin-left: auto; display: flex; gap: var(--s3); align-items: center; font-size: 15px; }
+.stage { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s5); align-items: center; background: var(--surface); border-radius: 28px; padding: var(--s6); box-shadow: 0 1px 0 var(--line); }
+h1 { text-wrap: balance; font: 750 60px/1.02 var(--display); font-stretch: 92%; letter-spacing: -0.02em; margin: 0 0 var(--s4); }
+.lede { font-size: 19px; color: var(--sec); max-width: 36ch; margin: 0 0 var(--s5); }
+.btn { white-space: nowrap; font: 650 16px/1 var(--text); padding: 16px 24px; border-radius: 14px; border: 1.5px solid transparent; cursor: pointer; }
+.btn-primary { background: var(--sun); color: var(--on-sun); }
+.btn-primary:hover, .btn-primary.is-hover { background: var(--sun-hi); }
+.btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.btn-secondary:hover, .btn-secondary.is-hover { border-color: var(--ink); }
+.btn:focus-visible, .btn.is-focus { outline: 3px solid var(--ink); outline-offset: 3px; }
+.btn[disabled] { background: var(--soft); color: #6C7E8C; cursor: not-allowed; }
+.ctas { display: flex; gap: var(--s3); flex-wrap: wrap; }
+.scene { position: relative; background: var(--fog); border-radius: 22px; }
+.scene svg { width: 100%; height: auto; display: block; }
+.bubble { position: absolute; left: 4%; top: 5%; max-width: 230px; background: var(--surface); border-radius: 16px 16px 16px 4px; padding: 14px 16px; font-size: 15px; line-height: 1.45; box-shadow: 0 6px 20px rgba(27,42,58,.08); }
+.bubble small { display: block; color: var(--sec); margin-top: 6px; font-size: 13px; }
+.board { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: var(--s4); padding: 0 var(--s6) var(--s6); }
+.cell { background: var(--surface); border-radius: var(--r); padding: var(--s5); }
+.cell h2 { font: 600 14px var(--text); color: var(--sec); margin: 0 0 var(--s4); }
+.spec .d { font: 780 62px/1 var(--display); font-stretch: 90%; letter-spacing: -0.02em; }
+.spec .h { font: 700 30px/1.15 var(--display); margin-top: var(--s3); }
+.spec .b { margin-top: var(--s3); max-width: 38ch; }
+.spec .m { font-size: 14px; color: var(--sec); margin-top: var(--s3); }
+.sw { display: grid; grid-template-columns: 52px 1fr auto; gap: var(--s3); align-items: center; padding: 9px 0; font-size: 15px; }
+.sw i { display: block; width: 52px; height: 36px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line); }
+.sw small { color: var(--sec); font-size: 13px; }
+.states { display: grid; grid-template-columns: auto auto; gap: var(--s3) var(--s4); align-items: center; justify-content: start; }
+.states span { font-size: 13px; color: var(--sec); }
+.section { margin: 0 var(--s6) var(--s6); background: var(--surface); border-radius: 28px; padding: var(--s6); display: grid; grid-template-columns: 4fr 8fr; gap: var(--s6); }
+.section h3 { font: 750 40px/1.06 var(--display); font-stretch: 94%; margin: 0 0 var(--s3); }
+.section p { color: var(--sec); margin: 0; max-width: 34ch; }
+.q { display: grid; gap: 10px; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: var(--s3); align-items: center; background: var(--fog); border-radius: 14px; padding: 14px 18px; }
+.tag { font-size: 13px; font-weight: 650; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+.tag.av { background: var(--ink); color: #FFFFFF; } .tag.dev { background: var(--sun); color: var(--ink); } .tag.pl { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); padding: 0 var(--s6) var(--s6); }
+.pair > div { border-radius: var(--r); padding: var(--s5); }
+.lightx { background: var(--fog); box-shadow: inset 0 0 0 1px var(--line); }
+.dark { --fog: #0F1923; --surface: #18242F; --ink: #E9EEF2; --sec: #9DB0C0; --line: #2A3946; --soft: #22303C; background: var(--fog); color: var(--ink); }
+.dark .btn-secondary { background: var(--surface); }
+.card { background: var(--surface); border-radius: 16px; padding: var(--s4); max-width: 460px; }
+.card h4 { margin: 0 0 8px; font: 700 21px var(--display); }
+.card p { margin: 0 0 var(--s3); color: var(--sec); font-size: 15px; }
+.notes { padding: 0 var(--s6) var(--s6); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); font-size: 15px; }
+.notes > div { background: var(--surface); border-radius: var(--r); padding: var(--s5); }
+.notes h2 { font: 600 14px var(--text); color: var(--sec); margin: 0 0 var(--s3); }
+.notes p { margin: 0 0 var(--s2); }
+.sheet { display: flex; gap: 18px; align-items: end; margin-top: var(--s3); }
+.sheet figure { margin: 0; text-align: center; font-size: 12px; color: var(--sec); }
+@media (max-width: 760px) {
+  .tile-head, .hero, .board, .pair, .notes { padding-left: 16px; padding-right: 16px; } .section { margin: 0 16px 40px; padding: 28px; }
+  nav ul { display: none; } .stage, .board, .section, .pair, .notes { grid-template-columns: 1fr; } .stage { padding: 28px; }
+  .spec .d, .d { font-size: 52px; } h1 { font-size: 40px; } .bubble { position: static; margin: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="tile-head"><span><b>Concept C — Companion</b> · tension: capable but kind · light first, with an original companion</span><span>style tile, not a page design · 2026-12-01</span></div>
+
+<section class="hero" aria-label="Hero crop">
+  <nav>
+    <span class="mark"><i></i>ASAP</span>
+    <ul><li>Platform</li><li>Infrastructure</li><li>Sovereignty</li><li>Use cases</li><li>Docs</li><li>About</li></ul>
+    <span class="end"><span>Sign in</span><button class="btn btn-primary" style="padding:11px 18px;font-size:15px">Get early access</button></span>
+  </nav>
+  <div class="stage">
+    <div>
+      <h1>Do the everyday in ASAP. Go deep in the tool built for it.</h1>
+      <p class="lede">ASAP connects the applications your company already uses into one place for everyday work, without replacing them, without a migration, under your control.</p>
+      <div class="ctas"><button class="btn btn-primary">Get early access</button><button class="btn btn-secondary">Explore the platform</button></div>
+    </div>
+    <div class="scene">
+      <div class="bubble">Your CRM and your mail stay where they are. I bring the quick things here.</div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="230 150 740 470" role="img" aria-labelledby="t-c">
+<title id="t-c">Your tools as islands, connected through ASAP at the centre</title>
+<defs><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter><filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<path class="trace" d="M440.0,301.0 L617.1,403.3 L600.0,413.2" fill="none" stroke="#1B2A3A" stroke-width="2.4" stroke-dasharray="1 7" stroke-linecap="round"/>
+<path class="trace" d="M676.2,279.0 L521.9,368.1 L600.0,413.2" fill="none" stroke="#1B2A3A" stroke-width="2.4" stroke-dasharray="1 7" stroke-linecap="round"/>
+<path class="trace" d="M859.1,367.0 L689.5,464.9 L600.0,413.2" fill="none" stroke="#1B2A3A" stroke-width="2.4" stroke-dasharray="1 7" stroke-linecap="round"/>
+<path class="trace" d="M821.0,503.4 L632.4,394.5 L600.0,413.2" fill="none" stroke="#1B2A3A" stroke-width="2.4" stroke-dasharray="1 7" stroke-linecap="round"/>
+<path class="trace" d="M630.5,578.2 L472.3,486.9 L600.0,413.2" fill="none" stroke="#1B2A3A" stroke-width="2.4" stroke-dasharray="1 7" stroke-linecap="round"/>
+<path class="trace" d="M417.1,516.6 L598.1,412.1 L600.0,413.2" fill="none" stroke="#1B2A3A" stroke-width="2.4" stroke-dasharray="1 7" stroke-linecap="round"/>
+<path class="trace" d="M325.6,393.4 L480.0,482.5 L600.0,413.2" fill="none" stroke="#1B2A3A" stroke-width="2.4" stroke-dasharray="1 7" stroke-linecap="round"/>
+<ellipse cx="676.2" cy="290.0" rx="71.1" ry="37.4" fill="#1B2A3A" opacity="0.10" filter="url(#soft)"/>
+<polygon points="741.0,279.0 676.2,316.4 676.2,304.1 741.0,266.7" fill="#E9EFF3"/>
+<polygon points="611.4,279.0 676.2,316.4 676.2,304.1 611.4,266.7" fill="#D3DDE4"/>
+<polygon points="676.2,229.3 741.0,266.7 676.2,304.1 611.4,266.7" fill="#FFFFFF"/>
+<polygon points="718.1,266.7 676.2,290.9 676.2,283.8 718.1,259.6" fill="#E9EFF3"/>
+<polygon points="634.3,266.7 676.2,290.9 676.2,283.8 634.3,259.6" fill="#D3DDE4"/>
+<polygon points="676.2,235.4 718.1,259.6 676.2,283.8 634.3,259.6" fill="#FFFFFF"/>
+<line x1="686.7" y1="241.5" x2="644.8" y2="265.7" stroke="#9FB1BF" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="697.2" y1="247.5" x2="655.3" y2="271.7" stroke="#9FB1BF" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="707.6" y1="253.6" x2="665.7" y2="277.8" stroke="#9FB1BF" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="665.7" y1="241.5" x2="707.6" y2="265.7" stroke="#9FB1BF" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="655.3" y1="247.5" x2="697.2" y2="271.7" stroke="#9FB1BF" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="644.8" y1="253.6" x2="686.7" y2="277.8" stroke="#9FB1BF" stroke-width="0.8" stroke-linecap="round"/>
+<text x="676.2" y="338.4" text-anchor="middle" font-family="Figtree" font-size="13" font-weight="500" fill="#1B2A3A">Calendar</text>
+<ellipse cx="440.0" cy="312.0" rx="71.1" ry="37.4" fill="#1B2A3A" opacity="0.10" filter="url(#soft)"/>
+<polygon points="504.7,301.0 440.0,338.4 440.0,326.1 504.7,288.7" fill="#E9EFF3"/>
+<polygon points="375.2,301.0 440.0,338.4 440.0,326.1 375.2,288.7" fill="#D3DDE4"/>
+<polygon points="440.0,251.3 504.7,288.7 440.0,326.1 375.2,288.7" fill="#FFFFFF"/>
+<polygon points="480.0,289.8 445.7,309.6 445.7,299.9 480.0,280.1" fill="#E9EFF3"/>
+<polygon points="403.8,285.4 445.7,309.6 445.7,299.9 403.8,275.7" fill="#D3DDE4"/>
+<polygon points="438.1,255.9 480.0,280.1 445.7,299.9 403.8,275.7" fill="#FFFFFF"/>
+<line x1="438.1" y1="255.9" x2="440.1" y2="278.9" stroke="#9FB1BF" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="440.1" y1="278.9" x2="480.0" y2="280.1" stroke="#9FB1BF" stroke-width="1.2" stroke-linecap="round"/>
+<text x="440.0" y="360.4" text-anchor="middle" font-family="Figtree" font-size="13" font-weight="500" fill="#1B2A3A">Mail</text>
+<ellipse cx="859.1" cy="378.0" rx="71.1" ry="37.4" fill="#1B2A3A" opacity="0.10" filter="url(#soft)"/>
+<polygon points="923.9,367.0 859.1,404.4 859.1,392.1 923.9,354.7" fill="#E9EFF3"/>
+<polygon points="794.3,367.0 859.1,404.4 859.1,392.1 794.3,354.7" fill="#D3DDE4"/>
+<polygon points="859.1,317.3 923.9,354.7 859.1,392.1 794.3,354.7" fill="#FFFFFF"/>
+<polygon points="895.3,351.4 853.4,375.6 853.4,372.5 895.3,348.3" fill="#E9EFF3"/>
+<polygon points="819.1,355.8 853.4,375.6 853.4,372.5 819.1,352.7" fill="#D3DDE4"/>
+<polygon points="861.0,328.5 895.3,348.3 853.4,372.5 819.1,352.7" fill="#FFFFFF"/>
+<polygon points="898.4,347.4 856.4,371.6 856.4,368.5 898.4,344.3" fill="#E9EFF3"/>
+<polygon points="822.2,351.8 856.4,371.6 856.4,368.5 822.2,348.7" fill="#D3DDE4"/>
+<polygon points="864.1,324.5 898.4,344.3 856.4,368.5 822.2,348.7" fill="#FFFFFF"/>
+<polygon points="901.4,343.5 859.5,367.7 859.5,364.6 901.4,340.4" fill="#E9EFF3"/>
+<polygon points="825.2,347.9 859.5,367.7 859.5,364.6 825.2,344.8" fill="#D3DDE4"/>
+<polygon points="867.1,320.6 901.4,340.4 859.5,364.6 825.2,344.8" fill="#FFFFFF"/>
+<polygon points="904.5,339.5 862.5,363.7 862.5,360.6 904.5,336.4" fill="#E9EFF3"/>
+<polygon points="828.2,343.9 862.5,363.7 862.5,360.6 828.2,340.8" fill="#D3DDE4"/>
+<polygon points="870.2,316.6 904.5,336.4 862.5,360.6 828.2,340.8" fill="#FFFFFF"/>
+<text x="859.1" y="426.4" text-anchor="middle" font-family="Figtree" font-size="13" font-weight="500" fill="#1B2A3A">Docs</text>
+<ellipse cx="325.6" cy="404.4" rx="71.1" ry="37.4" fill="#1B2A3A" opacity="0.10" filter="url(#soft)"/>
+<polygon points="390.4,393.4 325.6,430.8 325.6,418.5 390.4,381.1" fill="#E9EFF3"/>
+<polygon points="260.9,393.4 325.6,430.8 325.6,418.5 260.9,381.1" fill="#D3DDE4"/>
+<polygon points="325.6,343.7 390.4,381.1 325.6,418.5 260.9,381.1" fill="#FFFFFF"/>
+<polygon points="339.0,366.8 304.7,386.6 304.7,349.2 339.0,329.4" fill="#E9EFF3"/>
+<polygon points="287.5,376.7 304.7,386.6 304.7,349.2 287.5,339.3" fill="#D3DDE4"/>
+<polygon points="321.8,319.5 339.0,329.4 304.7,349.2 287.5,339.3" fill="#FFFFFF"/>
+<polygon points="361.8,380.0 327.5,399.8 327.5,373.4 361.8,353.6" fill="#E9EFF3"/>
+<polygon points="310.4,389.9 327.5,399.8 327.5,373.4 310.4,363.5" fill="#D3DDE4"/>
+<polygon points="344.7,343.7 361.8,353.6 327.5,373.4 310.4,363.5" fill="#FFFFFF"/>
+<text x="325.6" y="452.8" text-anchor="middle" font-family="Figtree" font-size="13" font-weight="500" fill="#1B2A3A">Your machines</text>
+<ellipse cx="600.0" cy="426.4" rx="105.6" ry="54.9" fill="#1B2A3A" opacity="0.12" filter="url(#soft)"/>
+<polygon points="691.5,413.2 600.0,466.0 600.0,447.5 691.5,394.7" fill="#E9EFF3"/>
+<polygon points="508.5,413.2 600.0,466.0 600.0,447.5 508.5,394.7" fill="#D3DDE4"/>
+<polygon points="600.0,341.9 691.5,394.7 600.0,447.5 508.5,394.7" fill="#FFFFFF"/>
+<polygon points="664.8,394.7 600.0,432.1 600.0,418.9 664.8,381.5" fill="#E9EFF3"/>
+<polygon points="535.2,394.7 600.0,432.1 600.0,418.9 535.2,381.5" fill="#D3DDE4"/>
+<polygon points="600.0,344.1 664.8,381.5 600.0,418.9 535.2,381.5" fill="#FFFFFF"/>
+<line x1="600.0" y1="381.5" x2="582.9" y2="371.6" stroke="#1B2A3A" stroke-width="2"/>
+<ellipse cx="582.9" cy="371.6" rx="5" ry="2.9" fill="#1B2A3A"/>
+<line x1="600.0" y1="381.5" x2="617.1" y2="391.4" stroke="#1B2A3A" stroke-width="2"/>
+<ellipse cx="617.1" cy="391.4" rx="5" ry="2.9" fill="#1B2A3A"/>
+<line x1="600.0" y1="381.5" x2="617.1" y2="371.6" stroke="#1B2A3A" stroke-width="2"/>
+<ellipse cx="617.1" cy="371.6" rx="5" ry="2.9" fill="#1B2A3A"/>
+<line x1="600.0" y1="381.5" x2="582.9" y2="391.4" stroke="#1B2A3A" stroke-width="2"/>
+<ellipse cx="582.9" cy="391.4" rx="5" ry="2.9" fill="#1B2A3A"/>
+<ellipse cx="600.0" cy="381.5" rx="8" ry="4.6" fill="#1B2A3A"/>
+<g transform="translate(550.5,385.9) scale(1.5) translate(-23.0,-70.0)">
+<ellipse cx="23.0" cy="68" rx="22" ry="6" fill="#1B2A3A" opacity="0.15"/>
+<rect x="0" y="0" width="46" height="64" rx="23" fill="#FFFFFF" stroke="#C9D4DC" stroke-width="1"/>
+<rect x="7" y="12" width="32" height="20" rx="10" fill="#1B2A3A"/>
+<rect x="14" y="18" width="7" height="8" rx="2" fill="#FFD23F"/>
+<rect x="25" y="18" width="7" height="8" rx="2" fill="#FFD23F"/>
+<rect x="42" y="30" width="10" height="5" rx="2.5" fill="#FFFFFF" stroke="#C9D4DC"/>
+</g>
+<ellipse cx="821.0" cy="514.4" rx="71.1" ry="37.4" fill="#1B2A3A" opacity="0.10" filter="url(#soft)"/>
+<polygon points="885.8,503.4 821.0,540.8 821.0,528.5 885.8,491.1" fill="#E9EFF3"/>
+<polygon points="756.2,503.4 821.0,540.8 821.0,528.5 756.2,491.1" fill="#D3DDE4"/>
+<polygon points="821.0,453.7 885.8,491.1 821.0,528.5 756.2,491.1" fill="#FFFFFF"/>
+<polygon points="840.1,477.9 819.1,490.0 819.1,465.8 840.1,453.7" fill="#E9EFF3"/>
+<polygon points="798.1,477.9 819.1,490.0 819.1,465.8 798.1,453.7" fill="#D3DDE4"/>
+<polygon points="819.1,441.6 840.1,453.7 819.1,465.8 798.1,453.7" fill="#FFFFFF"/>
+<polygon points="843.9,504.3 824.8,515.3 824.8,498.6 843.9,487.6" fill="#E9EFF3"/>
+<polygon points="805.8,504.3 824.8,515.3 824.8,498.6 805.8,487.6" fill="#D3DDE4"/>
+<polygon points="824.8,476.6 843.9,487.6 824.8,498.6 805.8,487.6" fill="#FFFFFF"/>
+<text x="821.0" y="562.8" text-anchor="middle" font-family="Figtree" font-size="13" font-weight="500" fill="#1B2A3A">CRM</text>
+<ellipse cx="417.1" cy="527.6" rx="71.1" ry="37.4" fill="#1B2A3A" opacity="0.10" filter="url(#soft)"/>
+<polygon points="481.9,516.6 417.1,554.0 417.1,541.7 481.9,504.3" fill="#E9EFF3"/>
+<polygon points="352.3,516.6 417.1,554.0 417.1,541.7 352.3,504.3" fill="#D3DDE4"/>
+<polygon points="417.1,466.9 481.9,504.3 417.1,541.7 352.3,504.3" fill="#FFFFFF"/>
+<polygon points="447.6,504.3 417.1,521.9 417.1,466.9 447.6,449.3" fill="#E9EFF3"/>
+<polygon points="386.6,504.3 417.1,521.9 417.1,466.9 386.6,449.3" fill="#D3DDE4"/>
+<polygon points="417.1,431.7 447.6,449.3 417.1,466.9 386.6,449.3" fill="#FFFFFF"/>
+<polyline points="447.6,493.3 417.1,510.9 386.6,493.3" fill="none" stroke="#9FB1BF" stroke-width="0.8" opacity="0.8"/>
+<polyline points="447.6,482.3 417.1,499.9 386.6,482.3" fill="none" stroke="#9FB1BF" stroke-width="0.8" opacity="0.8"/>
+<polyline points="447.6,471.3 417.1,488.9 386.6,471.3" fill="none" stroke="#9FB1BF" stroke-width="0.8" opacity="0.8"/>
+<polyline points="447.6,460.3 417.1,477.9 386.6,460.3" fill="none" stroke="#9FB1BF" stroke-width="0.8" opacity="0.8"/>
+<text x="417.1" y="576.0" text-anchor="middle" font-family="Figtree" font-size="13" font-weight="500" fill="#1B2A3A">ERP</text>
+<ellipse cx="630.5" cy="589.2" rx="71.1" ry="37.4" fill="#1B2A3A" opacity="0.10" filter="url(#soft)"/>
+<polygon points="695.3,578.2 630.5,615.6 630.5,603.3 695.3,565.9" fill="#E9EFF3"/>
+<polygon points="565.7,578.2 630.5,615.6 630.5,603.3 565.7,565.9" fill="#D3DDE4"/>
+<polygon points="630.5,528.5 695.3,565.9 630.5,603.3 565.7,565.9" fill="#FFFFFF"/>
+<polygon points="648.8,576.4 644.2,578.5 639.0,580.0 633.4,580.7 627.6,580.7 621.9,580.0 616.7,578.5 612.2,576.4 608.6,573.8 606.1,570.8 604.8,567.6 604.8,564.2 656.2,564.2 656.2,567.6 654.9,570.8 652.4,573.8 652.4,565.0 654.9,562.0 656.2,558.8 656.2,555.4 604.8,555.4 604.8,558.8 606.1,562.0 608.6,565.0 612.2,567.6 616.7,569.7 621.9,571.2 627.6,571.9 633.4,571.9 639.0,571.2 644.2,569.7 648.8,567.6" fill="#D3DDE4"/>
+<polygon points="648.8,567.6 644.2,569.7 639.0,571.2 633.4,571.9 627.6,571.9 621.9,571.2 616.7,569.7 612.2,567.6 608.6,565.0 606.1,562.0 604.8,558.8 604.8,555.4 606.1,552.1 608.6,549.1 612.2,546.5 616.7,544.4 621.9,543.0 627.6,542.2 633.4,542.2 639.0,543.0 644.2,544.4 648.8,546.5 652.4,549.1 654.9,552.1 656.2,555.4 656.2,558.8 654.9,562.0 652.4,565.0" fill="#FFFFFF"/>
+<polygon points="648.8,565.0 644.2,567.1 639.0,568.5 633.4,569.3 627.6,569.3 621.9,568.5 616.7,567.1 612.2,565.0 608.6,562.4 606.1,559.4 604.8,556.1 604.8,552.8 656.2,552.8 656.2,556.1 654.9,559.4 652.4,562.4 652.4,553.6 654.9,550.6 656.2,547.3 656.2,544.0 604.8,544.0 604.8,547.3 606.1,550.6 608.6,553.6 612.2,556.2 616.7,558.3 621.9,559.7 627.6,560.5 633.4,560.5 639.0,559.7 644.2,558.3 648.8,556.2" fill="#D3DDE4"/>
+<polygon points="648.8,556.2 644.2,558.3 639.0,559.7 633.4,560.5 627.6,560.5 621.9,559.7 616.7,558.3 612.2,556.2 608.6,553.6 606.1,550.6 604.8,547.3 604.8,544.0 606.1,540.7 608.6,537.7 612.2,535.1 616.7,533.0 621.9,531.5 627.6,530.8 633.4,530.8 639.0,531.5 644.2,533.0 648.8,535.1 652.4,537.7 654.9,540.7 656.2,544.0 656.2,547.3 654.9,550.6 652.4,553.6" fill="#FFFFFF"/>
+<polygon points="648.8,553.6 644.2,555.6 639.0,557.1 633.4,557.8 627.6,557.8 621.9,557.1 616.7,555.6 612.2,553.6 608.6,550.9 606.1,547.9 604.8,544.7 604.8,541.3 656.2,541.3 656.2,544.7 654.9,547.9 652.4,550.9 652.4,542.1 654.9,539.1 656.2,535.9 656.2,532.5 604.8,532.5 604.8,535.9 606.1,539.1 608.6,542.1 612.2,544.8 616.7,546.8 621.9,548.3 627.6,549.0 633.4,549.0 639.0,548.3 644.2,546.8 648.8,544.8" fill="#D3DDE4"/>
+<polygon points="648.8,544.8 644.2,546.8 639.0,548.3 633.4,549.0 627.6,549.0 621.9,548.3 616.7,546.8 612.2,544.8 608.6,542.1 606.1,539.1 604.8,535.9 604.8,532.5 606.1,529.3 608.6,526.3 612.2,523.6 616.7,521.6 621.9,520.1 627.6,519.4 633.4,519.4 639.0,520.1 644.2,521.6 648.8,523.6 652.4,526.3 654.9,529.3 656.2,532.5 656.2,535.9 654.9,539.1 652.4,542.1" fill="#FFFFFF"/>
+<text x="630.5" y="637.6" text-anchor="middle" font-family="Figtree" font-size="13" font-weight="500" fill="#1B2A3A">Databases</text>
+</svg>
+    </div>
+  </div>
+</section>
+
+<div class="board">
+  <div class="cell spec"><h2>Type — Bricolage Grotesque + Figtree</h2>
+    <div class="d">Connected.</div>
+    <div class="h">One place for everyday work</div>
+    <div class="b">Your mail, calendar, CRM and databases keep their jobs. ASAP is where the quick actions across all of them happen, two clicks at most.</div>
+    <div class="m">Display Bricolage 750, width 90–94 · body Figtree 400 17/1.6</div>
+  </div>
+  <div class="cell"><h2>Palette — contrast on fog</h2>
+    <div class="sw"><i style="background:#E7EDF1"></i><span>Fog — ground</span><small>#E7EDF1</small></div>
+    <div class="sw"><i style="background:#FFFFFF"></i><span>Clay white — surface</span><small>#FFFFFF</small></div>
+    <div class="sw"><i style="background:#1B2A3A"></i><span>Ink navy — text</span><small>12.4 : 1</small></div>
+    <div class="sw"><i style="background:#4E6273"></i><span>Slate — secondary</span><small>5.4 : 1</small></div>
+    <div class="sw"><i style="background:#FFD23F"></i><span>Signal yellow — action, guide's eyes</span><small>ink on it 10.1 : 1</small></div>
+  </div>
+  <div class="cell"><h2>Buttons — states</h2>
+    <div class="states">
+      <button class="btn btn-primary">Get early access</button><span>default</span>
+      <button class="btn btn-primary is-hover">Get early access</button><span>hover</span>
+      <button class="btn btn-primary is-focus">Get early access</button><span>focus-visible</span>
+      <button class="btn btn-secondary">Explore the platform</button><span>secondary</span>
+      <button class="btn btn-secondary is-hover">Explore the platform</button><span>secondary hover</span>
+      <button class="btn" disabled>Sending…</button><span>disabled</span>
+    </div>
+  </div>
+</div>
+
+<section class="section" aria-label="Section sample">
+  <div><h3>What works today, and what is on the way.</h3><p>Ask the guide about any capability and it answers with its real status, checked on 1 December 2026.</p></div>
+  <div class="q">
+    <div class="row"><span>Pages, databases and views in one workspace</span><span class="tag av">Available</span></div>
+    <div class="row"><span>PostgreSQL, MySQL, SQLite, SQL Server, MongoDB, DynamoDB through one data plane</span><span class="tag av">Available</span></div>
+    <div class="row"><span>Role and attribute permissions, with live decision testing</span><span class="tag av">Available</span></div>
+    <div class="row"><span>Gmail, Google Calendar and Drive connections</span><span class="tag dev">In development</span></div>
+    <div class="row"><span>Agents acting across your external systems</span><span class="tag pl">Planned</span></div>
+  </div>
+</section>
+
+<div class="pair">
+  <div class="lightx"><div class="card"><h4>Your machines</h4><p>Pair the computers you already own. Files and terminals open inside the workspace.</p><button class="btn btn-primary">Get early access</button></div></div>
+  <div class="dark"><div class="card"><h4>Your machines</h4><p>Pair the computers you already own. Files and terminals open inside the workspace.</p><button class="btn btn-primary">Get early access</button></div></div>
+</div>
+
+<div class="notes">
+  <div><h2>Thesis</h2><p>Infrastructure made approachable: matte clay dioramas in daylight and an original guide, a capsule with a two-light face, that walks visitors through the product. The guide is a pointer, not a mascot show.</p><p>Layout rule: soft rounded stages; every section answers one visitor question from the personas.</p></div>
+  <div><h2>Signature moment</h2><p>The guide gathers your tools: the visitor picks the apps they use; the guide connects each island to the hub, and the two-click actions appear. Reduced motion: the finished scene and the list of actions.</p>
+    <div class="sheet" aria-label="Companion turnaround sketch">
+      <figure><svg width="46" height="64" viewBox="0 0 46 64"><rect width="46" height="64" rx="23" fill="#fff" stroke="#C9D4DC"/><rect x="7" y="12" width="32" height="20" rx="10" fill="#1B2A3A"/><rect x="14" y="18" width="7" height="8" rx="2" fill="#FFD23F"/><rect x="25" y="18" width="7" height="8" rx="2" fill="#FFD23F"/></svg><figcaption>front</figcaption></figure>
+      <figure><svg width="46" height="64" viewBox="0 0 46 64"><rect width="46" height="64" rx="23" fill="#fff" stroke="#C9D4DC"/><rect x="7" y="12" width="32" height="20" rx="10" fill="#1B2A3A"/><rect x="14" y="21" width="7" height="3" rx="1.5" fill="#FFD23F"/><rect x="25" y="21" width="7" height="3" rx="1.5" fill="#FFD23F"/></svg><figcaption>thinking</figcaption></figure>
+      <figure><svg width="46" height="64" viewBox="0 0 46 64"><rect width="46" height="64" rx="23" fill="#fff" stroke="#C9D4DC"/><rect x="7" y="12" width="32" height="20" rx="10" fill="#1B2A3A"/><rect x="14" y="18" width="7" height="8" rx="2" fill="#FFD23F"/><rect x="25" y="18" width="7" height="8" rx="2" fill="#FFD23F"/><rect x="40" y="30" width="10" height="5" rx="2.5" fill="#fff" stroke="#C9D4DC"/></svg><figcaption>pointing</figcaption></figure>
+    </div>
+  </div>
+  <div><h2>Risks</h2><p>A character can read as a toy and undercut credibility with the technical evaluator; keep it off docs and architecture pages. Must stay original (brief refs h02 and h10 are IP risks). No robot cues in the logo (#48): the guide is a capsule, not a robot.</p></div>
+</div>
+</body>
+</html>

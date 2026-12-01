@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASAP — three concepts</title>
+<style>
+:root { --ink: #1D2126; --sec: #59616B; --line: #D5D8D2; --bg: #F4F5F2; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; padding: 40px 24px 80px; }
+main { max-width: 1180px; margin: 0 auto; }
+h1 { font-size: 28px; margin: 0 0 6px; }
+p.lede { color: var(--sec); margin: 0 0 32px; max-width: 70ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+article { background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+article img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); }
+.body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+h2 { margin: 0; font-size: 20px; }
+.t { color: var(--sec); margin: 0; }
+.links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 16px; padding-top: 10px; }
+a { color: #2340C8; }
+.rec { display: inline-block; font-size: 13px; background: #E8ECFF; color: #1A2F99; padding: 2px 8px; border-radius: 4px; width: fit-content; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ASAP — three visual concepts</h1>
+  <p class="lede">Style tiles, not page designs. Each shows the hero crop, type, palette with contrast, button states, one section and the light/dark pair. Pick one direction, or ask for a remix. Nothing gets built until you choose.</p>
+  <div class="grid">
+    <article>
+      <a href="a-plan.html"><img src="shots/a-plan-desktop.png" alt="Concept A, Plan: porcelain ground, graphite line drawing of connected tools, cobalt paths"></a>
+      <div class="body">
+        <span class="rec">Recommended</span>
+        <h2>A — Plan</h2>
+        <p class="t">Precise but human. Light first. An architect's drawing of your tools that inks in, then lifts to 3D on capable devices.</p>
+        <div class="links"><a href="a-plan.html">Open tile</a><a href="shots/a-plan-mobile.png">Mobile shot</a><a href="captures/a-plan/contact-sheet.png">Contact sheet</a></div>
+      </div>
+    </article>
+    <article>
+      <a href="b-night-shift.html"><img src="shots/b-night-shift-desktop.png" alt="Concept B, Night shift: charcoal ground, dark plinths, glowing amber paths"></a>
+      <div class="body">
+        <h2>B — Night shift</h2>
+        <p class="t">Powerful but calm. Dark first. Infrastructure at night, amber live paths, and a readout that tells the visitor which render tier their device got.</p>
+        <div class="links"><a href="b-night-shift.html">Open tile</a><a href="shots/b-night-shift-mobile.png">Mobile shot</a><a href="captures/b-night-shift/contact-sheet.png">Contact sheet</a></div>
+      </div>
+    </article>
+    <article>
+      <a href="c-companion.html"><img src="shots/c-companion-desktop.png" alt="Concept C, Companion: fog ground, white clay islands, a small capsule guide with yellow eyes"></a>
+      <div class="body">
+        <h2>C — Companion</h2>
+        <p class="t">Capable but kind. Light first. White clay islands and an original capsule guide that gathers your tools around the hub.</p>
+        <div class="links"><a href="c-companion.html">Open tile</a><a href="shots/c-companion-mobile.png">Mobile shot</a><a href="captures/c-companion/contact-sheet.png">Contact sheet</a></div>
+      </div>
+    </article>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASAP — Concept A · Plan (style tile)</title>
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url(fonts/schibsted-2.woff2) format("woff2"); font-weight: 400 900; font-style: normal; }
+@font-face { font-family: "Schibsted Grotesk"; src: url(fonts/schibsted-1.woff2) format("woff2"); font-weight: 400 900; font-style: italic; }
+@font-face { font-family: "IBM Plex Mono"; src: url(fonts/plexmono-1.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "IBM Plex Mono"; src: url(fonts/plexmono-2.woff2) format("woff2"); font-weight: 500; }
+:root {
+  --ground: #F2F3EF; --paper: #FBFBF9; --ink: #1D2126; --slate: #59616B; --line: #C9CDC5; --rule: #DDE0D9;
+  --cobalt: #2340C8; --cobalt-press: #1A2F96; --on-cobalt: #FFFFFF;
+  --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px; --s5: 40px; --s6: 64px; --s7: 104px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.55 var(--sans); }
+.tile-head { display: flex; gap: 24px; justify-content: space-between; align-items: baseline; padding: var(--s4) var(--s6); border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px; color: var(--slate); }
+.tile-head b { color: var(--ink); font-weight: 500; }
+/* hero crop */
+.hero { position: relative; min-height: 760px; padding: 0 var(--s6); background:
+  linear-gradient(var(--ground), var(--ground)) padding-box; overflow: hidden; }
+nav { display: flex; align-items: center; gap: var(--s5); height: 72px; border-bottom: 1px solid var(--rule); }
+.mark { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; letter-spacing: 0.02em; }
+nav ul { display: flex; gap: var(--s4); list-style: none; margin: 0 0 0 var(--s4); padding: 0; font-size: 15px; color: var(--slate); }
+nav .end { margin-left: auto; display: flex; gap: var(--s3); align-items: center; font-size: 15px; }
+.hero-grid { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s5); align-items: center; padding-top: var(--s6); }
+h1 { text-wrap: balance; font-size: 64px; line-height: 1.02; letter-spacing: -0.025em; font-weight: 650; margin: 0 0 var(--s4); max-width: 11ch; }
+.lede { font-size: 20px; line-height: 1.5; color: var(--slate); max-width: 34ch; margin: 0 0 var(--s5); }
+.ctas { display: flex; gap: var(--s3); flex-wrap: wrap; }
+.btn { white-space: nowrap; font: 500 16px/1 var(--sans); padding: 15px 22px; border-radius: 4px; border: 1px solid transparent; cursor: pointer; }
+.btn-primary { background: var(--cobalt); color: var(--on-cobalt); }
+.btn-primary:hover, .btn-primary.is-hover { background: var(--cobalt-press); }
+.btn-secondary { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn-secondary:hover, .btn-secondary.is-hover { background: var(--ink); color: var(--paper); }
+.btn:focus-visible, .btn.is-focus { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+.btn[disabled] { background: var(--rule); color: #7B828A; border-color: transparent; cursor: not-allowed; }
+.plate { position: relative; }
+.plate svg { width: 100%; height: auto; display: block; }
+.plate figcaption { position: absolute; left: 0; bottom: -4px; font: 400 12.5px/1.4 var(--mono); color: var(--slate); }
+.tier { position: absolute; right: 0; top: 8px; font: 400 12.5px/1.4 var(--mono); color: var(--slate); border: 1px solid var(--line); padding: 6px 10px; background: var(--paper); }
+/* board */
+.board { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 0; border-top: 1px solid var(--line); }
+.cell { padding: var(--s5) var(--s6); border-right: 1px solid var(--line); }
+.cell:last-child { border-right: 0; }
+.cell h2 { font: 500 13px/1 var(--mono); color: var(--slate); margin: 0 0 var(--s4); }
+.spec .d { font-size: 64px; font-weight: 650; letter-spacing: -0.025em; line-height: 1; }
+.spec .h { font-size: 32px; font-weight: 600; letter-spacing: -0.015em; margin-top: var(--s3); }
+.spec .b { font-size: 17px; color: var(--ink); max-width: 38ch; margin-top: var(--s3); }
+.spec .m { font: 400 13px/1.5 var(--mono); color: var(--slate); margin-top: var(--s3); }
+.sw { display: grid; grid-template-columns: 56px 1fr auto; gap: var(--s3); align-items: center; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+.sw i { display: block; width: 56px; height: 36px; border: 1px solid var(--line); }
+.sw small { font: 400 12.5px var(--mono); color: var(--slate); }
+.states { display: grid; grid-template-columns: auto auto; gap: var(--s3) var(--s4); align-items: center; justify-content: start; }
+.states span { font: 400 12.5px var(--mono); color: var(--slate); }
+/* section sample */
+.section { display: grid; grid-template-columns: 4fr 8fr; gap: var(--s6); padding: var(--s7) var(--s6); border-top: 1px solid var(--line); background: var(--paper); }
+.section h3 { font-size: 40px; line-height: 1.08; letter-spacing: -0.02em; font-weight: 620; margin: 0 0 var(--s3); }
+.section p { color: var(--slate); max-width: 36ch; margin: 0; }
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+td, th { text-align: left; padding: 14px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 500 12.5px var(--mono); color: var(--slate); }
+td.st { width: 190px; font: 400 13px var(--mono); white-space: nowrap; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; border: 1.5px solid var(--ink); }
+.dot.av { background: var(--ink); } .dot.dev { background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); } .dot.pl { background: transparent; }
+/* dark expression */
+.pair { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.pair > div { padding: var(--s5) var(--s6); }
+.dark { --ground: #15181C; --paper: #1D2126; --ink: #ECEEEA; --slate: #A2A9B1; --line: #343A41; --rule: #2A2F35; --cobalt: #8EA2FF; --cobalt-press: #B4C1FF; --on-cobalt: #15181C; background: var(--ground); color: var(--ink); }
+.card { border: 1px solid var(--line); background: var(--paper); padding: var(--s4); max-width: 460px; }
+.card h4 { margin: 0 0 8px; font-size: 20px; font-weight: 600; }
+.card p { margin: 0 0 var(--s3); color: var(--slate); font-size: 15px; }
+.notes { padding: var(--s5) var(--s6) var(--s6); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s5); font-size: 15px; }
+.notes h2 { font: 500 13px/1 var(--mono); color: var(--slate); margin: 0 0 var(--s3); }
+.notes p { margin: 0 0 var(--s2); }
+.ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); font: 400 12.5px/1.45 var(--mono); }
+.ladder div { background: var(--paper); padding: 10px; }
+.ladder b { display: block; font-weight: 500; color: var(--ink); }
+@media (max-width: 760px) {
+  .tile-head, .hero, .cell, .section, .pair > div, .notes { padding-left: 20px; padding-right: 20px; }
+  nav ul { display: none; } .hero-grid, .board, .section, .pair, .notes { grid-template-columns: 1fr; }
+  .plate figcaption { position: static; margin-top: 12px; } .cell { min-width: 0; }
+  h1 { font-size: 42px; } .cell { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+</style>
+</head>
+<body>
+<div class="tile-head"><span><b>Concept A — Plan</b> · tension: precise but human · light first</span><span>style tile, not a page design · 2026-12-01</span></div>
+
+<section class="hero" aria-label="Hero crop">
+  <nav>
+    <span class="mark"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g stroke="#1D2126" stroke-width="2"><path d="M11 11 3 11M11 11 19 11M11 11 11 3M11 11 11 19"/></g><circle cx="11" cy="11" r="3.4" fill="#2340C8"/><g fill="#1D2126"><circle cx="3" cy="11" r="2"/><circle cx="19" cy="11" r="2"/><circle cx="11" cy="3" r="2"/><circle cx="11" cy="19" r="2"/></g></svg>ASAP</span>
+    <ul><li>Platform</li><li>Infrastructure</li><li>Sovereignty</li><li>Use cases</li><li>Docs</li><li>About</li></ul>
+    <span class="end"><span>Sign in</span><button class="btn btn-primary" style="padding:11px 16px;font-size:15px">Get early access</button></span>
+  </nav>
+  <div class="hero-grid">
+    <div>
+      <h1>Do the everyday in ASAP. Go deep in the tool built for it.</h1>
+      <p class="lede">ASAP connects the applications your company already uses into one place for everyday work, without replacing them, without a migration, under your control.</p>
+      <div class="ctas"><button class="btn btn-primary">Get early access</button><button class="btn btn-secondary">Explore the platform</button></div>
+    </div>
+    <figure class="plate" style="margin:0">
+      <span class="tier">this device: low tier → drawing shown</span>
+      <!--ISO:a-->
+      <figcaption>Fig. 1 — your tools stay where they are; ASAP is the layer between them. Illustrative.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="board">
+  <div class="cell spec"><h2>Type — Schibsted Grotesk + IBM Plex Mono</h2>
+    <div class="d">Connected.</div>
+    <div class="h">One place for everyday work</div>
+    <div class="b">Your mail, calendar, CRM and databases keep their jobs. ASAP is where the quick actions across all of them happen, two clicks at most.</div>
+    <div class="m">Annotations, specs and code: Plex Mono 13/1.5<br>Display 64/1.02 −2.5% · H2 40 · H3 32 · body 17/1.55</div>
+  </div>
+  <div class="cell"><h2>Palette — contrast on porcelain</h2>
+    <div class="sw"><i style="background:#F2F3EF"></i><span>Porcelain — ground</span><small>#F2F3EF</small></div>
+    <div class="sw"><i style="background:#FBFBF9"></i><span>Paper — surface</span><small>#FBFBF9</small></div>
+    <div class="sw"><i style="background:#1D2126"></i><span>Graphite — ink</span><small>14.5 : 1</small></div>
+    <div class="sw"><i style="background:#59616B"></i><span>Slate — secondary</span><small>5.6 : 1</small></div>
+    <div class="sw"><i style="background:#2340C8"></i><span>Cobalt — action only</span><small>7.1 : 1</small></div>
+    <div class="sw"><i style="background:#C9CDC5"></i><span>Plan line</span><small>#C9CDC5</small></div>
+  </div>
+  <div class="cell"><h2>Buttons — states</h2>
+    <div class="states">
+      <button class="btn btn-primary">Get early access</button><span>default</span>
+      <button class="btn btn-primary is-hover">Get early access</button><span>hover</span>
+      <button class="btn btn-primary is-focus">Get early access</button><span>focus-visible</span>
+      <button class="btn btn-secondary">Explore the platform</button><span>secondary</span>
+      <button class="btn btn-secondary is-hover">Explore the platform</button><span>secondary hover</span>
+      <button class="btn" disabled>Sending…</button><span>disabled</span>
+    </div>
+  </div>
+</div>
+
+<section class="section" aria-label="Section sample">
+  <div><h3>What works today, and what we are building.</h3><p>Every capability carries its status. Available means we ran it: the engines below passed our conformance suite on 1 December 2026.</p></div>
+  <table>
+    <thead><tr><th>Capability</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Pages, databases and views in one workspace</td><td class="st"><span class="dot av"></span>Available</td></tr>
+      <tr><td>PostgreSQL, MySQL, SQLite, SQL Server, MongoDB, DynamoDB through one data plane</td><td class="st"><span class="dot av"></span>Available</td></tr>
+      <tr><td>Role and attribute permissions, with live decision testing</td><td class="st"><span class="dot av"></span>Available</td></tr>
+      <tr><td>Gmail, Google Calendar and Drive connections</td><td class="st"><span class="dot dev"></span>In development</td></tr>
+      <tr><td>Agents acting across your external systems</td><td class="st"><span class="dot pl"></span>Planned</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="pair">
+  <div><div class="card"><h4>Your machines</h4><p>Pair the computers you already own. Files and terminals open inside the workspace.</p><button class="btn btn-primary">Get early access</button></div></div>
+  <div class="dark"><div class="card"><h4>Your machines</h4><p>Pair the computers you already own. Files and terminals open inside the workspace.</p><button class="btn btn-primary">Get early access</button></div></div>
+</div>
+
+<div class="notes">
+  <div><h2>Thesis</h2><p>ASAP as an architect's plan: precise lines, honest annotations, nothing decorative. The drawing is the product's map, and every label is a fact you can check.</p><p>Layout rule: every section is a plate on the drawing grid; text is annotated like a plan, with leader lines from claims to evidence.</p></div>
+  <div><h2>Signature moment</h2><p>The plan inks in: the line drawing of your tools draws itself, then (high tier) lifts into a lit 3D model of the same islands. The drawing <em>is</em> the low tier, so nothing degrades; it only gains depth.</p>
+    <div class="ladder"><div><b>High</b>3D model, soft shadow</div><div><b>Medium</b>3D, flat light</div><div><b>Low</b>this line drawing</div><div><b>None</b>still + full text</div></div></div>
+  <div><h2>Risks</h2><p>Can feel cool or technical for the operations reader; mitigated by plain copy and the warm porcelain ground. Cobalt is a common tech blue: ownership comes from the plan language, not the hue.</p><p>Refs: a03, a10, a11 (porcelain); Vercel (one object), Linear (line isometrics).</p></div>
+</div>
+</body>
+</html>

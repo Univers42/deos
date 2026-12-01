@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASAP — Concept B · Night shift (style tile)</title>
+<style>
+@font-face { font-family: "Archivo"; src: url(fonts/archivo-1.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: "Martian Mono"; src: url(fonts/martian-1.woff2) format("woff2"); font-weight: 100 800; font-stretch: 75% 112.5%; }
+:root {
+  --ground: #16171A; --surface: #1F2125; --rim: #33363C; --ink: #EDEBE6; --sec: #A5A29B; --amber: #F2A541; --amber-hi: #FFC27A; --on-amber: #16171A;
+  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif; --mono: "Martian Mono", ui-monospace, monospace;
+  --s2: 8px; --s3: 16px; --s4: 24px; --s5: 40px; --s6: 64px; --s7: 112px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.55 var(--sans); }
+.tile-head { display: flex; gap: 24px; justify-content: space-between; padding: var(--s4) var(--s6); border-bottom: 1px solid var(--rim); font: 400 12px var(--mono); color: var(--sec); }
+.tile-head b { color: var(--ink); font-weight: 500; }
+.hero { position: relative; min-height: 780px; padding: 0 var(--s6); overflow: hidden; }
+.hero .scene { position: absolute; inset: 30px -70px -50px 41%; opacity: 1; }
+.hero::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 56%; background: linear-gradient(90deg, var(--ground) 62%, transparent); z-index: 1; pointer-events: none; }
+.hero .scene svg { width: 100%; height: 100%; }
+nav { position: relative; z-index: 2; display: flex; align-items: center; gap: var(--s5); height: 76px; }
+.mark { font: 800 21px var(--sans); font-stretch: 125%; letter-spacing: 0.04em; display: flex; align-items: center; gap: 10px; }
+.mark i { width: 12px; height: 12px; background: var(--amber); border-radius: 2px; box-shadow: 0 0 14px rgba(242,165,65,.55); }
+nav ul { display: flex; gap: var(--s4); list-style: none; margin: 0; padding: 0; font-size: 15px; color: var(--sec); }
+nav .end { white-space: nowrap; margin-left: auto; display: flex; gap: var(--s3); align-items: center; font-size: 15px; }
+.copy { position: relative; z-index: 2; max-width: 600px; padding-top: 96px; }
+h1 { text-wrap: balance; font-weight: 700; font-stretch: 112%; font-size: 66px; line-height: 0.98; letter-spacing: -0.02em; margin: 0 0 var(--s4); }
+.lede { font-size: 19px; color: var(--sec); max-width: 38ch; margin: 0 0 var(--s5); }
+.btn { white-space: nowrap; font: 600 16px/1 var(--sans); padding: 16px 22px; border-radius: 999px; border: 1px solid transparent; cursor: pointer; }
+.btn-primary { background: var(--amber); color: var(--on-amber); }
+.btn-primary:hover, .btn-primary.is-hover { background: var(--amber-hi); }
+.btn-secondary { background: transparent; color: var(--ink); border-color: var(--rim); }
+.btn-secondary:hover, .btn-secondary.is-hover { border-color: var(--ink); }
+.btn:focus-visible, .btn.is-focus { outline: 2px solid var(--amber); outline-offset: 3px; }
+.btn[disabled] { background: #2A2C31; color: #77746E; cursor: not-allowed; }
+.ctas { display: flex; gap: var(--s3); flex-wrap: wrap; }
+.readout { position: absolute; z-index: 2; left: var(--s6); bottom: 48px; display: flex; gap: 2px; font: 400 12px/1.4 var(--mono); }
+.readout div { background: var(--surface); border: 1px solid var(--rim); padding: 10px 14px; color: var(--sec); }
+.readout b { display: block; color: var(--ink); font-weight: 500; }
+.readout .on b { color: var(--amber); }
+/* board */
+.board { display: grid; grid-template-columns: 1.15fr 1fr 1fr; border-top: 1px solid var(--rim); }
+.cell { padding: var(--s5) var(--s6); border-right: 1px solid var(--rim); }
+.cell:last-child { border-right: 0; }
+.cell h2 { font: 500 12px var(--mono); color: var(--sec); margin: 0 0 var(--s4); }
+.spec .d { font-weight: 700; font-stretch: 118%; font-size: 64px; line-height: 1; letter-spacing: -0.02em; }
+.spec .h { font-weight: 600; font-stretch: 108%; font-size: 30px; margin-top: var(--s3); }
+.spec .b { margin-top: var(--s3); max-width: 38ch; }
+.spec .m { font: 400 12px/1.6 var(--mono); color: var(--sec); margin-top: var(--s3); }
+.sw { display: grid; grid-template-columns: 56px 1fr auto; gap: var(--s3); align-items: center; padding: 10px 0; border-bottom: 1px solid #26282D; font-size: 15px; }
+.sw i { display: block; width: 56px; height: 36px; border: 1px solid var(--rim); border-radius: 4px; }
+.sw small { font: 400 12px var(--mono); color: var(--sec); }
+.states { display: grid; grid-template-columns: auto auto; gap: var(--s3) var(--s4); align-items: center; justify-content: start; }
+.states span { font: 400 12px var(--mono); color: var(--sec); }
+/* section: rack units */
+.section { padding: var(--s7) var(--s6); border-top: 1px solid var(--rim); }
+.section h3 { font-weight: 700; font-stretch: 112%; font-size: 42px; line-height: 1.04; letter-spacing: -0.015em; margin: 0 0 var(--s3); max-width: 20ch; }
+.section > p { color: var(--sec); max-width: 52ch; margin: 0 0 var(--s5); }
+.rack { border: 1px solid var(--rim); border-radius: 6px; overflow: hidden; }
+.unit { display: grid; grid-template-columns: 28px 1fr 200px; align-items: center; gap: var(--s3); padding: 16px 20px; background: var(--surface); border-bottom: 1px solid #2A2C31; }
+.unit:last-child { border-bottom: 0; }
+.led { width: 10px; height: 10px; border-radius: 50%; }
+.led.av { background: var(--amber); box-shadow: 0 0 10px rgba(242,165,65,.7); }
+.led.dev { border: 2px solid var(--amber); }
+.led.pl { border: 2px dashed #6B6963; }
+.unit .st { font: 400 12px var(--mono); color: var(--sec); text-align: right; }
+.unit.av .st { color: var(--amber); }
+/* light expression */
+.pair { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rim); }
+.pair > div { padding: var(--s5) var(--s6); }
+.light { --ground: #EEEBE5; --surface: #F8F6F2; --rim: #D3CFC7; --ink: #1A1A1C; --sec: #5E5B55; --amber: #F2A541; background: var(--ground); color: var(--ink); }
+.light .btn-secondary { color: var(--ink); }
+.card { background: var(--surface); border: 1px solid var(--rim); border-radius: 8px; padding: var(--s4); max-width: 460px; }
+.card h4 { margin: 0 0 8px; font-size: 20px; font-weight: 650; font-stretch: 108%; }
+.card p { margin: 0 0 var(--s3); color: var(--sec); font-size: 15px; }
+.notes { padding: var(--s5) var(--s6) var(--s6); border-top: 1px solid var(--rim); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s5); font-size: 15px; }
+.notes h2 { font: 500 12px var(--mono); color: var(--sec); margin: 0 0 var(--s3); }
+.notes p { margin: 0 0 var(--s2); }
+@media (max-width: 760px) {
+  .hero::before { display: none; }
+  .cell { min-width: 0; } .spec .d { font-size: 48px; } .mark { font-size: 18px; }
+  .tile-head, .hero, .cell, .section, .pair > div, .notes { padding-left: 20px; padding-right: 20px; }
+  nav ul { display: none; } .board, .pair, .notes { grid-template-columns: 1fr; }
+  .hero .scene { inset: 400px -200px -40px -40px; } h1 { font-size: 44px; } .readout { position: static; flex-wrap: wrap; margin-top: 340px; }
+  .cell { border-right: 0; border-bottom: 1px solid var(--rim); } .unit { grid-template-columns: 20px 1fr; } .unit .st { grid-column: 2; text-align: left; }
+}
+</style>
+</head>
+<body>
+<div class="tile-head"><span><b>Concept B — Night shift</b> · tension: powerful but calm · dark first</span><span>style tile, not a page design · 2026-12-01</span></div>
+
+<section class="hero" aria-label="Hero crop">
+  <div class="scene" aria-hidden="false"><!--ISO:b--></div>
+  <nav>
+    <span class="mark"><i></i>ASAP</span>
+    <ul><li>Platform</li><li>Infrastructure</li><li>Sovereignty</li><li>Use cases</li><li>Docs</li><li>About</li></ul>
+    <span class="end"><span>Sign in</span><button class="btn btn-primary" style="padding:11px 18px;font-size:15px">Get early access</button></span>
+  </nav>
+  <div class="copy">
+    <h1>Do the everyday in ASAP. Go deep in the tool built for it.</h1>
+    <p class="lede">ASAP connects the applications your company already uses into one place for everyday work, without replacing them, without a migration, under your control.</p>
+    <div class="ctas"><button class="btn btn-primary">Get early access</button><button class="btn btn-secondary">Explore the platform</button></div>
+  </div>
+  <div class="readout" role="status" aria-label="Rendering mode on this device">
+    <div class="on"><b>Medium mode</b>chosen for this device</div>
+    <div><b>8 cores · WebGL 2</b>detected, nothing sent</div>
+    <div><b>3D: simplified</b>full text always shown</div>
+  </div>
+</section>
+
+<div class="board">
+  <div class="cell spec"><h2>Type — Archivo (width axis) + Martian Mono</h2>
+    <div class="d">Connected.</div>
+    <div class="h">One place for everyday work</div>
+    <div class="b">Your mail, calendar, CRM and databases keep their jobs. ASAP is where the quick actions across all of them happen, two clicks at most.</div>
+    <div class="m">Readouts and specs: Martian Mono 12/1.6<br>Display Archivo 700, width 112–118 · body 400, width 100</div>
+  </div>
+  <div class="cell"><h2>Palette — contrast on charcoal</h2>
+    <div class="sw"><i style="background:#16171A"></i><span>Charcoal — ground</span><small>#16171A</small></div>
+    <div class="sw"><i style="background:#1F2125"></i><span>Plinth — surface</span><small>#1F2125</small></div>
+    <div class="sw"><i style="background:#EDEBE6"></i><span>Chalk — ink</span><small>15.1 : 1</small></div>
+    <div class="sw"><i style="background:#A5A29B"></i><span>Ash — secondary</span><small>7.0 : 1</small></div>
+    <div class="sw"><i style="background:#F2A541"></i><span>Amber — live paths, action</span><small>8.7 : 1</small></div>
+    <div class="sw"><i style="background:#33363C"></i><span>Rim</span><small>#33363C</small></div>
+  </div>
+  <div class="cell"><h2>Buttons — states</h2>
+    <div class="states">
+      <button class="btn btn-primary">Get early access</button><span>default</span>
+      <button class="btn btn-primary is-hover">Get early access</button><span>hover</span>
+      <button class="btn btn-primary is-focus">Get early access</button><span>focus-visible</span>
+      <button class="btn btn-secondary">Explore the platform</button><span>secondary</span>
+      <button class="btn btn-secondary is-hover">Explore the platform</button><span>secondary hover</span>
+      <button class="btn" disabled>Sending…</button><span>disabled</span>
+    </div>
+  </div>
+</div>
+
+<section class="section" aria-label="Section sample">
+  <h3>What is running today, and what is still being wired.</h3>
+  <p>Each capability is a unit in the rack. A lit unit passed a runtime check on 1 December 2026; a ring is in development; a dashed ring is planned.</p>
+  <div class="rack">
+    <div class="unit av"><span class="led av"></span><span>Pages, databases and views in one workspace</span><span class="st">Available</span></div>
+    <div class="unit av"><span class="led av"></span><span>PostgreSQL, MySQL, SQLite, SQL Server, MongoDB, DynamoDB through one data plane</span><span class="st">Available</span></div>
+    <div class="unit av"><span class="led av"></span><span>Role and attribute permissions, with live decision testing</span><span class="st">Available</span></div>
+    <div class="unit"><span class="led dev"></span><span>Gmail, Google Calendar and Drive connections</span><span class="st">In development</span></div>
+    <div class="unit"><span class="led pl"></span><span>Agents acting across your external systems</span><span class="st">Planned</span></div>
+  </div>
+</section>
+
+<div class="pair">
+  <div><div class="card"><h4>Your machines</h4><p>Pair the computers you already own. Files and terminals open inside the workspace.</p><button class="btn btn-primary">Get early access</button></div></div>
+  <div class="light"><div class="card"><h4>Your machines</h4><p>Pair the computers you already own. Files and terminals open inside the workspace.</p><button class="btn btn-primary">Get early access</button></div></div>
+</div>
+
+<div class="notes">
+  <div><h2>Thesis</h2><p>ASAP as the control room of your company's systems at night: calm surfaces, live amber paths, every light means something. Infrastructure shown as a city seen from above.</p><p>Layout rule: content sits in rack units; a unit's light is its real status, never decoration.</p></div>
+  <div><h2>Signature moment</h2><p>Your device, reported: on load the site reads the device tier and says so ("Medium mode, chosen for this device"), then lights the paths your tools would take. Hardware awareness demonstrated, not claimed. Reduced motion: the readout and a still scene.</p></div>
+  <div><h2>Risks</h2><p>Dark-first sits near the "near-black + one accent" convergence cluster; evidence: brief refs a05, a07 (charcoal + amber) and the infrastructure subject. Amber must never turn into gold (#50). Business readers may find dark heavier; the light expression must be equal, not an afterthought.</p></div>
+</div>
+</body>
+</html>

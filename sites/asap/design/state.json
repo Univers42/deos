@@ -14,5 +14,11 @@
     "writeScopes": true,
     "assetFirst": true
   },
-  "approvals": {}
+  "approvals": {
+    "PROJECT_BRIEF.md": {
+      "sha": "ca277d191763d36f121a204464541e72d1c5ac285b0ed9a32de96c3b10561e2b",
+      "at": "2026-12-01T19:49:41.520Z",
+      "by": "dlesieur"
+    }
+  }
 }
