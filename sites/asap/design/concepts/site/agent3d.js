@@ -7,13 +7,13 @@ import { RoomEnvironment } from '../motion/vendor/RoomEnvironment.js';
 
 const root = document.documentElement, stage = document.querySelector('.agent-stage');
 const fail = () => { root.classList.remove('mascot'); window.asapFilm && window.asapFilm(); };
-if (stage) { try { start(); } catch (e) { fail(); } }
+try { start(); } catch (e) { fail(); }
 
 function start() {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canvas = document.createElement('canvas'); canvas.className = 'agent-canvas'; canvas.setAttribute('aria-hidden', 'true');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; let pr = Math.min(devicePixelRatio || 1, 1.5); renderer.setPixelRatio(pr);
   const scene = new THREE.Scene();
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.7;
   const DIST = 20, FOV = 30, cam = new THREE.PerspectiveCamera(FOV, 1, 1, 60); cam.position.z = DIST;
@@ -89,7 +89,7 @@ function start() {
   root.classList.add('mascot'); document.body.appendChild(canvas);
   const chip = document.createElement('p'); chip.className = 'agent-chip'; chip.setAttribute('aria-hidden', 'true'); document.body.appendChild(chip);
   const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'agent-btn'; document.body.appendChild(btn);
-  const say = stage.querySelector('.agent-say'), picks = [...stage.querySelectorAll('[data-form]')];
+  const say = stage && stage.querySelector('.agent-say'), picks = stage ? [...stage.querySelectorAll('[data-form]')] : [];
   const zones = [...document.querySelectorAll('[data-agent]')];
 
   let form = 'guide', pinned = false, zone = null;
@@ -121,16 +121,19 @@ function start() {
 
   const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = t => t * t * (3 - 2 * t);
   const probe = { n: 0, ms: 0 }; let last = performance.now(), dead = false, first = true;
+  canvas.addEventListener('webglcontextlost', () => bail());
   const bail = () => { dead = true; canvas.remove(); chip.remove(); btn.remove(); renderer.dispose(); renderer.forceContextLoss(); fail(); };
 
   function frame(now) {
     if (dead) return; requestAnimationFrame(frame);
-    if (document.hidden) { last = now; return; }
+    if (document.hidden || root.classList.contains('in-journey')) { last = now; return; }   // asleep while the journey fills the screen
     const raw = now - last, dt = Math.min(raw / 1000, 1 / 30), t = now / 1000; last = now;
-    if (probe.n < 16) { if (probe.n++ > 3) probe.ms += raw; if (probe.n === 16 && probe.ms / 12 > 45 && !/[?&]gl=force/.test(location.search)) return bail(); }
+    // A slow machine keeps the character and gets a softer picture: the drawing resolution steps down until frames are quick.
+    // It is only given up when WebGL itself is lost.
+    if (raw < 400 && ++probe.n > 6) { probe.ms += raw; if (probe.n === 30) { if (probe.ms / 24 > 30 && pr > 0.5) { pr = Math.max(0.5, pr * 0.66); renderer.setPixelRatio(pr); size(); } probe.n = 6; probe.ms = 0; } }
 
     // where on the page it lives: large on its stage in the hero, then it flies to the corner and stays
-    const sr = stage.getBoundingClientRect(), dockW = W < 700 ? 64 : 92, m = W < 700 ? 14 : 30;
+    const sr = stage ? stage.getBoundingClientRect() : { top: -1e5, left: 0, width: 0, height: 0 }, dockW = W < 700 ? 64 : 92, m = W < 700 ? 14 : 30;
     const h = ease(clamp((sr.top + sr.height * 0.75) / (H * 0.35), 0, 1)); st.h = h;
     const heroW = Math.min(sr.width * 0.62, 470), tx = lerp(W - m - dockW / 2, sr.left + sr.width / 2, h), ty = lerp(H - m - dockW * 0.42, sr.top + sr.height * 0.44, h), tw = lerp(dockW, heroW, h);
     const k = first || calm ? 1 : Math.min(1, dt * 9); first = false;
@@ -145,7 +148,7 @@ function start() {
     const F = FORMS[form], q = calm ? 1 : Math.min(1, dt * 5);
     const e0 = cur.e; cur.e = lerp(cur.e, F.e, q); cur.sy = lerp(cur.sy, F.sy, q); cur.rough = lerp(cur.rough, F.rough, q); cur.metal = lerp(cur.metal, F.metal, q);
     cur.shell.lerp(new THREE.Color(F.shell), q); cur.iris.lerp(new THREE.Color(F.iris), q); cur.bridge.lerp(new THREE.Color(F.bridge), q);
-    if (Math.abs(cur.e - e0) > 0.0005 || probe.n < 3) eyes.forEach(ey => shape(ey.geo, cur.e));
+    if (Math.abs(cur.e - e0) > 0.0005 || !probe.shaped) { probe.shaped = true; eyes.forEach(ey => shape(ey.geo, cur.e)); }
     shellMat.color.copy(cur.shell); shellMat.roughness = cur.rough; shellMat.metalness = cur.metal; irisMat.color.copy(cur.iris).lerp(new THREE.Color(0xffffff), st.flash * 0.7);
     bridgeMat.emissive.copy(cur.bridge); bridgeMat.emissiveIntensity = 1.5 + st.flash * 3;
     for (const n in acc) { const a = acc[n].userData, target = n === form ? 1 : 0;

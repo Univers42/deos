@@ -6,10 +6,13 @@
 <title>ASAP — one place for everyday work</title>
 <meta name="description" content="ASAP connects the applications your company already uses into one place for everyday work, without replacing them, without a migration, under your control. Built to think in milliseconds.">
 <link rel="icon" href="../brand/marks/through-line-icon.svg">
-<link rel="preload" as="image" imagesrcset="media/hero-film-poster-960.jpg 960w, media/hero-film-poster.jpg 1600w" imagesizes="(max-width: 900px) 140vw, 100vw">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="sections.css">
-<script>document.documentElement.classList.replace("no-js","js")</script>
+<link rel="stylesheet" href="journey.css">
+<script>(function (d) { d.classList.replace("no-js", "js");
+  // The journey pins the first screen. Decide before first paint so the page does not jump when its script arrives.
+  if ("WebGL2RenderingContext" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches && !/[?&]static/.test(location.search)) d.classList.add("jr");
+})(document.documentElement)</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -28,28 +31,76 @@
 </header>
 
 <main id="main">
-  <section class="hero" data-agent="guide" id="top">
-    <div class="hero-copy">
-      <p class="kicker"><span class="dot" aria-hidden="true"></span>Early access is open to a first group of teams</p>
-      <h1>Do the everyday in ASAP.<br><span class="muted">Built to think in milliseconds.</span></h1>
-      <p class="sub">ASAP connects the applications your company already uses into one place for everyday work — without replacing them, without a migration, under your control.</p>
-      <div class="ctas"><a class="pill" href="#cta">Get early access</a><a class="pill glass" href="#videos">Watch the tour</a></div>
-      <a class="readout" href="#speed"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd>K</kbd></span><span>to search results</span><b>12.4 ms</b><span class="tag">measured</span></a>
-    </div>
-    <figure class="hero-art" data-tilt>
-      <div class="stage">
-        <img src="media/hero-film-poster.jpg" srcset="media/hero-film-poster-960.jpg 960w, media/hero-film-poster.jpg 1600w" sizes="(max-width: 900px) 140vw, 100vw" width="1600" height="1000"
-          alt="A glass letter A stands on a dark platform. Twelve small glass keys feed six larger ones — mail, calendar, documents, contacts, databases and a computer — through lines of blue light that all run into the A. Above it floats one glass screen with a row for each tool.">
-        <video class="film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="media/hero-film" width="1600" height="1000"></video>
-      </div>
-      <div class="agent-stage">
-        <p class="agent-say" aria-live="polite"></p>
-        <div class="agent-pick" role="group" aria-label="Choose an agent">
-          <button type="button" data-form="guide" aria-pressed="true">Guide</button><button type="button" data-form="architect" aria-pressed="false">Architect</button><button type="button" data-form="writer" aria-pressed="false">Writer</button><button type="button" data-form="analyst" aria-pressed="false">Analyst</button>
+  <section class="journey" data-agent="guide" id="top" aria-label="Introduction">
+    <div class="j-pin">
+      <div id="journey-gl" aria-hidden="true"></div>
+      <div class="jc jc-hero left" data-jc="hero">
+        <div class="jc-in">
+          <p class="kicker"><span class="dot" aria-hidden="true"></span>Early access is open to a first group of teams</p>
+          <h1>Do the everyday in ASAP.<br><span class="muted">Built to think in milliseconds.</span></h1>
+          <p class="sub">ASAP connects the applications your company already uses into one place for everyday work — without replacing them, without a migration, under your control.</p>
+          <div class="ctas"><a class="pill" href="#cta">Get early access</a><a class="pill glass" href="#videos">Watch the tour</a></div>
+          <a class="readout" href="#speed"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd>K</kbd></span><span>to search results</span><b>12.4 ms</b><span class="tag">measured</span></a>
         </div>
+        <p class="j-cue" aria-hidden="true">Scroll to look inside</p>
+        <img class="j-still" src="journey/still-eye.jpg" width="1280" height="800" alt="A large dark glass eye with a cobalt iris. Points of light show through its pupil.">
       </div>
-      <button class="film-toggle" type="button" hidden aria-pressed="false">Pause animation</button>
-    </figure>
+      <div class="jc" data-jc="cloud">
+        <div class="jc-in">
+          <p class="eyebrow"><b>01</b>The everyday</p>
+          <h2>Every day, a company is thousands of small actions.</h2>
+          <p>Messages, meetings, documents, records — spread across tools that do not talk to each other.</p>
+        </div>
+        <img class="j-still" src="journey/still-cloud.jpg" width="1280" height="800" loading="lazy" alt="A wide cloud of small points of light in a dark space.">
+      </div>
+      <div class="jc" data-jc="line">
+        <div class="jc-in">
+          <p class="eyebrow"><b>02</b>The line</p>
+          <h2>ASAP runs one line through them.</h2>
+          <p>One place to find, read and act. Connected to your tools, not a copy of them.</p>
+        </div>
+        <img class="j-still" src="journey/still-line.jpg" width="1280" height="800" loading="lazy" alt="The points of light have gathered into the ASAP mark: a letter A with a line running through it.">
+      </div>
+      <div class="jc" data-jc="tools">
+        <div class="jc-in">
+          <p class="eyebrow"><b>03</b>Your tools</p>
+          <h2>The tools you already run stay where they are.</h2>
+          <p>Mail, calendar, documents, contacts, databases and your own computers. No migration, no replacement. <a class="j-more" href="#extensions">Every connection shows its real status.</a></p>
+        </div>
+        <img class="j-still" src="journey/still-tools.jpg" width="1280" height="800" loading="lazy" alt="Glass keys for mail, calendar, documents, contacts, databases and computers, each joined to one line of light.">
+      </div>
+      <div class="jc" data-jc="place">
+        <div class="jc-in">
+          <p class="eyebrow"><b>04</b>One place</p>
+          <h2>One place for the everyday.</h2>
+          <p>Pages, databases, calendar, whiteboards and built-in agents in one interface. These are real screens of the product.</p>
+        </div>
+        <img class="j-still" src="journey/still-place.jpg" width="1280" height="800" loading="lazy" alt="Screens of the ASAP product floating either side of the line of light.">
+      </div>
+      <div class="jc left" data-jc="speed">
+        <div class="jc-in">
+          <p class="eyebrow"><b>05</b>Speed</p>
+          <h2>Built to think in milliseconds.</h2>
+          <p class="j-num">12.4<span>ms</span></p>
+          <p>Median of 25 measured runs, from the first keystroke to search results on screen. Each bar is one run, to scale. One machine, a demo workspace, 1 December 2026.</p>
+          <a class="j-more" href="#trust">How it was measured</a>
+        </div>
+        <img class="j-still" src="journey/still-speed.jpg" width="1280" height="800" loading="lazy" alt="Twenty-five bars of light of nearly equal height, one for each measured run.">
+      </div>
+      <div class="jc left" data-jc="end">
+        <div class="jc-in">
+          <p class="eyebrow"><b>06</b>Access</p>
+          <h2>Ready when you are.</h2>
+          <p>Early access is open to a first group of teams.</p>
+          <div class="ctas"><a class="pill" href="#cta">Get early access</a><a class="pill glass" href="#speed">See it in detail</a></div>
+        </div>
+        <img class="j-still" src="journey/still-mark.jpg" width="1280" height="800" loading="lazy" alt="The ASAP mark in three dimensions: a white letter A with a glowing cobalt line through it.">
+      </div>
+      <nav class="j-rail" aria-label="Chapters of the introduction">
+        <button type="button"><span>Open</span></button><button type="button"><span>The everyday</span></button><button type="button"><span>The line</span></button><button type="button"><span>Your tools</span></button><button type="button"><span>One place</span></button><button type="button"><span>Speed</span></button><button type="button"><span>Access</span></button>
+      </nav>
+      <a class="j-skip" href="#speed">Skip the introduction</a>
+    </div>
   </section>
 
   <section class="tools" aria-label="Works across">
@@ -325,6 +376,7 @@
 <script src="site.js" defer></script>
 <script src="keys.js" defer></script>
 <script type="importmap">{"imports":{"three":"../motion/vendor/three.module.js"}}</script>
+<script type="module" src="journey/journey.js"></script>
 <script type="module" src="keyboard3d.js"></script>
 <script type="module" src="agent3d.js"></script>
 </body>

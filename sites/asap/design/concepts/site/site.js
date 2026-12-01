@@ -26,7 +26,7 @@
 
   // Navigation glass switches tone when it sits over a dark section.
   const nav = document.querySelector('.nav');
-  const darks = [...document.querySelectorAll('.hero, .tools, .keys, .ext, .infra')];
+  const darks = [...document.querySelectorAll('.journey, .hero, .tools, .keys, .ext, .infra')];
   const tone = () => {
     const y = nav.getBoundingClientRect().bottom;
     const over = darks.some(el => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom >= y; });
