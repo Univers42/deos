@@ -42,3 +42,10 @@ Status of the ASAP site redesign at the end of the session of 1–2 December 202
 - Checked in Firefox at 1440×900 and 390×844 (journey mode and `?static`): no console errors.
 - Not checked: Safari/Chrome, infra table legibility over the glass image, frame time on a real GPU.
 - Efficiency on the software path (`html.soft`): blur and glows are off, `agent3d` is throttled to ~40 fps. Not re-measured after night.css.
+
+### Later the same night
+
+- Chrome (system `google-chrome`, software GL) checked by wheel-scrolling the whole page at 1440×900. Fixed: hard cut at the journey exit, now a 34vh fade into the page ground.
+- Extension tiles carry the tools' own single-colour marks (Simple Icons, inlined SVG paths) instead of two-letter chips. Marks are trademarks of their owners; the note under the grid says so. No mark found for MCP: still a letter chip. Own features (Agents, Whiteboard, Messaging, Automations, machines, video, mail) still letter chips: need ASAP-drawn icons.
+- Trust columns are now three panes with a check mark. Content unchanged: still no certifications, customers or audits to show, so none are claimed.
+- Not done: logos/branding inside the videos (request was unclear: ASAP mark on posters, or tool marks), ASAP wordmark redraw.
