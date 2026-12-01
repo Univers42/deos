@@ -17704,24 +17704,24 @@ var Aa = import.meta.url.replace(/[^/]*$/, ""), ja = new URLSearchParams(locatio
 	13.5,
 	13.4,
 	10.8
-], Ka = 12.4, qa = (e) => {
-	let t = +!e;
+], Ka = 12.4, qa = (e, t) => {
+	let n = +!e, r = Ma(33 / t, 15, 25);
 	return [
 		[
 			0,
-			-2.7 * t,
+			-6 * n,
 			e ? -2.5 : 0,
-			e ? 21 : 11.5,
-			-2.7 * t,
+			e ? 21 : r,
+			-6 * n,
 			e ? -2.5 : 0,
 			0
 		],
 		[
 			.07,
-			-1.5 * t,
+			-3 * n,
 			e ? -1.2 : 0,
-			e ? 15 : 9.4,
-			-1.1 * t,
+			e ? 15 : r * .66,
+			-2.4 * n,
 			e ? -.9 : 0,
 			0
 		],
@@ -17811,40 +17811,40 @@ var Aa = import.meta.url.replace(/[^/]*$/, ""), ja = new URLSearchParams(locatio
 			0,
 			.6,
 			-99.5,
-			-1.2 * t,
+			-1.2 * n,
 			.6,
 			-112
 		],
 		[
 			.87,
-			-2.4 * t,
+			-2.4 * n,
 			e ? .2 : 1,
 			e ? -100 : -104,
-			-2.4 * t,
+			-2.4 * n,
 			e ? .2 : .6,
 			-116
 		],
 		[
 			.93,
-			-1.4 * t,
+			-1.4 * n,
 			2.3,
 			-114,
-			-1.2 * t,
+			-1.2 * n,
 			.9,
 			-128
 		],
 		[
 			1,
-			-2.5 * t,
+			-2.5 * n,
 			e ? -1.1 : .45,
 			e ? -119 : -121.5,
-			-2.5 * t,
+			-2.5 * n,
 			e ? -1.1 : .25,
 			Fa
 		]
 	];
-}, Ja = qa(!1), Ya = (e) => {
-	M.mobile = e, Ja = qa(e);
+}, Ja = qa(!1, 16 / 9), Ya = (e) => {
+	M.mobile = e, Ja = qa(e, innerWidth / Math.max(1, innerHeight));
 }, Xa = (e, t, n, r, i) => .5 * (2 * t + (-e + n) * i + (2 * e - 5 * t + 4 * n - r) * i * i + (-e + 3 * t - 3 * n + r) * i * i * i);
 function Za(e, t, n) {
 	let r = 0;
@@ -17856,8 +17856,8 @@ var Qa = {
 	hero: [
 		-1,
 		-1,
-		.045,
-		.085
+		.02,
+		.055
 	],
 	cloud: [
 		.215,
@@ -19126,10 +19126,10 @@ function R() {
 	let [e, t] = (0, E.useState)(M.mobile), [n, r] = (0, E.useState)("always");
 	return (0, E.useEffect)(() => {
 		let e = () => {
-			let e = innerWidth < 760;
-			e !== M.mobile && (Ya(e), t(e)), M.metric.top = Ko.getBoundingClientRect().top + scrollY, M.metric.run = Math.max(1, Ko.offsetHeight - M.pin.offsetHeight);
-			let n = M.pin.getBoundingClientRect();
-			M.metric.w = n.width, M.metric.h = n.height;
+			let e = innerWidth < 760, n = M.mobile;
+			Ya(e), e !== n && t(e), M.metric.top = Ko.getBoundingClientRect().top + scrollY, M.metric.run = Math.max(1, Ko.offsetHeight - M.pin.offsetHeight);
+			let r = M.pin.getBoundingClientRect();
+			M.metric.w = r.width, M.metric.h = r.height;
 		};
 		e(), addEventListener("load", e);
 		let n = (e) => {

@@ -44,11 +44,12 @@ export const MEDIAN = 12.4;
 
 // ---- the flight: where the camera is and what it looks at for each part of the scroll ----
 // [progress, camera x y z, target x y z]. x is the offset from the line; wide screens put the subject to the right of the copy.
-const keys = m => {
-  const o = m ? 0 : 1;
+// The opening frames the whole eye in the right half, clear of the copy: the distance follows the shape of the window.
+const keys = (m, asp) => {
+  const o = m ? 0 : 1, far = clamp(33 / asp, 15, 25);
   return [
-    [0.00, -2.7 * o, m ? -2.5 : 0, m ? 21 : 11.5, -2.7 * o, m ? -2.5 : 0, 0],
-    [0.07, -1.5 * o, m ? -1.2 : 0, m ? 15 : 9.4, -1.1 * o, m ? -0.9 : 0, 0],
+    [0.00, -6 * o, m ? -2.5 : 0, m ? 21 : far, -6 * o, m ? -2.5 : 0, 0],
+    [0.07, -3 * o, m ? -1.2 : 0, m ? 15 : far * 0.66, -2.4 * o, m ? -0.9 : 0, 0],
     [0.125, 0, 0, 6.2, 0, 0, 0],
     [0.20, 0, 0, -1.5, 0, 0, -12],
     [0.27, 0, 0.5, -9.5, 0, 0, -30],
@@ -64,8 +65,8 @@ const keys = m => {
     [1.00, -2.5 * o, m ? -1.1 : 0.45, m ? -119 : -121.5, -2.5 * o, m ? -1.1 : 0.25, Z1],
   ];
 };
-let K = keys(false);
-export const setLayout = mobile => { S.mobile = mobile; K = keys(mobile); };
+let K = keys(false, 16 / 9);
+export const setLayout = mobile => { S.mobile = mobile; K = keys(mobile, innerWidth / Math.max(1, innerHeight)); };
 
 const cr = (a, b, c, d, t) => 0.5 * ((2 * b) + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (-a + 3 * b - 3 * c + d) * t * t * t);
 export function flight(p, pos, tgt) {
@@ -79,7 +80,7 @@ export function flight(p, pos, tgt) {
 
 // Chapter copy: [fade in from, full at, full until, gone at]
 export const CH = {
-  hero: [-1, -1, 0.045, 0.085], cloud: [0.215, 0.245, 0.285, 0.31], line: [0.33, 0.36, 0.405, 0.43], tools: [0.47, 0.5, 0.565, 0.595],
+  hero: [-1, -1, 0.02, 0.055], cloud: [0.215, 0.245, 0.285, 0.31], line: [0.33, 0.36, 0.405, 0.43], tools: [0.47, 0.5, 0.565, 0.595],
   place: [0.64, 0.67, 0.745, 0.775], speed: [0.835, 0.86, 0.895, 0.915], end: [0.955, 0.985, 2, 2],
 };
 export const vis = (r, p) => Math.min(ss(r[0], r[1], p), 1 - ss(r[2], r[3], p));

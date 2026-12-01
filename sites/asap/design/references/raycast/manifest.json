@@ -1,0 +1,1974 @@
+{
+  "runId": "raycast",
+  "site": null,
+  "url": "https://www.raycast.com/",
+  "label": "reference",
+  "createdAt": "2026-12-01T23:31:55.628Z",
+  "browser": {
+    "version": "158.0.8127.18",
+    "executable": "playwright default"
+  },
+  "options": {
+    "viewports": [
+      "desktop",
+      "mobile"
+    ],
+    "freeze": false,
+    "reducedMotion": false,
+    "audit": true,
+    "axe": "none",
+    "motion": false
+  },
+  "contactSheet": "contact-sheet.png",
+  "motionSheets": {},
+  "holdsSheets": {},
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "mobile": false,
+      "docHeight": 16028,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "scene": {
+        "hooked": false,
+        "waits": 0,
+        "timeouts": 0,
+        "maxMs": 0
+      },
+      "shots": {
+        "folds": [
+          "desktop/fold-01.png",
+          "desktop/fold-02.png",
+          "desktop/fold-03.png",
+          "desktop/fold-04.png",
+          "desktop/fold-05.png",
+          "desktop/fold-06.png",
+          "desktop/fold-07.png",
+          "desktop/fold-08.png"
+        ],
+        "full": null,
+        "sections": [],
+        "motion": [],
+        "holds": []
+      },
+      "console": [
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "THREE.WebGPURenderer: WebGPU is not available, running under WebGL2 backend."
+        },
+        {
+          "type": "warning",
+          "text": "[.WebGL-0xe5403834a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+        },
+        {
+          "type": "warning",
+          "text": "[.WebGL-0xe5403834a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+        },
+        {
+          "type": "warning",
+          "text": "[.WebGL-0xe5403834a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+        },
+        {
+          "type": "warning",
+          "text": "[.WebGL-0xe5403834a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/0bw1z28pre927.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/447qpv1p7skyg.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/0sx3jqtpfr760.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/09hoewholbu37.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/38ciofz4_31wf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/2icdw_lwtbnnh.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/43rxm-e0so33v.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/3wota2oy9en8r.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/3duimb2c61gwt.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/1tkx2jbxyi9vf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/0bw1z28pre927.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/447qpv1p7skyg.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/0sx3jqtpfr760.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/09hoewholbu37.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/38ciofz4_31wf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/2icdw_lwtbnnh.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/43rxm-e0so33v.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/3wota2oy9en8r.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/3duimb2c61gwt.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/1tkx2jbxyi9vf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/0bw1z28pre927.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/447qpv1p7skyg.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/0sx3jqtpfr760.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/09hoewholbu37.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/38ciofz4_31wf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/2icdw_lwtbnnh.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/43rxm-e0so33v.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/3wota2oy9en8r.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/3duimb2c61gwt.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/1tkx2jbxyi9vf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/7ca3ded82c6f5c36d87dffbdf713b40731fb092af06857bee2e1ae24a6304864.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/447qpv1p7skyg.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/2-q8eah9llu5c.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/4c39b3164ea8ab721065f39ef351f1185700cf60ab79677dbf011f5b9ed47148.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/f7d1de1c1b4920dad5ece63d76713804325bc628cf726298d62f29281c5c7733.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/2ooa-mwf6yjm7.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/201ee97289a0c5c67f7f1f9e7aec4721eacc3a2c330dee33ab2895513dccf3c0.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/1x7dvmthxglcn.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/21-6q_8-a1ssj.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/253j_kir0wfam.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/38ciofz4_31wf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/d42583e8111cf274e8962d5fb2a2f2d427686779f6677b05d4274503527f757e.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/2wb-3-t0bj5jm.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/082fr_vie6s4d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/69975c2b596429540e3d5e97745c21d14f76082e09e3bb20cfc149d43851233f.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/1_t0pgbhm2f0b.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/3wota2oy9en8r.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/3duimb2c61gwt.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/1tkx2jbxyi9vf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/919b9c3973a53701456f9cb9b7bf8e4df398292dc0258e87576e663aeb0ca8f1.png?raycast-width=1720&raycast-height=630 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/01oqqa_kffkwf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/0bw1z28pre927.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/75d9b7d748ea24f600413fd5f872ffd48ae1aec18c9f3550b48379af6b9c1c20.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/0sx3jqtpfr760.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/0d8906a14e956d31d9975df906654f6913fdc078d9efa164a7e31349997e3901.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/09hoewholbu37.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/2icdw_lwtbnnh.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/7406559fa4d34938d1ecdb583901ce01652ef5204393fe9b091e9cba0369cae7.png?raycast-width=1720&raycast-height=630 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/43rxm-e0so33v.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/113d3edb0f2ab8ad7e0e8d14bb3a079fa7006263c74f876537d82dd048c01e4a.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/1iydl_o_tlx9c.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/7ca3ded82c6f5c36d87dffbdf713b40731fb092af06857bee2e1ae24a6304864.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/447qpv1p7skyg.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/2-q8eah9llu5c.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/4c39b3164ea8ab721065f39ef351f1185700cf60ab79677dbf011f5b9ed47148.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/f7d1de1c1b4920dad5ece63d76713804325bc628cf726298d62f29281c5c7733.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/2ooa-mwf6yjm7.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/201ee97289a0c5c67f7f1f9e7aec4721eacc3a2c330dee33ab2895513dccf3c0.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/1x7dvmthxglcn.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/21-6q_8-a1ssj.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/253j_kir0wfam.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/38ciofz4_31wf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/d42583e8111cf274e8962d5fb2a2f2d427686779f6677b05d4274503527f757e.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/2wb-3-t0bj5jm.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/082fr_vie6s4d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/69975c2b596429540e3d5e97745c21d14f76082e09e3bb20cfc149d43851233f.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/1_t0pgbhm2f0b.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/3wota2oy9en8r.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/3duimb2c61gwt.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/1tkx2jbxyi9vf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/919b9c3973a53701456f9cb9b7bf8e4df398292dc0258e87576e663aeb0ca8f1.png?raycast-width=1720&raycast-height=630 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/01oqqa_kffkwf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/0bw1z28pre927.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/75d9b7d748ea24f600413fd5f872ffd48ae1aec18c9f3550b48379af6b9c1c20.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/0sx3jqtpfr760.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/0d8906a14e956d31d9975df906654f6913fdc078d9efa164a7e31349997e3901.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/09hoewholbu37.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/2icdw_lwtbnnh.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/7406559fa4d34938d1ecdb583901ce01652ef5204393fe9b091e9cba0369cae7.png?raycast-width=1720&raycast-height=630 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/43rxm-e0so33v.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/113d3edb0f2ab8ad7e0e8d14bb3a079fa7006263c74f876537d82dd048c01e4a.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/1iydl_o_tlx9c.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/7ca3ded82c6f5c36d87dffbdf713b40731fb092af06857bee2e1ae24a6304864.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/447qpv1p7skyg.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/2-q8eah9llu5c.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/4c39b3164ea8ab721065f39ef351f1185700cf60ab79677dbf011f5b9ed47148.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/f7d1de1c1b4920dad5ece63d76713804325bc628cf726298d62f29281c5c7733.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/2ooa-mwf6yjm7.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/201ee97289a0c5c67f7f1f9e7aec4721eacc3a2c330dee33ab2895513dccf3c0.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/1x7dvmthxglcn.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/21-6q_8-a1ssj.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/253j_kir0wfam.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/38ciofz4_31wf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/d42583e8111cf274e8962d5fb2a2f2d427686779f6677b05d4274503527f757e.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/2wb-3-t0bj5jm.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/082fr_vie6s4d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/69975c2b596429540e3d5e97745c21d14f76082e09e3bb20cfc149d43851233f.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/1_t0pgbhm2f0b.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/3wota2oy9en8r.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/3duimb2c61gwt.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/1tkx2jbxyi9vf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/919b9c3973a53701456f9cb9b7bf8e4df398292dc0258e87576e663aeb0ca8f1.png?raycast-width=1720&raycast-height=630 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/01oqqa_kffkwf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/0bw1z28pre927.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/75d9b7d748ea24f600413fd5f872ffd48ae1aec18c9f3550b48379af6b9c1c20.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/0sx3jqtpfr760.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/0d8906a14e956d31d9975df906654f6913fdc078d9efa164a7e31349997e3901.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/09hoewholbu37.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/2icdw_lwtbnnh.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/7406559fa4d34938d1ecdb583901ce01652ef5204393fe9b091e9cba0369cae7.png?raycast-width=1720&raycast-height=630 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/43rxm-e0so33v.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/113d3edb0f2ab8ad7e0e8d14bb3a079fa7006263c74f876537d82dd048c01e4a.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/1iydl_o_tlx9c.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        }
+      ],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "measure": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "width": 1440,
+          "height": 16028
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [],
+          "tapTargets": [],
+          "tapAdvisory": 0,
+          "stickyObstruction": [],
+          "longLines": [],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [
+            {
+              "selector": "div.OvGovq_addressSnippet > p:nth-of-type(2) > span.OvGovq_completion:nth-of-type(1) > span.OvGovq_completionText:nth-of-type(1)",
+              "text": "3rd Floor 1 Ashley Road, WA14 2DT Altrincham, Ches",
+              "opacity": 0
+            }
+          ],
+          "placeholderText": [],
+          "images": {
+            "broken": [],
+            "missingAlt": [],
+            "upscaled": [],
+            "oversized": [],
+            "noDimensions": [
+              "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2FfeatureBackground.3bxd817ow3sdx.p"
+            ],
+            "placeholder": [],
+            "neverLoaded": [
+              "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fmagic-at-your-fingertips.1v4xjucn",
+              "/_next/static/immutable/media/command-store.2cuxgu_9oq_mi.webp",
+              "/_next/static/immutable/media/extension-clipboard-history.0n828y2ycp7qu.webp",
+              "/_next/static/immutable/media/extension-file-search.2n506wjhj8e0r.webp",
+              "/_next/static/immutable/media/extension-calendar.2fx52rbafn4ke.webp",
+              "/_next/static/immutable/media/extension-dictionary.0tt0fu9r26bk8.webp",
+              "/_next/static/immutable/media/extension-calculator.290-pqxhwq31s.webp",
+              "/_next/static/immutable/media/extension-calendar.2fx52rbafn4ke.webp",
+              "/_next/static/immutable/media/extension-clipboard-history.0n828y2ycp7qu.webp",
+              "/_next/static/immutable/media/window-manager-left-half.0ngi6bz-5divk.webp",
+              "/_next/static/immutable/media/window-manager-right-half.0lf_fiiawcvzi.webp",
+              "/_next/static/immutable/media/window-manager-almost-maximize.3ow6oy4u4gjyr.webp"
+            ],
+            "repeated": [
+              "image ×22",
+              "hqdefault ×18"
+            ]
+          },
+          "imageCount": 124
+        },
+        "semantics": {
+          "title": "Raycast - Your shortcut to everything",
+          "description": "Raycast is your shortcut to everything on Mac. Launch apps, ask AI and run thousands of free extensions. Also on Windows, plus an AI keyboard for iPhone.",
+          "lang": "en",
+          "viewportMeta": "width=device-width, initial-scale=1",
+          "ogImage": "https://www.raycast.com/opengraph-image-pwu6ef.jpg?opengraph-image.1lt0n-zysh9lm.jpg",
+          "canonical": "https://www.raycast.com",
+          "favicon": true,
+          "h1Count": 2,
+          "headingSkips": [
+            "h2 → h5 (\"Snippets\")",
+            "h2 → h5 (\"Slack\")",
+            "h2 → h5 (\"Subscribe to our newsletter.\")"
+          ],
+          "landmarks": {
+            "main": 0,
+            "header": 0,
+            "nav": 0,
+            "footer": 0
+          },
+          "fakeButtons": [
+            "div.AyiUca_root > div.AyiUca_editor:nth-of-type(2) > p > a"
+          ]
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "inter",
+              "count": 490
+            },
+            {
+              "value": "sf pro text",
+              "count": 188
+            },
+            {
+              "value": "apple color emoji",
+              "count": 85
+            },
+            {
+              "value": "geistmono",
+              "count": 23
+            },
+            {
+              "value": "jetbrainsmono",
+              "count": 1
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "14px",
+              "count": 157
+            },
+            {
+              "value": "16px",
+              "count": 132
+            },
+            {
+              "value": "32px",
+              "count": 119
+            },
+            {
+              "value": "13px",
+              "count": 115
+            },
+            {
+              "value": "41px",
+              "count": 84
+            },
+            {
+              "value": "24px",
+              "count": 56
+            },
+            {
+              "value": "18px",
+              "count": 36
+            },
+            {
+              "value": "11px",
+              "count": 27
+            },
+            {
+              "value": "12px",
+              "count": 26
+            },
+            {
+              "value": "20px",
+              "count": 18
+            },
+            {
+              "value": "10px",
+              "count": 8
+            },
+            {
+              "value": "15px",
+              "count": 3
+            },
+            {
+              "value": "22px",
+              "count": 3
+            },
+            {
+              "value": "64px",
+              "count": 1
+            },
+            {
+              "value": "112px",
+              "count": 1
+            },
+            {
+              "value": "56px",
+              "count": 1
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "500",
+              "count": 372
+            },
+            {
+              "value": "400",
+              "count": 305
+            },
+            {
+              "value": "600",
+              "count": 94
+            },
+            {
+              "value": "350",
+              "count": 6
+            },
+            {
+              "value": "300",
+              "count": 6
+            },
+            {
+              "value": "700",
+              "count": 4
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#ffffff",
+              "count": 471
+            },
+            {
+              "value": "#9c9c9d",
+              "count": 99
+            },
+            {
+              "value": "#ffffff99",
+              "count": 91
+            },
+            {
+              "value": "#6a6b6c",
+              "count": 49
+            },
+            {
+              "value": "#434345",
+              "count": 35
+            },
+            {
+              "value": "#ffffff66",
+              "count": 20
+            },
+            {
+              "value": "#ffffff4d",
+              "count": 8
+            },
+            {
+              "value": "#2f3031",
+              "count": 5
+            },
+            {
+              "value": "#ff6363",
+              "count": 2
+            },
+            {
+              "value": "#ffffffb3",
+              "count": 2
+            },
+            {
+              "value": "#000000",
+              "count": 1
+            },
+            {
+              "value": "#ffffff80",
+              "count": 1
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#ffffff0d",
+              "count": 105
+            },
+            {
+              "value": "#ffffff",
+              "count": 103
+            },
+            {
+              "value": "#434345",
+              "count": 18
+            },
+            {
+              "value": "#ffffff1a",
+              "count": 14
+            },
+            {
+              "value": "#ffffff05",
+              "count": 7
+            },
+            {
+              "value": "#08090c",
+              "count": 6
+            },
+            {
+              "value": "#e6e6e6",
+              "count": 5
+            },
+            {
+              "value": "#ffffff33",
+              "count": 4
+            },
+            {
+              "value": "#07080a",
+              "count": 3
+            },
+            {
+              "value": "#ff6363",
+              "count": 3
+            },
+            {
+              "value": "#9dbad81a",
+              "count": 3
+            },
+            {
+              "value": "#1b1c1e",
+              "count": 3
+            }
+          ],
+          "radii": [
+            {
+              "value": "12px",
+              "count": 134
+            },
+            {
+              "value": "100px",
+              "count": 91
+            },
+            {
+              "value": "25px",
+              "count": 33
+            },
+            {
+              "value": "16px",
+              "count": 27
+            },
+            {
+              "value": "99999px",
+              "count": 24
+            },
+            {
+              "value": "6px",
+              "count": 22
+            },
+            {
+              "value": "5px",
+              "count": 13
+            },
+            {
+              "value": "10px",
+              "count": 9
+            },
+            {
+              "value": "1px",
+              "count": 8
+            },
+            {
+              "value": "8px",
+              "count": 7
+            },
+            {
+              "value": "20px",
+              "count": 4
+            },
+            {
+              "value": "30px",
+              "count": 3
+            }
+          ],
+          "shadows": [
+            {
+              "value": "#00000066 0px 1.5px 0.5px 2.5px, #000000 0px 0px 0.5px 1px, #00000040 0px 2px 1px 1px inset, #ffffff33 0px 1px 1px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px inset",
+              "count": 159
+            },
+            {
+              "value": "#1b1c1e 0px 0px 0px 1px, #07080a 0px 0px 0px 1px inset",
+              "count": 54
+            },
+            {
+              "value": "#ffffff33 0px 0px 0px 1px inset",
+              "count": 22
+            },
+            {
+              "value": "#00000040 0px 0px 0px 0.5px",
+              "count": 18
+            },
+            {
+              "value": "#d8c4b10d 0px 0px 20px 5px, #d8c4b10d 0px 0px 16px -7px",
+              "count": 18
+            },
+            {
+              "value": "#00000047 0px 1.189px 2.377px 0px",
+              "count": 17
+            }
+          ],
+          "spacing": [
+            {
+              "value": "8px",
+              "count": 685
+            },
+            {
+              "value": "15px",
+              "count": 637
+            },
+            {
+              "value": "24px",
+              "count": 323
+            },
+            {
+              "value": "12px",
+              "count": 276
+            },
+            {
+              "value": "16px",
+              "count": 184
+            },
+            {
+              "value": "4px",
+              "count": 125
+            },
+            {
+              "value": "20px",
+              "count": 34
+            },
+            {
+              "value": "6px",
+              "count": 28
+            },
+            {
+              "value": "2px",
+              "count": 28
+            },
+            {
+              "value": "1px",
+              "count": 26
+            },
+            {
+              "value": "50px",
+              "count": 26
+            },
+            {
+              "value": "32px",
+              "count": 24
+            },
+            {
+              "value": "40px",
+              "count": 21
+            },
+            {
+              "value": "224px",
+              "count": 14
+            },
+            {
+              "value": "3px",
+              "count": 14
+            },
+            {
+              "value": "10px",
+              "count": 13
+            },
+            {
+              "value": "48px",
+              "count": 10
+            },
+            {
+              "value": "14px",
+              "count": 8
+            },
+            {
+              "value": "56px",
+              "count": 7
+            },
+            {
+              "value": "96px",
+              "count": 6
+            }
+          ],
+          "unique": {
+            "fontFamilies": 5,
+            "fontSizes": 16,
+            "textColors": 15,
+            "bgColors": 27,
+            "radii": 24,
+            "shadows": 38,
+            "spacing": 43
+          },
+          "bodySize": 16,
+          "maxHeading": 64,
+          "maxDisplay": 64,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "default-display-font",
+            "detail": "headings set in a default family: inter"
+          },
+          {
+            "id": "repetitive-grid",
+            "detail": "6 identical-size <div> items in div.I1f-9q_dropdown:nth-of-type(2) > div.nExOSG_menu.oIayYa_glass:nth-of-type(2) > div.nExOSG_list:nth-of-type(2) > div.SZAvYG_section:nth-of-type(2)"
+          }
+        ],
+        "perf": {
+          "lcp": 1640,
+          "cls": 0,
+          "lcpElement": "h1"
+        }
+      },
+      "axe": null,
+      "ms": 54958
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "mobile": true,
+      "docHeight": 16026,
+      "blocked": null,
+      "loadTimedOut": false,
+      "consentHidden": [],
+      "scene": {
+        "hooked": false,
+        "waits": 0,
+        "timeouts": 0,
+        "maxMs": 0
+      },
+      "shots": {
+        "folds": [
+          "mobile/fold-01.png",
+          "mobile/fold-02.png",
+          "mobile/fold-03.png",
+          "mobile/fold-04.png",
+          "mobile/fold-05.png",
+          "mobile/fold-06.png",
+          "mobile/fold-07.png",
+          "mobile/fold-08.png"
+        ],
+        "full": null,
+        "sections": [],
+        "motion": [],
+        "holds": []
+      },
+      "console": [
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "THREE.WebGPURenderer: WebGPU is not available, running under WebGL2 backend."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/09hoewholbu37.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/38ciofz4_31wf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/43rxm-e0so33v.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/09hoewholbu37.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/38ciofz4_31wf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/43rxm-e0so33v.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/09hoewholbu37.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/38ciofz4_31wf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/43rxm-e0so33v.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/09hoewholbu37.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/38ciofz4_31wf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/43rxm-e0so33v.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/7ca3ded82c6f5c36d87dffbdf713b40731fb092af06857bee2e1ae24a6304864.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/447qpv1p7skyg.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/2-q8eah9llu5c.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/4c39b3164ea8ab721065f39ef351f1185700cf60ab79677dbf011f5b9ed47148.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/f7d1de1c1b4920dad5ece63d76713804325bc628cf726298d62f29281c5c7733.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/2ooa-mwf6yjm7.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/201ee97289a0c5c67f7f1f9e7aec4721eacc3a2c330dee33ab2895513dccf3c0.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/1x7dvmthxglcn.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/21-6q_8-a1ssj.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/253j_kir0wfam.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/38ciofz4_31wf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/d42583e8111cf274e8962d5fb2a2f2d427686779f6677b05d4274503527f757e.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/2wb-3-t0bj5jm.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/082fr_vie6s4d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/69975c2b596429540e3d5e97745c21d14f76082e09e3bb20cfc149d43851233f.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/1_t0pgbhm2f0b.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/3duimb2c61gwt.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/919b9c3973a53701456f9cb9b7bf8e4df398292dc0258e87576e663aeb0ca8f1.png?raycast-width=1720&raycast-height=630 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/1tkx2jbxyi9vf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/01oqqa_kffkwf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/0bw1z28pre927.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/75d9b7d748ea24f600413fd5f872ffd48ae1aec18c9f3550b48379af6b9c1c20.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/0sx3jqtpfr760.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/0d8906a14e956d31d9975df906654f6913fdc078d9efa164a7e31349997e3901.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/09hoewholbu37.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/7406559fa4d34938d1ecdb583901ce01652ef5204393fe9b091e9cba0369cae7.png?raycast-width=1720&raycast-height=630 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/2icdw_lwtbnnh.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/43rxm-e0so33v.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/113d3edb0f2ab8ad7e0e8d14bb3a079fa7006263c74f876537d82dd048c01e4a.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/1iydl_o_tlx9c.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/7ca3ded82c6f5c36d87dffbdf713b40731fb092af06857bee2e1ae24a6304864.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/447qpv1p7skyg.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/2-q8eah9llu5c.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/4c39b3164ea8ab721065f39ef351f1185700cf60ab79677dbf011f5b9ed47148.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/f7d1de1c1b4920dad5ece63d76713804325bc628cf726298d62f29281c5c7733.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/2ooa-mwf6yjm7.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/201ee97289a0c5c67f7f1f9e7aec4721eacc3a2c330dee33ab2895513dccf3c0.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/1x7dvmthxglcn.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/21-6q_8-a1ssj.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/253j_kir0wfam.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/38ciofz4_31wf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/d42583e8111cf274e8962d5fb2a2f2d427686779f6677b05d4274503527f757e.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/2wb-3-t0bj5jm.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/082fr_vie6s4d.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/69975c2b596429540e3d5e97745c21d14f76082e09e3bb20cfc149d43851233f.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/1_t0pgbhm2f0b.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/3duimb2c61gwt.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/919b9c3973a53701456f9cb9b7bf8e4df398292dc0258e87576e663aeb0ca8f1.png?raycast-width=1720&raycast-height=630 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/1tkx2jbxyi9vf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/01oqqa_kffkwf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/0bw1z28pre927.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/75d9b7d748ea24f600413fd5f872ffd48ae1aec18c9f3550b48379af6b9c1c20.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/0sx3jqtpfr760.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/0d8906a14e956d31d9975df906654f6913fdc078d9efa164a7e31349997e3901.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/09hoewholbu37.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/7406559fa4d34938d1ecdb583901ce01652ef5204393fe9b091e9cba0369cae7.png?raycast-width=1720&raycast-height=630 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/2icdw_lwtbnnh.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/43rxm-e0so33v.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://misc-assets.raycast.com/releases/113d3edb0f2ab8ad7e0e8d14bb3a079fa7006263c74f876537d82dd048c01e4a.png was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentiona"
+        },
+        {
+          "type": "warning",
+          "text": "The resource https://www.raycast.com/_next/static/immutable/chunks/1iydl_o_tlx9c.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+        }
+      ],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrors": [],
+      "measure": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "width": 390,
+          "height": 16026
+        },
+        "layout": {
+          "horizontalOverflow": false,
+          "overflowPx": 0,
+          "overflowOffenders": [],
+          "clipped": [],
+          "tapTargets": [
+            {
+              "selector": "div._3Yq4tG_categoriesContainer:nth-of-type(2) > div._3Yq4tG_categories > div._3Yq4tG_category._3Yq4tG_active:nth-of-type(2) > a",
+              "w": 83,
+              "h": 22,
+              "text": "Productivity"
+            },
+            {
+              "selector": "div._3Yq4tG_categoriesContainer:nth-of-type(2) > div._3Yq4tG_categories > div._3Yq4tG_category:nth-of-type(3) > a",
+              "w": 82,
+              "h": 22,
+              "text": "Engineering"
+            },
+            {
+              "selector": "div._3Yq4tG_categoriesContainer:nth-of-type(2) > div._3Yq4tG_categories > div._3Yq4tG_category:nth-of-type(4) > a",
+              "w": 48,
+              "h": 22,
+              "text": "Design"
+            },
+            {
+              "selector": "div._3Yq4tG_categoriesContainer:nth-of-type(2) > div._3Yq4tG_categories > div._3Yq4tG_category:nth-of-type(5) > a",
+              "w": 49,
+              "h": 22,
+              "text": "Writing"
+            },
+            {
+              "selector": "div._3Yq4tG_container:nth-of-type(6) > div._3Yq4tG_bottom:nth-of-type(3) > div._3Yq4tG_browse:nth-of-type(1) > a",
+              "w": 210,
+              "h": 22,
+              "text": "Browse thousands more"
+            },
+            {
+              "selector": "div.pdSE7a_sidebar:nth-of-type(1) > div.pdSE7a_content:nth-of-type(2) > div.RhnfLq_group:nth-of-type(7) > button.RhnfLq_header",
+              "w": 88,
+              "h": 11,
+              "text": "Recent"
+            },
+            {
+              "selector": "div#_R_1p5d1bsnp3b_ > button.V1XIQW_item:nth-of-type(1)",
+              "w": 88,
+              "h": 11,
+              "text": "Sync linear tasks"
+            },
+            {
+              "selector": "div#_R_1p5d1bsnp3b_ > button.V1XIQW_item:nth-of-type(2)",
+              "w": 88,
+              "h": 11,
+              "text": "Create landing page for AI Age"
+            },
+            {
+              "selector": "div#_R_1p5d1bsnp3b_ > button.V1XIQW_item:nth-of-type(3)",
+              "w": 88,
+              "h": 11,
+              "text": "Compress files"
+            },
+            {
+              "selector": "div#_R_1p5d1bsnp3b_ > button.V1XIQW_item:nth-of-type(4)",
+              "w": 88,
+              "h": 11,
+              "text": "Create Raycast extension"
+            },
+            {
+              "selector": "div#_R_1p5d1bsnp3b_ > button.V1XIQW_item:nth-of-type(5)",
+              "w": 88,
+              "h": 11,
+              "text": "Analyse website traffic"
+            },
+            {
+              "selector": "div#_R_1p5d1bsnp3b_ > button.V1XIQW_item:nth-of-type(6)",
+              "w": 88,
+              "h": 11,
+              "text": "Triage support queries"
+            }
+          ],
+          "tapAdvisory": 25,
+          "stickyObstruction": [],
+          "longLines": [],
+          "shortLines": []
+        },
+        "content": {
+          "hiddenContent": [
+            {
+              "selector": "div.OvGovq_addressSnippet > p:nth-of-type(2) > span.OvGovq_completion:nth-of-type(1) > span.OvGovq_completionText:nth-of-type(1)",
+              "text": "3rd Floor 1 Ashley Road, WA14 2DT Altrincham, Ches",
+              "opacity": 0
+            }
+          ],
+          "placeholderText": [],
+          "images": {
+            "broken": [],
+            "missingAlt": [],
+            "upscaled": [],
+            "oversized": [],
+            "noDimensions": [
+              "/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2FfeatureBackground.3bxd817ow3sdx.p"
+            ],
+            "placeholder": [],
+            "neverLoaded": [
+              "/_next/static/immutable/media/command-store.2cuxgu_9oq_mi.webp",
+              "/_next/static/immutable/media/extension-clipboard-history.0n828y2ycp7qu.webp",
+              "/_next/static/immutable/media/extension-file-search.2n506wjhj8e0r.webp",
+              "/_next/static/immutable/media/extension-calendar.2fx52rbafn4ke.webp",
+              "/_next/static/immutable/media/extension-dictionary.0tt0fu9r26bk8.webp",
+              "/_next/static/immutable/media/extension-calculator.290-pqxhwq31s.webp",
+              "/_next/static/immutable/media/extension-calendar.2fx52rbafn4ke.webp",
+              "/_next/static/immutable/media/extension-clipboard-history.0n828y2ycp7qu.webp",
+              "/_next/static/immutable/media/window-manager-left-half.0ngi6bz-5divk.webp",
+              "/_next/static/immutable/media/window-manager-right-half.0lf_fiiawcvzi.webp",
+              "/_next/static/immutable/media/window-manager-almost-maximize.3ow6oy4u4gjyr.webp",
+              "/_next/static/immutable/media/window-manager-layout-command.3ddxzyu70nxia.webp"
+            ],
+            "repeated": [
+              "image ×22",
+              "hqdefault ×18"
+            ]
+          },
+          "imageCount": 124
+        },
+        "semantics": {
+          "title": "Raycast - Your shortcut to everything",
+          "description": "Raycast is your shortcut to everything on Mac. Launch apps, ask AI and run thousands of free extensions. Also on Windows, plus an AI keyboard for iPhone.",
+          "lang": "en",
+          "viewportMeta": "width=device-width, initial-scale=1",
+          "ogImage": "https://www.raycast.com/opengraph-image-pwu6ef.jpg?opengraph-image.1lt0n-zysh9lm.jpg",
+          "canonical": "https://www.raycast.com",
+          "favicon": true,
+          "h1Count": 2,
+          "headingSkips": [
+            "h2 → h5 (\"Snippets\")",
+            "h2 → h5 (\"Slack\")",
+            "h2 → h5 (\"Subscribe to our newsletter.\")"
+          ],
+          "landmarks": {
+            "main": 0,
+            "header": 0,
+            "nav": 0,
+            "footer": 0
+          },
+          "fakeButtons": [
+            "div.AyiUca_root > div.AyiUca_editor:nth-of-type(2) > p > a"
+          ]
+        },
+        "census": {
+          "fontFamilies": [
+            {
+              "value": "inter",
+              "count": 449
+            },
+            {
+              "value": "sf pro text",
+              "count": 188
+            },
+            {
+              "value": "apple color emoji",
+              "count": 85
+            },
+            {
+              "value": "geistmono",
+              "count": 14
+            },
+            {
+              "value": "jetbrainsmono",
+              "count": 1
+            }
+          ],
+          "fontSizes": [
+            {
+              "value": "14px",
+              "count": 221
+            },
+            {
+              "value": "32px",
+              "count": 120
+            },
+            {
+              "value": "13px",
+              "count": 110
+            },
+            {
+              "value": "41px",
+              "count": 84
+            },
+            {
+              "value": "24px",
+              "count": 55
+            },
+            {
+              "value": "18px",
+              "count": 41
+            },
+            {
+              "value": "16px",
+              "count": 37
+            },
+            {
+              "value": "11px",
+              "count": 30
+            },
+            {
+              "value": "12px",
+              "count": 20
+            },
+            {
+              "value": "10px",
+              "count": 6
+            },
+            {
+              "value": "15px",
+              "count": 4
+            },
+            {
+              "value": "20px",
+              "count": 4
+            },
+            {
+              "value": "22px",
+              "count": 3
+            },
+            {
+              "value": "36px",
+              "count": 1
+            },
+            {
+              "value": "112px",
+              "count": 1
+            }
+          ],
+          "fontWeights": [
+            {
+              "value": "500",
+              "count": 362
+            },
+            {
+              "value": "400",
+              "count": 291
+            },
+            {
+              "value": "600",
+              "count": 70
+            },
+            {
+              "value": "350",
+              "count": 6
+            },
+            {
+              "value": "700",
+              "count": 4
+            },
+            {
+              "value": "300",
+              "count": 4
+            }
+          ],
+          "textColors": [
+            {
+              "value": "#ffffff",
+              "count": 460
+            },
+            {
+              "value": "#9c9c9d",
+              "count": 91
+            },
+            {
+              "value": "#ffffff99",
+              "count": 91
+            },
+            {
+              "value": "#6a6b6c",
+              "count": 46
+            },
+            {
+              "value": "#ffffff66",
+              "count": 19
+            },
+            {
+              "value": "#434345",
+              "count": 11
+            },
+            {
+              "value": "#ffffff4d",
+              "count": 8
+            },
+            {
+              "value": "#ff6363",
+              "count": 2
+            },
+            {
+              "value": "#ffffffb3",
+              "count": 2
+            },
+            {
+              "value": "#000000",
+              "count": 1
+            },
+            {
+              "value": "#ffffff80",
+              "count": 1
+            },
+            {
+              "value": "#ffffffcc",
+              "count": 1
+            }
+          ],
+          "bgColors": [
+            {
+              "value": "#ffffff0d",
+              "count": 104
+            },
+            {
+              "value": "#ffffff",
+              "count": 103
+            },
+            {
+              "value": "#434345",
+              "count": 18
+            },
+            {
+              "value": "#ffffff1a",
+              "count": 13
+            },
+            {
+              "value": "#ffffff05",
+              "count": 7
+            },
+            {
+              "value": "#ffffffe6",
+              "count": 4
+            },
+            {
+              "value": "#07080a",
+              "count": 4
+            },
+            {
+              "value": "#08090c",
+              "count": 4
+            },
+            {
+              "value": "#9dbad81a",
+              "count": 3
+            },
+            {
+              "value": "#ffffff33",
+              "count": 3
+            },
+            {
+              "value": "#1b1c1e",
+              "count": 3
+            },
+            {
+              "value": "#452324",
+              "count": 2
+            }
+          ],
+          "radii": [
+            {
+              "value": "12px",
+              "count": 156
+            },
+            {
+              "value": "100px",
+              "count": 91
+            },
+            {
+              "value": "25px",
+              "count": 33
+            },
+            {
+              "value": "99999px",
+              "count": 24
+            },
+            {
+              "value": "6px",
+              "count": 22
+            },
+            {
+              "value": "5px",
+              "count": 13
+            },
+            {
+              "value": "10px",
+              "count": 8
+            },
+            {
+              "value": "1px",
+              "count": 7
+            },
+            {
+              "value": "20px",
+              "count": 5
+            },
+            {
+              "value": "16px",
+              "count": 3
+            },
+            {
+              "value": "8px",
+              "count": 3
+            },
+            {
+              "value": "50px",
+              "count": 3
+            }
+          ],
+          "shadows": [
+            {
+              "value": "#00000066 0px 1.5px 0.5px 2.5px, #000000 0px 0px 0.5px 1px, #00000040 0px 2px 1px 1px inset, #ffffff33 0px 1px 1px 1px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px inset",
+              "count": 156
+            },
+            {
+              "value": "#1b1c1e 0px 0px 0px 1px, #07080a 0px 0px 0px 1px inset",
+              "count": 42
+            },
+            {
+              "value": "#ffffff33 0px 0px 0px 1px inset",
+              "count": 22
+            },
+            {
+              "value": "#00000040 0px 0px 0px 0.5px",
+              "count": 18
+            },
+            {
+              "value": "#d8c4b10d 0px 0px 20px 5px, #d8c4b10d 0px 0px 16px -7px",
+              "count": 18
+            },
+            {
+              "value": "#00000047 0px 1.189px 2.377px 0px",
+              "count": 17
+            }
+          ],
+          "spacing": [
+            {
+              "value": "15px",
+              "count": 647
+            },
+            {
+              "value": "8px",
+              "count": 636
+            },
+            {
+              "value": "12px",
+              "count": 329
+            },
+            {
+              "value": "16px",
+              "count": 321
+            },
+            {
+              "value": "4px",
+              "count": 103
+            },
+            {
+              "value": "24px",
+              "count": 94
+            },
+            {
+              "value": "32px",
+              "count": 29
+            },
+            {
+              "value": "6px",
+              "count": 28
+            },
+            {
+              "value": "2px",
+              "count": 28
+            },
+            {
+              "value": "1px",
+              "count": 26
+            },
+            {
+              "value": "20px",
+              "count": 25
+            },
+            {
+              "value": "40px",
+              "count": 19
+            },
+            {
+              "value": "50px",
+              "count": 17
+            },
+            {
+              "value": "3px",
+              "count": 14
+            },
+            {
+              "value": "10px",
+              "count": 13
+            },
+            {
+              "value": "168px",
+              "count": 12
+            },
+            {
+              "value": "48px",
+              "count": 9
+            },
+            {
+              "value": "56px",
+              "count": 8
+            },
+            {
+              "value": "14px",
+              "count": 8
+            },
+            {
+              "value": "64px",
+              "count": 7
+            }
+          ],
+          "unique": {
+            "fontFamilies": 5,
+            "fontSizes": 15,
+            "textColors": 16,
+            "bgColors": 26,
+            "radii": 21,
+            "shadows": 36,
+            "spacing": 41
+          },
+          "bodySize": 14,
+          "maxHeading": 36,
+          "maxDisplay": 36,
+          "tokenAdherence": {
+            "colorUses": 0,
+            "offTokenUses": 0,
+            "offTokenRatio": null,
+            "offTokenColors": [],
+            "radiusUses": 0,
+            "offRadiusUses": 0
+          }
+        },
+        "tells": [
+          {
+            "id": "default-display-font",
+            "detail": "headings set in a default family: inter"
+          },
+          {
+            "id": "repetitive-grid",
+            "detail": "9 identical-size <a> items in div#navbar > div.pSp8Ga_navbar > div.pSp8Ga_navigation:nth-of-type(2)"
+          }
+        ],
+        "perf": {
+          "lcp": 1700,
+          "cls": 0.014,
+          "lcpElement": "h1"
+        }
+      },
+      "axe": null,
+      "ms": 62581
+    }
+  ]
+}

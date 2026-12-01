@@ -48,7 +48,7 @@ function App() {
   const [mobile, setMobile] = useState(S.mobile), [loop, setLoop] = useState('always');
   useEffect(() => {
     const size = () => {
-      const m = innerWidth < 760; if (m !== S.mobile) { setLayout(m); setMobile(m); }
+      const m = innerWidth < 760, was = S.mobile; setLayout(m); if (m !== was) setMobile(m);
       S.metric.top = el.getBoundingClientRect().top + scrollY; S.metric.run = Math.max(1, el.offsetHeight - S.pin.offsetHeight);
       const r = S.pin.getBoundingClientRect(); S.metric.w = r.width; S.metric.h = r.height;
     };
