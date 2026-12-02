@@ -301,3 +301,32 @@ Owed before the site goes live: legal identity of the publisher (name, form, cap
 phone, director of publication), privacy contact address, DPO decision, retention periods (proposals on the page),
 host and email provider with contracts and transfer safeguards, HTTPS and headers on the real host (then re-run
 `headers.mjs`, `testssl.sh`, `zap.sh`), record of processing, DPIA screening, request and breach procedures.
+
+## UI sources: data path, measured numbers, call to action (2 Dec 2026, evening)
+
+Asked for: add the ten UI libraries (Libraries.dev, shadcn/ui, 21st.dev, Animate UI, Magic UI, Aceternity UI, React
+Bits, Motion Primitives, Cult UI, affectUI) to DEOS, and use them on the site. The harness side is the `/ui-sources`
+skill, the vendored `libraries-dev` skill and the `magicui`, `affectui` and `21st` MCP servers (see
+`TOOLING_GUIDE.md`). On this site:
+
+- **Platform, data engines:** a figure that draws the path a read or a write takes, from the seven engines through the
+  ASAP data layer to the workspace. Lines and pulses come from `fx.js`; the tiles come from the extension list
+  through `{{flow}}` in `build.mjs`, so the figure and the marketplace cannot drift. The caption says which engines
+  are in the product's own source switch today (PostgreSQL and MongoDB) and which are proven only in the data layer.
+- **Platform, measured speed:** the three measured numbers count up once when they come into view. Screen readers
+  read the final value at all times.
+- **Every inner page with the closing band:** "Request access" has a soft inner glow that breathes three times when it
+  first comes on screen, then rests. Libraries.dev's own rule puts this effect on a call-to-action button.
+- Sources, licences and the changes from upstream: `TECHNICAL_SPEC.md`, "Third-party code". Rule followed: at most
+  two registry effects per page. Platform has two; the other pages have one.
+
+**Checked** (system Chromium 1440×900 and 390×844, and in still mode)
+- No page errors and no horizontal overflow.
+- No request leaves the site, and nothing is stored: `agent_qa_gdpr` `consent.mjs` on 6 pages reports 0 stored, 0 third party, 0 trackers.
+- With reduced motion or "Pause animations", the lines are drawn still, the numbers stay as written and the button has no glow.
+- Accessibility: axe, HTML_CodeSniffer, IBM Equal Access, the Nu validator and Chrome Issues all report 0 on 6 pages at 1440 and on Platform and Product at 390.
+- Contrast: 0 failures, measured both still and animated. The label of the glowing button measures 6.6:1 at full glow.
+- Keyboard: every control reached on Platform and Product, no trap.
+- Lighthouse accessibility: 100 on mobile and desktop.
+
+**Not checked:** Safari, Firefox (this round), a real phone, a screen reader, and frame time on the software renderer while the data path runs.

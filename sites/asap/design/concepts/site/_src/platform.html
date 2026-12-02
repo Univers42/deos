@@ -18,6 +18,7 @@
         <h2>Seven data sources. One battery of checks.</h2>
         <p>Each source is driven through the same conformance tests against a real engine: create, read, update and delete, upsert, atomic batches, aggregates, filtering, transactions and introspection. The battery also checks honesty: an operation a source says it does not support must fail, never appear to succeed.</p>
       </div>
+      {{flow}}
       <div class="tbl" data-reveal>
         <div class="tbl-scroll" tabindex="0" role="region" aria-label="Conformance results by engine">
           <table>
@@ -116,9 +117,9 @@
         <p>These are the numbers we measured, with how we measured them. We re-run them before we change them.</p>
       </div>
       <dl class="nums" data-reveal>
-        <div><dt>12.4<span class="unit">ms</span></dt><dd>from the first keystroke to search results on screen</dd></div>
-        <div><dt>14.5<span class="unit">ms</span></dt><dd>from Ctrl K to a search field ready to type</dd></div>
-        <div><dt>76<span class="unit">/ 0</span></dt><dd>engine checks passed / failed, across seven data sources</dd></div>
+        <div><dt><span class="num-tick">12.4</span><span class="unit">ms</span></dt><dd>from the first keystroke to search results on screen</dd></div>
+        <div><dt><span class="num-tick">14.5</span><span class="unit">ms</span></dt><dd>from Ctrl K to a search field ready to type</dd></div>
+        <div><dt><span class="num-tick">76</span><span class="unit">/ 0</span></dt><dd>engine checks passed / failed, across seven data sources</dd></div>
       </dl>
       <p class="method" data-reveal>Medians of 25 runs each in the ASAP development deployment, Acme demo workspace, 1 December 2026: Chromium 149 on a 16-thread AMD Ryzen workstation, timed from the key event to the next painted frame. Search runs on the device, so these are not network or database timings.</p>
     </div>

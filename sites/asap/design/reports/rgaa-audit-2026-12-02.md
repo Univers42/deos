@@ -96,6 +96,18 @@ character) was measured on the cover, 1.02:1; it now skips covered steps and mea
 - 12.8: the keyboard demo took focus when the mouse rested on it, even during keyboard navigation.
 - Chrome Issues: three fields without id or name.
 
+## Addendum, 2 December 2026 evening: parts from /ui-sources
+Platform gained a data path figure: its SVG lines are `aria-hidden` and the same information is in the tiles and the
+caption. Its three measured numbers now count up; the accessible text is the final value at all times. "Request
+access" on the inner pages gained an inner glow. All three stop with reduced motion or "Pause animations" (13.8) and
+off screen. Re-measured on Platform, Product, Agents, Extensions, Developers and Company:
+- `audit.mjs` (axe, HTML_CodeSniffer, IBM, Nu, Chrome Issues): 0 at 1440, and 0 on Platform and Product at 390.
+- `contrast.mjs`: 0 failures, still and animated.
+- `keyboard.mjs`: every control reached, no trap.
+- Lighthouse accessibility: 100.
+
+The grid status is unchanged.
+
 ## Grid
 
 C conform · NC not conform · NA not applicable · AT owed (screen-reader test). Pages: Home, Product (Prod),

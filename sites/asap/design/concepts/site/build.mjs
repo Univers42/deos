@@ -31,6 +31,24 @@ const N = {
   data: count(/data-cat="data"/g), built: count(/data-cat="built"/g), google: count(/data-cat="google"/g), work: count(/data-cat="work"/g),
 };
 
+// {{flow}}: the data path on the platform page, drawn from the same list (data engines with their marks), so the
+// diagram and the marketplace cannot disagree. The lines and pulses are added by fx.js; without it the tiles and the
+// caption say the same thing.
+const FLOW = () => {
+  const engines = [...store.matchAll(/<li data-st="ok" data-cat="data"><span class="ic">(<svg[\s\S]*?<\/svg>)<\/span><div><h3>([\s\S]*?)<\/h3>/g)];
+  if (!engines.length) throw new Error('{{flow}}: no available data engine in the store list');
+  return `<figure class="flow" data-flow data-reveal>
+        <div class="flow-grid">
+          <ul class="flow-src" aria-label="Data engines">
+${engines.map(([, svg, name]) => `            <li class="flow-node"><span class="flow-ic">${svg}</span><span>${name}</span></li>`).join('\n')}
+          </ul>
+          <div class="flow-hub"><span class="flow-mark">${LOGO}</span><span><strong>ASAP data layer</strong><small>One adapter per engine. Access rules are enforced here, next to the data.</small></span></div>
+          <div class="flow-out"><span><strong>Your workspace</strong><small>Tables you query and edit where they live.</small></span></div>
+        </div>
+        <figcaption>The path a read or a write takes: from your workspace, through the data layer, to the engine itself. Nothing is copied, so there is nothing to keep in sync. All ${engines.length} engines pass the battery in the data layer; PostgreSQL and MongoDB are also offered in the product’s own source switch today (see the table). The marks are trademarks of their owners.</figcaption>
+      </figure>`;
+};
+
 // st: 'dev' = In development, 'plan' = Planned. No mark means Available or simply a page.
 const NAV = [
   { id: 'product', label: 'Product', href: 'product.html',
@@ -160,7 +178,7 @@ const CTA = `
     <div class="band-in" data-reveal>
       <h2>Get early access.</h2>
       <p>We are opening ASAP to a small number of teams first. Tell us which tools you use and we will show you what ASAP does with them.</p>
-      <p class="ctas"><a class="pill" href="index.html#cta">Request access</a><a class="pill glass" href="index.html#videos">Watch the product tour</a></p>
+      <p class="ctas"><a class="pill beam" href="index.html#cta">Request access</a><a class="pill glass" href="index.html#videos">Watch the product tour</a></p>
     </div>
   </section>`;
 
@@ -202,7 +220,7 @@ ${NAV.map(m => `  <li><a href="${m.href}">${m.label}</a><ul>${[...m.big.slice(1)
   <li><a href="accessibility.html">Accessibility</a><ul><li><a href="accessibility.html#statement">Accessibility statement</a></li><li><a href="accessibility.html#results">Audit results</a></li><li><a href="accessibility.html#contact">Report a problem</a></li><li><a href="accessibility.html#plan">Plan</a></li></ul></li>
   <li><a href="sitemap.html" aria-current="page">Site map</a></li>
 </ul></div></section>`;
-const fill = s => s.replace(/\{\{store\}\}/g, store).replace(/\{\{n\.(\w+)\}\}/g, (_, k) => { if (!(k in N)) throw new Error(`unknown count ${k}`); return N[k]; });
+const fill = s => s.replace(/\{\{flow\}\}/g, () => FLOW()).replace(/\{\{store\}\}/g, store).replace(/\{\{n\.(\w+)\}\}/g, (_, k) => { if (!(k in N)) throw new Error(`unknown count ${k}`); return N[k]; });
 
 for (const id of PAGES) {
   const src = id === 'sitemap' ? SITEMAP() : read(`_src/${id}.html`);
@@ -222,6 +240,7 @@ for (const id of PAGES) {
 <link rel="stylesheet" href="night.css">
 <link rel="stylesheet" href="nav.css">
 <link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="fx.css">
 <link rel="stylesheet" href="touch.css">
 <link rel="stylesheet" href="a11y.css">
 ${HEADJS(false)}
@@ -240,6 +259,7 @@ ${footer(id)}
 
 ${id === 'extensions' ? '<script src="ext.js" defer></script>\n' : ''}<script src="nav.js" defer></script>
 <script src="page.js" defer></script>
+<script src="fx.js" defer></script>
 ${/class="vid/.test(body) ? '<script src="player.js" defer></script>\n' : ''}<script src="palette.js" defer></script>
 </body>
 </html>
