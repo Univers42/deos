@@ -93,3 +93,16 @@ Asked for: more special moves, friendlier and more professional robots that visi
   ("Press Ctrl K"), speaks when the command bar opens, dozes after 40 s and wakes with a start, cheers on form submit.
 - Checked: Firefox and system Chrome at 1440 px, Chrome at 390 px; no console errors.
 - Not checked: reduced motion, sleep and idle tip (timed states), form-submit cheer, screen reader, frame time, real GPU.
+
+## Agent roster, eight robots (2026-12-02)
+
+The `#agents` section now shows eight robots, each with a speciality, a temper and a status.
+
+- Built-in agents, **Available**: Assistant (general), Architect (database), Writer (docs), Analyst (analysis), Guide. Source: `notes/product-tour-2026-12-01.md`.
+- Features drawn as robots, **Available**: Apprentice (imported `SKILL.md` skills), Keeper (memory kept only after approval). The note under the grid says these are features, not separate agents.
+- **Planned**: Courier (acting across external systems such as Slack and Teams). Drawn asleep; its line says "Not built yet".
+- `agent3d.js`: four new `FORMS`, four new accessories, moves per form, and a `MOOD` table that poses each portrait (eyes, brows, mouth, head roll, hands, cheeks).
+- Phones show the roster in two columns.
+
+Checked: Firefox 1440 px and 390 px (two columns), Chrome 1440 px; eight portraits render, no page errors, no horizontal overflow; hover turns the corner robot into the four new forms.
+Not checked: reduced motion, screen reader, real GPU, click moves of the new forms.

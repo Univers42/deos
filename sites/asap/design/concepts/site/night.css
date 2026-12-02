@@ -143,3 +143,7 @@ kbd { color: #fff; background: linear-gradient(#2B2E35, #1B1D22); box-shadow: in
 @media (prefers-reduced-motion: reduce) { .bot, .bot-pic img { transition: none; } .bot:hover, .bot:focus-visible, .bot[aria-pressed="true"] { transform: none; } }
 .bot .st { font-size: 12px; margin-right: 0; color: rgba(236, 238, 245, .55); } .bot .st.ok { color: #57C98A; }
 .bot-pic { max-width: 250px; }
+.bot-mood { font-style: normal; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .07); color: rgba(236, 238, 245, .8); }
+.bot .st.plan { color: rgba(236, 238, 245, .6); } .bot .st.plan::before { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+.bots { gap: 16px; } .bot b { font-size: 20px; }
+@media (max-width: 520px) { .bots { grid-template-columns: repeat(2, 1fr); gap: 10px; } .bot { padding: 8px 10px 16px; gap: 6px; } .bot b { font-size: 17px; } .bot-line { font-size: 13px; } .bot-role { font-size: 10px; } }

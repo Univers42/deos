@@ -31,6 +31,10 @@ function start() {
     architect: { name: 'Architect', e: 4.2, sy: 0.92, brow: -0.2,  shell: 0x39414f, trim: 0xaab4c8, ink: 0xdfe6ff, rough: 0.3,  metal: 0.5,  iris: 0x8ea2ff, bridge: 0x8ea2ff },
     writer:    { name: 'Writer',    e: 2.1, sy: 1.1,  brow: 0.16,  shell: 0xa9a2f5, trim: 0x2a3050, ink: 0x1a2140, rough: 0.2,  metal: 0.0,  iris: 0xb09cff, bridge: 0x6a55f0 },
     analyst:   { name: 'Analyst',   e: 3.0, sy: 1.0,  brow: 0.06,  shell: 0x2747d9, trim: 0xe8ecff, ink: 0xeaf0ff, rough: 0.16, metal: 0.25, iris: 0x9fe8ff, bridge: 0x9fe8ff },
+    assistant: { name: 'Assistant', e: 2.4, sy: 1.04, brow: 0.08,  shell: 0x8fc2ff, trim: 0x1d2a4a, ink: 0x14203f, rough: 0.2,  metal: 0.0,  iris: 0xffffff, bridge: 0xffffff },
+    apprentice:{ name: 'Apprentice',e: 2.8, sy: 1.06, brow: 0.14,  shell: 0xffc94d, trim: 0x33270f, ink: 0x33270f, rough: 0.22, metal: 0.0,  iris: 0x6f8cff, bridge: 0xfff0b0 },
+    keeper:    { name: 'Keeper',    e: 2.2, sy: 0.96, brow: 0.1,   shell: 0x7fd9a8, trim: 0x143326, ink: 0x12301f, rough: 0.22, metal: 0.0,  iris: 0xd9ffe9, bridge: 0xb8ffd8 },
+    courier:   { name: 'Courier',   e: 3.4, sy: 1.0,  brow: 0.0,   shell: 0xff8560, trim: 0x2b1f24, ink: 0x2b1620, rough: 0.24, metal: 0.0,  iris: 0xffd9c4, bridge: 0xffc2a8 },
   };
   const ORDER = Object.keys(FORMS), C = h => new THREE.Color(h);
   const cur = { e: 2.6, sy: 1, brow: 0, shell: C(FORMS.guide.shell), trim: C(FORMS.guide.trim), ink: C(FORMS.guide.ink), rough: 0.22, metal: 0.1, iris: C(FORMS.guide.iris), bridge: C(FORMS.guide.bridge) };
@@ -142,6 +146,19 @@ function start() {
     const moon = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 12), paleMat); moon.position.x = 2.45; ring.add(moon); g.add(ring); g.userData.ring = ring;
     g.userData.parts = [0.35, 0.62, 0.9].map((h, i) => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.1, h, 4, 12), accMat); m.position.set(-0.32 + i * 0.32, 1.3 + h / 2, 0); g.add(m); return m; });
     acc.analyst = g; }
+  { const g = new THREE.Group(); g.position.y = 1.75;   // assistant: a spark, ready for anything
+    [[0, 0.1, 0.34], [0.55, 0.42, 0.15], [-0.5, 0.4, 0.12]].forEach(([x, y, r]) => { const m = new THREE.Mesh(new THREE.OctahedronGeometry(r), accMat); m.scale.y = 1.5; m.position.set(x, y, 0); g.add(m); });
+    g.userData.turn = [...g.children]; acc.assistant = g; }
+  { const g = new THREE.Group(); g.position.set(0, 1.95, 0); g.rotation.z = 0.12;   // apprentice: the skill sheet it is learning
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.05, 0.07), paleMat));
+    [0.5, 0.34, 0.5, 0.26].forEach((w, i) => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.035, w, 4, 8), accMat); m.rotation.z = Math.PI / 2; m.position.set(-0.28 + w / 2, 0.3 - i * 0.2, 0.05); g.add(m); });
+    acc.apprentice = g; }
+  { const g = new THREE.Group(); g.position.y = 1.75;   // keeper: a small vault for what you agreed to keep
+    const box = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.62, 0.62), accMat); box.rotation.set(0.5, 0.78, 0); g.add(box);
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(0.4, 20, 14), paleMat); dot.scale.setScalar(0.5); g.add(dot); g.userData.turn = [box]; acc.keeper = g; }
+  { const g = new THREE.Group(); g.position.y = 1.7;    // courier: two links of a chain, for the systems it will join
+    const a = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.075, 10, 32), accMat); a.position.x = -0.22; a.scale.x = 1.25; g.add(a);
+    const b = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.075, 10, 32), paleMat); b.position.x = 0.22; b.scale.x = 1.25; b.rotation.x = Math.PI / 2; g.add(b); acc.courier = g; }
   for (const k in acc) { acc[k].scale.setScalar(0.0001); acc[k].userData.s = 0; acc[k].userData.v = 0; body.add(acc[k]); }
   const glow = new THREE.Mesh(new THREE.PlaneGeometry(7.4, 2.6), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, opacity: 0, map: (() => {
     const c = document.createElement('canvas'); c.width = 256; c.height = 96; const x = c.getContext('2d'); x.scale(1, 96 / 256); const gr = x.createRadialGradient(128, 128, 2, 128, 128, 126);
@@ -159,14 +176,15 @@ function start() {
   const st = { x: 0, y: 0, w: 100, yaw: 0, pitch: 0, spin: 0, spinTo: 0, hop: 0, hopV: 0, squash: 0, squashV: 0, nod: 0, wink: -1, blinkAt: 2, flash: 0, ringBoost: 0, scrib: 0, joy: 0, h: 1,
     wave: 0, cheer: 0, present: 0, build: 0, wide: 0, sleep: 0, near: 0, tilt: 0, tiltTo: 0, tiltUntil: 0, glance: -1, idleAt: 6, n: 0, last: performance.now(), tipped: false };
   // any sign of life from the visitor: it wakes up if it had dozed off
-  const touch = () => { if (st.sleep > 0.6 && !calm) { st.wide = 1; st.hopV += 4; } st.last = performance.now(); };
+  const touch = () => { if (st.sleep > 0.6 && !calm && form !== 'courier') { st.wide = 1; st.hopV += 4; } st.last = performance.now(); };
   const speak = (name, line) => { const html = `<b>${name}</b><span>${line}</span>`; chip.innerHTML = html; if (say) say.innerHTML = html; btn.setAttribute('aria-label', `${name}, an illustration of an ASAP agent. Activate to see it move.`); };
   const setForm = (f, line) => {
     if (f !== form) { form = f; st.present = 1; if (!calm) { st.spinTo += Math.PI * 2; st.squashV -= 5; } }
     picks.forEach(p => p.setAttribute('aria-pressed', String(p.dataset.form === form)));
     speak(FORMS[form].name, line || LINES[form]);
   };
-  const LINES = { guide: 'I stay with you down the page. Click me.', architect: 'I shape your tables. Every write waits for your approval.', writer: 'I draft pages next to the work they describe.', analyst: 'I read across your tools and show what I found.' };
+  const LINES = { guide: 'I stay with you down the page. Click me.', architect: 'I shape your tables. Every write waits for your approval.', writer: 'I draft pages next to the work they describe.', analyst: 'I read across your tools and show what I found.',
+    assistant: 'Ask me anything in the workspace. I can pass you to a specialist.', apprentice: 'Give me a skill file and I learn a new job.', keeper: 'I remember a fact only after you approve it.', courier: 'Planned: acting across systems such as Slack and Teams. Not built yet.' };
   // each agent has a few moves of its own; a click plays the next one
   const MOVES = {
     guide: [
@@ -181,12 +199,27 @@ function start() {
       () => { st.nod = 1; st.scrib = 1; st.build = 1; st.joy = 0.25; },                   // write the three lines again
       () => { st.hopV += 5; st.wave = 1; st.scrib = 1; },
       () => { st.tiltTo = 0.2; st.tiltUntil = performance.now() / 1000 + 1.3; st.wide = 0.9; st.joy = 0.25; st.present = 1; } ],            // an idea
+    assistant: [
+      () => { st.hopV += 8; st.cheer = 1; },
+      () => { st.wave = 1; st.wink = 0; st.present = 1; },
+      () => { st.spinTo += Math.PI * 2; st.wave = 1; } ],
+    apprentice: [
+      () => { st.wide = 1; st.joy = 0.25; st.nod = 1; },                                  // reads, nods: got it
+      () => { st.hopV += 8; st.cheer = 1; },
+      () => { st.tiltTo = -0.2; st.tiltUntil = performance.now() / 1000 + 1.3; st.joy = 0.25; st.present = 1; } ],
+    keeper: [
+      () => { st.nod = 0.7; st.joy = 0.25; st.near = 1; },                                // a discreet yes
+      () => { st.spinTo += Math.PI * 2; st.joy = 0.25; },
+      () => { st.hopV += 4; st.wink = 0; st.joy = 0.25; } ],
+    courier: [
+      () => { st.joy = 0; st.wide = 0.7; st.hopV += 2; },                                 // stirs in its sleep
+      () => { st.joy = 0; st.tiltTo = 0.18; st.tiltUntil = performance.now() / 1000 + 1.5; } ],
     analyst: [
       () => { st.build = 1; st.ringBoost = 1; st.glance = 0; st.joy = 0.25; },            // read left to right, redraw the chart
       () => { st.spinTo += Math.PI * 2; st.ringBoost = 1; st.cheer = 1; },
       () => { st.hopV += 5; st.ringBoost = 0.6; st.present = 1; } ],
   };
-  const move = () => { touch(); st.flash = 1; st.joy = 1; if (!calm) { const m = MOVES[form]; m[st.n++ % m.length](); } };
+  const move = () => { touch(); st.flash = 1; st.joy = 1; if (!calm) { const m = MOVES[form] || MOVES.guide; m[st.n++ % m.length](); } };
   btn.addEventListener('click', move);
   picks.forEach(p => { p.addEventListener('click', () => { pinned = true; setForm(p.dataset.form); move(); });
     p.addEventListener('pointerenter', () => { pinned = true; setForm(p.dataset.form); }); p.addEventListener('focus', () => { pinned = true; setForm(p.dataset.form); }); });
@@ -222,11 +255,22 @@ function start() {
   if (shots.length) { try {
     renderer.setPixelRatio(1); renderer.setSize(400, 400, false); cam.fov = 17.5; cam.updateProjectionMatrix();
     hands.forEach(m => m.position.set(m.userData.sd * 1.14, -1.2, 0.55)); body.rotation.set(0.05, -0.3, 0); lower.rotation.set(-0.03, 0.18, 0);
+    // each portrait shows a temper: [eyes: open | glad | wink | doze, eye size, look x, look y, brow, mouth: smile | laugh | ooh, head roll, hands: rest | wave | cheer | show | fold, cheeks]
+    const MOOD = { assistant: ['glad', 1, 0, 0, -0.2, 'laugh', 0.05, 'wave', 0.9], architect: ['open', 0.96, 0.03, -0.03, -0.22, 'smile', 0, 'rest', 0.5], writer: ['open', 1.04, -0.09, 0.1, 0.2, 'smile', 0.13, 'rest', 0.7],
+      analyst: ['open', 1.14, 0.11, 0.02, 0.1, 'ooh', -0.09, 'show', 0.5], guide: ['wink', 1.04, 0.04, 0.02, -0.05, 'laugh', -0.06, 'show', 0.8], apprentice: ['open', 1.16, 0, 0.05, 0.22, 'laugh', 0, 'cheer', 0.8],
+      keeper: ['open', 0.98, -0.08, -0.09, 0.16, 'smile', 0.08, 'fold', 1], courier: ['doze', 1, 0, -0.1, 0.2, 'smile', 0.1, 'rest', 0.6] };
+    const HAND = { rest: sd => [sd * 1.14, -1.2, 0.55], wave: sd => sd > 0 ? [1.8, -0.15, 0.55] : [-1.14, -1.2, 0.55], cheer: sd => [sd * 1.62, 0.35, 0.55], show: sd => sd < 0 ? [-1.9, -0.7, 0.75] : [1.14, -1.2, 0.55], fold: sd => [sd * 0.42, -1.05, 0.95] };
     for (const im of shots) { const f = im.dataset.portrait; if (!FORMS[f]) continue;
+      const [look, big, gx, gy, brow, mth, roll, hnd, chk] = MOOD[f] || MOOD.architect;
       wear(f, 1); reshape(); paint(0);
       for (const n in acc) { acc[n].scale.setScalar(n === f ? 1 : 0.0001); acc[n].visible = n === f; }
       antenna.scale.setScalar(f === 'guide' ? 1 : 0.001);
-      eyes.forEach(ey => { ey.open.scale.set(1, cur.sy, 1); ey.look.position.set(0.05, 0.02, 0.012); ey.brow.rotation.z = Math.PI / 2 + ey.sd * cur.brow; });
+      body.rotation.set(look === 'doze' ? 0.2 : 0.05, -0.3, roll); lower.rotation.set(-0.03, 0.18, -roll * 0.8);
+      hands.forEach(m => m.position.set(...HAND[hnd](m.userData.sd)));
+      eyes.forEach((ey, i) => { const lid = look === 'doze' ? 0.26 : look === 'wink' && i === 1 ? 0.08 : 1;
+        ey.open.visible = look !== 'glad'; ey.glad.visible = look === 'glad'; ey.open.scale.set(big, cur.sy * lid * big, 1);
+        ey.iris.position.set(gx * 0.4, gy * 0.4, 0); ey.look.position.set(gx, gy, 0.012); ey.brow.rotation.z = Math.PI / 2 + ey.sd * (cur.brow + brow); ey.brow.position.y = 0.8 + (big - 1) * 0.6; });
+      smile.visible = mth === 'smile'; laugh.visible = mth === 'laugh'; ooh.visible = mth === 'ooh'; laugh.scale.setScalar(1); smile.scale.setScalar(1); cheekMat.opacity = chk;
       renderer.render(scene, cam); im.src = canvas.toDataURL('image/png'); im.hidden = false; }
   } catch (e) {}
     wear('guide', 1); for (const n in acc) { acc[n].scale.setScalar(0.0001); acc[n].visible = false; } antenna.scale.setScalar(1);
@@ -265,7 +309,7 @@ function start() {
     const sv = (scrollY - lastScroll) / Math.max(dt, 0.001); lastScroll = scrollY; lean = lerp(lean, clamp(sv / 2500, -0.5, 0.5), Math.min(1, dt * 6));
     // mood: dozes off when nobody is there, perks up when the pointer comes close, does small things on its own while it waits
     const idle = (now - st.last) / 1000, d = Math.hypot(ptr.x - st.x, ptr.y - st.y);
-    st.sleep = lerp(st.sleep, !calm && idle > 40 ? 1 : 0, Math.min(1, dt * 2)); st.near = lerp(st.near, ptr.on && d < st.w * 0.8 ? 1 : 0, Math.min(1, dt * 6));
+    st.sleep = lerp(st.sleep, form === 'courier' || (!calm && idle > 40) ? 1 : 0, Math.min(1, dt * 2)); st.near = lerp(st.near, ptr.on && d < st.w * 0.8 ? 1 : 0, Math.min(1, dt * 6));
     if (!st.tipped && idle > 18 && idle < 40 && !document.hidden) { st.tipped = true; speak(FORMS[form].name, 'Looking for something? Press Ctrl K and type it.'); st.present = 1; }
     if (!calm && st.sleep < 0.3 && idle > 3 && t > st.idleAt) { st.idleAt = t + 4 + Math.random() * 5; const r = Math.random();
       if (r < 0.3) st.glance = 0; else if (r < 0.55) { st.tiltTo = (Math.random() < 0.5 ? -1 : 1) * 0.17; st.tiltUntil = t + 1.6; } else if (r < 0.75) st.hopV += 3; else st.blinkAt = t + 0.12; }
@@ -299,7 +343,7 @@ function start() {
       ey.open.visible = !glad; ey.glad.visible = glad;
       ey.brow.rotation.z = Math.PI / 2 + ey.sd * (cur.brow - st.joy * 0.22 - st.near * 0.12 + st.sleep * 0.2); ey.brow.position.y = 0.8 + st.joy * 0.09 + st.wide * 0.1 + st.near * 0.04 + (ey.lid < 0.5 ? -0.04 : 0);
     });
-    { const busy = Math.max(acc.architect.userData.s, acc.writer.userData.s, acc.analyst.userData.s);   // the antenna makes room for what an agent carries
+    { const busy = Math.max(...Object.values(acc).map(a => a.userData.s));   // the antenna makes room for what an agent carries
       antenna.scale.setScalar(Math.max(0.001, 1 - clamp(busy, 0, 1))); antenna.rotation.z = calm ? 0 : -st.yaw * 0.25 + Math.sin(t * 2.2) * 0.05 - st.hopV * 0.01 + st.sleep * 0.5;
       const oh = st.wide > 0.4 && !glad;
       hover.scale.setScalar(calm ? 1 : 1 + Math.sin(t * 5) * 0.06 - st.hop * 0.15); smile.visible = !glad && !oh; ooh.visible = oh; laugh.visible = glad; laugh.scale.setScalar(0.85 + st.joy * 0.3);
@@ -313,6 +357,7 @@ function start() {
     { const k = st.build, g = 1 - k, part = i => k > 0 ? clamp(g * 3.6 - i, 0.02, 1) : 1;
       acc.architect.userData.parts.forEach((m, i) => { m.position.y = i * 0.27 + (k > 0 ? Math.sin(g * Math.PI) * i * 0.32 : 0); m.rotation.y = k > 0 ? g * Math.PI * (i - 1) : 0; });
       acc.writer.userData.parts.forEach((m, i) => { m.scale.y = part(i); }); acc.analyst.userData.parts.forEach((m, i) => { m.scale.y = part(i); }); }
+    for (const n in acc) if (acc[n].userData.turn) acc[n].userData.turn.forEach((m, i) => { m.rotation.y = t * (1.1 + i * 0.5); });
     acc.architect.rotation.y = t * 0.8; acc.analyst.userData.ring.rotation.z = t * (0.9 + st.ringBoost * 9);
     acc.writer.userData.pen.position.y = 0.1 + Math.sin(t * 30) * 0.12 * st.scrib; acc.writer.userData.pen.position.x = 2.5 + Math.sin(t * 9) * 0.25 * st.scrib;
     glow.material.opacity = 0.5 * h;
