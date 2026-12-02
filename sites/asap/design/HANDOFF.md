@@ -5,7 +5,7 @@ No GitHub command-line tool or token was available on the machine, so this file 
 Status of the ASAP site redesign at the end of the session of 1–2 December 2026, so the work can be picked up from any machine.
 
 ## Where things are
-- Design record and concept site: this repository, `sites/asap/design/`. Concept page: `concepts/site/index.html` (serve `concepts/` with any static server, open `/site/`).
+- Design record and concept site: this repository, `sites/asap/design/`. Concept site: `concepts/site/` — home `index.html` plus six inner pages (serve `concepts/` with any static server, open `/site/`). Rebuild header, footer and inner pages with `node build.mjs` from `concepts/site/`.
 - App code: `Univers42/prismatica`, branch `asap/redesign`. The concept has **not** been ported into the Astro app yet.
 - Method and tools for 3D work: `docs/IMMERSIVE_3D_PLAYBOOK.md`, `tools/immersive/` (Dockerfile for Blender/ffmpeg/ImageMagick/glTF-Transform, and four measuring scripts).
 
@@ -54,7 +54,7 @@ Status of the ASAP site redesign at the end of the session of 1–2 December 202
 - Keyboard section: only one keyboard is ever shown (the flat one stays hidden until the 3D one starts or gives up; 12 s safety). New `concepts/site/palette.js`: Ctrl/⌘ K or `/` opens a command bar anywhere on the page; arrows, Enter, Esc. Its 12 commands all act on this page (jump to a section, focus the email field, focus the shortcut keyboard, filter extensions). Button in the nav and in the section. Tested in system Chrome at 1440×900 by keyboard only: open, filter, run, hand-over to the keyboard demo, no page errors. Not tested: Firefox, Safari, phone (nav button hidden under 900 px; no touch entry point besides the section button), screen reader. Ideas not built: recent/suggested commands, running product shortcuts from the bar, web search (not in the product yet, so not shown).
 - Keyboard swap, real cause: on a machine without a graphics card `keyboard3d.js` started, then its own frame-time probe (>40 ms) handed back the flat keyboard a few seconds later. Now, on software GL, the 3D keyboard is kept (probe skipped), drawn at pixel ratio 0.85 and put to sleep when still. On a graphics card the probe still applies. Checked in system Chrome and Firefox: the same 3D keyboard from 1 s to 14 s after load. Its frame time on software GL was not measured after this change. Empty band under the keyboard inside the canvas (about 150 px) is still there.
 - Mascot redrawn (`concepts/site/agent3d.js`): no longer two eyeballs on a bar. Now a small robot of our own design: rounded head (superellipsoid, reshaped per agent), dark glass visor, two lit eyes that blink and follow the pointer, a smile, antenna with a light (folds away when an agent carries something), ear pods, two floating hands (the right one lifts on click). Shells: guide pearl white, architect gunmetal and squarer, writer pale blue, analyst cobalt. Checked in Firefox, docked size, all four forms, no errors. Not checked: large hero size, Chrome, phone, the moves in motion. On software GL it is drawn at low resolution, so it looks soft at 92 px.
-- Cache: `index.html` now loads its CSS and scripts with `?v=MMDDHHMM`. Browsers kept an old `agent3d.js` (module cache) even after a hard reload. Bump the stamp whenever a script or stylesheet changes; a real build should hash file names instead.
+- Cache: every page loads its CSS and scripts with `?v=MMDDHHMM`. Browsers kept an old `agent3d.js` (module cache) even after a hard reload. The stamp is now written by `node build.mjs` (see "Header, panels and inner pages" below): run it after any change to a script or stylesheet. A real build should hash file names instead.
 
 ## Robot agents, second pass (2026-12-02)
 
@@ -156,3 +156,45 @@ The extension wall of 27 full cards is replaced by a marketplace, built by `conc
 - **Honesty:** no ratings, install counts or "install" buttons, since none exist. Status wording is fixed in the `ST` table in `ext.js`.
 - **Removed:** the old status filter bar in the HTML and the clamp-to-12 code in `site.js`.
 - **Not checked:** screen reader, Safari, a real phone, reduced motion by eye.
+
+## Header, panels and inner pages (2 Dec 2026)
+
+Asked for: a professional header that leads to other pages, with one big panel per item, saying a lot without inventing anything; and everything usable on phones.
+
+**What exists now**
+- A header with six items: Product, Platform, Agents, Extensions, Developers, Company. On wide screens (1021 px and up) each opens a full-width panel: one large link, two columns of links, one picture card. Opens on hover, on the small disclosure button, or with Arrow Down; Arrow Left/Right move between items; Escape closes and returns focus.
+- Six inner pages, one per item: `product.html`, `platform.html`, `agents.html`, `extensions.html`, `developers.html`, `company.html`. Every panel link lands on a real section of a real page.
+- A footer site map (`#sitemap`) on every page, generated from the same list as the panels.
+- Phones and tablets (1020 px and under): the menu button opens a full-screen sheet built by `nav.js` from the panels themselves, so the two menus cannot drift apart. One section open at a time; the current page's section starts open. Without script the button jumps to the footer site map.
+- The command bar (Ctrl/⌘ K or `/`) works on every page and lists the other pages and the sections of the current one.
+- Extension links in the header open the marketplace already filtered: `extensions.html?cat=data|built|google|work` and `?st=ok|dev|plan`.
+
+**How it is built**
+- `concepts/site/build.mjs` is the single source. Its `NAV` structure defines the header, the panels and the footer. Run `node build.mjs` from `concepts/site/` after any change. It writes the six inner pages, rewrites the header and footer of `index.html` in place (between the `chrome:header` and `chrome:footer` comments) and stamps `?v=MMDDHHMM` on every local stylesheet and script.
+- Page bodies live in `concepts/site/_src/<page>.html`. The first line is `<!-- title: … | description: … -->`. Tokens: `{{store}}` (the extension list, copied from `index.html`) and `{{n.total}}`, `{{n.ok}}`, `{{n.dev}}`, `{{n.plan}}`, `{{n.data}}`, `{{n.built}}`, `{{n.google}}`, `{{n.work}}` (counted from that list, so the numbers cannot go stale).
+- **Do not edit the six generated `.html` files by hand**; edit `_src/` or `build.mjs` and rebuild. `index.html` is edited by hand except for its header and footer.
+- Files: `nav.css` + `nav.js` (header, panels, phone sheet), `pages.css` + `page.js` (inner pages: reveal, section chips, video dialog), `touch.css` (loaded last everywhere).
+- Class names already taken by the home page styles: `.sub`, `.tag`, `.method`, `.more`, `.rail`, `.stats`, `.log`, `.cap`, `.head`. A clash squeezed every inner page into a 590 px column once (body class `sub`); the body class is now `inner-page`. Check before naming a new class.
+
+**Touch standard** (`touch.css`)
+At 1020 px and under, or on any coarse pointer, every control is at least 44 × 44 px and text fields use 16 px type (iOS zooms the page on smaller fields). New controls must be added to that file if they fall short.
+
+**Where the content comes from**
+Only from `reports/capability-verification.md`, the public documentation and public source, and what was seen in the running product. Status labels are the same four as on the home page. Numbers on the Developers page: 145 documentation pages in 12 sections (counted 2 Dec 2026); test counts 326 / 229 / 140 are read from public code at versions of 23 and 28 Nov 2026 and were **not run by us**; the conformance battery (76 checks, 0 failures) was run by us. No pricing, customers, certifications, desktop apps or enterprise features are claimed. Legal links point to the pages published under the product's earlier name. Press address and final domain are placeholders.
+
+**Checked** (Chrome and Firefox, same 37 interaction checks pass in both)
+- All seven pages at 1440, 390 and 360 px (Chrome) and 1440 and 390 px (Firefox): no script errors, no horizontal overflow, no control under 44 px at phone width.
+- Panels: hover, keyboard path, link lands on its section, current page marked. Phone sheet: opens full screen, scroll lock, one section at a time, link navigation, focus returns to the menu button. No-script fallback to the site map.
+- Deep links into the marketplace; command bar on inner pages; video dialog.
+- Reveal on scroll: after a jump to an anchor or to the bottom, no block stays hidden (`page.js` uses a scroll sweep, not an observer, for this reason).
+- By eye: sheets of product, platform, developers and company at 1440 px; product, platform, developers and extensions at 390 px; home page top, menu sheet and footer at 390 px.
+
+**Not checked**
+Safari and iOS, a real phone (all phone checks are an emulated viewport), a screen reader, reduced motion by eye, agents and company pages at 390 px by eye after the last layout fix (metrics only).
+
+**The app itself on phones**
+The product already has a phone layout (compact top bar, bottom tabs, stacked pages, account sheet). It was looked at read-only at 390 × 844; findings and what is still rough are in `notes/app-on-phones-2026-12-02.md`. The site keeps "On a phone" as *In development*. The app code was not changed: it lives in its own repository, which was not part of this work.
+
+**Open**
+- "Sign in" in the header points to the early-access form (`#cta`); there is no sign-in address to publish yet.
+- The inner pages are concept pages like the home page: not yet ported into the Astro app.

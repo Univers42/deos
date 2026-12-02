@@ -70,6 +70,10 @@
 
   const PAGE = 24;
   const S = { cat: 'all', st: 'all', q: '', shown: PAGE };
+  // Deep links from the header panels: ?cat=data|built|google|work and ?st=ok|dev|plan open the list already filtered.
+  { const q = new URLSearchParams(location.search), c = q.get('cat'), t = q.get('st');
+    if (CATS.some(x => x[0] === c)) S.cat = c;
+    if (t in ST) S.st = t; }
   const match = (it, o = {}) => (('cat' in o ? o.cat : S.cat) === 'all' || it.cat === ('cat' in o ? o.cat : S.cat))
     && (('st' in o ? o.st : S.st) === 'all' || it.st === ('st' in o ? o.st : S.st)) && (!S.q || S.q.split(/\s+/).every(w => it.hay.includes(w)));
   const rise = (nodes) => { if (calm) return; [...nodes].slice(0, 30).forEach((n, k) => n.animate(

@@ -5,15 +5,27 @@
   const mac = /mac|iphone|ipad/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '');
   const board = document.getElementById('board');
   setTimeout(() => { if (board && !board.classList.contains('gl')) board.classList.add('flat'); }, 12000);   // never leave the keyboard hidden
-  const go = sel => () => { const el = document.querySelector(sel); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // A section on this page scrolls into view; a section that lives on the home page opens there.
+  const go = sel => () => { const el = document.querySelector(sel); if (el) el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); else location.href = 'index.html' + sel; };
+  const page = href => () => { location.href = href; };
+  const home = !document.body.classList.contains('inner-page');
+  const PAGES = [['Product', 'product.html'], ['Platform', 'platform.html'], ['Agents', 'agents.html'], ['Extensions', 'extensions.html'], ['Developers', 'developers.html'], ['Company', 'company.html']];
+  const here = location.pathname.split('/').pop() || 'index.html';
   const CMDS = [
-    ['Go to Product', 'Section', go('#product')], ['Go to Shortcuts', 'Section', go('#speed')], ['Go to Agents', 'Section', go('#agents')], ['Go to Extensions', 'Section', go('#extensions')],
-    ['Go to Videos', 'Section', go('#videos')], ['Go to Infrastructure', 'Section', go('#infrastructure')], ['Go to Trust', 'Section', go('#trust')],
-    ['Go to Changelog', 'Section', go('#loop')], ['Back to the top', 'Section', () => scrollTo({ top: 0 })],
+    ...(home ? [] : [['Open the home page', 'Page', page('index.html')]]),
+    ...PAGES.filter(p => p[1] !== here).map(p => [`Open ${p[0]}`, 'Page', page(p[1])]),
+    // The sections of the page being read.
+    ...[...document.querySelectorAll('.toc a[href^="#"]')].map(a => [`Go to ${a.textContent.trim()}`, 'Section', go(a.getAttribute('href'))]),
+    ...(home ? [['Go to Product', 'Section', go('#product')], ['Go to Shortcuts', 'Section', go('#speed')], ['Go to Agents', 'Section', go('#agents')], ['Go to Extensions', 'Section', go('#extensions')],
+      ['Go to Videos', 'Section', go('#videos')], ['Go to Infrastructure', 'Section', go('#infrastructure')], ['Go to Trust', 'Section', go('#trust')],
+      ['Go to Changelog', 'Section', go('#loop')]] : []),
+    ['Back to the top', 'Section', () => scrollTo({ top: 0 })],
+    ['Go to the site map', 'Section', go('#sitemap')],
     ['Get early access', 'Action', () => { go('#cta')(); setTimeout(() => document.getElementById('em')?.focus({ preventScroll: true }), 700); }],
     ['Play the product tour', 'Action', () => { go('#videos')(); setTimeout(() => document.querySelector('#videos .vid, #videos button, #videos video')?.focus({ preventScroll: true }), 700); }],
     ['Try the shortcut keyboard', 'Action', () => { go('#speed')(); setTimeout(() => board?.focus({ preventScroll: true }), 700); }],
-    ['Show only available extensions', 'Filter', () => { go('#extensions')(); document.querySelector('#extensions [data-f="ok"], #extensions [data-filter="ok"]')?.click(); }],
+    ['Show only available extensions', 'Filter', () => { const b = document.querySelector('.mk-dot[data-s="ok"]'); if (!b) { location.href = 'extensions.html?st=ok#market'; return; } b.closest('section').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); if (b.getAttribute('aria-pressed') !== 'true') b.click(); }],
   ];
   const el = document.createElement('div'); el.className = 'pal'; el.hidden = true;
   el.innerHTML = '<div class="pal-box" role="dialog" aria-modal="true" aria-label="Command bar"><div class="pal-in"><input type="text" placeholder="Type a command or a section…" aria-label="Command" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="pal-list"><kbd>esc</kbd></div><ul id="pal-list" role="listbox"></ul><p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> run</span><span>In ASAP the same bar reaches every page, command and setting.</span></p></div>';
