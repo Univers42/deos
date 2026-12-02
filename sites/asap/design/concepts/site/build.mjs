@@ -140,7 +140,7 @@ function header(page) {
         ${NAV.map(top).join('\n        ')}
       </ul>
     </nav>
-    <div class="nav-end">${MOTION}<button type="button" class="nav-k" data-palette aria-keyshortcuts="Control+K Meta+K"><span>Commands</span> <kbd data-mod>Ctrl</kbd> <kbd>K</kbd></button><a class="nav-link" href="index.html#cta">Sign in</a><a class="pill sm" href="index.html#cta">Get early access</a><a class="nav-burger" href="sitemap.html" aria-label="Menu"><span aria-hidden="true"></span></a></div>
+    <div class="nav-end">${MOTION}<button type="button" class="nav-k" data-palette aria-keyshortcuts="Control+K Meta+K"><span>Commands</span> <kbd data-mod>Ctrl</kbd> <kbd>K</kbd></button><a class="nav-link" href="signin.html"${page === 'signin' ? ' aria-current="page"' : ''}>Sign in</a><a class="pill sm" href="index.html#cta">Get early access</a><a class="nav-burger" href="sitemap.html" aria-label="Menu"><span aria-hidden="true"></span></a></div>
   </div>
   <div class="mega" id="mega">
     <div class="mega-in">
@@ -204,8 +204,8 @@ ${ad ? `<p class="tx-ad"><a href="../motion/media/${name}-ad.mp4">${title}, vers
   });
 }
 
-const PAGES = ['product', 'platform', 'agents', 'extensions', 'developers', 'company', 'accessibility', 'privacy', 'legal', 'sitemap'];
-const NO_CTA = ['accessibility', 'privacy', 'legal', 'sitemap'];   // statements and notices do not end with a sales pitch
+const PAGES = ['product', 'platform', 'agents', 'extensions', 'developers', 'company', 'accessibility', 'privacy', 'legal', 'sitemap', 'signin'];
+const NO_CTA = ['accessibility', 'privacy', 'legal', 'sitemap', 'signin'];   // statements and notices do not end with a sales pitch
 // The site map page is written from NAV, so it always matches the header.
 const SITEMAP = () => `<!-- title: Site map — ASAP | description: Every page and section of the ASAP site. -->
   <header class="ph">
@@ -218,9 +218,10 @@ const SITEMAP = () => `<!-- title: Site map — ASAP | description: Every page a
   <li><a href="index.html">Home</a></li>
 ${NAV.map(m => `  <li><a href="${m.href}">${m.label}</a><ul>${[...m.big.slice(1), ...m.cols.flatMap(c => c.links)].filter(([, h], i, a) => a.findIndex(x => x[1] === h) === i).map(([l, h, st]) => `<li><a href="${esc(h)}"${out(h) ? ' rel="noopener"' : ''}>${esc(l)}</a>${ST[st] ? ` <span class="st ${st}">${ST[st]}</span>` : ''}</li>`).join('')}</ul></li>`).join('\n')}
   <li><a href="accessibility.html">Accessibility</a><ul><li><a href="accessibility.html#statement">Accessibility statement</a></li><li><a href="accessibility.html#results">Audit results</a></li><li><a href="accessibility.html#contact">Report a problem</a></li><li><a href="accessibility.html#plan">Plan</a></li></ul></li>
+  <li><a href="signin.html">Sign in</a></li>
   <li><a href="sitemap.html" aria-current="page">Site map</a></li>
 </ul></div></section>`;
-const fill = s => s.replace(/\{\{flow\}\}/g, () => FLOW()).replace(/\{\{store\}\}/g, store).replace(/\{\{n\.(\w+)\}\}/g, (_, k) => { if (!(k in N)) throw new Error(`unknown count ${k}`); return N[k]; });
+const fill = s => s.replace(/\{\{logo\}\}/g, () => LOGO).replace(/\{\{flow\}\}/g, () => FLOW()).replace(/\{\{store\}\}/g, store).replace(/\{\{n\.(\w+)\}\}/g, (_, k) => { if (!(k in N)) throw new Error(`unknown count ${k}`); return N[k]; });
 
 for (const id of PAGES) {
   const src = id === 'sitemap' ? SITEMAP() : read(`_src/${id}.html`);
@@ -241,7 +242,7 @@ for (const id of PAGES) {
 <link rel="stylesheet" href="nav.css">
 <link rel="stylesheet" href="pages.css">
 <link rel="stylesheet" href="fx.css">
-<link rel="stylesheet" href="touch.css">
+${id === 'signin' ? '<link rel="stylesheet" href="auth.css">\n' : ''}<link rel="stylesheet" href="touch.css">
 <link rel="stylesheet" href="a11y.css">
 ${HEADJS(false)}
 </head>
@@ -260,7 +261,7 @@ ${footer(id)}
 ${id === 'extensions' ? '<script src="ext.js" defer></script>\n' : ''}<script src="nav.js" defer></script>
 <script src="page.js" defer></script>
 <script src="fx.js" defer></script>
-${/class="vid/.test(body) ? '<script src="player.js" defer></script>\n' : ''}<script src="palette.js" defer></script>
+${id === 'signin' ? '<script src="auth.js" defer></script>\n' : ''}${/class="vid/.test(body) ? '<script src="player.js" defer></script>\n' : ''}<script src="palette.js" defer></script>
 </body>
 </html>
 `;

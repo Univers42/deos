@@ -330,3 +330,39 @@ skill, the vendored `libraries-dev` skill and the `magicui`, `affectui` and `21s
 - Lighthouse accessibility: 100 on mobile and desktop.
 
 **Not checked:** Safari, Firefox (this round), a real phone, a screen reader, and frame time on the software renderer while the data path runs.
+
+## Sign-in page (2 Dec 2026, night)
+
+Asked for: a full sign-in portal with Google, GitHub and a good email form, designed here, then the same design on the
+working portal of the app (Prismatica, branch `asap/redesign`).
+
+- **`signin.html`** (from `_src/signin.html`, `auth.css`, `auth.js`; both files load on this page only). "Sign in" in
+  the header goes there. One card, five steps:
+  - **Start:** "Sign in" / "Create account" switch; "Continue with Google" and "Continue with GitHub"; or email and
+    password, with a show-password button, "Forgot your password?", and on create: name, a strength meter, terms
+    (required) and product news (optional, unticked).
+  - **Code:** the 6-digit code from the email, as one real field over six drawn boxes; checked at the sixth digit or
+    with "Verify the code"; resend after 30 s; five wrong codes end the attempt, as in the gateway.
+  - **Approve:** a new browser waits for the person to approve the sign-in from the email.
+  - **Forgot** and **Sent** (reset link, or "Confirm your address" after creating an account).
+- These steps match what the app's auth gateway does today: Google and GitHub OAuth (shown only when the server has
+  them on), email and password, a 6-digit login code valid 10 minutes with a 30 s resend gap, approval of a new
+  sign-in by email, email confirmation and password reset. Passkeys, Microsoft, Apple and company SSO are not offered:
+  the account service (grobase) has none of them.
+- **This page is a design preview.** It sends nothing and stores nothing; a note at the top says so, and every
+  button walks to the next screen. In the preview the code `000000` shows the error state. Review links:
+  `signin.html?mode=create`, `?step=code`, `?step=approve`, `?step=forgot`, `?step=sent`.
+- Sources and licences: `TECHNICAL_SPEC.md`, "Third-party code" (login-04 arrangement, affectUI otp-input, the
+  thinking-orbs placement rule).
+
+**Checked** (Chrome 1440×900 and 390×844)
+- axe, HTML_CodeSniffer, IBM Equal Access, the Nu validator and Chrome Issues: 0 on the start step at both widths;
+  axe, HTML_CodeSniffer and IBM: 0 on create, code, approve, forgot and sent.
+  Two fixes came out of this: the email fields use `autocomplete="email"` (as the app portal does; HTML_CodeSniffer
+  rejects `username` on `type="email"`), and the code form gained its submit button.
+- Contrast with states: 245 texts measured, 0 failures. Non-text contrast: 0 failures. The field focus ring is the
+  site ring (3 px solid); the earlier soft glow measured 1.95:1.
+- Keyboard: 75 of 75 controls reached, no trap, every focus visible.
+- Lighthouse accessibility: 100 on mobile and desktop. No page error, no horizontal overflow, no request leaves the site.
+
+**Not checked:** a screen reader, Firefox and Safari, a real phone, and password managers' autofill.

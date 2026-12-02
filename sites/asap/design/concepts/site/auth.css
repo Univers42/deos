@@ -1,0 +1,137 @@
+/* auth.css: the sign-in page (signin.html). Layout after shadcn "login-04" (MIT): the form in a card beside a brand
+   panel. The code field ports affectUI "otp-input" (free item, MIT): boxes with a gliding ring, a calm shake on error
+   and a morph into "Verified". The waiting dots follow the placement rule of Libraries.dev "thinking-orbs" (MIT): only
+   for waits of 2 s and more. The drawing is our own, not its canvas orb. Third-party record: ../../TECHNICAL_SPEC.md. Field edges use #70747E (3:1 on the card, RGAA 3.3). */
+
+.auth [hidden] { display: none !important; }
+.page-signin { padding: clamp(96px, 12vh, 140px) var(--gutter) 72px; }
+.auth { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 0;
+  border-radius: 28px; overflow: hidden; box-shadow: var(--pane-shadow); background: #0B0C10; }
+.auth-card { padding: clamp(28px, 4.4vw, 52px); }
+.auth-side { position: relative; padding: clamp(28px, 4.4vw, 52px); display: flex; flex-direction: column; justify-content: flex-end; gap: 14px;
+  background: radial-gradient(120% 80% at 70% 0%, rgba(35, 64, 200, .35), transparent 60%), linear-gradient(180deg, #0E1330, #090B14);
+  border-left: 1px solid var(--edge); }
+.auth-preview { margin: 0 0 22px; padding: 12px 14px; border-radius: 12px; font-size: 14px; line-height: 1.45; color: #F3D9A8;
+  background: rgba(240, 178, 74, .08); box-shadow: inset 0 0 0 1px rgba(240, 178, 74, .35); }
+.auth-preview strong { color: #FFE3B0; }
+.auth-title { margin: 0 0 8px; font-size: clamp(28px, 3.2vw, 38px); line-height: 1.08; letter-spacing: -0.02em; font-weight: 700; color: #fff; }
+.auth-title:focus { outline: none; }
+.auth-lead { margin: 0 0 22px; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.auth-lead strong { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+
+.auth-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 0 0 20px; border-radius: 14px; background: rgba(255, 255, 255, .04);
+  box-shadow: inset 0 0 0 1px var(--edge); }
+.auth-mode-b { min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--ink-2); font: 600 15px var(--sans); cursor: pointer; }
+.auth-mode-b[aria-pressed="true"] { background: rgba(255, 255, 255, .1); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1); }
+.auth-mode-b:hover { color: #fff; }
+
+.auth-providers { display: grid; gap: 10px; }
+.auth-prov { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 18px; border-radius: 12px; cursor: pointer;
+  border: 1px solid #8E918F; background: #131314; color: #E3E3E3; font: 600 15.5px var(--sans); transition: background .2s, border-color .2s; }
+.auth-prov:hover { background: #1D1E20; border-color: #A9ACAA; }
+.auth-prov svg { flex: none; }
+.auth-prov[aria-busy="true"] { opacity: .7; cursor: progress; }
+
+.auth-or { display: flex; align-items: center; gap: 14px; margin: 22px 0 18px; font-size: 14px; color: var(--ink-2); }
+.auth-or::before, .auth-or::after { content: ""; flex: 1; height: 1px; background: var(--edge); }
+
+.auth-form { display: grid; gap: 16px; }
+.auth-req { margin: 0; font-size: 14px; color: var(--ink-2); }
+.auth-field { display: grid; gap: 6px; }
+.auth-field-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.auth-field label, .auth-field-head label { font-size: 15px; font-weight: 600; color: var(--ink); }
+.auth-field input[type="email"], .auth-field input[type="text"]:not(#auth-code), .auth-field input[type="password"] {
+  width: 100%; min-height: 48px; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; border: 1px solid #70747E; background: #101216;
+  color: #fff; font: 400 16px var(--sans); transition: border-color .2s, box-shadow .2s; }
+.auth-field input:hover { border-color: #8D919B; }
+.auth-field input:focus-visible { border-color: var(--cobalt-lt); }   /* plus the site ring (3px solid, offset 3px): a translucent glow measured 1.95:1 */
+.auth-field input[aria-invalid="true"] { border-color: #FF9C8C; }
+.auth-hint { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.auth-err { margin: 0; font-size: 14px; font-weight: 600; color: #FFB4A8; }
+.auth-err:empty { display: none; }
+.auth-pass { position: relative; }
+.auth-pass input { padding-right: 56px !important; }
+.auth-eye { position: absolute; top: 2px; right: 2px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 10px;
+  background: transparent; color: var(--ink-2); cursor: pointer; }
+.auth-eye:hover { color: #fff; }
+.auth-eye svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.auth-eye .slash { display: none; }
+.auth-eye[aria-pressed="true"] .slash { display: inline; }
+.auth-meter { display: grid; gap: 6px; }
+.auth-meter-bar { display: block; height: 6px; border-radius: 6px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+.auth-meter-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: #FF9C8C; transition: width .3s cubic-bezier(.2, .7, .2, 1), background .3s; }
+.auth-meter[data-level="2"] i { background: #F0B24A; } .auth-meter[data-level="3"] i { background: var(--cobalt-lt); } .auth-meter[data-level="4"] i { background: var(--ok); }
+.auth-meter-t { margin: 0; font-size: 14px; color: var(--ink-2); }
+.auth-checks { display: grid; gap: 10px; }
+.auth-check { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; font-size: 15px; line-height: 1.45; color: var(--ink); }
+.auth-check input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--cobalt); }
+.auth-check a, .auth-foot a, .auth-points a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.auth-summary { padding: 12px 14px; border-radius: 12px; background: rgba(255, 156, 140, .08); box-shadow: inset 0 0 0 1px rgba(255, 156, 140, .45); font-size: 14.5px; color: #FFD3CB; }
+.auth-summary:focus { outline: 2px solid var(--cobalt-lt); outline-offset: 2px; }
+.auth-summary ul { margin: 6px 0 0; padding-left: 18px; }
+.auth-summary a { color: #fff; }
+.auth-submit { width: 100%; min-height: 50px; margin-top: 4px; }
+.auth-submit[aria-busy="true"] { opacity: .75; cursor: progress; }
+.auth-link { min-height: 44px; padding: 0; border: 0; background: none; color: #C9D3FF; font: 600 14.5px var(--sans); text-decoration: underline;
+  text-underline-offset: 3px; cursor: pointer; }
+.auth-link:disabled { color: var(--ink-2); cursor: default; text-decoration: none; }
+.auth-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; }
+.auth-status { margin: 0; min-height: 1.4em; font-size: 14.5px; color: var(--ink-2); }
+.auth-foot { margin: 26px 0 0; padding-top: 18px; border-top: 1px solid var(--edge); font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+
+/* ---- one-time code: one real input (paste, autofill, screen readers), six drawn boxes behind it ---- */
+.otp { position: relative; width: min(100%, 360px); height: 60px; }
+.otp input { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; box-sizing: border-box; border: 0; background: transparent;
+  color: transparent; caret-color: transparent; font: 600 24px var(--mono); letter-spacing: 0; outline: none; }
+.otp input::selection { background: transparent; }
+@media not (forced-colors: active) { .otp input:focus-visible { outline: none !important; } }   /* the ring on the current box is the focus indicator; high contrast keeps the outline */
+.otp-boxes { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr) 14px repeat(3, 1fr); gap: 8px; }
+.otp-boxes i { display: grid; place-items: center; border-radius: 12px; border: 1px solid #70747E; background: #101216; font: 600 24px/1 var(--mono); font-style: normal;
+  color: #fff; transition: border-color .2s; }
+.otp-boxes i.gap { border: 0; background: none; position: relative; }
+.otp-boxes i.gap::after { content: ""; width: 10px; height: 2px; border-radius: 2px; background: #70747E; }
+.otp-ring { position: absolute; top: 0; left: 0; height: 100%; border-radius: 12px; pointer-events: none; opacity: 0;
+  box-shadow: 0 0 0 2px var(--cobalt-lt), 0 0 18px -4px var(--cobalt-lt); transition: transform .22s cubic-bezier(.2, .7, .2, 1), opacity .2s; }
+.otp.focus .otp-ring { opacity: 1; }
+.otp.full .otp-ring { opacity: 0; }
+.otp.error .otp-boxes i:not(.gap) { border-color: #FF9C8C; }
+.otp.error { animation: otp-shake .36s cubic-bezier(.36, .07, .19, .97); }
+@keyframes otp-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+.otp.verifying .otp-boxes i:not(.gap) { border-color: var(--cobalt-lt); }
+.otp-ok { position: absolute; inset: 0; z-index: 3; display: none; align-items: center; justify-content: center; gap: 8px; border-radius: 999px;
+  background: rgba(79, 208, 138, .12); box-shadow: inset 0 0 0 1px rgba(79, 208, 138, .55); color: #BFF3D6; font: 600 17px var(--sans); }
+.otp-ok svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.otp.ok .otp-ok { display: flex; animation: otp-morph .4s cubic-bezier(.2, .7, .2, 1) both; }
+.otp.ok .otp-boxes, .otp.ok input { visibility: hidden; }
+@keyframes otp-morph { from { opacity: 0; transform: scaleX(.6); } to { opacity: 1; transform: none; } }
+
+/* ---- waiting: three dots that orbit, for waits of 2 s and more (placement rule from Libraries.dev thinking-orbs) ---- */
+.auth-wait { display: flex; align-items: center; gap: 14px; margin: 4px 0 18px; padding: 16px 18px; border-radius: 14px; background: rgba(255, 255, 255, .04);
+  box-shadow: inset 0 0 0 1px var(--edge); color: var(--ink); font-size: 15.5px; }
+.orb { position: relative; flex: none; width: 22px; height: 22px; animation: orb-turn 1.6s linear infinite; }
+.orb i { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--cobalt-lt); }
+.orb i:nth-child(1) { top: 0; left: 7.5px; } .orb i:nth-child(2) { bottom: 1px; left: 1px; opacity: .7; } .orb i:nth-child(3) { bottom: 1px; right: 1px; opacity: .45; }
+@keyframes orb-turn { to { transform: rotate(360deg); } }
+
+/* ---- brand panel ---- */
+.auth-mark { position: relative; width: 120px; margin-bottom: auto; padding-top: 8px; }
+.auth-mark svg { width: 72px; height: 72px; }
+.auth-mark .a { fill: #fff; } .auth-mark .l { fill: var(--cobalt-lt); }
+.auth-line { display: block; width: 100%; height: 3px; margin-top: 14px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--cobalt-lt), transparent); box-shadow: 0 0 18px var(--cobalt); }
+.auth-side h2 { margin: 48px 0 4px; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.12; letter-spacing: -0.015em; color: #fff; }
+.auth-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
+.auth-points li { position: relative; padding-left: 26px; }
+.auth-points li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 12px; height: 6px; border-left: 2px solid var(--cobalt-lt);
+  border-bottom: 2px solid var(--cobalt-lt); transform: rotate(-45deg); }
+.auth-side-note { margin: 8px 0 0; font-size: 14px; color: var(--ink-2); }
+
+@media (max-width: 860px) {
+  .auth { grid-template-columns: minmax(0, 1fr); border-radius: 22px; }
+  .auth-side { border-left: 0; border-top: 1px solid var(--edge); }
+  .auth-mark { display: none; }
+  .auth-side h2 { margin-top: 0; }
+}
+@media (max-width: 480px) { .page-signin { padding-left: 12px; padding-right: 12px; } .otp-boxes { gap: 6px; } }
+html.still .otp.error, html.still .otp.ok .otp-ok, html.still .orb { animation: none; }
+html.still .otp-ring, html.still .auth-meter-bar i { transition: none; }
