@@ -77,3 +77,19 @@ Third pass, same night (asked: a little smaller, more detail, still minimal):
   seam and hover base with a lit ring under the torso, cuffs on the hands.
 - Architect and Analyst no longer spin on click, so their happy face is seen.
 - Checked in Firefox and system Chrome at 1440 px, no console errors. Phone width and reduced motion still not checked.
+
+## Agent team, moves and manners (2026-12-02)
+
+Asked for: more special moves, friendlier and more professional robots that visibly want to help, and the whole team shown.
+
+- New section `#agents` ("A small team, built in.") between the card carousel and Extensions: four cards (Architect,
+  Writer, Analyst as Available; Guide marked "On this page only / Illustration"). Copy only repeats claims already on the page.
+- Card portraits are drawn at load by `agent3d.js` into `img[data-portrait]`; without WebGL the cards show text only.
+- Hover, focus or click a card: the corner robot becomes that agent. Command bar has "Go to Agents".
+- Three moves per agent, played in turn on click (wave, cheer turn, look around and point; tables come apart and restack;
+  lines rewritten; chart regrown and ring spun; and so on).
+- Manners: waves on arrival, head leads and torso stays level, glances / tilts / small hops while waiting, eyes widen and
+  hands come forward when the pointer is close, points at its speech chip when it speaks, one tip after 18 s idle
+  ("Press Ctrl K"), speaks when the command bar opens, dozes after 40 s and wakes with a start, cheers on form submit.
+- Checked: Firefox and system Chrome at 1440 px, Chrome at 390 px; no console errors.
+- Not checked: reduced motion, sleep and idle tip (timed states), form-submit cheer, screen reader, frame time, real GPU.

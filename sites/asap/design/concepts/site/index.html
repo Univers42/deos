@@ -6,10 +6,10 @@
 <title>ASAP — one place for everyday work</title>
 <meta name="description" content="ASAP connects the applications your company already uses into one place for everyday work, without replacing them, without a migration, under your control. Built to think in milliseconds.">
 <link rel="icon" href="../brand/marks/through-line-icon.svg">
-<link rel="stylesheet" href="site.css?v=12020230">
-<link rel="stylesheet" href="sections.css?v=12020230">
-<link rel="stylesheet" href="journey.css?v=12020230">
-<link rel="stylesheet" href="night.css?v=12020230">
+<link rel="stylesheet" href="site.css?v=12020310">
+<link rel="stylesheet" href="sections.css?v=12020310">
+<link rel="stylesheet" href="journey.css?v=12020310">
+<link rel="stylesheet" href="night.css?v=12020310">
 <script>(function (d) { d.classList.replace("no-js", "js");
   // The journey pins the first screen. Decide before first paint so the page does not jump when its script arrives.
   if ("WebGL2RenderingContext" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches && !/[?&]static/.test(location.search)) d.classList.add("jr");
@@ -214,6 +214,41 @@
   </section>
 
   <!-- Extension store -->
+  <section class="team" data-agent="guide" data-say="Meet the team. Pick one and I become it." id="agents" aria-labelledby="team-h">
+    <div class="head" data-reveal>
+      <p class="eyebrow">Agents</p>
+      <h2 id="team-h">A small team, built in.</h2>
+      <p>Three specialised agents work inside the workspace. Each has one job. They propose; you decide: nothing an agent changes is saved until a person approves it.</p>
+    </div>
+    <ul class="bots" data-reveal>
+      <li><button type="button" class="bot" data-form="architect">
+        <span class="bot-pic"><img data-portrait="architect" alt="" width="400" height="400" hidden></span>
+        <span class="bot-role">Database agent</span><b>Architect</b>
+        <span class="bot-line">Shapes your tables. Every write it proposes waits for your approval.</span>
+        <span class="st ok">Available</span>
+      </button></li>
+      <li><button type="button" class="bot" data-form="writer">
+        <span class="bot-pic"><img data-portrait="writer" alt="" width="400" height="400" hidden></span>
+        <span class="bot-role">Doc agent</span><b>Writer</b>
+        <span class="bot-line">Drafts pages next to the work they describe.</span>
+        <span class="st ok">Available</span>
+      </button></li>
+      <li><button type="button" class="bot" data-form="analyst">
+        <span class="bot-pic"><img data-portrait="analyst" alt="" width="400" height="400" hidden></span>
+        <span class="bot-role">Analysis agent</span><b>Analyst</b>
+        <span class="bot-line">Reads across your tools and shows what it found.</span>
+        <span class="st ok">Available</span>
+      </button></li>
+      <li><button type="button" class="bot" data-form="guide">
+        <span class="bot-pic"><img data-portrait="guide" alt="" width="400" height="400" hidden></span>
+        <span class="bot-role">On this page only</span><b>Guide</b>
+        <span class="bot-line">Walks you down this page and takes the shape of the other three. Not part of the product.</span>
+        <span class="st ">Illustration</span>
+      </button></li>
+    </ul>
+    <p class="bots-note">Pick a robot and the one in the corner becomes it; click again for its next move. The robots are drawings of the agents, not screenshots of them.</p>
+  </section>
+
   <section class="ext" data-agent="analyst" data-say="Every extension shows its real status." id="extensions">
     <div class="ext-in">
       <div class="ext-head" data-reveal>
@@ -375,12 +410,12 @@
   <p class="small">Product images and recordings were captured on 1 December 2026 in the ASAP development deployment, using the Acme demo workspace; the product’s previous name was replaced with ASAP on screen and machine names were anonymised. Timings were measured the same day (method beside each number). 3D illustrations are renders, not photographs. The guide character and its Architect, Writer and Analyst forms are illustrations of ASAP’s built-in agents, not people and not live agents on this page. Concept page — not yet approved.</p>
 </footer>
 
-<script src="site.js?v=12020230" defer></script>
-<script src="keys.js?v=12020230" defer></script>
-<script src="palette.js?v=12020230" defer></script>
+<script src="site.js?v=12020310" defer></script>
+<script src="keys.js?v=12020310" defer></script>
+<script src="palette.js?v=12020310" defer></script>
 <script type="importmap">{"imports":{"three":"../motion/vendor/three.module.js"}}</script>
-<script type="module" src="journey/journey.js?v=12020230"></script>
-<script type="module" src="keyboard3d.js?v=12020230"></script>
-<script type="module" src="agent3d.js?v=12020230"></script>
+<script type="module" src="journey/journey.js?v=12020310"></script>
+<script type="module" src="keyboard3d.js?v=12020310"></script>
+<script type="module" src="agent3d.js?v=12020310"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
   setTimeout(() => { if (board && !board.classList.contains('gl')) board.classList.add('flat'); }, 12000);   // never leave the keyboard hidden
   const go = sel => () => { const el = document.querySelector(sel); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   const CMDS = [
-    ['Go to Product', 'Section', go('#product')], ['Go to Shortcuts', 'Section', go('#speed')], ['Go to Extensions', 'Section', go('#extensions')],
+    ['Go to Product', 'Section', go('#product')], ['Go to Shortcuts', 'Section', go('#speed')], ['Go to Agents', 'Section', go('#agents')], ['Go to Extensions', 'Section', go('#extensions')],
     ['Go to Videos', 'Section', go('#videos')], ['Go to Infrastructure', 'Section', go('#infrastructure')], ['Go to Trust', 'Section', go('#trust')],
     ['Go to Changelog', 'Section', go('#loop')], ['Back to the top', 'Section', () => scrollTo({ top: 0 })],
     ['Get early access', 'Action', () => { go('#cta')(); setTimeout(() => document.getElementById('em')?.focus({ preventScroll: true }), 700); }],

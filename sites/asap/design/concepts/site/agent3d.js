@@ -101,6 +101,7 @@ function start() {
   [-1, 1].forEach(sd => { const c = on(new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.34), cheekMat), sd * 1.02, -0.52, 0.012); c.userData.cheek = 1; });
   const mouth = on(new THREE.Group(), 0, -0.68, 0.012);
   const smile = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.032, 8, 24, Math.PI), inkMat); smile.rotation.z = Math.PI; smile.position.y = 0.07; mouth.add(smile);
+  const ooh = new THREE.Mesh(new THREE.CircleGeometry(0.075, 20), inkMat); ooh.position.y = 0.02; ooh.visible = false; mouth.add(ooh);
   const laugh = new THREE.Group(); laugh.visible = false; mouth.add(laugh);
   { laugh.add(new THREE.Mesh(new THREE.CircleGeometry(0.19, 28, Math.PI, Math.PI), inkMat)); laugh.position.y = 0.09;
     const tongue = new THREE.Mesh(new THREE.CircleGeometry(0.085, 18), new THREE.MeshBasicMaterial({ color: 0xff7a9c, toneMapped: false })); tongue.position.set(0, -0.115, 0.006); tongue.scale.y = 0.7; laugh.add(tongue); }
@@ -112,15 +113,15 @@ function start() {
     const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.2, 32), trimMat); ear.rotation.z = -sd * Math.PI / 2; ear.position.set(sd * (A + 0.02), 0, 0); body.add(ear);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.035, 8, 28), bridgeMat); ring.rotation.y = Math.PI / 2; ring.position.set(sd * (A + 0.13), 0, 0); body.add(ring);
   });
-  let hover;
+  let hover; const lower = new THREE.Group(); body.add(lower);   // neck and torso: they follow the head only part of the way
   // a small body under the big head: neck, rounded torso, a lit badge on the chest
-  { const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.42, 0.3, 28), trimMat); neck.position.y = -B - 0.02; body.add(neck);
-    const torso = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), shellMat); torso.scale.set(0.84, 0.66, 0.7); torso.position.y = -1.66; body.add(torso);
-    const belt = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.03, 8, 28), trimMat); belt.position.set(0, -1.58, 0.69); belt.rotation.x = 0.1; body.add(belt);
-    const seam = new THREE.Mesh(new THREE.TorusGeometry(0.775, 0.016, 6, 56), trimMat); seam.rotation.x = Math.PI / 2; seam.scale.set(1, 0.84, 1); seam.position.y = -1.9; body.add(seam);
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.22, 0.12, 28), trimMat); base.position.y = -2.33; body.add(base);
-    hover = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.028, 8, 40), bridgeMat); hover.rotation.x = Math.PI / 2; hover.position.y = -2.5; body.add(hover);
-    const badge = new THREE.Mesh(new THREE.CircleGeometry(0.18, 24), bridgeMat); badge.position.set(0, -1.58, 0.685); badge.rotation.x = 0.1; body.add(badge); }
+  { const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.42, 0.3, 28), trimMat); neck.position.y = -B - 0.02; lower.add(neck);
+    const torso = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), shellMat); torso.scale.set(0.84, 0.66, 0.7); torso.position.y = -1.66; lower.add(torso);
+    const belt = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.03, 8, 28), trimMat); belt.position.set(0, -1.58, 0.69); belt.rotation.x = 0.1; lower.add(belt);
+    const seam = new THREE.Mesh(new THREE.TorusGeometry(0.775, 0.016, 6, 56), trimMat); seam.rotation.x = Math.PI / 2; seam.scale.set(1, 0.84, 1); seam.position.y = -1.9; lower.add(seam);
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.22, 0.12, 28), trimMat); base.position.y = -2.33; lower.add(base);
+    hover = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.028, 8, 40), bridgeMat); hover.rotation.x = Math.PI / 2; hover.position.y = -2.5; lower.add(hover);
+    const badge = new THREE.Mesh(new THREE.CircleGeometry(0.18, 24), bridgeMat); badge.position.set(0, -1.58, 0.685); badge.rotation.x = 0.1; lower.add(badge); }
   const hands = [-1, 1].map(sd => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.23, 24, 16), shellMat); m.scale.set(0.95, 1.15, 0.95); m.userData.sd = sd; const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.03, 6, 24), trimMat); cuff.rotation.x = Math.PI / 2; cuff.position.y = 0.11; m.add(cuff); bot.add(m); return m; });
 
   // ---- what each agent carries: grows out of the body when its form is on ----
@@ -129,17 +130,17 @@ function start() {
   const acc = {};
   { const g = new THREE.Group(); g.position.y = 1.55;   // architect: three stacked discs, the database sign
     for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.17, 40), accMat); m.position.y = i * 0.27; g.add(m); }
-    acc.architect = g; }
+    g.userData.parts = [...g.children]; acc.architect = g; }
   { const g = new THREE.Group();                         // writer: a pen, and three lines of text
     const pen = new THREE.Group(); const barrel = new THREE.Mesh(new THREE.CapsuleGeometry(0.1, 1.15, 6, 16), accMat); pen.add(barrel);
     const nib = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.3, 16), paleMat); nib.position.y = -0.82; nib.rotation.x = Math.PI; pen.add(nib);
     pen.position.set(2.5, 0.1, 0.3); pen.rotation.z = -0.5; g.add(pen); g.userData.pen = pen;
-    [1.5, 1.1, 1.3].forEach((w, i) => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.055, w, 4, 10), accMat); m.rotation.z = Math.PI / 2; m.position.set(-0.75 + w / 2, 1.95 - i * 0.24, 0); g.add(m); });
+    g.userData.parts = [1.5, 1.1, 1.3].map((w, i) => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.055, w, 4, 10), accMat); m.rotation.z = Math.PI / 2; m.position.set(-0.75 + w / 2, 1.95 - i * 0.24, 0); g.add(m); return m; });
     acc.writer = g; }
   { const g = new THREE.Group();                         // analyst: an orbit and a small chart
     const ring = new THREE.Group(); ring.rotation.x = 1.15; ring.add(new THREE.Mesh(new THREE.TorusGeometry(2.45, 0.03, 10, 120), accMat));
     const moon = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 12), paleMat); moon.position.x = 2.45; ring.add(moon); g.add(ring); g.userData.ring = ring;
-    [0.35, 0.62, 0.9].forEach((h, i) => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.1, h, 4, 12), accMat); m.position.set(-0.32 + i * 0.32, 1.3 + h / 2, 0); g.add(m); });
+    g.userData.parts = [0.35, 0.62, 0.9].map((h, i) => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.1, h, 4, 12), accMat); m.position.set(-0.32 + i * 0.32, 1.3 + h / 2, 0); g.add(m); return m; });
     acc.analyst = g; }
   for (const k in acc) { acc[k].scale.setScalar(0.0001); acc[k].userData.s = 0; acc[k].userData.v = 0; body.add(acc[k]); }
   const glow = new THREE.Mesh(new THREE.PlaneGeometry(7.4, 2.6), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, opacity: 0, map: (() => {
@@ -151,31 +152,53 @@ function start() {
   root.classList.add('mascot'); document.body.appendChild(canvas);
   const chip = document.createElement('p'); chip.className = 'agent-chip'; chip.setAttribute('aria-hidden', 'true'); document.body.appendChild(chip);
   const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'agent-btn'; document.body.appendChild(btn);
-  const say = stage && stage.querySelector('.agent-say'), picks = stage ? [...stage.querySelectorAll('[data-form]')] : [];
+  const say = stage && stage.querySelector('.agent-say'), picks = [...document.querySelectorAll('[data-form]')];
   const zones = [...document.querySelectorAll('[data-agent]')];
 
   let form = 'guide', pinned = false, zone = null;
-  const st = { x: 0, y: 0, w: 100, yaw: 0, pitch: 0, spin: 0, spinTo: 0, hop: 0, hopV: 0, squash: 0, squashV: 0, nod: 0, wink: -1, blinkAt: 2, flash: 0, ringBoost: 0, scrib: 0, joy: 0, h: 1 };
+  const st = { x: 0, y: 0, w: 100, yaw: 0, pitch: 0, spin: 0, spinTo: 0, hop: 0, hopV: 0, squash: 0, squashV: 0, nod: 0, wink: -1, blinkAt: 2, flash: 0, ringBoost: 0, scrib: 0, joy: 0, h: 1,
+    wave: 0, cheer: 0, present: 0, build: 0, wide: 0, sleep: 0, near: 0, tilt: 0, tiltTo: 0, tiltUntil: 0, glance: -1, idleAt: 6, n: 0, last: performance.now(), tipped: false };
+  // any sign of life from the visitor: it wakes up if it had dozed off
+  const touch = () => { if (st.sleep > 0.6 && !calm) { st.wide = 1; st.hopV += 4; } st.last = performance.now(); };
   const speak = (name, line) => { const html = `<b>${name}</b><span>${line}</span>`; chip.innerHTML = html; if (say) say.innerHTML = html; btn.setAttribute('aria-label', `${name}, an illustration of an ASAP agent. Activate to see it move.`); };
   const setForm = (f, line) => {
-    if (f !== form) { form = f; if (!calm) { st.spinTo += Math.PI * 2; st.squashV -= 5; } }
+    if (f !== form) { form = f; st.present = 1; if (!calm) { st.spinTo += Math.PI * 2; st.squashV -= 5; } }
     picks.forEach(p => p.setAttribute('aria-pressed', String(p.dataset.form === form)));
     speak(FORMS[form].name, line || LINES[form]);
   };
   const LINES = { guide: 'I stay with you down the page. Click me.', architect: 'I shape your tables. Every write waits for your approval.', writer: 'I draft pages next to the work they describe.', analyst: 'I read across your tools and show what I found.' };
+  // each agent has a few moves of its own; a click plays the next one
   const MOVES = {
-    guide() { st.hopV += 9; st.wink = 0; },
-    architect() { st.hopV += 6; for (let i = 1; i <= 3; i++) setTimeout(() => { st.squashV -= 2.5; }, i * 160); },
-    writer() { st.nod = 1; st.scrib = 1; },
-    analyst() { st.hopV += 5; st.ringBoost = 1; },
+    guide: [
+      () => { st.hopV += 9; st.wink = 0; st.wave = 1; },                                  // hop, wink and wave
+      () => { st.spinTo += Math.PI * 2; st.cheer = 1; },                                  // a turn with both hands up
+      () => { st.glance = 0; st.joy = 0.25; st.hopV += 3; st.present = 1; } ],            // look around, then show the way
+    architect: [
+      () => { st.build = 1; st.nod = 0.6; st.joy = 0.25; },                               // take the tables apart and stack them again
+      () => { st.hopV += 6; st.cheer = 1; for (let i = 1; i <= 3; i++) setTimeout(() => { st.squashV -= 2.5; }, i * 160); },
+      () => { for (let i = 0; i < 4; i++) setTimeout(() => { st.spinTo += Math.PI / 2; st.squashV -= 2; }, i * 170); st.joy = 0.25; } ],   // check all four sides
+    writer: [
+      () => { st.nod = 1; st.scrib = 1; st.build = 1; st.joy = 0.25; },                   // write the three lines again
+      () => { st.hopV += 5; st.wave = 1; st.scrib = 1; },
+      () => { st.tiltTo = 0.2; st.tiltUntil = performance.now() / 1000 + 1.3; st.wide = 0.9; st.joy = 0.25; st.present = 1; } ],            // an idea
+    analyst: [
+      () => { st.build = 1; st.ringBoost = 1; st.glance = 0; st.joy = 0.25; },            // read left to right, redraw the chart
+      () => { st.spinTo += Math.PI * 2; st.ringBoost = 1; st.cheer = 1; },
+      () => { st.hopV += 5; st.ringBoost = 0.6; st.present = 1; } ],
   };
-  const move = () => { st.flash = 1; st.joy = 1; if (!calm) MOVES[form](); };
+  const move = () => { touch(); st.flash = 1; st.joy = 1; if (!calm) { const m = MOVES[form]; m[st.n++ % m.length](); } };
   btn.addEventListener('click', move);
-  picks.forEach(p => p.addEventListener('click', () => { pinned = true; setForm(p.dataset.form); move(); }));
+  picks.forEach(p => { p.addEventListener('click', () => { pinned = true; setForm(p.dataset.form); move(); });
+    p.addEventListener('pointerenter', () => { pinned = true; setForm(p.dataset.form); }); p.addEventListener('focus', () => { pinned = true; setForm(p.dataset.form); }); });
+  // small courtesies: a wave on arrival, a word when the command bar opens, a cheer when the early-access form is sent
+  if (!calm) setTimeout(() => { st.wave = 1; st.joy = 0.9; }, 1200);
+  const pal = document.querySelector('.pal'); if (pal) new MutationObserver(() => { if (!pal.hidden) { touch(); speak(FORMS[form].name, 'Type a place. I will take you there.'); st.present = 1; st.wide = 0.6; } else speak(FORMS[form].name, (zone && zone.dataset.say) || LINES[form]); }).observe(pal, { attributes: true, attributeFilter: ['hidden'] });
+  const em = document.getElementById('em'); if (em) { em.addEventListener('focus', () => { touch(); st.wide = 0.8; st.near = 1; }); if (em.form) em.form.addEventListener('submit', () => { st.joy = 1; st.cheer = 1; st.hopV += calm ? 0 : 7; }); }
+  ['keydown', 'scroll', 'pointerdown'].forEach(n => addEventListener(n, touch, { passive: true }));
   const board = document.getElementById('board'); if (board) board.addEventListener('asap:shortcut', () => { st.hopV += calm ? 0 : 5; st.flash = 1; st.joy = 1; });
 
   const ptr = { x: innerWidth / 2, y: innerHeight / 2, on: false };
-  addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; }, { passive: true });
+  addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; touch(); }, { passive: true });
   let W = 0, H = 0, buf = 0, lastScroll = scrollY, lean = 0;
   const size = () => { W = innerWidth; H = innerHeight; };
   // the drawing surface is a square around the character; it is re-allocated only when the character changes size by a good step
@@ -187,6 +210,27 @@ function start() {
   const probe = { n: 0, ms: 0 }; let last = performance.now(), dead = false, first = true;
   canvas.addEventListener('webglcontextlost', () => bail());
   const bail = () => { dead = true; canvas.remove(); chip.remove(); btn.remove(); renderer.dispose(); renderer.forceContextLoss(); fail(); };
+
+  const paint = flash => {
+    shellMat.color.copy(cur.shell); shellMat.roughness = cur.rough; shellMat.metalness = cur.metal; trimMat.color.copy(cur.trim); browMat.color.copy(cur.trim); inkMat.color.copy(cur.ink);
+    irisMat.color.copy(cur.iris).lerp(C(0xffffff), flash * 0.45); bridgeMat.emissive.copy(cur.bridge); bridgeMat.emissiveIntensity = 1.5 + flash * 3;
+  };
+  const wear = (f, k) => { const F = FORMS[f]; for (const n of ['e', 'sy', 'brow', 'rough', 'metal']) cur[n] = lerp(cur[n], F[n], k); for (const n of ['shell', 'trim', 'ink', 'iris', 'bridge']) cur[n].lerp(C(F[n]), k); };
+  const reshape = () => { shape(headGeo, cur.e); for (const [o, x, y, l] of stuck) stick(o, x, y, l); };
+  // portraits for the team cards: each agent is drawn once into the card's image, so the page shows the whole team at rest
+  const shots = [...document.querySelectorAll('img[data-portrait]')];
+  if (shots.length) { try {
+    renderer.setPixelRatio(1); renderer.setSize(400, 400, false); cam.fov = 17.5; cam.updateProjectionMatrix();
+    hands.forEach(m => m.position.set(m.userData.sd * 1.14, -1.2, 0.55)); body.rotation.set(0.05, -0.3, 0); lower.rotation.set(-0.03, 0.18, 0);
+    for (const im of shots) { const f = im.dataset.portrait; if (!FORMS[f]) continue;
+      wear(f, 1); reshape(); paint(0);
+      for (const n in acc) { acc[n].scale.setScalar(n === f ? 1 : 0.0001); acc[n].visible = n === f; }
+      antenna.scale.setScalar(f === 'guide' ? 1 : 0.001);
+      eyes.forEach(ey => { ey.open.scale.set(1, cur.sy, 1); ey.look.position.set(0.05, 0.02, 0.012); ey.brow.rotation.z = Math.PI / 2 + ey.sd * cur.brow; });
+      renderer.render(scene, cam); im.src = canvas.toDataURL('image/png'); im.hidden = false; }
+  } catch (e) {}
+    wear('guide', 1); for (const n in acc) { acc[n].scale.setScalar(0.0001); acc[n].visible = false; } antenna.scale.setScalar(1);
+    cam.fov = FOV; cam.updateProjectionMatrix(); renderer.setPixelRatio(pr); buf = 0; body.rotation.set(0, 0, 0); lower.rotation.set(0, 0, 0); }
 
   function frame(now) {
     if (dead) return; requestAnimationFrame(frame);
@@ -210,48 +254,65 @@ function start() {
     if (z !== zone) { zone = z; if (z && (!pinned || z.dataset.agent !== 'guide' || h < 0.5)) { if (h < 0.5) pinned = false; if (!pinned) setForm(z.dataset.agent, z.dataset.say); } }
 
     // ease every number of the body towards the current form
-    const F = FORMS[form], q = calm ? 1 : Math.min(1, dt * 5);
-    const e0 = cur.e; cur.e = lerp(cur.e, F.e, q); cur.sy = lerp(cur.sy, F.sy, q); cur.rough = lerp(cur.rough, F.rough, q); cur.metal = lerp(cur.metal, F.metal, q);
-    cur.brow = lerp(cur.brow, F.brow, q); cur.shell.lerp(C(F.shell), q); cur.trim.lerp(C(F.trim), q); cur.ink.lerp(C(F.ink), q); cur.iris.lerp(C(F.iris), q); cur.bridge.lerp(C(F.bridge), q);
-    if (Math.abs(cur.e - e0) > 0.0005 || !probe.shaped) { probe.shaped = true; shape(headGeo, cur.e); for (const [o, x, y, l] of stuck) stick(o, x, y, l); }
-    shellMat.color.copy(cur.shell); shellMat.roughness = cur.rough; shellMat.metalness = cur.metal; trimMat.color.copy(cur.trim); browMat.color.copy(cur.trim); inkMat.color.copy(cur.ink); irisMat.color.copy(cur.iris).lerp(C(0xffffff), st.flash * 0.45);
-    bridgeMat.emissive.copy(cur.bridge); bridgeMat.emissiveIntensity = 1.5 + st.flash * 3;
+    const q = calm ? 1 : Math.min(1, dt * 5), e0 = cur.e; wear(form, q);
+    if (Math.abs(cur.e - e0) > 0.0005 || !probe.shaped) { probe.shaped = true; reshape(); }
+    paint(st.flash);
     for (const n in acc) { const a = acc[n].userData, target = n === form ? 1 : 0;
       if (calm) a.s = target; else { a.v += (-(a.s - target) * 160 - a.v * 15) * dt; a.s += a.v * dt; }
       acc[n].scale.setScalar(Math.max(0.0001, a.s)); acc[n].visible = a.s > 0.01; }
 
     // movement: float, look at the pointer, lean with the scroll, and the springs behind hop / squash / spin
     const sv = (scrollY - lastScroll) / Math.max(dt, 0.001); lastScroll = scrollY; lean = lerp(lean, clamp(sv / 2500, -0.5, 0.5), Math.min(1, dt * 6));
-    const lx = ptr.on ? clamp((ptr.x - st.x) / (W * 0.5), -1, 1) : 0, ly = ptr.on ? clamp((ptr.y - st.y) / (H * 0.5), -1, 1) : 0;
+    // mood: dozes off when nobody is there, perks up when the pointer comes close, does small things on its own while it waits
+    const idle = (now - st.last) / 1000, d = Math.hypot(ptr.x - st.x, ptr.y - st.y);
+    st.sleep = lerp(st.sleep, !calm && idle > 40 ? 1 : 0, Math.min(1, dt * 2)); st.near = lerp(st.near, ptr.on && d < st.w * 0.8 ? 1 : 0, Math.min(1, dt * 6));
+    if (!st.tipped && idle > 18 && idle < 40 && !document.hidden) { st.tipped = true; speak(FORMS[form].name, 'Looking for something? Press Ctrl K and type it.'); st.present = 1; }
+    if (!calm && st.sleep < 0.3 && idle > 3 && t > st.idleAt) { st.idleAt = t + 4 + Math.random() * 5; const r = Math.random();
+      if (r < 0.3) st.glance = 0; else if (r < 0.55) { st.tiltTo = (Math.random() < 0.5 ? -1 : 1) * 0.17; st.tiltUntil = t + 1.6; } else if (r < 0.75) st.hopV += 3; else st.blinkAt = t + 0.12; }
+    if (st.glance >= 0) { st.glance += dt; if (st.glance > 1.6) st.glance = -1; }
+    if (t > st.tiltUntil) st.tiltTo = 0; st.tilt = lerp(st.tilt, st.tiltTo, Math.min(1, dt * 6));
+    const px = ptr.on ? clamp((ptr.x - st.x) / (W * 0.5), -1, 1) : 0, py = ptr.on ? clamp((ptr.y - st.y) / (H * 0.5), -1, 1) : 0;
+    const lx = st.glance >= 0 ? Math.sin(st.glance / 1.6 * Math.PI * 2) * 0.9 : px * (1 - st.sleep), ly = lerp(st.glance >= 0 ? -0.1 : py, 0.7, st.sleep);
     if (!calm) {
-      st.yaw = lerp(st.yaw, lx * 0.55, Math.min(1, dt * 5)); st.pitch = lerp(st.pitch, ly * 0.32 + lean, Math.min(1, dt * 5));
+      st.yaw = lerp(st.yaw, lx * 0.55, Math.min(1, dt * 5)); st.pitch = lerp(st.pitch, ly * 0.32 + lean + st.sleep * 0.1, Math.min(1, dt * 5));
       st.spin = lerp(st.spin, st.spinTo, Math.min(1, dt * (form === 'architect' ? 14 : 5)));
       st.hopV += (-st.hop * 190 - st.hopV * 9) * dt; st.hop += st.hopV * dt;
       st.squashV += (-st.squash * 240 - st.squashV * 13) * dt; st.squash += st.squashV * dt;
     }
     st.flash = Math.max(0, st.flash - dt * 2.2); st.joy = Math.max(0, st.joy - dt * 0.75); st.ringBoost = Math.max(0, st.ringBoost - dt * 0.7);
+    st.wave = Math.max(0, st.wave - dt * 0.8); st.cheer = Math.max(0, st.cheer - dt * 0.8); st.present = Math.max(0, st.present - dt * 0.45); st.build = Math.max(0, st.build - dt * 0.7); st.wide = Math.max(0, st.wide - dt * 1.1);
     let nod = 0; if (st.nod > 0) { st.nod = Math.max(0, st.nod - dt * 0.9); nod = Math.sin((1 - st.nod) * Math.PI * 4) * 0.35 * st.nod; }
     if (st.scrib > 0) st.scrib = Math.max(0, st.scrib - dt * 0.8);
-    const bob = calm ? 0 : Math.sin(t * 1.5) * 0.09, side = st.w * BOX;
+    const bob = calm ? 0 : Math.sin(t * (1.5 - st.sleep * 0.7)) * 0.09, side = st.w * BOX;
     fit(side); canvas.style.transform = `translate(${(st.x - side / 2).toFixed(1)}px, ${(st.y - side / 2).toFixed(1)}px)`;
-    bot.position.y = bob + st.hop * 0.4;
-    body.rotation.set(st.pitch + nod, st.yaw + st.spin, calm ? 0 : Math.sin(t * 0.9) * 0.03 - lean * 0.2);
+    bot.position.y = bob + st.hop * 0.4; bot.scale.setScalar(1 + st.near * 0.05);
+    const roll = calm ? 0 : Math.sin(t * 0.9) * 0.03 - lean * 0.2 + st.tilt;
+    body.rotation.set(st.pitch + nod, st.yaw + st.spin, roll); lower.rotation.set(-(st.pitch + nod) * 0.7, -st.yaw * 0.55, -roll * 0.8);   // the head leads, the torso stays level
     body.scale.set(1 - st.squash * 0.5, 1 + st.squash, 1 - st.squash * 0.5);
-    // eyes: follow the pointer, blink now and then, wink on a hop
+    // eyes: follow the pointer, blink now and then, wink on a hop, open wide when surprised, droop when dozing
     if (t > st.blinkAt) st.blinkAt = t + 2.5 + Math.random() * 3.5;
     const blink = !calm && st.blinkAt - t < 0.13 ? 0.08 : 1; if (st.wink >= 0) { st.wink += dt; if (st.wink > 0.35) st.wink = -1; }
-    const glad = st.joy > 0.3;
+    const glad = st.joy > 0.3, big = 1 + st.wide * 0.13 + st.near * 0.06;
     eyes.forEach((ey, i) => {
-      ey.open.scale.y = cur.sy; ey.iris.position.set(lx * 0.05, -ly * 0.04, 0); ey.look.position.x = lx * 0.13; ey.look.position.y = -ly * 0.1;
-      const want = st.wink >= 0 && i === 1 ? 0.08 : blink; ey.lid = lerp(ey.lid, want, Math.min(1, dt * 30)); ey.open.scale.y *= ey.lid;
+      ey.iris.position.set(lx * 0.05, -ly * 0.04, 0); ey.look.position.x = lx * 0.13; ey.look.position.y = -ly * 0.1;
+      const want = (st.wink >= 0 && i === 1 ? 0.08 : blink) * (1 - st.sleep * 0.7); ey.lid = lerp(ey.lid, want, Math.min(1, dt * 30)); ey.open.scale.set(big, cur.sy * ey.lid * big, 1);
       ey.open.visible = !glad; ey.glad.visible = glad;
-      ey.brow.rotation.z = Math.PI / 2 + ey.sd * (cur.brow - st.joy * 0.22); ey.brow.position.y = 0.8 + st.joy * 0.09 + (ey.lid < 0.5 ? -0.04 : 0);
+      ey.brow.rotation.z = Math.PI / 2 + ey.sd * (cur.brow - st.joy * 0.22 - st.near * 0.12 + st.sleep * 0.2); ey.brow.position.y = 0.8 + st.joy * 0.09 + st.wide * 0.1 + st.near * 0.04 + (ey.lid < 0.5 ? -0.04 : 0);
     });
     { const busy = Math.max(acc.architect.userData.s, acc.writer.userData.s, acc.analyst.userData.s);   // the antenna makes room for what an agent carries
-      antenna.scale.setScalar(Math.max(0.001, 1 - clamp(busy, 0, 1))); antenna.rotation.z = calm ? 0 : -st.yaw * 0.25 + Math.sin(t * 2.2) * 0.05 - st.hopV * 0.01;
-      hover.scale.setScalar(calm ? 1 : 1 + Math.sin(t * 5) * 0.06 - st.hop * 0.15); smile.visible = !glad; laugh.visible = glad; laugh.scale.setScalar(0.85 + st.joy * 0.3); cheekMat.opacity = 0.55 + st.joy * 0.4;
-      hands.forEach(m => { const sd = m.userData.sd, wave = calm ? 0 : Math.sin(t * 1.7 + sd) * 0.07, up = sd > 0 ? ease(clamp(st.joy * 1.6, 0, 1)) : 0;
-        m.position.set(sd * (1.14 + st.squash * 0.3 + up * 0.62) + st.yaw * 0.2 + (up && !calm ? Math.sin(t * 16) * 0.09 : 0), -1.2 + wave + up * 1.0 - st.hop * 0.2, 0.55 - Math.abs(st.yaw) * 0.15); }); }
+      antenna.scale.setScalar(Math.max(0.001, 1 - clamp(busy, 0, 1))); antenna.rotation.z = calm ? 0 : -st.yaw * 0.25 + Math.sin(t * 2.2) * 0.05 - st.hopV * 0.01 + st.sleep * 0.5;
+      const oh = st.wide > 0.4 && !glad;
+      hover.scale.setScalar(calm ? 1 : 1 + Math.sin(t * 5) * 0.06 - st.hop * 0.15); smile.visible = !glad && !oh; ooh.visible = oh; laugh.visible = glad; laugh.scale.setScalar(0.85 + st.joy * 0.3);
+      smile.scale.setScalar(1 + st.near * 0.25 - st.sleep * 0.3); cheekMat.opacity = 0.55 + st.joy * 0.4 + st.near * 0.25;
+      // hands: at rest by the body; the right one waves, the left one shows the way, both go up to cheer, both come forward when you come close
+      hands.forEach(m => { const sd = m.userData.sd, sway = calm ? 0 : Math.sin(t * 1.7 + sd) * 0.07, e1 = v => ease(clamp(v * 1.6, 0, 1));
+        const wv = sd > 0 ? e1(st.wave) : 0, pr2 = sd < 0 ? e1(st.present) : 0, ch = e1(st.cheer), nr = st.near;
+        m.position.set(sd * (1.14 + st.squash * 0.3 + wv * 0.62 + pr2 * 0.75 + ch * 0.45 - nr * 0.14) + st.yaw * 0.2 + (wv && !calm ? Math.sin(t * 16) * 0.09 : 0),
+          -1.2 + sway + wv * 1.0 + pr2 * 0.5 + ch * 1.55 + nr * 0.2 - st.sleep * 0.1 - st.hop * 0.2 + (ch && !calm ? Math.sin(t * 18 + sd) * 0.05 : 0), 0.55 - Math.abs(st.yaw) * 0.15 + pr2 * 0.2 + nr * 0.2); }); }
+    // what the agents carry takes part in their moves: tables come apart and stack again, lines are written again, bars grow again
+    { const k = st.build, g = 1 - k, part = i => k > 0 ? clamp(g * 3.6 - i, 0.02, 1) : 1;
+      acc.architect.userData.parts.forEach((m, i) => { m.position.y = i * 0.27 + (k > 0 ? Math.sin(g * Math.PI) * i * 0.32 : 0); m.rotation.y = k > 0 ? g * Math.PI * (i - 1) : 0; });
+      acc.writer.userData.parts.forEach((m, i) => { m.scale.y = part(i); }); acc.analyst.userData.parts.forEach((m, i) => { m.scale.y = part(i); }); }
     acc.architect.rotation.y = t * 0.8; acc.analyst.userData.ring.rotation.z = t * (0.9 + st.ringBoost * 9);
     acc.writer.userData.pen.position.y = 0.1 + Math.sin(t * 30) * 0.12 * st.scrib; acc.writer.userData.pen.position.x = 2.5 + Math.sin(t * 9) * 0.25 * st.scrib;
     glow.material.opacity = 0.5 * h;
