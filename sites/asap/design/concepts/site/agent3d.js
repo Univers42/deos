@@ -42,6 +42,7 @@ function start() {
   const irisMat = new THREE.MeshBasicMaterial({ color: cur.iris.clone(), toneMapped: false });
   const trimMat = new THREE.MeshPhysicalMaterial({ color: cur.trim.clone(), roughness: 0.34, metalness: 0.6, clearcoat: 0.7, clearcoatRoughness: 0.2 });
   const inkMat = new THREE.MeshBasicMaterial({ color: cur.ink.clone(), toneMapped: false });
+  const browMat = new THREE.MeshStandardMaterial({ color: cur.trim.clone(), roughness: 0.5 });
   const bridgeMat = new THREE.MeshStandardMaterial({ color: 0x0a0c14, emissive: cur.bridge.clone(), emissiveIntensity: 1.6, roughness: 0.3 });
   // superellipsoid: exponent 2 is a ball, 5 is a soft cube. One mesh, reshaped in place.
   const baseGeo = new THREE.BoxGeometry(1, 1, 1, 18, 18, 18), dirs = [];
@@ -69,6 +70,8 @@ function start() {
   };
   const on = (o, x, y, lift) => { stuck.push([o, x, y, lift]); body.add(o); return o; };
   const whiteMat = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false });
+  const softMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.32, depthWrite: false, toneMapped: false });
+  const shadeMat = new THREE.MeshBasicMaterial({ color: 0x05070f, transparent: true, opacity: 0.35, depthWrite: false, toneMapped: false });
   const pupilMat = new THREE.MeshBasicMaterial({ color: 0x05070f, toneMapped: false });
   // the two lenses, kept from the glasses: a rim, dark glass, and behind it a lit iris with a big pupil and two shines
   const eyes = [-1, 1].map(sd => {
@@ -79,15 +82,19 @@ function start() {
     const face = new THREE.Group(); face.position.z = 0.23; g.add(face);
     const open = new THREE.Group(); face.add(open);
     const iris = new THREE.Mesh(new THREE.CircleGeometry(0.35, 40), irisMat); open.add(iris);
+    const low = new THREE.Mesh(new THREE.RingGeometry(0.215, 0.315, 32, 1, Math.PI * 1.15, Math.PI * 0.7), softMat); low.position.z = 0.006; iris.add(low);
+    const edge = new THREE.Mesh(new THREE.RingGeometry(0.325, 0.352, 40), shadeMat); edge.position.z = 0.006; iris.add(edge);
+    const glint = new THREE.Mesh(new THREE.TorusGeometry(0.43, 0.014, 6, 20, 0.9), softMat); glint.rotation.z = 1.9; glint.position.z = 0.222; g.add(glint);
     const look = new THREE.Group(); look.position.z = 0.012; open.add(look);
     look.add(new THREE.Mesh(new THREE.CircleGeometry(0.2, 32), pupilMat));
     const s1 = new THREE.Mesh(new THREE.CircleGeometry(0.078, 20), whiteMat); s1.position.set(-0.085, 0.1, 0.012); look.add(s1);
     const s2 = new THREE.Mesh(new THREE.CircleGeometry(0.036, 14), whiteMat); s2.position.set(0.09, -0.085, 0.012); look.add(s2);
     const glad = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.058, 8, 28, Math.PI), irisMat); glad.position.y = -0.08; glad.visible = false; face.add(glad);   // the closed, smiling eye
-    const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.3, 4, 12), inkMat); brow.rotation.z = Math.PI / 2; brow.position.set(-sd * 0.04, 0.76, 0.22); g.add(brow);
+    const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.3, 4, 12), browMat); brow.rotation.z = Math.PI / 2; brow.position.set(-sd * 0.04, 0.8, 0.2); g.add(brow);
     return { g, sd, face, open, iris, look, glad, brow, lid: 1 };
   });
   const nose = on(new THREE.Mesh(new THREE.CapsuleGeometry(0.06, 0.2, 4, 12), trimMat), 0, 0.14, 0.04); nose.geometry.rotateZ(Math.PI / 2);   // the bridge between the lenses
+  on(new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 0.16, 4, 10).rotateZ(Math.PI / 2), bridgeMat), 0, 0.86, 0.005);   // status light on the forehead
   const cheekMat = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, opacity: 0.6, map: (() => {
     const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 2, 32, 32, 31);
     gr.addColorStop(0, 'rgba(255,120,160,1)'); gr.addColorStop(0.55, 'rgba(255,120,160,.7)'); gr.addColorStop(1, 'rgba(255,120,160,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })() });
@@ -105,12 +112,16 @@ function start() {
     const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.2, 32), trimMat); ear.rotation.z = -sd * Math.PI / 2; ear.position.set(sd * (A + 0.02), 0, 0); body.add(ear);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.035, 8, 28), bridgeMat); ring.rotation.y = Math.PI / 2; ring.position.set(sd * (A + 0.13), 0, 0); body.add(ring);
   });
+  let hover;
   // a small body under the big head: neck, rounded torso, a lit badge on the chest
   { const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.42, 0.3, 28), trimMat); neck.position.y = -B - 0.02; body.add(neck);
     const torso = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), shellMat); torso.scale.set(0.84, 0.66, 0.7); torso.position.y = -1.66; body.add(torso);
     const belt = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.03, 8, 28), trimMat); belt.position.set(0, -1.58, 0.69); belt.rotation.x = 0.1; body.add(belt);
+    const seam = new THREE.Mesh(new THREE.TorusGeometry(0.775, 0.016, 6, 56), trimMat); seam.rotation.x = Math.PI / 2; seam.scale.set(1, 0.84, 1); seam.position.y = -1.9; body.add(seam);
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.22, 0.12, 28), trimMat); base.position.y = -2.33; body.add(base);
+    hover = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.028, 8, 40), bridgeMat); hover.rotation.x = Math.PI / 2; hover.position.y = -2.5; body.add(hover);
     const badge = new THREE.Mesh(new THREE.CircleGeometry(0.18, 24), bridgeMat); badge.position.set(0, -1.58, 0.685); badge.rotation.x = 0.1; body.add(badge); }
-  const hands = [-1, 1].map(sd => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.23, 24, 16), shellMat); m.scale.set(0.95, 1.15, 0.95); m.userData.sd = sd; bot.add(m); return m; });
+  const hands = [-1, 1].map(sd => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.23, 24, 16), shellMat); m.scale.set(0.95, 1.15, 0.95); m.userData.sd = sd; const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.03, 6, 24), trimMat); cuff.rotation.x = Math.PI / 2; cuff.position.y = 0.11; m.add(cuff); bot.add(m); return m; });
 
   // ---- what each agent carries: grows out of the body when its form is on ----
   const accMat = new THREE.MeshPhysicalMaterial({ color: 0x8ea2ff, roughness: 0.2, metalness: 0.2, clearcoat: 1, emissive: 0x2340c8, emissiveIntensity: 0.35 });
@@ -154,9 +165,9 @@ function start() {
   const LINES = { guide: 'I stay with you down the page. Click me.', architect: 'I shape your tables. Every write waits for your approval.', writer: 'I draft pages next to the work they describe.', analyst: 'I read across your tools and show what I found.' };
   const MOVES = {
     guide() { st.hopV += 9; st.wink = 0; },
-    architect() { for (let i = 1; i <= 4; i++) setTimeout(() => { st.spinTo += Math.PI / 2; st.squashV -= 2; }, i * 150); },
+    architect() { st.hopV += 6; for (let i = 1; i <= 3; i++) setTimeout(() => { st.squashV -= 2.5; }, i * 160); },
     writer() { st.nod = 1; st.scrib = 1; },
-    analyst() { st.spinTo += Math.PI * 4; st.ringBoost = 1; },
+    analyst() { st.hopV += 5; st.ringBoost = 1; },
   };
   const move = () => { st.flash = 1; st.joy = 1; if (!calm) MOVES[form](); };
   btn.addEventListener('click', move);
@@ -187,7 +198,7 @@ function start() {
     if (raw < 400 && ++probe.n > 6) { probe.ms += raw; if (probe.n === 30) { if (probe.ms / 24 > (soft ? 44 : 30) && pr > 1) { pr = Math.max(1, pr * 0.75); renderer.setPixelRatio(pr); buf = 0; } probe.n = 6; probe.ms = 0; } }
 
     // where on the page it lives: large on its stage in the hero, then it flies to the corner and stays
-    const sr = stage ? stage.getBoundingClientRect() : { top: -1e5, left: 0, width: 0, height: 0 }, dockW = W < 700 ? 76 : 118, m = W < 700 ? 14 : 30;
+    const sr = stage ? stage.getBoundingClientRect() : { top: -1e5, left: 0, width: 0, height: 0 }, dockW = W < 700 ? 68 : 98, m = W < 700 ? 14 : 30;
     const h = ease(clamp((sr.top + sr.height * 0.75) / (H * 0.35), 0, 1)); st.h = h;
     const heroW = Math.min(sr.width * 0.62, 470), tx = lerp(W - m - dockW / 2, sr.left + sr.width / 2, h), ty = lerp(H - m - dockW * 0.42, sr.top + sr.height * 0.44, h), tw = lerp(dockW, heroW, h);
     const k = first || calm ? 1 : Math.min(1, dt * 9); first = false;
@@ -203,7 +214,7 @@ function start() {
     const e0 = cur.e; cur.e = lerp(cur.e, F.e, q); cur.sy = lerp(cur.sy, F.sy, q); cur.rough = lerp(cur.rough, F.rough, q); cur.metal = lerp(cur.metal, F.metal, q);
     cur.brow = lerp(cur.brow, F.brow, q); cur.shell.lerp(C(F.shell), q); cur.trim.lerp(C(F.trim), q); cur.ink.lerp(C(F.ink), q); cur.iris.lerp(C(F.iris), q); cur.bridge.lerp(C(F.bridge), q);
     if (Math.abs(cur.e - e0) > 0.0005 || !probe.shaped) { probe.shaped = true; shape(headGeo, cur.e); for (const [o, x, y, l] of stuck) stick(o, x, y, l); }
-    shellMat.color.copy(cur.shell); shellMat.roughness = cur.rough; shellMat.metalness = cur.metal; trimMat.color.copy(cur.trim); inkMat.color.copy(cur.ink); irisMat.color.copy(cur.iris).lerp(C(0xffffff), st.flash * 0.45);
+    shellMat.color.copy(cur.shell); shellMat.roughness = cur.rough; shellMat.metalness = cur.metal; trimMat.color.copy(cur.trim); browMat.color.copy(cur.trim); inkMat.color.copy(cur.ink); irisMat.color.copy(cur.iris).lerp(C(0xffffff), st.flash * 0.45);
     bridgeMat.emissive.copy(cur.bridge); bridgeMat.emissiveIntensity = 1.5 + st.flash * 3;
     for (const n in acc) { const a = acc[n].userData, target = n === form ? 1 : 0;
       if (calm) a.s = target; else { a.v += (-(a.s - target) * 160 - a.v * 15) * dt; a.s += a.v * dt; }
@@ -234,11 +245,11 @@ function start() {
       ey.open.scale.y = cur.sy; ey.iris.position.set(lx * 0.05, -ly * 0.04, 0); ey.look.position.x = lx * 0.13; ey.look.position.y = -ly * 0.1;
       const want = st.wink >= 0 && i === 1 ? 0.08 : blink; ey.lid = lerp(ey.lid, want, Math.min(1, dt * 30)); ey.open.scale.y *= ey.lid;
       ey.open.visible = !glad; ey.glad.visible = glad;
-      ey.brow.rotation.z = Math.PI / 2 + ey.sd * (cur.brow - st.joy * 0.22); ey.brow.position.y = 0.76 + st.joy * 0.09 + (ey.lid < 0.5 ? -0.04 : 0);
+      ey.brow.rotation.z = Math.PI / 2 + ey.sd * (cur.brow - st.joy * 0.22); ey.brow.position.y = 0.8 + st.joy * 0.09 + (ey.lid < 0.5 ? -0.04 : 0);
     });
     { const busy = Math.max(acc.architect.userData.s, acc.writer.userData.s, acc.analyst.userData.s);   // the antenna makes room for what an agent carries
       antenna.scale.setScalar(Math.max(0.001, 1 - clamp(busy, 0, 1))); antenna.rotation.z = calm ? 0 : -st.yaw * 0.25 + Math.sin(t * 2.2) * 0.05 - st.hopV * 0.01;
-      smile.visible = !glad; laugh.visible = glad; laugh.scale.setScalar(0.85 + st.joy * 0.3); cheekMat.opacity = 0.55 + st.joy * 0.4;
+      hover.scale.setScalar(calm ? 1 : 1 + Math.sin(t * 5) * 0.06 - st.hop * 0.15); smile.visible = !glad; laugh.visible = glad; laugh.scale.setScalar(0.85 + st.joy * 0.3); cheekMat.opacity = 0.55 + st.joy * 0.4;
       hands.forEach(m => { const sd = m.userData.sd, wave = calm ? 0 : Math.sin(t * 1.7 + sd) * 0.07, up = sd > 0 ? ease(clamp(st.joy * 1.6, 0, 1)) : 0;
         m.position.set(sd * (1.14 + st.squash * 0.3 + up * 0.62) + st.yaw * 0.2 + (up && !calm ? Math.sin(t * 16) * 0.09 : 0), -1.2 + wave + up * 1.0 - st.hop * 0.2, 0.55 - Math.abs(st.yaw) * 0.15); }); }
     acc.architect.rotation.y = t * 0.8; acc.analyst.userData.ring.rotation.z = t * (0.9 + st.ringBoost * 9);

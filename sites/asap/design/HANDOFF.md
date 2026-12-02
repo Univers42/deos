@@ -70,3 +70,10 @@ Asked for: cute robots, professional enough to stand for the workspace agents, i
   without a graphics card, and far fewer pixels per frame. Corner size raised to 118 px (76 px on phones).
 - Checked: Firefox and system Chrome at 1440 px, all four agents, idle and happy. No console errors.
 - Not checked: phone width, reduced motion, frame time, real GPU. Brows are faint on the dark-rimmed forms.
+
+Third pass, same night (asked: a little smaller, more detail, still minimal):
+- Corner size 118 → 98 px (68 px on phones).
+- Added: glint on each lens, lighter lower crescent and dark edge in the iris, visible brows, status light on the forehead,
+  seam and hover base with a lit ring under the torso, cuffs on the hands.
+- Architect and Analyst no longer spin on click, so their happy face is seen.
+- Checked in Firefox and system Chrome at 1440 px, no console errors. Phone width and reduced motion still not checked.
