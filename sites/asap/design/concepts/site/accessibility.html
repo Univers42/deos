@@ -6,13 +6,13 @@
 <title>Accessibility — ASAP</title>
 <meta name="description" content="The accessibility statement of the ASAP site: conformance state, measured results, known problems, how to report one and the plan.">
 <link rel="icon" href="../brand/marks/through-line-icon.svg">
-<link rel="stylesheet" href="site.css?v=12020427">
-<link rel="stylesheet" href="sections.css?v=12020427">
-<link rel="stylesheet" href="night.css?v=12020427">
-<link rel="stylesheet" href="nav.css?v=12020427">
-<link rel="stylesheet" href="pages.css?v=12020427">
-<link rel="stylesheet" href="touch.css?v=12020427">
-<link rel="stylesheet" href="a11y.css?v=12020427">
+<link rel="stylesheet" href="site.css?v=12020439">
+<link rel="stylesheet" href="sections.css?v=12020439">
+<link rel="stylesheet" href="night.css?v=12020439">
+<link rel="stylesheet" href="nav.css?v=12020439">
+<link rel="stylesheet" href="pages.css?v=12020439">
+<link rel="stylesheet" href="touch.css?v=12020439">
+<link rel="stylesheet" href="a11y.css?v=12020439">
 <script>(function (d) { d.classList.replace("no-js", "js");
   var m = null; try { m = localStorage.getItem("asap-motion"); } catch (e) {}
   if (m === "off" || (m === null && matchMedia("(prefers-reduced-motion: reduce)").matches)) d.classList.add("still");
@@ -110,7 +110,7 @@
         <h2>What was measured, on all nine pages.</h2>
         <p>Every number comes from a tool run on 2 December 2026, at desktop width (1440 px) and phone width (390 px, and 320 px where stated). Automated tools find only part of the problems; these results are not a conformance rate.</p>
       </div>
-      <div class="tbl"><div class="tbl-scroll">
+      <div class="tbl"><div class="tbl-scroll" tabindex="0" role="region" aria-label="Measured results (scrolls sideways on small screens)">
         <table>
           <caption class="vh">Measured results per check</caption>
           <thead><tr><th scope="col">Check</th><th scope="col">Tool</th><th scope="col">Result</th></tr></thead>
@@ -123,6 +123,8 @@
             <tr><th scope="row">Text contrast on rendered pixels (RGAA 3.2)</th><td>Pixel contrast measurement, 1440, 390 and 320 px</td><td>0 texts below the threshold</td></tr>
             <tr><th scope="row">Keyboard only (RGAA 7.3, 10.7, 12.8, 12.9)</th><td>Tab walk of every page, 12 scripted keyboard scenarios</td><td>Every control reached, no trap, 12 of 12 scenarios pass</td></tr>
             <tr><th scope="row">Reflow at 320 px (RGAA 10.11)</th><td>Width check, every page</td><td>No horizontal scrolling of the page</td></tr>
+            <tr><th scope="row">Nothing moves in “Pause animations” mode (RGAA 13.8)</th><td>Screenshots two seconds apart, three places per page</td><td>0 pixels change on every page</td></tr>
+            <tr><th scope="row">Text spacing, 200 % zoom, styles off (RGAA 10.12, 10.4, 10.2)</th><td>Display-mode checks, every page</td><td>Nothing cut off, no text only in styles</td></tr>
           </tbody>
         </table>
       </div></div>
@@ -142,8 +144,7 @@
       </ul>
       <h3>Known problems</h3>
       <ul>
-        <li>In “Pause animations” mode, the docked agent illustration in the corner of the home page can still change a few pixels (about 100 measured over two seconds). Being checked.</li>
-        <li>In Windows contrast themes (forced colours), two controls of the home page draw too little to be seen: the “Previous cards” arrow and one extension tile at the edge of its row. Being fixed.</li>
+        <li>In Windows contrast themes (forced colours), the extension tile at the edge of a row can draw too little to be seen (home and extensions pages), and the focus ring of the “Read how we test” button measures 2.3:1. Being fixed.</li>
         <li>The product videos are silent screen recordings. Each has a written description of what it shows, next to it, and a version with spoken audio description. These descriptions were written by the team and are not yet reviewed by people who use them.</li>
       </ul>
       <h3>Exemptions</h3>
@@ -227,8 +228,8 @@
   <p class="small">Product images and recordings were captured on 1 December 2026 in the ASAP development deployment, using the Acme demo workspace; the product’s previous name was replaced with ASAP on screen and machine names were anonymised. Check results and timings were measured the same day, with the method beside each number. Counts of files and tests were taken from the public code. Concept page — not yet approved.</p>
 </footer>
 
-<script src="nav.js?v=12020427" defer></script>
-<script src="page.js?v=12020427" defer></script>
-<script src="palette.js?v=12020427" defer></script>
+<script src="nav.js?v=12020439" defer></script>
+<script src="page.js?v=12020439" defer></script>
+<script src="palette.js?v=12020439" defer></script>
 </body>
 </html>

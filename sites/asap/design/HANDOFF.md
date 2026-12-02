@@ -222,12 +222,26 @@ transcripts and audio-described MP4s for all 8 videos (`motion/media/text/`, `*-
 `tools/a11y/tts`), site map page, footer headings, no `b/i/u`, no empty headings/buttons, contrast fixes,
 `scroll-padding` so focus never lands under the header or the docked agent, 320 px header fix.
 
+Final runs (2 Dec 2026, 04:30-04:40, all 9 pages):
+
+- Keyboard walk (`keyboard.mjs`): every tabbable control reached, 0 traps, 0 missing focus ring at 1440, at 390 and in
+  forced colours. Left for review: on index at 390 the shortcut board is half under its own live meter, and the
+  agent button sits under its own drawing (both expected); in forced colours the "Read how we test" focus ring
+  measures 2.3:1 against the glass button.
+- Display modes (`modes.mjs`): no page scroll at 320 px or 200 % zoom, text spacing cuts nothing, CSS-only text 0
+  (architecture layer names moved from ::before into the HTML).
+- Motion: in still mode **0 pixels change** in 2 s on every page (three places each). The docked agent now stops
+  drawing 2.5 s after the last scroll/pointer/key. With motion allowed, only index moves.
+- Fixed in this last pass: skip link above the floating header on phones, focus ring on the statement table's
+  scroll box, forced-colours borders on icon buttons, 320 px header (call to action moves into the menu sheet).
+
 Open, in this order:
-1. Still mode: about 100 pixels still change in 2 s near the docked agent at 1440 px (`modes.mjs` motion meter
-   also shows its render loop running at 60 fps). Stop the agent loop when idle in still mode.
-2. Forced colours: "Previous cards" arrow (when disabled) and one edge tile draw almost nothing. Add borders.
-3. Contrast with motion on (`contrast.mjs --still 0`): 42 low readings on index, mostly text caught mid-fade by the
+1. Forced colours: one marketplace tile per row edge still draws almost nothing (index, extensions). Inspect
+   `out/forced-dark-*.png` from `modes.mjs`.
+2. Contrast with motion on (`contrast.mjs --still 0`): 42 low readings on index, mostly text caught mid-fade by the
    scroll walk. Triage which are real resting states.
-4. Run `modes.mjs` and `keyboard.mjs --forced 1` and `--width 390` on all 9 pages (done on index/product only).
-5. Fill the RGAA grid (template in the harness repo) and test with NVDA+Firefox, JAWS, VoiceOver (macOS, iOS),
-   TalkBack. Publish the accessibility contact address (placeholder on the statement page today).
+3. Fill the RGAA grid (template in the harness repo) and test with NVDA+Firefox, JAWS, VoiceOver (macOS, iOS),
+   TalkBack. Publish the accessibility contact address (placeholder on the statement page today). Then compute the
+   rate and change `A11Y_STATUS` in `build.mjs`.
+
+Harness: github.com/Univers42/agent_qa_accessibility (skill, agent, rules, hooks, MCP config, tools, templates).

@@ -6,13 +6,13 @@
 <title>Developers — ASAP</title>
 <meta name="description" content="Documentation, architecture, test suites and source code for ASAP. More than 140 pages of documentation, public code, and a conformance battery for every data engine.">
 <link rel="icon" href="../brand/marks/through-line-icon.svg">
-<link rel="stylesheet" href="site.css?v=12020427">
-<link rel="stylesheet" href="sections.css?v=12020427">
-<link rel="stylesheet" href="night.css?v=12020427">
-<link rel="stylesheet" href="nav.css?v=12020427">
-<link rel="stylesheet" href="pages.css?v=12020427">
-<link rel="stylesheet" href="touch.css?v=12020427">
-<link rel="stylesheet" href="a11y.css?v=12020427">
+<link rel="stylesheet" href="site.css?v=12020439">
+<link rel="stylesheet" href="sections.css?v=12020439">
+<link rel="stylesheet" href="night.css?v=12020439">
+<link rel="stylesheet" href="nav.css?v=12020439">
+<link rel="stylesheet" href="pages.css?v=12020439">
+<link rel="stylesheet" href="touch.css?v=12020439">
+<link rel="stylesheet" href="a11y.css?v=12020439">
 <script>(function (d) { d.classList.replace("no-js", "js");
   var m = null; try { m = localStorage.getItem("asap-motion"); } catch (e) {}
   if (m === "off" || (m === null && matchMedia("(prefers-reduced-motion: reduce)").matches)) d.classList.add("still");
@@ -127,10 +127,10 @@
         <p>The workspace is a web application. Under it, the platform is divided by job, and each part is written in the language that suits that job.</p>
       </div>
       <ol class="steps plain four" data-reveal>
-        <li data-k="Workspace · TypeScript, React"><h3>The workspace</h3><p>The block editor, database views, messaging, the graph and the agent pane. The whiteboard is Rust compiled to WebAssembly.</p></li>
-        <li data-k="Application · TypeScript"><h3>Application layer</h3><p>Services for permissions, query routing, schema, sessions and storage, and the agent service.</p></li>
-        <li data-k="Data · Rust"><h3>Data layer</h3><p>A router and a pool of adapters, one per engine. Attribute-based access rules are enforced here.</p></li>
-        <li data-k="Control · Go"><h3>Control layer</h3><p>Tenants, provisioning, organisations, teams, authorisation, metering and backup.</p></li>
+        <li><p class="step-k">Workspace · TypeScript, React</p><h3>The workspace</h3><p>The block editor, database views, messaging, the graph and the agent pane. The whiteboard is Rust compiled to WebAssembly.</p></li>
+        <li><p class="step-k">Application · TypeScript</p><h3>Application layer</h3><p>Services for permissions, query routing, schema, sessions and storage, and the agent service.</p></li>
+        <li><p class="step-k">Data · Rust</p><h3>Data layer</h3><p>A router and a pool of adapters, one per engine. Attribute-based access rules are enforced here.</p></li>
+        <li><p class="step-k">Control · Go</p><h3>Control layer</h3><p>Tenants, provisioning, organisations, teams, authorisation, metering and backup.</p></li>
       </ol>
       <div class="note" data-reveal><strong>Where it stands</strong><p>The data layer is being moved from TypeScript to Rust and the move is still in progress. Seven data sources have passed the conformance battery; see <a href="platform.html#engines">the results</a>.</p></div>
     </div>
@@ -196,8 +196,8 @@
   <p class="small">Product images and recordings were captured on 1 December 2026 in the ASAP development deployment, using the Acme demo workspace; the product’s previous name was replaced with ASAP on screen and machine names were anonymised. Check results and timings were measured the same day, with the method beside each number. Counts of files and tests were taken from the public code. Concept page — not yet approved.</p>
 </footer>
 
-<script src="nav.js?v=12020427" defer></script>
-<script src="page.js?v=12020427" defer></script>
-<script src="palette.js?v=12020427" defer></script>
+<script src="nav.js?v=12020439" defer></script>
+<script src="page.js?v=12020439" defer></script>
+<script src="palette.js?v=12020439" defer></script>
 </body>
 </html>
