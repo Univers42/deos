@@ -6,13 +6,13 @@
 <title>Developers — ASAP</title>
 <meta name="description" content="Documentation, architecture, test suites and source code for ASAP. More than 140 pages of documentation, public code, and a conformance battery for every data engine.">
 <link rel="icon" href="../brand/marks/through-line-icon.svg">
-<link rel="stylesheet" href="site.css?v=12020439">
-<link rel="stylesheet" href="sections.css?v=12020439">
-<link rel="stylesheet" href="night.css?v=12020439">
-<link rel="stylesheet" href="nav.css?v=12020439">
-<link rel="stylesheet" href="pages.css?v=12020439">
-<link rel="stylesheet" href="touch.css?v=12020439">
-<link rel="stylesheet" href="a11y.css?v=12020439">
+<link rel="stylesheet" href="site.css?v=12021104">
+<link rel="stylesheet" href="sections.css?v=12021104">
+<link rel="stylesheet" href="night.css?v=12021104">
+<link rel="stylesheet" href="nav.css?v=12021104">
+<link rel="stylesheet" href="pages.css?v=12021104">
+<link rel="stylesheet" href="touch.css?v=12021104">
+<link rel="stylesheet" href="a11y.css?v=12021104">
 <script>(function (d) { d.classList.replace("no-js", "js");
   var m = null; try { m = localStorage.getItem("asap-motion"); } catch (e) {}
   if (m === "off" || (m === null && matchMedia("(prefers-reduced-motion: reduce)").matches)) d.classList.add("still");
@@ -86,7 +86,7 @@
     <p class="eyebrow">Developers</p>
     <h1>Read it, run it, <span class="muted">check it yourself.</span></h1>
     <p class="lead">ASAP is built in the open. The documentation runs to more than 140 pages, the code is public, and the checks behind every “Available” on this site can be run again by anyone.</p>
-    <p class="ctas"><a class="pill" href="https://prismatica-eta.vercel.app/docs/" rel="noopener">Open the documentation ↗</a><a class="pill glass" href="https://github.com/Univers42" rel="noopener">Source on GitHub ↗</a></p>
+    <p class="ctas"><a class="pill" href="https://prismatica-eta.vercel.app/docs/" rel="noopener">Open the documentation <span aria-hidden="true">↗</span></a><a class="pill glass" href="https://github.com/Univers42" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a></p>
   </header>
 
   <nav class="toc" aria-label="On this page"><ul>
@@ -147,7 +147,7 @@
         <li class="card"><div class="big">326</div><h3>Browser test files</h3><p>End-to-end tests for the workspace, written with Playwright.</p></li>
         <li class="card"><div class="big">229</div><h3>Agent service tests</h3><p>Conversations, streamed runs, tool calls and the approval step before a write.</p></li>
         <li class="card"><div class="big">140</div><h3>Control layer test files</h3><p>Tests for the Go services that manage tenants and access.</p></li>
-        <li class="card"><div class="big">76<small>/ 0</small></div><h3>Conformance checks</h3><p>Passed and failed across seven data sources, run on 1 December 2026.</p></li>
+        <li class="card"><div class="big">76<span class="unit">/ 0</span></div><h3>Conformance checks</h3><p>Passed and failed across seven data sources, run on 1 December 2026.</p></li>
       </ul>
       <div class="note" data-reveal><strong>What we ran</strong><p>The first three figures are counts from the public code, read at the versions of 23 and 28 November 2026. We did not run those suites ourselves. The conformance battery we ran ourselves, engine by engine, against real engines in containers (DynamoDB against its local emulator). It checks create, read, update and delete, upsert, atomic batches, aggregates, filtering, transactions and introspection, and it checks honesty: an operation an adapter says it does not support must fail.</p></div>
       <p style="margin-top:22px" data-reveal><a class="more" href="platform.html#engines">Results, engine by engine</a></p>
@@ -162,7 +162,7 @@
         <p>The workspace and the platform are developed in public repositories. Public code shows how the product is built. It is not, by itself, a claim that every part is ready for production; that is what the status labels are for.</p>
       </div>
       <div class="next" data-reveal>
-        <a class="card" href="https://github.com/Univers42" rel="noopener"><span class="tag">GitHub ↗</span><h3>The repositories</h3><p>Workspace, platform and this website.</p></a>
+        <a class="card" href="https://github.com/Univers42" rel="noopener"><span class="tag">GitHub <span aria-hidden="true">↗</span></span><h3>The repositories</h3><p>Workspace, platform and this website.</p></a>
         <a class="card" href="platform.html#access"><span class="tag">Platform</span><h3>Tokens and keys</h3><p>Personal access tokens, SSH and GPG keys.</p></a>
         <a class="card" href="agents.html#mcp"><span class="tag">Agents</span><h3>MCP server</h3><p>Let external AI tools work with your workspace.</p></a>
       </div>
@@ -196,8 +196,8 @@
   <p class="small">Product images and recordings were captured on 1 December 2026 in the ASAP development deployment, using the Acme demo workspace; the product’s previous name was replaced with ASAP on screen and machine names were anonymised. Check results and timings were measured the same day, with the method beside each number. Counts of files and tests were taken from the public code. Concept page — not yet approved.</p>
 </footer>
 
-<script src="nav.js?v=12020439" defer></script>
-<script src="page.js?v=12020439" defer></script>
-<script src="palette.js?v=12020439" defer></script>
+<script src="nav.js?v=12021104" defer></script>
+<script src="page.js?v=12021104" defer></script>
+<script src="palette.js?v=12021104" defer></script>
 </body>
 </html>

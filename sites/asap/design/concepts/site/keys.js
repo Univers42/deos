@@ -127,8 +127,11 @@
   board.addEventListener('blur', () => { board.classList.remove('live'); Object.values(caps).forEach(c => c.classList.remove('down')); if (typeof holdShow === 'function') holdShow(); });
   board.addEventListener('pointerdown', () => { stopDemo(); });
   // No click needed first: with the pointer over the keyboard, shortcuts go to it; they go back to the page when it leaves.
-  let armed = false;
-  board.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && document.activeElement !== board && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { armed = true; board.classList.add('armed'); board.focus({ preventScroll: true }); } });
+  // Never for someone moving through the page with the keyboard: a mouse resting on the board must not pull focus away (RGAA 12.8).
+  let armed = false, byKeys = false;
+  addEventListener('keydown', e => { if (!board.contains(e.target)) byKeys = true; }, true);
+  addEventListener('pointerdown', () => { byKeys = false; }, true);
+  board.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !byKeys && document.activeElement !== board && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { armed = true; board.classList.add('armed'); board.focus({ preventScroll: true }); } });
   board.addEventListener('pointerleave', () => { if (armed) { armed = false; board.blur(); } board.classList.remove('armed'); });
   // Keys can be clicked. A lit key runs its shortcut; a modifier stays held for the next key.
   const codeOfEl = new Map(Object.entries(caps).map(([c, el]) => [el, c])), held = new Set();

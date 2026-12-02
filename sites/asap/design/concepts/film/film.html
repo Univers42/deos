@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ASAP — brand film, animatic</title>
+<!--
+  The ASAP brand film ("One line"), as one deterministic 1920×1080 timeline.
+  - window.film.seek(t) draws the frame at t seconds and resolves once every visible video has seeked: render.mjs steps it.
+  - ?play plays it in real time in a browser, for review (videos may stutter; the rendered MP4 is the reference).
+  - Media in ./media is built by build-media.sh (journey chapters from render-journey.mjs, product clips trimmed to their in-points).
+  Script, shot list and the reasons behind it: ../../notes/brand-film-2026-12-02.md.
+-->
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url("../fonts/schibsted-2.woff2") format("woff2"); font-weight: 400 900; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../fonts/plexmono-2.woff2") format("woff2"); font-weight: 500; }
+:root { --night: #07080A; --ink: #F4F5F7; --ink-2: #9EA5AF; --cobalt: #2340C8; --cobalt-lt: #8EA2FF; --ok: #4FD08A; --dev: #F0B24A;
+  --sans: "Schibsted Grotesk", Arial, sans-serif; --mono: "IBM Plex Mono", monospace; }
+* { box-sizing: border-box; margin: 0; }
+html, body { background: #000; overflow: hidden; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--night); color: var(--ink); font-family: var(--sans); }
+#stage > * { position: absolute; }
+.full { inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+video { opacity: 0; }
+
+/* ---- 1. the noise: windows full of small actions ---- */
+#noise { inset: 0; }
+.win { position: absolute; width: 360px; border-radius: 14px; background: #11141A; box-shadow: 0 0 0 1px rgba(255,255,255,.09), 0 30px 60px -30px rgba(0,0,0,.9);
+  overflow: hidden; will-change: transform, opacity; }
+.win .bar { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; background: #171B22; font: 500 13px/1 var(--mono); color: var(--ink-2); letter-spacing: .02em; }
+.win .bar i { width: 9px; height: 9px; border-radius: 50%; background: #2A2F38; }
+.win .bar b { font-weight: 500; margin-left: 6px; }
+.win .body { padding: 14px; display: grid; gap: 9px; }
+.win .ln { height: 9px; border-radius: 5px; background: #1D222B; }
+.chip { position: absolute; display: flex; align-items: center; gap: 10px; padding: 11px 16px 11px 13px; border-radius: 12px; background: #1A1F29;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.10), 0 18px 40px -20px rgba(0,0,0,.95); font: 500 19px/1.1 var(--sans); white-space: nowrap; will-change: transform, opacity; }
+.chip::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--cobalt-lt); box-shadow: 0 0 10px var(--cobalt-lt); flex: none; }
+
+/* ---- the line ---- */
+#line { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+#beads { inset: 0; }
+.bead { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; box-shadow: 0 0 14px 4px var(--cobalt-lt); }
+
+/* ---- words on screen ---- */
+.super { left: 120px; bottom: 112px; max-width: 1000px; font: 600 54px/1.12 var(--sans); letter-spacing: -.02em; text-wrap: balance; text-shadow: 0 2px 30px rgba(0,0,0,.8); }
+.super .mut { color: var(--ink-2); }
+.kicker { font: 500 16px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cobalt-lt); }
+.status { display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px; border-radius: 999px; font: 500 14px/1 var(--mono); letter-spacing: .08em;
+  text-transform: uppercase; background: rgba(79,208,138,.12); color: var(--ok); }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.status.dev { background: rgba(240,178,74,.13); color: var(--dev); }
+.status .what { color: var(--ink-2); letter-spacing: .04em; }
+.strip { left: 120px; right: 120px; bottom: 52px; display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* ---- the product: one window, copy on the left ---- */
+#product { inset: 0; }
+#product > * { position: absolute; }
+#device { left: 600px; top: 130px; width: 1200px; height: 750px; border-radius: 18px; overflow: hidden; background: #fff;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 60px 120px -40px rgba(0,0,0,1), 0 0 120px -30px rgba(35,64,200,.55); }
+#device video { position: absolute; left: 0; top: 0; width: 1200px; height: 750px; transform-origin: 0 0; }
+#split { left: 600px; top: 130px; width: 1200px; height: 750px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+#split .half { position: relative; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 40px 90px -40px #000; }
+#split video { position: absolute; left: 0; top: 0; width: 1200px; height: 750px; transform-origin: 0 0; }
+#split .status { position: absolute; left: 16px; bottom: 16px; background: rgba(10,12,16,.86); }
+.copy { left: 120px; top: 300px; width: 420px; display: grid; gap: 22px; }
+.copy h2 { font: 650 46px/1.1 var(--sans); letter-spacing: -.02em; text-wrap: balance; }
+.copy p { font: 400 22px/1.4 var(--sans); color: var(--ink-2); text-wrap: pretty; }
+.approve { right: 170px; bottom: 150px; width: 520px; padding: 22px 24px; border-radius: 16px; background: rgba(16,19,25,.96); backdrop-filter: blur(6px);
+  box-shadow: 0 0 0 1px rgba(142,162,255,.35), 0 40px 80px -30px #000; display: grid; gap: 12px; font: 400 19px/1.3 var(--sans); }
+.approve .h { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+.approve .tag { font: 500 12px/1 var(--mono); letter-spacing: .1em; color: var(--ink-2); border: 1px solid rgba(255,255,255,.2); padding: 5px 8px; border-radius: 6px; }
+.approve ul { list-style: none; padding: 0; display: grid; gap: 7px; font: 500 16px/1.2 var(--mono); color: var(--ink-2); }
+.approve del { color: #7a808b; } .approve ins { text-decoration: none; color: var(--cobalt-lt); }
+.approve .act { display: flex; gap: 10px; align-items: center; } .approve .act span:first-child { flex: 1; color: var(--ink-2); font-size: 16px; }
+.btn { padding: 9px 16px; border-radius: 10px; font: 600 16px/1 var(--sans); box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+.btn.go { background: var(--cobalt); box-shadow: none; }
+
+/* ---- speed, statement, end ---- */
+.big { left: 120px; top: 330px; display: grid; gap: 18px; }
+.big .num { font: 700 200px/0.9 var(--sans); letter-spacing: -.04em; }
+.big .num small { font-size: 72px; margin-left: 10px; color: var(--ink-2); }
+.fine { font: 500 16px/1.5 var(--mono); color: var(--ink-2); max-width: 640px; }
+#statement { inset: 0; display: grid; place-content: center; text-align: center; gap: 10px; }
+#statement p { font: 650 92px/1.04 var(--sans); letter-spacing: -.03em; }
+#statement p + p { color: var(--ink-2); }
+#end { left: 846px; width: 960px; bottom: 120px; display: grid; justify-items: center; gap: 16px; text-align: center; }
+#end .kicker { font-size: 26px; }
+#end .url { font: 500 32px/1 var(--mono); color: var(--ink); letter-spacing: .04em; }
+#draft { top: 28px; right: 34px; font: 500 13px/1 var(--mono); letter-spacing: .12em; color: rgba(255,255,255,.38); }
+#black { inset: 0; background: #000; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <video class="full" id="j-open" src="media/j-open.mp4" muted preload="auto"></video>
+  <video class="full" id="j-tools" src="media/j-tools.mp4" muted preload="auto"></video>
+  <video class="full" id="j-speed" src="media/j-speed.mp4" muted preload="auto"></video>
+  <video class="full" id="j-mark" src="media/j-mark.mp4" muted preload="auto"></video>
+
+  <div id="noise"></div>
+  <svg id="line" viewBox="0 0 1920 1080" aria-hidden="true">
+    <defs><filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><feGaussianBlur stdDeviation="7"/></filter></defs>
+    <g id="lineg"><line id="l-glow" x1="0" y1="540" x2="1920" y2="540" stroke="#8EA2FF" stroke-width="10" filter="url(#glow)"/>
+    <line id="l-core" x1="0" y1="540" x2="1920" y2="540" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>
+  </svg>
+  <div id="beads"></div>
+
+  <div id="product">
+    <div id="device">
+      <video id="p-engines" src="media/p-engines.mp4" muted preload="auto"></video>
+      <video id="p-page" src="media/p-page.mp4" muted preload="auto"></video>
+      <video id="p-assistant" src="media/p-assistant.mp4" muted preload="auto"></video>
+      <video id="p-governance" src="media/p-governance.mp4" muted preload="auto"></video>
+    </div>
+    <div id="split">
+      <div class="half"><video id="p-whiteboard" src="media/p-whiteboard.mp4" muted preload="auto"></video><span class="status">Whiteboard · available</span></div>
+      <div class="half"><video id="p-calendar" src="media/p-calendar.mp4" muted preload="auto"></video><span class="status dev">Calendar · in development</span></div>
+    </div>
+    <div class="copy" id="c-engines"><p class="kicker">Your data</p><h2>Read and write where your data already lives.</h2><p>An invoices table in SQL Server and a menu in SQLite, side by side. Nothing copied.</p><span><span class="status">Available</span></span></div>
+    <div class="copy" id="c-page"><p class="kicker">Pages</p><h2>Write the plan next to the numbers.</h2><p>Notes and checklists sit beside the tables they talk about.</p><span><span class="status">Available</span></span></div>
+    <div class="copy" id="c-assistant"><p class="kicker">Agents</p><h2>It proposes. You decide.</h2><p>Built-in agents for databases, documents and analysis. Nothing is saved until a person approves.</p><span><span class="status">Available</span></span></div>
+    <div class="copy" id="c-governance"><p class="kicker">Control</p><h2>Who reaches what, down to a single field.</h2><p>Roles, clearance levels and field masks, with a live test before anyone tries.</p><span><span class="status">Available</span></span></div>
+    <div class="copy" id="c-split"><p class="kicker">Every day</p><h2>The everyday, in one place.</h2><p>Each part carries its real status.</p></div>
+    <div class="approve" id="approve">
+      <div class="h"><span>Analyst proposes 3 changes to Invoices</span><span class="tag">Illustration</span></div>
+      <ul><li>#13 status <del>Open</del> → <ins>Paid</ins></li><li>#14 status <del>Open</del> → <ins>Paid</ins></li><li>#17 due <del>12 Dec</del> → <ins>19 Dec</ins></li></ul>
+      <div class="act"><span>Nothing is saved yet</span><span class="btn">Reject</span><span class="btn go">Approve</span></div>
+    </div>
+  </div>
+
+  <div class="big" id="speed"><p class="kicker">Speed</p><p class="num">12.4<small>ms</small></p>
+    <p class="fine">Median of 25 measured runs, from the first keystroke to search results on screen. One machine, a demo workspace, 1 December 2026.</p></div>
+  <div id="statement"><p>Do the everyday in ASAP.</p><p>Go deep in the tool built for it.</p></div>
+  <div id="end"><p class="kicker">Early access is open</p><p class="url">[ASAP domain]</p></div>
+
+  <p class="super" id="s01">Every day, a company is thousands of small actions.</p>
+  <p class="super" id="s02">A reply. A date. An invoice to check.<br><span class="mut">A record to update — in three places.</span></p>
+  <p class="super" id="s03">Spread across tools that were never made to talk to each other.</p>
+  <p class="super" id="s04">ASAP runs one line through them.</p>
+  <p class="super" id="s05">One place to find, read and act.<br><span class="mut">Connected to your tools, not a copy of them.</span></p>
+  <p class="super" id="s06">Your tools stay where they are.<br><span class="mut">No migration. No replacement.</span></p>
+  <div class="strip" id="tools-status"><span class="status">Databases <span class="what">· available</span></span><span class="status">Your own computers <span class="what">· available</span></span>
+    <span class="status dev">Gmail · Calendar · Drive · Contacts <span class="what">· in development</span></span></div>
+
+  <p id="draft">Draft animatic · scratch voice · v1</p>
+  <div id="black"></div>
+</div>
+<script>
+// ---------- helpers ----------
+const $ = s => document.querySelector(s);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ss = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+const win = (t, a, b, c, d) => Math.min(ss(a, b, t), 1 - ss(c, d, t));      // in a→b, out c→d
+const lerp = (a, b, k) => a + (b - a) * k;
+const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(42);   // seeded: every render is the same film
+
+// ---------- the timeline (seconds). Voice-over starts are in vo.json; these are the pictures. ----------
+const T = { noiseEnd: 17.4, lineIn: 14.4, open: 17.2, tools: 31.4, prod: 38.4, speed: 64.4, statement: 71.6, mark: 77.0, end: 85.2 };
+// [id, film start, film end, fade] — media clips are trimmed so that clip time 0 is the in-point
+const CLIPS = [
+  ['j-open', T.open, T.tools, 0], ['j-tools', T.tools, T.prod + 0.6, 0], ['j-speed', T.speed - 0.6, T.statement, 0.5], ['j-mark', T.mark, T.end, 0],
+  ['p-engines', 38.4, 43.8, 0.4], ['p-page', 43.6, 48.8, 0.4], ['p-assistant', 48.6, 54.8, 0.4], ['p-governance', 54.6, 59.8, 0.4],
+  ['p-whiteboard', 59.6, 64.6, 0.4], ['p-calendar', 59.6, 64.6, 0.4],
+];
+// zoom framing for each product clip, over its time on screen: [scale from, scale to, focus x, focus y] (focus in 0..1 of the 1600×1000 source)
+const FRAME = { 'p-engines': [1.0, 1.12, 0.62, 0.35], 'p-page': [1.9, 2.05, 0.47, 0.44], 'p-assistant': [2.2, 2.45, 0.5, 0.37],
+  'p-governance': [1.45, 1.6, 0.42, 0.32], 'p-whiteboard': [1.3, 1.4, 0.62, 0.5], 'p-calendar': [1.25, 1.35, 0.6, 0.45] };
+const SUPERS = { s01: [0.6, 3.9], s02: [4.2, 10.4], s03: [10.7, 14.0], s04: [14.5, 17.6], s05: [23.8, 29.4], s06: [32.0, 37.6] };
+const COPY = { 'c-engines': [38.6, 43.6], 'c-page': [43.8, 48.6], 'c-assistant': [48.8, 54.6], 'c-governance': [54.8, 59.6], 'c-split': [59.8, 64.6] };
+
+// ---------- 1. the noise ----------
+const TITLES = ['Inbox', 'Calendar', 'Q4 invoices.xlsx', 'CRM · Accounts', 'Chat · #ops', 'Drive · Contracts', 'Tasks', 'Finance DB',
+  'Weekly review.doc', 'Support tickets', 'Stock count', 'HR portal', 'Reports', 'Approvals'];
+const ACTIONS = ['Re: revised quote — Ines', 'Move Thursday’s review?', 'Is invoice #13 paid?', 'Where’s the signed contract?',
+  'Copy Q4 totals into the deck', 'Update the client’s address (3 places)', 'Who can see this file?', 'New stock count from the warehouse',
+  'Approve access for the new analyst', 'Send the launch mail', 'Export → paste → reformat', 'Which version is the latest?',
+  'Chase the three largest open invoices', 'Book the room for Friday', 'Same client, two spellings', 'Reminder: renew the licence'];
+const noise = $('#noise'), wins = [], chips = [];
+TITLES.forEach((title, i) => {
+  const el = document.createElement('div'); el.className = 'win';
+  el.innerHTML = `<div class="bar"><i></i><i></i><i></i><b>${title}</b></div><div class="body">${'<span class="ln"></span>'.repeat(3 + (i % 3))}</div>`;
+  noise.append(el);
+  const col = i % 5, row = Math.floor(i / 5);
+  wins.push({ el, x: 60 + col * 360 + rnd() * 120, y: 70 + row * 300 + rnd() * 120, r: (rnd() - 0.5) * 7, at: 0.3 + i * 0.62 + rnd() * 0.3, dx: rnd() - 0.5, dy: rnd() - 0.5 });
+});
+ACTIONS.forEach((text, i) => {
+  const el = document.createElement('div'); el.className = 'chip'; el.textContent = text; noise.append(el);
+  chips.push({ el, x: 80 + rnd() * 1380, y: 60 + rnd() * 760, at: 1.2 + i * 0.68 + rnd() * 0.25, ph: rnd() * 6.28 });
+});
+const beads = [...Array(16)].map(() => { const b = document.createElement('div'); b.className = 'bead'; $('#beads').append(b); return b; });
+// where the closed eye's line sits in the first frame of j-open (measured on the render): the DOM line lands there
+const EYE = { x1: 1060, x2: 1790, y: 508, cx: 1425 };
+
+function drawNoise(t) {
+  const on = t < T.noiseEnd; noise.style.display = on ? '' : 'none'; $('#beads').style.display = t < T.open + 0.6 ? '' : 'none'; if (!on) { if (t < T.open + 0.6) drawBeads(t, 1); return; }
+  const calm = ss(T.lineIn, T.lineIn + 0.6, t);                 // the line arrives: everything stops
+  const gather = ss(T.lineIn + 0.7, T.lineIn + 2.0, t);          // and slides onto the line
+  const crowd = ss(4, 13, t);                                   // more and more restless before that
+  wins.forEach((w, i) => {
+    const a = ss(w.at, w.at + 0.35, t), j = (1 - calm) * crowd;
+    const jx = Math.sin(t * 9 + i) * 3 * j, jy = Math.cos(t * 7 + i * 2) * 3 * j;
+    const drift = t * 6;
+    const x = lerp(w.x + w.dx * drift + jx, 80 + i * (1760 / TITLES.length), gather), y = lerp(w.y + w.dy * drift + jy, 540 - 90, gather);
+    const sc = lerp(0.92 + 0.08 * a, 0.18, gather);
+    w.el.style.opacity = a * lerp(1, 0.28, calm) * (1 - ss(0.75, 1, gather));
+    w.el.style.transform = `translate(${x}px, ${y}px) rotate(${w.r * (1 - gather)}deg) scale(${sc})`;
+  });
+  chips.forEach((c, i) => {
+    const a = ss(c.at, c.at + 0.25, t), pop = 1 + 0.12 * Math.exp(-(((t - c.at) * 6) ** 2)), j = (1 - calm) * crowd;
+    const x = lerp(c.x + Math.sin(t * 1.3 + c.ph) * 8 + Math.sin(t * 11 + i) * 2 * j, 120 + i * 110, gather);
+    const y = lerp(c.y + Math.cos(t * 1.1 + c.ph) * 6 + Math.cos(t * 13 + i) * 2 * j, 540, gather);
+    c.el.style.opacity = a * lerp(1, 0.5, calm) * (1 - ss(0.6, 0.95, gather));
+    c.el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${pop * lerp(1, 0.3, gather)})`;
+  });
+  drawBeads(t, gather);
+}
+function drawBeads(t, gather) {
+  // beads: one per action, they settle on the line and then slide into the eye's line
+  const toEye = ss(T.noiseEnd - 1.6, T.noiseEnd - 0.2, t);
+  beads.forEach((b, i) => {
+    const bx = lerp(120 + i * 110, lerp(EYE.x1, EYE.x2, i / 15), toEye);
+    b.style.opacity = ss(0.55, 0.9, gather) * (1 - ss(T.open + 0.05, T.open + 0.5, t));
+    b.style.transform = `translate(${bx}px, ${lerp(540, EYE.y, toEye)}px) scale(${1 - 0.5 * toEye})`;
+  });
+}
+
+// ---------- the line ----------
+function drawLine(t) {
+  const g = $('#lineg');
+  // 1: drawn left to right when "ASAP runs one line through them"; shrinks into the closed eye; hands over to the 3D
+  const draw = ss(T.lineIn, T.lineIn + 0.8, t), toEye = ss(T.noiseEnd - 1.6, T.noiseEnd - 0.2, t);
+  let x1 = 0, x2 = 1920 * draw, op = draw * (1 - ss(T.open + 0.4, T.open + 1.0, t)) * (t < T.prod ? 1 : 0);
+  x1 = lerp(x1, EYE.x1, toEye); x2 = lerp(x2, EYE.x2, toEye);
+  // 2: behind the product window, the same line keeps running
+  const prod = win(t, T.prod + 0.2, T.prod + 1.0, T.speed - 0.8, T.speed - 0.2);
+  // 3: under the statement
+  const st = win(t, T.statement + 0.4, T.statement + 1.2, T.mark - 0.4, T.mark);
+  if (prod > 0) { x1 = 0; x2 = 1920; op = prod * 0.9; }
+  if (st > 0) { x1 = 960 - 420 * st; x2 = 960 + 420 * st; op = st; }
+  const y = st > 0 ? 720 : prod > 0 ? 540 : lerp(540, EYE.y, toEye);
+  for (const l of g.children) { l.setAttribute('x1', x1); l.setAttribute('x2', x2); l.setAttribute('y1', y); l.setAttribute('y2', y); }
+  g.style.opacity = op;
+}
+
+// ---------- clips ----------
+const pending = [];
+function drawClips(t) {
+  for (const [id, a, b, f] of CLIPS) {
+    const v = document.getElementById(id), on = t >= a - 0.001 && t < b;
+    v.style.opacity = on ? (f ? win(t, a, a + f, b - f, b) : 1) : 0;
+    if (!on) continue;
+    const ct = Math.min(t - a, (v.duration || 1e9) - 0.02);
+    if (Math.abs(v.currentTime - ct) > 0.001) {
+      // done when the seek has finished AND the new frame has been handed to the compositor (else the shot shows the old one)
+      pending.push(new Promise(r => { let n = 0; const one = () => { if (++n === 2) r(); };
+        v.addEventListener('seeked', one, { once: true }); v.requestVideoFrameCallback(one); setTimeout(r, 4000); }));
+      v.currentTime = ct;
+    }
+    if (id === 'j-open') {   // the eye opens out of the line: an eye-shaped mask grows from it
+      const k = ss(T.open, T.open + 1.5, t);
+      v.style.clipPath = k < 1 ? `ellipse(${lerp(365, 1500, k)}px ${lerp(1.5, 1100, k * k)}px at ${EYE.cx}px ${EYE.y}px)` : 'none';
+    }
+    const fr = FRAME[id];
+    if (fr) {
+      const k = (t - a) / (b - a), s = lerp(fr[0], fr[1], k), box = id.startsWith('p-whiteboard') || id.startsWith('p-calendar') ? [588, 750] : [1200, 750];
+      const vw = 1200 * s, vh = 750 * s;
+      const x = clamp(box[0] / 2 - fr[2] * vw, box[0] - vw, 0), y = clamp(box[1] / 2 - fr[3] * vh, box[1] - vh, 0);
+      v.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+    }
+  }
+  const dev = win(t, T.prod, T.prod + 0.6, 59.4, 59.9), split = win(t, 59.5, 60.0, T.speed - 0.5, T.speed);
+  $('#device').style.opacity = dev; $('#device').style.transform = `translateY(${(1 - ss(T.prod, T.prod + 0.9, t)) * 40}px)`;
+  $('#split').style.opacity = split; $('#split').style.transform = `translateY(${(1 - ss(59.5, 60.3, t)) * 30}px)`;
+}
+
+// ---------- words ----------
+function show(el, o, rise = 18) { el.style.opacity = o; el.style.transform = `translateY(${(1 - o) * rise}px)`; }
+function drawWords(t) {
+  for (const [id, [a, b]] of Object.entries(SUPERS)) show(document.getElementById(id), win(t, a, a + 0.35, b - 0.35, b));
+  for (const [id, [a, b]] of Object.entries(COPY)) show(document.getElementById(id), win(t, a, a + 0.45, b - 0.35, b), 26);
+  show($('#tools-status'), win(t, 33.0, 33.5, 37.8, 38.3), 10);
+  show($('#approve'), win(t, 50.6, 51.1, 54.2, 54.6), 30);
+  show($('#speed'), win(t, 65.6, 66.2, 71.0, 71.5), 24);
+  const st = $('#statement'); st.style.display = t > T.statement - 0.1 && t < T.mark + 0.1 ? '' : 'none';
+  const [p1, p2] = st.children; show(p1, win(t, T.statement + 0.5, T.statement + 1.0, T.mark - 0.5, T.mark), 20); show(p2, win(t, T.statement + 1.9, T.statement + 2.4, T.mark - 0.5, T.mark), 20);
+  show($('#end'), win(t, 79.6, 80.3, 99, 100), 14);
+  $('#black').style.opacity = Math.max(1 - ss(0, 0.5, t), ss(T.end - 0.6, T.end, t));
+  // pure black from the line to the product (the 3D frames are black: the eye's mask must not show an edge), and under the statement
+  const blk = Math.max(ss(T.lineIn, T.lineIn + 0.6, t) * (t < T.prod ? 1 : 0), t > T.statement - 0.2 && t < T.mark ? 1 : 0);
+  $('#stage').style.background = `rgb(${7 * (1 - blk)}, ${8 * (1 - blk)}, ${10 * (1 - blk)})`;
+}
+
+async function seek(t) {
+  pending.length = 0;
+  drawNoise(t); drawLine(t); drawClips(t); drawWords(t);
+  await Promise.all(pending);
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+}
+window.film = { seek, duration: T.end, ready: Promise.all([document.fonts.ready, ...[...document.querySelectorAll('video')].map(v => v.readyState >= 1 ? 0 : new Promise(r => { v.onloadedmetadata = r; v.onerror = r; }))]) };
+
+if (new URLSearchParams(location.search).has('play')) {
+  // review in real time: draws as fast as seeking allows and keeps to the clock
+  window.film.ready.then(() => { const t0 = performance.now(); const loop = async () => { const t = (performance.now() - t0) / 1000; if (t > T.end) return; await seek(t); loop(); }; loop(); });
+} else {
+  const t = +(new URLSearchParams(location.search).get('t') || 0); window.film.ready.then(() => seek(t));
+}
+</script>
+</body>
+</html>

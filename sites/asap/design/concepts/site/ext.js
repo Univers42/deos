@@ -32,7 +32,7 @@
       <div class="mk-cats" role="group" aria-label="Category"></div>
       <label class="mk-find"><span class="vh">Search extensions</span>
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-        <input type="search" title="Search extensions by name, description, category or status" placeholder="Search ${items.length} extensions" autocomplete="off" spellcheck="false"></label>
+        <input type="search" name="extension" title="Search extensions by name, description, category or status" placeholder="Search ${items.length} extensions" autocomplete="off" spellcheck="false"></label>
     </div>
     <div class="mk-sub">
       <div class="mk-sts" role="group" aria-label="Status"></div>
@@ -131,7 +131,7 @@
   const sheet = el('dialog', 'mk-sheet'); sheet.setAttribute('aria-labelledby', 'mk-sheet-name');
   sheet.innerHTML = `<div class="mk-card">
       <button type="button" class="mk-x" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <div class="mk-top"><span class="ic big" aria-hidden="true"></span><div><p class="mk-kind">Extension</p><h3 id="mk-sheet-name">Extension</h3><p class="mk-badge">Status</p></div></div>
+      <div class="mk-top"><span class="ic big" aria-hidden="true"></span><div><p class="mk-kind">Extension</p><h2 id="mk-sheet-name">Extension</h2><p class="mk-badge">Status</p></div></div>
       <p class="mk-desc">Description</p>
       <div class="mk-facts"><div><span>Status</span><p class="mk-why">Status</p></div></div>
       <div class="mk-rel"><p>More in this category</p><div class="mk-rels"></div></div>
@@ -141,7 +141,7 @@
   let cur = 0, list = items, opener = null;
   function fill(it, dir) {
     cur = list.indexOf(it); if (cur < 0) { list = items; cur = it.i; }
-    q('.ic').innerHTML = it.ic; q('.mk-kind').textContent = catName(it.cat); q('h3').textContent = it.name;
+    q('.ic').innerHTML = it.ic; q('.mk-kind').textContent = catName(it.cat); q('#mk-sheet-name').textContent = it.name;
     q('.mk-badge').className = `mk-badge mk-st ${it.st}`; q('.mk-badge').textContent = ST[it.st][0];
     q('.mk-desc').textContent = it.desc; q('.mk-why').textContent = ST[it.st][1];
     const rel = items.filter(o => o.cat === it.cat && o !== it).slice(0, 5);

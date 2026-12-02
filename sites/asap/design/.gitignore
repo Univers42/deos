@@ -4,3 +4,6 @@ reports/evidence/live/
 concepts/captures/
 # Blender output: rebuild with assets/src/infra_scene.py (see its usage line). Web JPEGs live in concepts/site/img.
 assets/renders/
+# Brand film renders: rebuild with concepts/film/build-media.sh and render.mjs
+concepts/film/media/
+concepts/film/out/

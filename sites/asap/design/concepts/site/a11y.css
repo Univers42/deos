@@ -129,6 +129,7 @@ html { scroll-padding-top: 96px; scroll-padding-bottom: 200px; }
   .arr:disabled, .mk-pad:disabled { opacity: 1; color: GrayText; border-color: GrayText; }
   .mk-row, .rail, .bots { -webkit-mask-image: none; mask-image: none; }
   :focus-visible { outline: 3px solid Highlight !important; }
+  .infra { background-image: none; }   /* decorative photo behind text: system colours need a plain ground */
 }
 
 /* 10.2 — the layer names of the architecture steps ("Control · Go"…) lived only in CSS (::before attr()) and
@@ -140,3 +141,30 @@ html { scroll-padding-top: 96px; scroll-padding-bottom: 200px; }
 .skip:focus, .skip:focus-visible { z-index: 1000; }
 /* 10.7 — a table wider than the screen scrolls in its own box; that box takes keyboard focus, so it shows it. */
 .tbl-scroll:focus-visible { outline: 2px solid var(--cobalt-lt); outline-offset: -3px; border-radius: 20px; }   /* inside: .tbl clips overflow */
+
+/* 3.2 — the label of the current chapter (right-hand dots of the introduction) sat straight on the 3D scene and fell
+   to 1.2:1 over bright frames. A dark backing keeps it above 7:1 whatever is drawn behind. */
+.j-rail span { padding: 5px 9px; border-radius: 999px; background: rgba(12, 13, 17, .88); color: var(--on-dark); line-height: 1; }
+/* 3.2 — on phones the hint under the 3D keyboard overlaps the keys (2.5:1). Same backing as above. */
+.board-hint { width: fit-content; max-width: 100%; margin-inline: auto; padding: 5px 12px; border-radius: 14px; background: rgba(12, 13, 17, .88); color: var(--on-dark); }
+/* 3.2 — command bar: the hints, the key legend and the placeholder were #6A6D76 / #7C7F88 on #101116 (3.6:1).
+   --ink-2 keeps 5.4:1 or more on the bar, on the selected row and on the key caps. */
+.pal li .i, .pal-foot, .pal-in input::placeholder { color: var(--ink-2); }
+/* 11.1 / WCAG 3.3.2 — the command field has a visible label: the placeholder disappears as soon as one types. */
+.pal-lab { flex: none; font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--cobalt-lt); }
+/* 6.1 — arrows drawn by CSS are decoration: the empty alternative keeps them out of link names
+   ("Next →" was read "Next right arrow"). Browsers without the syntax drop the line and keep the arrow. */
+.mg-card.go strong::after, .next .card h3::after { content: " →" / ""; }
+.more::after { content: "→" / ""; }
+.more[href^="http"]::after { content: "↗" / ""; }
+/* 3.3 / WCAG 1.4.11 — a text field is found by its edge: the edge must reach 3:1 against what surrounds it.
+   The search fields and the email forms drew a 1 px white line at 10–14 % (1.1:1 on the night ground).
+   #70747E gives 3.2:1 to 4.2:1 on every dark ground these fields sit on (measured: tools/a11y/nontext.mjs). */
+.rfind input, .mk-find input { border-color: #70747E; }
+.ask { box-shadow: inset 0 0 0 1px #70747E; }
+.ask.light { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 0 0 1px #70747E, 0 30px 60px -40px rgba(0, 0, 0, .9); }
+/* 3.2 — measured with the opened states (tools/a11y/contrast.mjs --states 1):
+   search placeholders were 45 % white over the field fill (3.7–4.05:1), now 60 % (5.5:1 or more, focused fill included);
+   the category line of the extension sheet was #7C808B (4.4:1), now --ink-2 (6.5:1 or more). */
+.rfind input::placeholder, .mk-find input::placeholder { color: rgba(236, 238, 245, .6); }
+.mk-kind { color: var(--ink-2); }

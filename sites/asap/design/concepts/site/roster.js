@@ -32,14 +32,14 @@
     </div>
     <div class="rbar">
       <div class="rchips" role="group" aria-label="Show"></div>
-      <label class="rfind"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="vh">Find a robot</span><input type="search" title="Find a robot: type any word from its card" placeholder="Find a robot" autocomplete="off" spellcheck="false"></label>
+      <label class="rfind"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="vh">Find a robot</span><input type="search" name="robot" title="Find a robot: type any word from its card" placeholder="Find a robot" autocomplete="off" spellcheck="false"></label>
     </div>
     <div class="rrail"><button type="button" class="rpad" data-pad="-1" aria-label="Scroll robots back" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
       <button type="button" class="rpad" data-pad="1" aria-label="Scroll robots forward" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div>
     <p class="rnone" hidden>No robot matches. <button type="button">Show all</button></p>`;
   list.before(root);
   const $ = s => root.querySelector(s), rail = $('.rrail'), art = $('.rs-art'), imgs = [...root.querySelectorAll('.rs-img')], info = $('.rs-info'), find = $('.rfind input'), chips = $('.rchips'), none = $('.rnone'), pads = [...root.querySelectorAll('.rpad')];
-  rail.prepend(list); const ind = el('li', 'rind'); ind.setAttribute('aria-hidden', 'true'); list.append(ind);
+  rail.prepend(list);   // the sliding highlight is the list's ::before (CSS), placed through --rind-* variables: no empty <li> (RGAA 8.9)
   team.classList.add('roster-on'); list.removeAttribute('data-reveal'); list.classList.add('in');
   items.forEach(it => { it.b.style.setProperty('--tint', it.tint); it.b.title = it.name + ', ' + it.role; });
 
@@ -49,8 +49,8 @@
   ['all', ...Object.keys(GROUPS).filter(g => count(g)), ...[...new Set(items.map(it => it.group))].filter(g => !GROUPS[g])].forEach(g => {
     const c = el('button', 'rchip', `${g === 'all' ? 'All' : GROUPS[g] || g} <span class="i">${count(g)}</span>`); c.type = 'button'; c.dataset.g = g; c.setAttribute('aria-pressed', String(g === 'all')); chips.append(c); });
 
-  const place = (smooth) => { const it = items[sel]; if (!it || it.li.hidden) { ind.style.opacity = 0; return; }
-    ind.style.opacity = 1; ind.style.transform = `translateX(${it.li.offsetLeft}px)`; ind.style.width = it.li.offsetWidth + 'px';
+  const place = (smooth) => { const it = items[sel]; if (!it || it.li.hidden) { list.style.setProperty('--rind-o', 0); return; }
+    list.style.setProperty('--rind-o', 1); list.style.setProperty('--rind-x', it.li.offsetLeft + 'px'); list.style.setProperty('--rind-w', it.li.offsetWidth + 'px');
     const to = it.li.offsetLeft - (list.clientWidth - it.li.offsetWidth) / 2; list.scrollTo({ left: to, behavior: smooth && !calm ? 'smooth' : 'auto' }); };
   const edges = () => { const max = list.scrollWidth - list.clientWidth; pads[0].hidden = list.scrollLeft < 4; pads[1].hidden = list.scrollLeft > max - 4; rail.classList.toggle('more-l', !pads[0].hidden); rail.classList.toggle('more-r', !pads[1].hidden); };
 

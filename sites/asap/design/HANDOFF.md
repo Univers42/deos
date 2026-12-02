@@ -235,13 +235,48 @@ Final runs (2 Dec 2026, 04:30-04:40, all 9 pages):
 - Fixed in this last pass: skip link above the floating header on phones, focus ring on the statement table's
   scroll box, forced-colours borders on icon buttons, 320 px header (call to action moves into the menu sheet).
 
-Open, in this order:
-1. Forced colours: one marketplace tile per row edge still draws almost nothing (index, extensions). Inspect
-   `out/forced-dark-*.png` from `modes.mjs`.
-2. Contrast with motion on (`contrast.mjs --still 0`): 42 low readings on index, mostly text caught mid-fade by the
-   scroll walk. Triage which are real resting states.
-3. Fill the RGAA grid (template in the harness repo) and test with NVDA+Firefox, JAWS, VoiceOver (macOS, iOS),
-   TalkBack. Publish the accessibility contact address (placeholder on the statement page today). Then compute the
-   rate and change `A11Y_STATUS` in `build.mjs`.
+Those three open items were closed in the second pass below.
+
+### Second pass and RGAA grid (2 Dec 2026, morning)
+
+Grid: `reports/rgaa-audit-2026-12-02.md` and `.csv` (106 criteria × 9 pages, evidence per criterion).
+**74 C, 0 NC, 29 NA, 3 owed (AT): 4.13, 7.1, 7.5**, which can only be confirmed with a screen reader.
+The footer status stays "not compliant (audit in progress)": no rate until NVDA/JAWS + Firefox or VoiceOver +
+Safari has been run. If those pass, the rate is 100 % and `A11Y_STATUS` can say "fully compliant"; any failure
+gives "partially compliant" (≥ 50 %).
+
+New tools (deos `tools/a11y/` and the harness, identical copies):
+- `contrast.mjs --states 1` measures what a visitor opens (menus, tabs, dialogs, players, form errors and
+  confirmations, details, Ctrl+K) and placeholders. It found fails that the page at rest hid.
+- `nontext.mjs` (RGAA 3.3): icon-only controls and form field edges on rendered pixels.
+- `inventory.mjs`: per-page dump for the manual review (alternatives, link names, headings, fields…).
+- `audit.mjs` also collects Chrome DevTools Issues.
+
+Fixed in this pass: command bar hints, key legend and placeholder (3.6:1) and a visible "Go to" label; search
+placeholders (4.05:1); extension sheet category line (4.4:1); search and email field edges (1.1:1 → 4:1);
+forced colours (decorative photo behind text removed, edge tiles); motion-on contrast (backing plates for the
+chapter label and the phone keyboard hint); arrows in link names; empty `<li>` highlight (8.9, Asqatasun);
+`<small>` units; extension sheet heading h3 → h2; the keyboard demo no longer takes focus on hover after keyboard
+use; `name` on three fields (Chrome Issues).
+
+Final runs (2 Dec 2026, 10:00-12:55, all 9 pages, Chrome 149 unless stated):
+- axe / HTML_CodeSniffer / IBM / Nu / JS errors / Chrome Issues: 0 at 1440 and 390, and in Firefox 1440.
+- Contrast: 0 at 1440, 390 and 320 (still), 0 at 1440 with motion, 0 in opened states at 1440 and 390
+  (138 and 93 states: the six header menus, the phone menu, tabs, dialogs, players, details, form messages, Ctrl+K).
+- Non-text contrast: 0 at 1440 and 390 (disabled "scroll back" buttons exempt).
+- Keyboard walk: everything reached, 0 traps, 0 missing or low focus at 1440, 390 and in forced colours. Known,
+  checked: the agent button under its own drawing and the shortcut board under its live meter keep a visible
+  ring (8.3:1); the roster art swipe has button and arrow-key equivalents.
+- Modes: reflow 320, zoom 200 %, text spacing, forced dark/light, no CSS-only text; still mode 0 px change.
+  Also 320×256, 1280×256 and 844×390: no horizontal scroll, fixed bars under 30 % of the height.
+- Lighthouse 13.6.0: 100 on every page, phone and desktop. Asqatasun 6.0.0-rc.6 (audit 4, after the last
+  changes): 0 failed on every page.
+- Keyboard scenario tests (`node --test "tools/a11y/tests/*.test.mjs"`): 12 of 12 pass.
+
+Still open:
+1. Screen-reader tests (NVDA + Firefox, JAWS, VoiceOver macOS/iOS, TalkBack): criteria 4.13, 7.1, 7.5.
+2. The accessibility contact address on the statement page (placeholder today).
+3. Video descriptions reviewed by people who use them.
+4. Optional: a light theme (forced colours light and dark are tested; no light design exists).
 
 Harness: github.com/Univers42/agent_qa_accessibility (skill, agent, rules, hooks, MCP config, tools, templates).
