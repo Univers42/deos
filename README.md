@@ -54,8 +54,8 @@ The phase detail, owners and exit criteria are in [WORKFLOW.md](WORKFLOW.md). Wi
 |---|---|
 | `bin/deos` | CLI shim to `.design-engineering/scripts/deos.ts` (Node runs the TypeScript directly) |
 | `bin/playwright-mcp` | Playwright MCP launcher pinned to the engine's Chromium |
-| `.mcp.json` | MCP servers: playwright, figma, shadcn, context7 |
-| `.claude/` | Claude adapter: `agents/` (9), `skills/` (16), `rules/` (8), `hooks/` (5 files), `settings.json` |
+| `.mcp.json` | MCP servers: playwright, figma, shadcn, magicui, affectui, 21st, context7, huggingface |
+| `.claude/` | Claude adapter: `agents/` (9), `skills/` (18), `rules/` (8), `hooks/` (5 files), `settings.json` |
 | `.design-engineering/scripts/` | the engine: `deos.ts`, `lib/`, `checks/`, `test/`, `fixtures/` |
 | `.design-engineering/knowledge/` | 25 design-intelligence modules, loaded on demand ([INDEX](.design-engineering/knowledge/INDEX.md)) |
 | `.design-engineering/recipes/` | tested motion, depth and 3D code ([INDEX](.design-engineering/recipes/INDEX.md)) |

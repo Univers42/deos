@@ -11,7 +11,7 @@ Latest scorecard: !`ls -t sites/$ARGUMENTS/design/reports/scorecard-*.md 2>/dev/
 Delegate to the **design-engineer**. The specialists step in when a finding is in their domain: tokens go to the visual-designer, motion to the motion-designer, imagery to the asset-director.
 1. Read the review JSON: findings, the `preserve` list, and the verdict.
 2. If the verdict is **pivot**, stop. That decision goes back to the creative-director and the human.
-3. Note the baseline runId. Fix the findings in severity order. If a fix needs a design decision the docs don't contain, ask the owning agent; don't improvise.
+3. Note the baseline runId. Fix the findings in severity order. When a finding asks for a better part (a generic section, a weak effect), go through `/ui-sources` rather than hand-rolling. If a fix needs a design decision the docs don't contain, ask the owning agent; don't improvise.
 4. After each group of fixes:
    - `bin/deos capture <site>`;
    - `bin/deos diff <site> <baselineRun> <newRun> --target <section>`;

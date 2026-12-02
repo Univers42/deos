@@ -8,6 +8,7 @@
   - `/creative-direction`, `/ux-architecture`, `/design-system`, `/asset-production`
   - `/build-website`, `/design-review`, `/responsive-audit`, `/visual-refinement`
   - `/design-loop`, `/ship`, `/figma-bridge`, `/calibrate`
+  - `/ui-sources` (find, vet and port a UI part from the ten curated sources) and `libraries-dev` (vendored Libraries.dev skill)
 - **Agents** are in `.claude/agents/`. Delegate each step to its owner:
   - **core:** creative-director, ux-architect, design-engineer, visual-critic, qa-engineer;
   - **specialists:** visual-designer, motion-designer, asset-director, performance-engineer.
@@ -25,7 +26,7 @@
 - **MCP** (`.mcp.json`):
   - `playwright` drives the live browser for the critic and QA. It's pinned to the engine's Chromium through `bin/playwright-mcp`.
   - `figma` is OAuth; see `/figma-bridge`.
-  - `shadcn` provides registries.
+  - `shadcn` provides registries; `magicui`, `affectui` and `21st` (key: `TWENTY_FIRST_API_KEY`) add their own catalogues. All four serve `/ui-sources`.
   - `context7` provides docs.
 
   Deterministic captures always go through `bin/deos`, not MCP screenshots.

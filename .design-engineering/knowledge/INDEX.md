@@ -66,7 +66,7 @@ Load on demand. Each module follows the same shape: *Why it matters → Principl
 | `react-next.md` | Next.js 16 architecture for marketing and editorial sites, static export, images, fonts |
 | `design-tokens.md` | W3C DTCG and the DEOS token engine (`bin/deos tokens`) |
 | `performance.md` | budgets for art-directed sites: LCP imagery, frame sequences, WebGL |
-| `community-sources.md` | shadcn registries (shortlist with verified licences, deps, trope risk), the registry procedure and `components.json`, drei and post-processing for 3D composition, Poly Haven (CC0 + API terms) fetch-and-self-host, the Figma call budget and ledger, headless Blender and blender-mcp |
+| `community-sources.md` | shadcn registries (shortlist with verified licences, deps, trope risk), affectUI, Libraries.dev, 21st.dev and their MCP servers, porting a React part to a static site, the registry procedure and `components.json`, drei and post-processing for 3D composition, Poly Haven (CC0 + API terms) fetch-and-self-host, the Figma call budget and ledger, headless Blender and blender-mcp |
 
 ### ux/
 | Module | Covers |

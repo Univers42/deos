@@ -31,7 +31,7 @@ Output of `bin/deos doctor` on the reference machine (run during the writing of 
 | recommended | blender | 5.2.2 LTS | local 3D renders, turntables, scenery stills | `sudo snap install blender --classic` or blender.org |
 | recommended | MCP: playwright | declared | live browser for critic and QA | declare it in `.mcp.json` |
 | recommended | Claude adapter | 9 agents, 16 skills, 8 rules | Claude Code integration | present in the repo |
-| optional | MCP: figma, shadcn, context7 | declared | see below | declare in `.mcp.json` |
+| optional | MCP: figma, shadcn, magicui, affectui, 21st, context7 | declared | see below | declare in `.mcp.json` |
 | optional | GPU (`nvidia-smi`) | missing | local image or video generation | not needed: DEOS renders with Blender and procedural scenes without a GPU |
 | optional | env `FAL_KEY`, `REPLICATE_API_TOKEN`, `UNSPLASH_ACCESS_KEY`, `PEXELS_API_KEY` | unset | third-party generators and stock search | export the variable; data leaves the machine |
 
@@ -72,6 +72,9 @@ the site reachable at `appUrl` from `design/state.json` (default `http://localho
 | `playwright` | `bin/playwright-mcp` (stdio) | none beyond `npm ci` and the Chromium install | Launches `@playwright/mcp` headless, isolated, 1440x900, with the engine's Chromium so the live browser and `bin/deos capture` use one browser revision. Output goes to `.design-engineering/reports/mcp`. |
 | `figma` | http, `https://mcp.figma.com/mcp` | in Claude Code: `/mcp`, choose figma, Authenticate (OAuth) | Free tier: 20 calls per month; Dev or Full seat: 200 per day (`research/05-tooling.md`). Some tools upload local UI or code to Figma's cloud. See the `/figma-bridge` skill. |
 | `shadcn` | `npx --yes shadcn@4.23.0 mcp` | none | Component registries. Licences differ per registry; see [TOOLING_GUIDE.md](TOOLING_GUIDE.md). |
+| `magicui` | `npx --yes @magicuidesign/mcp@2.1.1` | none | Magic UI items with source and examples. MIT. |
+| `affectui` | http, `https://www.affectui.com/api/mcp` | none | affectUI search and source. Use the 75 free (MIT) items only; Pro items need a paid token. Queries go to affectui.com. |
+| `21st` | http, `https://21st.dev/api/mcp`, header `x-api-key: ${TWENTY_FIRST_API_KEY:-}` | create a key at https://21st.dev/mcp, then `export TWENTY_FIRST_API_KEY=…` before starting Claude Code | 21st.dev components and logos. Without the key the server fails to connect; nothing else breaks. `get_component` and `generate` are paid. |
 | `context7` | http, `https://mcp.context7.com/mcp` | none | Library docs. The query text is sent to Upstash. Do not put code or secrets in queries. |
 
 `bin/deos doctor` only checks that each server is declared in `.mcp.json`. It does not test that it connects or that

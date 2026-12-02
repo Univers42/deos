@@ -38,6 +38,7 @@
     "@smoothui": "https://smoothui.dev/r/{name}.json",
     "@kokonutui": "https://kokonutui.com/r/{name}.json",
     "@fancy-ui": "https://fancy-ui.rama.app/r/{name}.json",
-    "@eldoraui": "https://eldoraui.site/r/{name}.json"
+    "@eldoraui": "https://eldoraui.site/r/{name}.json",
+    "@affectui": "https://www.affectui.com/r/{name}.json"
   }
 }

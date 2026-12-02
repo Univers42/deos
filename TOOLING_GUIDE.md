@@ -186,29 +186,39 @@ matching file is touched: `components`, `styles`, `motion`, `tokens`, `design-do
 |---|---|---|---|
 | playwright | `visual-critic`, `qa-engineer` (named `mcp__playwright__*` tools in their frontmatter) | hover, focus, menus, motion and resizing a live page | Not for evidence captures: those go through `bin/deos`. |
 | figma | `/figma-bridge` | variables to tokens, frames to specs, fidelity checks, push to Figma | OAuth. Free tier 20 calls per month; cache results under `design/figma/`. |
-| shadcn | design-engineer | component registries | See the licence table below. |
+| shadcn | design-engineer, `/ui-sources` | component registries (every namespace in the root `package.json`) | See the licence table below. |
+| magicui | design-engineer, `/ui-sources` | Magic UI items with source and examples in one call | `@magicuidesign/mcp` 2.1.1, MIT, no key. |
+| affectui | design-engineer, `/ui-sources` | affectUI search and source (`free_only` for the 75 MIT items) | HTTP, no key for free items; Pro items need a paid token: never fetch them. |
+| 21st | design-engineer, `/ui-sources` | 21st.dev community components and logos | HTTP; needs `TWENTY_FIRST_API_KEY` in the environment (without it the server fails to connect, harmlessly). `get_component` and `generate` are paid. |
 | context7 | any builder | current library docs | Queries go to Upstash. |
 
+The shadcn, magicui, affectui and 21st servers, plus the vendored `libraries-dev` skill, serve the `/ui-sources`
+skill: the ten UI sources, the licence, accessibility, motion and privacy gates, and the port to static sites. Queries
+to affectui and 21st leave the machine: describe the UI, never the client.
+
 Registry licences. First recorded in `research/07-creator-forensics.md` §6 (2026-11-08), re-verified from each
-licence file on the fetch date shown. Re-check before use. Uses, dependencies and trope risk are in
+licence file on the fetch date shown (the ten `/ui-sources` sources were re-checked on 2026-12-02, all unchanged). Re-check before use. Uses, dependencies and trope risk are in
 `.design-engineering/knowledge/engineering/community-sources.md`.
 
 | Registry | Licence as recorded | Fetched | Source |
 |---|---|---|---|
-| @magicui | MIT | 2026-11-16 | https://github.com/magicuidesign/magicui/blob/main/LICENSE.md |
-| @aceternity | custom "Aceternity licence": unlimited end products for yourself or clients; no redistributing the source, no marketplace resale, no templates for sale | 2026-11-16 | https://ui.aceternity.com/licence |
-| @react-bits | MIT + Commons Clause: use in apps and sites allowed; no selling, sublicensing or redistributing the components (nor the tools, sounds or exports as packs) | 2026-11-16 | https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md |
-| @motion-primitives | MIT | 2026-11-16 | https://github.com/ibelick/motion-primitives/blob/main/LICENCE.md |
+| @magicui | MIT | 2026-12-02 | https://github.com/magicuidesign/magicui/blob/main/LICENSE.md |
+| @aceternity | custom "Aceternity licence": unlimited end products for yourself or clients; no redistributing the source, no marketplace resale, no templates for sale | 2026-12-02 | https://ui.aceternity.com/licence |
+| @react-bits | MIT + Commons Clause: use in apps and sites allowed; no selling, sublicensing or redistributing the components (nor the tools, sounds or exports as packs) | 2026-12-02 | https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md |
+| @motion-primitives | MIT | 2026-12-02 | https://github.com/ibelick/motion-primitives/blob/main/LICENCE.md |
 | @threecn | MIT | 2026-11-16 | https://github.com/ln-dev7/threecn/blob/master/LICENSE |
 | @3d-viewer | MIT (GitHub licence field) | 2026-11-16 | https://github.com/michidk/shadcn-3d-viewer |
 | @skiper-ui | **not cleared**: no component licence found; the site ToS reserves all rights and forbids copying material | 2026-11-16 | https://skiper-ui.com/docs/terms-of-service |
-| @cult-ui | MIT | 2026-11-16 | https://github.com/nolly-studio/cult-ui/blob/main/LICENSE.md |
-| @animate-ui | MIT + Commons Clause: no selling or redistributing the components in their original form | 2026-11-16 | https://github.com/imskyleen/animate-ui/blob/main/LICENSE.md |
+| @cult-ui | MIT | 2026-12-02 | https://github.com/nolly-studio/cult-ui/blob/main/LICENSE.md |
+| @animate-ui | MIT + Commons Clause: no selling or redistributing the components in their original form | 2026-12-02 | https://github.com/imskyleen/animate-ui/blob/main/LICENSE.md |
 | @smoothui | MIT | 2026-11-16 | https://github.com/educlopez/smoothui/blob/main/LICENSE |
 | @kokonutui | MIT | 2026-11-16 | https://github.com/kokonut-labs/kokonutui/blob/main/LICENSE |
 | @fancy-ui | MIT (some item names match @aceternity/@magicui items; provenance UNVERIFIED) | 2026-11-16 | https://github.com/RamaHerbin/fancy-ui/blob/main/LICENSE |
 | @eldoraui | MIT | 2026-11-16 | https://github.com/karthikmudunuri/eldoraui/blob/main/LICENSE.md |
-| 21st.dev | not in the official index; per-author licences | 2026-11-08 | `research/07` §6 |
+| @affectui | 75 free items MIT (vendor's statement; no public licence file found); 202 Pro items paid, token-gated | 2026-12-02 | https://www.affectui.com/llms.txt |
+| @shadcn | MIT | 2026-12-02 | https://github.com/shadcn-ui/ui/blob/main/LICENSE.md |
+| Libraries.dev (npm, not a registry) | libraries MIT; models under the Libraries.dev Model License (commercial release needs Pro or Business) | 2026-12-02 | https://github.com/Jakubantalik/Libraries.dev/blob/main/LICENSE, https://libraries.dev/llms.txt |
+| 21st.dev | not in the official index; per-author licences; MCP needs a personal key | 2026-12-02 | https://21st.dev/mcp.md |
 
 Registry effects are themselves recognisable "AI landing page" tropes (`research/07` §4 #7). Use them as parts,
 not as the design.

@@ -1,13 +1,13 @@
 ---
 title: Community Sources — shadcn registries, pmndrs, free assets, Figma and Blender
 id: engineering/community-sources
-load_when: pulling a component from a shadcn registry, choosing a drei or post-processing part for a 3D scene, fetching an HDRI / model / texture, reading a Figma Community file, driving Blender, recording a third-party licence, before hand-rolling an effect a registry may already ship
+load_when: pulling a component from a shadcn registry or 21st.dev, using Libraries.dev or affectUI, porting a React part to a static HTML site, choosing a drei or post-processing part for a 3D scene, fetching an HDRI / model / texture, reading a Figma Community file, driving Blender, recording a third-party licence, before hand-rolling an effect a registry may already ship (the /ui-sources skill runs this file)
 rubric: [originality, art_direction, token_adherence, build_quality, performance, imagery, runtime_health]
-sources: [https://ui.shadcn.com/r/registries.json (fetched 2026-11-16, 565 entries), each registry's registry.json (fetched 2026-11-16), licence URLs in the Catalogue (fetched 2026-11-16), shadcn@4.23.0 + @shadcn/registry@0.2.1 in the npx cache (~/.npm/_npx/93e9e41efd303b04), sites/riser/node_modules/@react-three/drei 10.7.9 typings, npm view + npm pack of @react-three/postprocessing 3.2.2 and postprocessing 6.39.6 (2026-11-16), https://polyhaven.com/license, https://github.com/Poly-Haven/Public-API/blob/master/ToS.md, https://polyhaven.com/llms.txt, https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/, https://github.com/ahujasid/mcp-for-blender (README + LICENSE), research/07-creator-forensics.md §4 #7 and §6, docs/superpowers/specs/2026-11-13-deos-3d-composition-design.md D3]
+sources: [https://ui.shadcn.com/r/registries.json (fetched 2026-11-16, 565 entries; re-fetched 2026-12-02, 631 entries), each registry's registry.json (fetched 2026-11-16), licence URLs in the Catalogue (fetched 2026-11-16, the shortlist re-fetched 2026-12-02), https://www.affectui.com/llms.txt and /r/registry.json (2026-12-02), https://libraries.dev/llms.txt and github.com/Jakubantalik/Libraries.dev at 7739409 (2026-12-02), https://21st.dev/mcp.md (2026-12-02), npm view of @magicuidesign/mcp 2.1.1, @21st-dev/cli 1.18.1, border-beam 1.4.1 (2026-12-02), MCP handshakes run 2026-12-02 (shadcn 4.23.0, @magicuidesign/mcp 2.1.1, affectui HTTP, 21st HTTP 401 without key), shadcn@4.23.0 + @shadcn/registry@0.2.1 in the npx cache (~/.npm/_npx/93e9e41efd303b04), sites/riser/node_modules/@react-three/drei 10.7.9 typings, npm view + npm pack of @react-three/postprocessing 3.2.2 and postprocessing 6.39.6 (2026-11-16), https://polyhaven.com/license, https://github.com/Poly-Haven/Public-API/blob/master/ToS.md, https://polyhaven.com/llms.txt, https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/, https://github.com/ahujasid/mcp-for-blender (README + LICENSE), research/07-creator-forensics.md §4 #7 and §6, docs/superpowers/specs/2026-11-13-deos-3d-composition-design.md D3]
 ---
 # Community Sources — shadcn registries, pmndrs, free assets, Figma and Blender
 
-Every licence, count and version below was fetched or run on **2026-11-16** unless dated otherwise. Registries change weekly: re-check the licence URL before you add an item, and re-date the row in `TOOLING_GUIDE.md` when it changes.
+Every licence, count and version below was fetched or run on **2026-11-16** unless dated otherwise. On **2026-12-02** the licences of @magicui, @motion-primitives, @cult-ui, @animate-ui, @react-bits, @aceternity and shadcn/ui were re-fetched (unchanged), the index health re-read, and @affectui, Libraries.dev and 21st.dev added (section A2). Registries change weekly: re-check the licence URL before you add an item, and re-date the row in `TOOLING_GUIDE.md` when it changes.
 
 ## Why it matters
 - The "pro 3D" sites in the creator research are assembled, not hand-rolled: registries, pmndrs helpers, rendered assets (`research/07` §4 #1 and #7). Hand-rolling every effect burns the round budget on parts instead of composition.
@@ -38,12 +38,14 @@ Counts and dependency tallies come from each registry's `registry.json` (URL tem
 | `@threecn` | 28 | `scene-container` (theme-aware canvas), `product-showcase` (pedestal, contact shadows, studio light), `product-viewer`, `crystal` (refraction), `text-3d`, `wave-terrain` (wireframe) | **MIT** [LICENSE](https://github.com/ln-dev7/threecn/blob/master/LICENSE) | three, r3f, drei: all 28 | healthy | **high**: most items (globe, warp-tunnel, dna-helix, metaballs, vortex, cloth, attractors) are the "generic shader demo" anti-pattern. They are parts at best and never the hero; only `scene-container` and `product-showcase` are scaffolds worth reading |
 | `@3d-viewer` | 4 (`model-viewer`, `-core`, `-controls`, `-inspector`) | a product or spec page where the **visitor** inspects a model | **MIT** (GitHub licence field of [michidk/shadcn-3d-viewer](https://github.com/michidk/shadcn-3d-viewer)) | three, r3f, drei, three-stdlib, @base-ui/react, lucide-react | healthy | low, but the toolbar is app chrome: use `-core` |
 | `@skiper-ui` | 37 free items listed (`skiper3`…`skiper106`); Pro is paid | perspective carousels, progressive blur, SVG follow-scroll, text-roll nav, clip-path masks | **Not cleared.** No component licence found. The [Terms of Service](https://skiper-ui.com/docs/terms-of-service) say "All intellectual property rights are reserved" and "You must not: … Reproduce, duplicate or copy material from skiper-ui.com". Get written permission before client use. | framer-motion 31, lenis 6, swiper 5, gsap 2 | healthy | medium |
-| `@cult-ui` | 307 (≈ half are demos) | texture-card/overlay, shader-lens-blur, fluted-glass, distorted-glass | **MIT** [LICENSE.md](https://github.com/nolly-studio/cult-ui/blob/main/LICENSE.md) | motion 65, @paper-design/shaders-react 10, cobe 2, three 1; 199 items pull shadcn base primitives (`button` 25, …) | **degraded** ("The last two CLI dry-run checks failed") | medium |
+| `@cult-ui` | 307 (≈ half are demos) | texture-card/overlay, shader-lens-blur, fluted-glass, distorted-glass | **MIT** [LICENSE.md](https://github.com/nolly-studio/cult-ui/blob/main/LICENSE.md) | motion 65, @paper-design/shaders-react 10, cobe 2, three 1; 199 items pull shadcn base primitives (`button` 25, …) | healthy on 2026-12-02 (degraded on 2026-11-16: "The last two CLI dry-run checks failed") | medium |
 | `@animate-ui` | 789 (mostly animated icons) | animated icon sets, motion-wrapped Radix/Base UI primitives | **MIT + Commons Clause**: "do not sell or redistribute the components themselves in their original form". [LICENSE.md](https://github.com/imskyleen/animate-ui/blob/main/LICENSE.md) | none declared in the manifest (items carry no `files` there): read each item | healthy | low–medium |
 | `@smoothui` | 275 | micro-interactions: toggles, buttons, feedback states | **MIT** [LICENSE](https://github.com/educlopez/smoothui/blob/main/LICENSE) | motion 222, @base-ui/react 31; 7 items inject `cssVars` | healthy | medium |
 | `@kokonutui` | 121 | AI-app widgets, buttons, cards | **MIT** [LICENSE](https://github.com/kokonut-labs/kokonutui/blob/main/LICENSE) | motion 69, lucide-react 65 | healthy | high on marketing pages (the AI-product look) |
 | `@fancy-ui` | 161 | liquid-glass, frosted-glass, displacement-text, line-reveal | **MIT** [LICENSE](https://github.com/RamaHerbin/fancy-ui/blob/main/LICENSE) | registry deps: utils 159, internals-dom 133, **sound 69** | healthy | high. Several names match `@aceternity` / `@magicui` items (container-scroll, text-generate-effect, colourful-text, bento-grid): provenance UNVERIFIED, so prefer the original |
 | `@eldoraui` | 115 (58 examples) | animated text, backgrounds, a few WebGL bits | **MIT** [LICENSE.md](https://github.com/karthikmudunuri/eldoraui/blob/main/LICENSE.md) | motion 17, three 2, ogl 1, cobe 1; 1 item injects `cssVars` | healthy | medium-high |
+| `@affectui` (added 2026-12-02) | 128 in the public `registry.json` (75 free items, each with a `-clean` twin); 277 on the site, 202 of them Pro | AI-product UI: tool-call cards, thinking loader, decision inbox, notification stack; blocks: integration-beam, model-orbit, logo-marquee; motion: number-ticker, text-reveal, grid-background | **75 free items MIT**; the other 202 are "affectUI Pro, a one-time purchase" and answer 401 without the buyer's `AFFECTUI_TOKEN` ([llms.txt](https://www.affectui.com/llms.txt)). No licence file found in a public repo: the MIT claim is the vendor's own text, so keep a copy of the item header with the code | **none**: "Every item is one .tsx file with its styles inside – no Tailwind, no animation library" (React 19) | healthy | medium on marketing pages (AI-dashboard look); blocks such as testimonial-wall and logo-cluster invite fake proof: never with invented names |
+| `@shadcn` (the base) | 65 `registry:ui` primitives (2026-12-02) | accessible primitives on Radix / Base UI: dialog, popover, tabs, command, sheet | **MIT** [LICENSE.md](https://github.com/shadcn-ui/ui/blob/main/LICENSE.md) | Radix or Base UI per item, `cn` | n/a (built in) | low: the primitives are neutral; the "shadcn look" comes from leaving the default tokens |
 
 **Which registry for which need** (search here first, then read the source):
 
@@ -55,6 +57,33 @@ Counts and dependency tallies come from each registry's `registry.json` (URL tem
 | A glass or refraction material | `@threecn/crystal`, `@cult-ui/fluted-glass` (2D) | drei `MeshTransmissionMaterial` | several glass objects in one viewport |
 | Scroll mechanics (stack, pin, mask) | `.design-engineering/recipes/` first (sticky-stack, clip-reveal, scroll-film) | `@aceternity` container-scroll, `@skiper-ui` (not cleared) | a registry scroll effect fighting the recipe's scroll driver |
 | Micro-interactions | `@smoothui`, `@animate-ui` icons | `@motion-primitives` | sound effects (`@fancy-ui` sound, react-bits `SoundEngine`) |
+| Data or tools flowing into the product (an integration diagram) | `@affectui/integration-beam` (choreographed pulses, measured from the real tiles, stacks on narrow widths) | `@magicui/animated-beam` (one quadratic path per pair, a moving gradient) | logos of tools the product doesn't connect to; a beam per decorative dot |
+| A measured number arriving | `@magicui/number-ticker` (spring, starts in view) | `@affectui/number-ticker` | a ticker on a number that is not measured or sourced |
+| An AI or agent waiting state (2 s and more) | Libraries.dev `thinking-orbs`, then `border-beam` over 3 s (its own placement rules, A2) | `@affectui/thinking-loader` | any effect on waits under 2 s |
+| Accessible primitives (dialog, popover, tabs, command) | `@shadcn` | `@animate-ui` (the same primitives with motion) | hand-rolled focus traps |
+
+### A2. Sources outside the shadcn index, and the MCP servers (added 2026-12-02)
+
+**Libraries.dev** ([llms.txt](https://libraries.dev/llms.txt), repo `Jakubantalik/Libraries.dev`, read at commit `7739409`).
+- Nine effect libraries, one React component each, on npm: `border-beam` 1.4.1, `thinking-orbs`, `liquid-gooey`, `voice-glow`, `voice-ring`, `distortion-waves`, `bot-avatars`, `metal-fx`, `img-fx`. React ≥ 18; SwiftUI and React Native ports for some. **MIT** (repo LICENSE, "Copyright (c) 2026 Jakub Antalik").
+- Three on-device models (Mood recognition, Voice position, Magnetic UI) under the **Libraries.dev Model License**: free for development and non-commercial apps; a commercial release needs Pro or Business. Never ship one in a client site without that licence, and never commit a model file.
+- The free agent skill is vendored as `.claude/skills/libraries-dev/` (MIT, unchanged, with `PROVENANCE.md`). Its placement rules are the author's and worth following: nothing for waits under 2 s; Thinking orbs at 2 s and more; Border beam on the working element past 3 s; never two effects on the same or neighbouring elements; "static emphasis that never changes state" gets a plain border, not a beam.
+- Not a shadcn registry and no public MCP (Business plans add a team MCP).
+
+**21st.dev** ([mcp.md](https://21st.dev/mcp.md)). A community catalogue of React + Tailwind components, installed through the shadcn CLI from each component page. The MCP endpoint `https://21st.dev/api/mcp` needs a personal key (`x-api-key` or Bearer); without one it answers 401 (tested 2026-12-02). Per the page: `search` is free and returns metadata only, `get_component` is paid retrieval, `generate` is paid on the free tier, and `search_logo` is free. Web browsing allows 2 free copies a day. **Licence per author**: record the author and their licence for each item, or don't ship it.
+
+**MCP servers for these sources** (all in `.mcp.json`; handshakes run 2026-12-02):
+
+| Server | Transport | Key | Tools | Covers |
+|---|---|---|---|---|
+| `shadcn` | `npx shadcn@4.23.0 mcp` (stdio) | none | `search_items_in_registries`, `view_items_in_registries`, `get_item_examples_from_registries`, `get_add_command_for_items`, `get_audit_checklist`, `list_items_in_registries`, `get_project_registries` | every namespace in the root `package.json` → `registries`, @affectui included |
+| `magicui` | `npx @magicuidesign/mcp@2.1.1` (stdio, MIT) | none | `searchRegistryItems`, `getRegistryItem` (`includeSource`, `includeExamples`), `listRegistryItems` | @magicui with source and examples in one call |
+| `affectui` | `https://www.affectui.com/api/mcp` (HTTP) | none for free items | `search_components` (`free_only`), `list_components`, `get_component`, `get_source` | @affectui |
+| `21st` | `https://21st.dev/api/mcp` (HTTP) | `TWENTY_FIRST_API_KEY` (env; empty means the server fails to connect, harmlessly) | `search`, `get_component`, `get_inspiration`, `search_logo`, `generate` (per the page; the live `tools/list` is authoritative) | 21st.dev |
+
+Aceternity, React Bits and Motion Primitives have no official MCP server; community servers exist on npm (`aceternityui-mcp`, `reactbits-mcp-server`) and are **not** used: the shadcn MCP reads the same registries from the vendors themselves.
+
+Queries leave the machine. Describe the UI ("a hub with tools joined by beams"), never the client, its copy or its data.
 
 ### B. pmndrs for 3D composition
 **Versions** (`npm view <pkg> version license peerDependencies`, 2026-11-16):
@@ -309,6 +338,20 @@ bpy.context.scene.render.filepath = out
 bpy.ops.render.render(write_still=True)
 ```
 
+### 9. Port a registry part to a static HTML site (no React)
+Sites without a bundler (`sites/asap/design/concepts/site`, `sites/verre`) don't install registry items: they take the **mechanism** and rewrite it in the site's own JS and CSS. First done on 2026-12-02 for ASAP (`platform.html` data path, the measured-speed figures, the early-access button; see that site's TECHNICAL_SPEC "Third-party code").
+1. Read the source through the MCP (`getRegistryItem {includeSource: true}`, affectui `get_source`, or `npm pack <pkg>@<version>` into a scratch directory). Write down the mechanism in one sentence (e.g. "a gradient whose x1/x2 slide along a quadratic path", "a spring from 0 to the value, started in view").
+2. Rewrite it in plain DOM: SVG and CSS custom properties, one `requestAnimationFrame` loop per page, `IntersectionObserver` to start and stop, `ResizeObserver` for measured paths. No `motion`, no React, no CDN.
+3. Put the MIT notice at the top of the file, as the licence asks for "all copies or substantial portions":
+   ```js
+   // Data path: mechanism adapted from Magic UI "animated-beam" (https://magicui.design/r/animated-beam.json)
+   // and affectUI "integration-beam" (https://www.affectui.com/r/integration-beam.json), both MIT.
+   // Magic UI: Copyright (c) Magic UI. Full licence texts: design/TECHNICAL_SPEC.md → Third-party code.
+   ```
+4. The text the effect decorates stays real, in the DOM, readable without script: the animated layer is `aria-hidden="true"`, and a number ticker swaps only a visual copy, never the accessible value.
+5. Gate motion on the site's own switch (ASAP: `html.still`, set in `<head>` from reduced motion or the nav's "Pause animations") and stop when off screen. Anything that moves for more than 5 s must be stoppable by that switch (RGAA 13.8, WCAG 2.2.2).
+6. Run the site's own build (`node build.mjs`), render at desktop and phone width, run axe and the privacy check, then record the row (Recipe 4).
+
 ## Failure modes → fixes
 | Failure | Seen as | Fix | Rubric |
 |---|---|---|---|
@@ -322,6 +365,9 @@ bpy.ops.render.render(write_still=True)
 | Sound shipped | an audio context starts on interaction; registry `sound` / `SoundEngine` files in the bundle | delete the sound deps unless the brief asks for sound | interaction, accessibility |
 | Several WebGL contexts | each 3D inset has its own `<Canvas>`; mobile drops frames | one canvas with drei `View` | performance |
 | blender-mcp cloud calls | Sketchfab or generator calls the user never named | headless scripts by default; integrations off; `DISABLE_TELEMETRY=true` | (process; no rubric) |
+| Pro or paid item fetched | a 401 from @affectui, a 21st.dev `get_component` charge, a Libraries.dev model in a client bundle | free items only unless the human confirms a purchase; keys stay in env, never in the repo | build_quality |
+| React part dropped into a static site | a CDN `<script>` for React or motion, or a bundle for one effect | port the mechanism (Recipe 9) | performance, build_quality |
+| Effect where nothing changes state | a beam or glow on static emphasis (Libraries.dev: "A plain border or shadow says the same thing with no paint cost") | a plain border, or tie the effect to a real state | art_direction |
 
 ## Critic checks
 - Does any section look like the registry's own demo? Compare the screenshot with the registry homepage pattern: the same beam, spotlight, globe, sparkles or shimmer in their default colours. **originality**
@@ -332,3 +378,5 @@ bpy.ops.render.render(write_still=True)
 - Does any third-party request appear in the network log (`bin/deos verify` / QA's `browser_network_requests`)? Any off-origin asset is a finding. **performance**
 - `design/TECHNICAL_SPEC.md` "Third-party code" lists every folder under `components/vendor/` and every file under `public/hdri` and `public/models`, with a licence URL and a date. **build_quality**
 - With reduced motion on, do the vendor animations stop or settle (no stuck-hidden content)? **accessibility**
+- Does every effect from Libraries.dev follow the author's placement rules (wait length, one effect per area, nothing on neighbouring elements)? **art_direction**
+- Is every number animated by a ticker sourced in the page or the record, and is the accessible text the final value? **accessibility**

@@ -35,11 +35,11 @@ harness_frontend/
 ├── CLAUDE.md                 Claude Code entry (imports AGENTS.md, adds Claude specifics)
 ├── bin/deos                  CLI shim → node .design-engineering/scripts/deos.ts
 ├── bin/playwright-mcp        Playwright MCP launcher pinned to the engine's Chromium
-├── .mcp.json                 playwright (pinned), figma, shadcn, context7
+├── .mcp.json                 playwright (pinned), figma, shadcn, magicui, affectui, 21st, context7, huggingface
 ├── .claude/
 │   ├── settings.json         hooks + permissions
 │   ├── agents/               9 agents (5 core + 4 specialists)
-│   ├── skills/               16 workflow skills (slash commands)
+│   ├── skills/               17 workflow skills (slash commands) + the vendored libraries-dev skill
 │   ├── rules/                path-scoped rules (components, styles, motion, tokens, docs, engine)
 │   └── hooks/                hook scripts (TypeScript, run by node)
 ├── .design-engineering/
@@ -97,6 +97,7 @@ Write scopes are enforced by `.claude/hooks/guard.ts` (a PreToolUse hook keyed o
 | `/ship` | qa + critic + perf | final scorecard, human sign-off request | **`deos gate ship`** |
 | `/figma-bridge` | visual-designer | Figma variables → tokens; frames → specs; captured pages → Figma | Figma MCP authorised |
 | `/calibrate` | main + human | human scores recorded as critic anchors | a review exists |
+| `/ui-sources` | design-engineer | a part found through the MCPs, licence-checked, ported to the site's stack and tokens, recorded in TECHNICAL_SPEC | a named need (spec, finding or request) |
 
 ## 6. Per-site source of truth (`sites/<site>/design/`)
 
@@ -187,7 +188,8 @@ The full specification is in `QUALITY_STANDARDS.md`. Summary:
 |---|---|---|
 | Playwright MCP (pinned in the project) | Live exploration by the critic and QA | Deterministic captures go through the `deos` CLI, not MCP. |
 | Figma (official remote) | Tokens and frames in; captured pages out | OAuth. The free tier allows 20 calls/month. |
-| shadcn | Component registries (@magicui, @aceternity, @react-bits, @motion-primitives) | Licences differ; recorded in TOOLING_GUIDE. |
+| shadcn | Component registries (@magicui, @aceternity, @react-bits, @motion-primitives, @cult-ui, @animate-ui, @affectui, …) | Licences differ; recorded in TOOLING_GUIDE. |
+| Magic UI, affectUI, 21st.dev | Their own catalogues with source (`/ui-sources`) | 21st.dev needs a personal key; affectUI Pro items are never fetched. |
 | Context7 | Current library docs | Queries go to Upstash. |
 | Creative providers (optional) | Image/video generation (Higgsfield, fal, local ComfyUI), photo→3D (Tripo), Blender | Declared in `doctor`; added through `/setup` when the user has accounts. |
 

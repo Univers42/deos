@@ -17,6 +17,7 @@ Delegate to the **design-engineer**:
 3. Write IMPLEMENTATION_PLAN.md: the section list, in order.
 4. For each section:
    - write the contract (`design/contracts/`);
+   - before hand-rolling an effect or component, run `/ui-sources <site> <need>` (MCP search, licence, port, gates);
    - implement it;
    - run the dev server in the background;
    - `bin/deos capture <site> --viewports desktop,mobile --folds 4`;
