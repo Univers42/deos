@@ -8,7 +8,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from '../motion/vendor/RoomEnvironment.js';
 
-const root = document.documentElement, stage = document.querySelector('.agent-stage');
+const root = document.documentElement, stage = document.querySelector('.rs-art'), rosterEl = document.querySelector('.roster'), chosen = document.querySelector('.rs-move');
 const fail = () => { root.classList.remove('mascot'); window.asapFilm && window.asapFilm(); };
 try { start(); } catch (e) { fail(); }
 
@@ -169,12 +169,12 @@ function start() {
   root.classList.add('mascot'); document.body.appendChild(canvas);
   const chip = document.createElement('p'); chip.className = 'agent-chip'; chip.setAttribute('aria-hidden', 'true'); document.body.appendChild(chip);
   const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'agent-btn'; document.body.appendChild(btn);
-  const say = stage && stage.querySelector('.agent-say'), picks = [...document.querySelectorAll('[data-form]')];
+  const say = null, picks = [...document.querySelectorAll('[data-form]')];
   const zones = [...document.querySelectorAll('[data-agent]')];
 
   let form = 'guide', pinned = false, zone = null;
   const st = { x: 0, y: 0, w: 100, yaw: 0, pitch: 0, spin: 0, spinTo: 0, hop: 0, hopV: 0, squash: 0, squashV: 0, nod: 0, wink: -1, blinkAt: 2, flash: 0, ringBoost: 0, scrib: 0, joy: 0, h: 1,
-    wave: 0, cheer: 0, present: 0, build: 0, wide: 0, sleep: 0, near: 0, tilt: 0, tiltTo: 0, tiltUntil: 0, glance: -1, idleAt: 6, n: 0, last: performance.now(), tipped: false };
+    wave: 0, cheer: 0, present: 0, build: 0, wide: 0, sleep: 0, near: 0, tilt: 0, tiltTo: 0, tiltUntil: 0, glance: -1, idleAt: 6, autoAt: 0, n: 0, last: performance.now(), tipped: false };
   // any sign of life from the visitor: it wakes up if it had dozed off
   const touch = () => { if (st.sleep > 0.6 && !calm && form !== 'courier') { st.wide = 1; st.hopV += 4; } st.last = performance.now(); };
   const speak = (name, line) => { const html = `<b>${name}</b><span>${line}</span>`; chip.innerHTML = html; if (say) say.innerHTML = html; btn.setAttribute('aria-label', `${name}, an illustration of an ASAP agent. Activate to see it move.`); };
@@ -219,10 +219,15 @@ function start() {
       () => { st.spinTo += Math.PI * 2; st.ringBoost = 1; st.cheer = 1; },
       () => { st.hopV += 5; st.ringBoost = 0.6; st.present = 1; } ],
   };
-  const move = () => { touch(); st.flash = 1; st.joy = 1; if (!calm) { const m = MOVES[form] || MOVES.guide; m[st.n++ % m.length](); } };
-  btn.addEventListener('click', move);
+  // what each move is, in words, for the caption under the robot on its stage
+  const DOING = { guide: ['Waving hello', 'A turn, hands up', 'Showing the way'], architect: ['Restacking the tables', 'Happy with the schema', 'Checking all four sides'], writer: ['Writing the lines again', 'Waving, pen in the air', 'Having an idea'],
+    assistant: ['Cheering you on', 'A wink and a wave', 'A turn and a wave'], apprentice: ['Reading the skill, nodding', 'Got it', 'Showing what it learned'], keeper: ['A discreet yes', 'Turning the vault', 'A small wink'],
+    courier: ['Stirring in its sleep', 'Still asleep'], analyst: ['Redrawing the chart', 'Spinning the orbit', 'Showing the result'] };
+  const move = auto => { if (auto !== true) touch(); st.flash = 1; st.joy = 1; st.autoAt = performance.now() / 1000 + 3.6;
+    const m = MOVES[form] || MOVES.guide, i = st.n++ % m.length; if (!calm) m[i](); dispatchEvent(new CustomEvent('asap:move', { detail: { form, label: (DOING[form] || [])[i] || '' } })); };
+  btn.addEventListener('click', () => move());
   picks.forEach(p => { p.addEventListener('click', () => { pinned = true; setForm(p.dataset.form); move(); });
-    p.addEventListener('pointerenter', () => { pinned = true; setForm(p.dataset.form); }); p.addEventListener('focus', () => { pinned = true; setForm(p.dataset.form); }); });
+    p.addEventListener('pointerenter', () => { if (st.h < 0.5) { pinned = true; setForm(p.dataset.form); } }); p.addEventListener('focus', () => { if (st.h < 0.5) { pinned = true; setForm(p.dataset.form); } }); });
   // small courtesies: a wave on arrival, a word when the command bar opens, a cheer when the early-access form is sent
   if (!calm) setTimeout(() => { st.wave = 1; st.joy = 0.9; }, 1200);
   const pal = document.querySelector('.pal'); if (pal) new MutationObserver(() => { if (!pal.hidden) { touch(); speak(FORMS[form].name, 'Type a place. I will take you there.'); st.present = 1; st.wide = 0.6; } else speak(FORMS[form].name, (zone && zone.dataset.say) || LINES[form]); }).observe(pal, { attributes: true, attributeFilter: ['hidden'] });
@@ -285,17 +290,20 @@ function start() {
     // It is only given up when WebGL itself is lost.
     if (raw < 400 && ++probe.n > 6) { probe.ms += raw; if (probe.n === 30) { if (probe.ms / 24 > (soft ? 44 : 30) && pr > 1) { pr = Math.max(1, pr * 0.75); renderer.setPixelRatio(pr); buf = 0; } probe.n = 6; probe.ms = 0; } }
 
-    // where on the page it lives: large on its stage in the hero, then it flies to the corner and stays
-    const sr = stage ? stage.getBoundingClientRect() : { top: -1e5, left: 0, width: 0, height: 0 }, dockW = W < 700 ? 68 : 98, m = W < 700 ? 14 : 30;
-    const h = ease(clamp((sr.top + sr.height * 0.75) / (H * 0.35), 0, 1)); st.h = h;
-    const heroW = Math.min(sr.width * 0.62, 470), tx = lerp(W - m - dockW / 2, sr.left + sr.width / 2, h), ty = lerp(H - m - dockW * 0.42, sr.top + sr.height * 0.44, h), tw = lerp(dockW, heroW, h);
+    // where on the page it lives: in the corner, except while the roster's stage is in view; then it flies there and plays the chosen agent
+    const sr = stage && !calm ? stage.getBoundingClientRect() : { top: -1e5, left: 0, width: 0, height: 0 }, dockW = W < 700 ? 68 : 98, m = W < 700 ? 14 : 30, sc = sr.top + sr.height / 2;
+    const h = sr.width ? ease(clamp(Math.min(sc - 70, H - sc) / (sr.height * 0.42), 0, 1)) : 0; st.h = h;
+    const heroW = sr.width * 1.22 / BOX, tx = lerp(W - m - dockW / 2, sr.left + sr.width / 2, h), ty = lerp(H - m - dockW * 0.42, sc, h), tw = lerp(dockW, heroW, h);
+    if (rosterEl) { rosterEl.classList.toggle('live', h > 0.6); btn.style.pointerEvents = h > 0.5 ? 'none' : ''; }
+    if (h > 0.5 && chosen) { const f = chosen.dataset.form; pinned = true; if (f !== form && FORMS[f]) { setForm(f); st.autoAt = t + 1.3; } }
+    if (h > 0.9 && !calm && (st.sleep < 0.3 || form === 'courier') && t > st.autoAt) move(true);
     const k = first || calm ? 1 : Math.min(1, dt * 9); first = false;
     st.x = lerp(st.x, tx, k); st.y = lerp(st.y, ty, k); st.w = lerp(st.w, tw, k);
 
     // which agent this part of the page belongs to
     const mid = H * 0.5; let z = null;
     for (const el of zones) { const r = el.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) { z = el; break; } }
-    if (z !== zone) { zone = z; if (z && (!pinned || z.dataset.agent !== 'guide' || h < 0.5)) { if (h < 0.5) pinned = false; if (!pinned) setForm(z.dataset.agent, z.dataset.say); } }
+    if (z !== zone) { zone = z; if (z && h < 0.5) { pinned = false; setForm(z.dataset.agent, z.dataset.say); } }
 
     // ease every number of the body towards the current form
     const q = calm ? 1 : Math.min(1, dt * 5), e0 = cur.e; wear(form, q);

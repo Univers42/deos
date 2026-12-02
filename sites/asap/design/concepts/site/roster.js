@@ -19,7 +19,7 @@
   const root = el('div', 'roster');
   root.innerHTML = `
     <div class="rs" aria-live="polite">
-      <div class="rs-art"><span class="rs-glow"></span><span class="rs-floor"></span><img class="rs-img" alt="" hidden><img class="rs-img" alt="" hidden><span class="rs-letter" aria-hidden="true"></span></div>
+      <div class="rs-art"><span class="rs-glow"></span><span class="rs-floor"></span><img class="rs-img" alt="" hidden><img class="rs-img" alt="" hidden><span class="rs-letter" aria-hidden="true"></span><span class="rs-doing" aria-hidden="true"></span></div>
       <div class="rs-info">
         <p class="rs-role" data-k></p><h3 class="rs-name" data-k></h3>
         <p class="rs-tags" data-k><span class="bot-mood"></span><span class="st"></span></p>
@@ -62,7 +62,7 @@
       inn.animate([{ opacity: 0, transform: `translateX(${dir * 64}px) scale(.9)` }, { opacity: 1, transform: 'translateX(0) scale(1)' }], { duration: 520, easing: EASE });
       info.querySelectorAll('[data-k]').forEach((n, k) => n.animate([{ opacity: 0, transform: `translateY(12px)` }, { opacity: 1, transform: 'none' }], { duration: 460, delay: 40 + k * 45, easing: EASE, fill: 'backwards' }));
     }
-    out.hidden = true;
+    out.hidden = true; if ($('.rs-doing')) $('.rs-doing').classList.remove('on');
     root.style.setProperty('--tint', it.tint);
     $('.rs-role').textContent = it.role; $('.rs-name').textContent = it.name; $('.rs-tags .bot-mood').textContent = it.mood; $('.rs-line').textContent = it.line;
     const st = $('.rs-tags .st'); st.textContent = it.st; st.className = it.stc;
@@ -94,10 +94,13 @@
 
   // swipe the stage to walk the team
   let sx = null; art.addEventListener('pointerdown', e => { sx = e.clientX; });
-  art.addEventListener('pointerup', e => { if (sx != null && Math.abs(e.clientX - sx) > 44) step(e.clientX < sx ? 1 : -1); sx = null; }); art.addEventListener('pointercancel', () => { sx = null; });
+  art.addEventListener('pointerup', e => { if (sx != null && Math.abs(e.clientX - sx) > 44) step(e.clientX < sx ? 1 : -1); else if (sx != null) $('.rs-move').click(); sx = null; }); art.addEventListener('pointercancel', () => { sx = null; });
   // the stage leans a little toward the pointer
   if (!calm && matchMedia('(hover: hover)').matches) { art.addEventListener('pointermove', e => { const r = art.getBoundingClientRect(); art.style.setProperty('--rx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3)); art.style.setProperty('--ry', ((e.clientY - r.top) / r.height - 0.5).toFixed(3)); });
     art.addEventListener('pointerleave', () => { art.style.setProperty('--rx', 0); art.style.setProperty('--ry', 0); }); }
 
+  // a caption for what the live robot is doing
+  const doing = $('.rs-doing'); let dt = 0;
+  addEventListener('asap:move', e => { if (!e.detail.label || !root.classList.contains('live')) return; doing.textContent = e.detail.label; doing.classList.add('on'); clearTimeout(dt); dt = setTimeout(() => doing.classList.remove('on'), 2600); });
   pick(0, { jump: true, force: true, dir: 1 }); edges();
 })();

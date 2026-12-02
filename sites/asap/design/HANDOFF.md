@@ -120,3 +120,11 @@ The grid of cards is replaced, when scripts run, by a pattern that holds any num
 
 Checked: Firefox 1440 px and 390 px, Chrome 1440 px with `?robots=100`; click, arrow key, filter, search, empty state; no page errors, no horizontal overflow.
 Not checked: reduced motion, screen reader, touch swipe on a real phone, Safari, hover magnification by eye, frame rate with 100 on a real GPU (100 portraits are rendered at load, which is slow on software rendering; a real roster of that size should render portraits lazily).
+
+## Live robot on the roster stage (2026-12-02)
+
+While the roster stage is in view the 3D robot leaves the corner, stands on the stage as the chosen agent and plays its moves in turn (about every 3.6 s), with a caption naming each move ("Restacking the tables"). Scroll away and it flies back to the corner. Tap the stage or "Show a move" for the next move. The still portrait remains for reduced motion and when WebGL is missing.
+
+- `agent3d.js`: `stage` is now `.rs-art`; `DOING` holds the captions; `move(true)` is the automatic play; an `asap:move` event carries the caption to `roster.js`.
+- Checked: Firefox and Chrome 1440 px, Firefox 390 px; captions and forms change with the selection; no page errors.
+- Not checked: smoothness by eye (no GPU here), reduced motion, the flight between corner and stage on a real phone.

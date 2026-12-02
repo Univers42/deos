@@ -212,3 +212,9 @@ kbd { color: #fff; background: linear-gradient(#2B2E35, #1B1D22); box-shadow: in
 @media (prefers-reduced-motion: reduce) { .roster, .roster *, .roster-on .bots > li { transition: none !important; } .roster-on .bots > li:hover, .roster-on .bots > li { transform: none !important; } }
 .roster [hidden] { display: none !important; }
 .roster-on .bots { justify-content: safe center; }
+/* the live robot stands on the stage while it is in view; the still portrait steps aside */
+.rs-img, .rs-letter { transition: opacity .3s; } .roster.live .rs-img, .roster.live .rs-letter { opacity: 0; }
+.rs-doing { position: absolute; left: 50%; bottom: -4px; translate: -50% 8px; white-space: nowrap; font: 500 12px/1 var(--mono); letter-spacing: .04em; padding: 8px 12px; border-radius: 999px; color: #eceef5; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .1); backdrop-filter: blur(8px); opacity: 0; transition: opacity .3s, translate .4s cubic-bezier(.2, .8, .2, 1); z-index: 32; }
+.rs-doing.on { opacity: 1; translate: -50% 0; }
+.rs-art { cursor: pointer; }
+@media (max-width: 820px) { .rs-art { margin-bottom: 30px; } .rs-doing { bottom: -26px; } }
