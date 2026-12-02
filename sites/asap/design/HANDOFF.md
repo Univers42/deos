@@ -55,3 +55,18 @@ Status of the ASAP site redesign at the end of the session of 1–2 December 202
 - Keyboard swap, real cause: on a machine without a graphics card `keyboard3d.js` started, then its own frame-time probe (>40 ms) handed back the flat keyboard a few seconds later. Now, on software GL, the 3D keyboard is kept (probe skipped), drawn at pixel ratio 0.85 and put to sleep when still. On a graphics card the probe still applies. Checked in system Chrome and Firefox: the same 3D keyboard from 1 s to 14 s after load. Its frame time on software GL was not measured after this change. Empty band under the keyboard inside the canvas (about 150 px) is still there.
 - Mascot redrawn (`concepts/site/agent3d.js`): no longer two eyeballs on a bar. Now a small robot of our own design: rounded head (superellipsoid, reshaped per agent), dark glass visor, two lit eyes that blink and follow the pointer, a smile, antenna with a light (folds away when an agent carries something), ear pods, two floating hands (the right one lifts on click). Shells: guide pearl white, architect gunmetal and squarer, writer pale blue, analyst cobalt. Checked in Firefox, docked size, all four forms, no errors. Not checked: large hero size, Chrome, phone, the moves in motion. On software GL it is drawn at low resolution, so it looks soft at 92 px.
 - Cache: `index.html` now loads its CSS and scripts with `?v=MMDDHHMM`. Browsers kept an old `agent3d.js` (module cache) even after a hard reload. Bump the stamp whenever a script or stylesheet changes; a real build should hash file names instead.
+
+## Robot agents, second pass (2026-12-02)
+
+Asked for: cute robots, professional enough to stand for the workspace agents, in the spirit of the old Prismatica mascot.
+
+- Studied the old mascot (prismatica `src/scripts/mascot-svg.ts`, live site): a pair of round glasses with big pupils and
+  shine, brows, cheeks, a mouth that changes with mood. Those traits are what made it cute.
+- `concepts/site/agent3d.js` redrawn around them: rounded head, two round lenses with rim and dark glass, lit iris, big
+  pupil with two shines, brows, pink cheeks, smile; small body with neck and chest badge, ear pods, antenna, floating hands.
+- On click or shortcut: eyes close into arcs, mouth opens, right hand waves, cheeks brighten.
+- Four agents, same body: Guide white, Architect graphite and squarer, Writer lilac, Analyst cobalt. Each keeps its tool.
+- The robot now draws in its own small square canvas that follows it (was a full-screen canvas). Sharp at corner size
+  without a graphics card, and far fewer pixels per frame. Corner size raised to 118 px (76 px on phones).
+- Checked: Firefox and system Chrome at 1440 px, all four agents, idle and happy. No console errors.
+- Not checked: phone width, reduced motion, frame time, real GPU. Brows are faint on the dark-rimmed forms.
