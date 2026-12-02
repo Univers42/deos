@@ -153,7 +153,7 @@ const chip = (text, x, y, at, hot, a, b, cls = '') => { const e = document.creat
 [['<b>System</b> 40 in stock', 170, 250, 6.9], ['<b>Shelf</b> 12', 520, 440, 7.4]].forEach(c => chip(...c, 1, 6.2, T.wide));
 ['Send the launch mail', 'Export → paste → reformat', 'Book the room for Friday', 'Same client, two spellings', 'New stock count from the warehouse', 'Chase the three largest open invoices',
  'Reminder: renew the licence', 'Who can see this file?', 'Update the client’s address (3 places)', 'Forward to finance', 'Check the delivery note', 'Is this the signed version?']
-  .forEach((txt, i) => chip(txt, 60 + (i % 6) * 305 + rnd() * 50, 70 + Math.floor(i / 6) * 96 + (i % 2) * 34 + rnd() * 10, T.wide + 0.3 + i * 0.17, 0, T.wide, T.prod, 'sm'));
+  .forEach((txt, i) => chip(txt, 40 + (i % 6) * 288 + rnd() * 40, 70 + Math.floor(i / 6) * 96 + (i % 2) * 34 + rnd() * 10, T.wide + 0.3 + i * 0.17, 0, T.wide, T.prod, 'sm'));
 // where the line of light is on screen in the wide shot, and where its head is at time t (the same sweep as in the 3D scene)
 const LINE_Y = 236, headX = t => t < T.lit ? -1e4 : 960 + (lerp(-7.5, 8.5, ss(T.lit, T.lit + 1.75, t)) - 0.2) * 185;
 function drawChips(t) {

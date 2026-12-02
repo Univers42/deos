@@ -156,6 +156,15 @@ ffmpeg -framerate 25 -i $W/shots/s4/f%04d.png -vf scale=1920:1080:flags=lanczos 
 node film/render.mjs /tmp/film/frames3 --page film/two-clicks-3d.html   # then the same ffmpeg mux as above, with the same mix2.wav
 ```
 
+### State of v1 (2026-12-02, evening)
+
+- The finished files are tracked in `concepts/film/release/` (see its README); the scripts that drove the render
+  are in `concepts/film/tools3d/`, the voice lines and the mix in `concepts/film/audio2/`.
+- v1 was cut against a shutdown: the wide shot s4 has every 2nd frame, the other shots every 4th, and the frames
+  between are blends (`tools3d/encode.sh`). A full render at every frame is about 90 minutes.
+- The close shots have a soft light beside the lens (`--eye`, 14 W) and heads held higher than a real typist's, so
+  that the eyes read. Without them the eye sockets went black.
+
 ### What is weak in the 3D cut, said plainly
 
 - The characters are MakeHuman figures: correct proportions, real cloth and skin shaders, but game-level faces and
