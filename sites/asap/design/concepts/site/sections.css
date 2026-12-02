@@ -21,7 +21,7 @@
 .cmd.flash .act { animation: flash .5s ease-out; }
 @keyframes flash { from { color: var(--cobalt-lt); } to { color: #fff; } }
 .meter { display: flex; justify-content: space-between; gap: 12px; padding: 11px 18px; font: 400 12.5px/1.3 var(--mono); color: var(--on-dark-2); }
-.meter b { color: var(--cobalt-lt); font-weight: 500; white-space: nowrap; }
+.meter strong { color: var(--cobalt-lt); font-weight: 500; white-space: nowrap; }
 
 /* the keyboard is built by keys.js; 15 units wide, sized from its own width */
 .board { --gap: .12; max-width: 1000px; margin: 34px auto 0; perspective: 1500px; container-type: inline-size; outline: none; cursor: pointer; }
@@ -58,7 +58,7 @@
 
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; max-width: var(--max); margin: 72px auto 0; text-align: left; }
 .stats > div { padding: 26px 28px; border-radius: 24px; background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
-.stats b { display: block; font: 600 clamp(44px, 5vw, 68px)/1 var(--sans); letter-spacing: -0.04em; color: #fff; margin-bottom: 14px; }
+.stats strong { display: block; font: 600 clamp(44px, 5vw, 68px)/1 var(--sans); letter-spacing: -0.04em; color: #fff; margin-bottom: 14px; }
 .stats small { font-size: .38em; letter-spacing: 0; color: var(--cobalt-lt); font-weight: 500; }
 .stats span { color: var(--on-dark-2); font-size: 15.5px; }
 .stats kbd { font-size: 11px; }
@@ -91,9 +91,9 @@
   background: linear-gradient(160deg, var(--a) 0%, var(--a) 38%, var(--b) 38%); box-shadow: 0 0 0 1px rgba(22, 24, 28, .08); }
 .phone { margin: auto auto 0; width: 150px; height: 250px; border-radius: 30px; padding: 22px 12px 0; display: flex; flex-direction: column; gap: 8px; position: relative;
   background: #16181C; box-shadow: inset 0 0 0 2px #2A2D34, 0 20px 40px -20px #000; }
-.phone i { display: block; height: 30px; border-radius: 9px; background: #23262C; } .phone i:first-child { background: linear-gradient(90deg, #2340C8, #3B57E0); }
-.phone nav { position: absolute; left: 10px; right: 10px; bottom: 12px; display: flex; justify-content: space-around; padding: 10px 0; border-radius: 14px; background: #23262C; }
-.phone nav b { width: 14px; height: 14px; border-radius: 4px; background: #4A4F59; } .phone nav b:first-child { background: var(--cobalt-lt); }
+.phone .i { display: block; height: 30px; border-radius: 9px; background: #23262C; } .phone .i:first-child { background: linear-gradient(90deg, #2340C8, #3B57E0); }
+.phone .pn { position: absolute; left: 10px; right: 10px; bottom: 12px; display: flex; justify-content: space-around; padding: 10px 0; border-radius: 14px; background: #23262C; }
+.phone .pn .b { width: 14px; height: 14px; border-radius: 4px; background: #4A4F59; } .phone .pn .b:first-child { background: var(--cobalt-lt); }
 
 /* ---------- extension store (dark glass) ---------- */
 .ext { background: #050608; color: var(--on-dark); position: relative; overflow: hidden; }
@@ -145,9 +145,9 @@
 .vid.feature .play { width: 84px; height: 84px; margin: -42px 0 0 -42px; } .vid.feature .play::before { left: 34px; top: 27px; border-width: 15px 0 15px 22px; }
 .vid:hover .play { transform: scale(1.08); background: rgba(35, 64, 200, .75); }
 .meta { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 16px; display: flex; flex-direction: column; gap: 3px; }
-.meta b { font-size: 16.5px; font-weight: 650; letter-spacing: -0.01em; }
+.meta strong { font-size: 16.5px; font-weight: 650; letter-spacing: -0.01em; }
 .meta > span { font: 400 12.5px var(--mono); color: rgba(255, 255, 255, .72); display: flex; gap: 8px; align-items: center; }
-.vid.feature .meta { left: 30px; bottom: 26px; } .vid.feature .meta b { font-size: 26px; letter-spacing: -0.02em; }
+.vid.feature .meta { left: 30px; bottom: 26px; } .vid.feature .meta strong { font-size: 26px; letter-spacing: -0.02em; }
 .meta .st.dev { color: #E3A14B; font-size: 12px; margin: 0; }
 
 .player { padding: 0; border: 0; background: transparent; width: min(1160px, 94vw); max-height: 94vh; color: #fff; }
@@ -215,7 +215,7 @@
   background: rgba(16, 18, 24, .78); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 18px 40px -18px rgba(0, 0, 0, .7);
   opacity: 0; transform: translateY(8px) scale(.97); transform-origin: 100% 100%; transition: opacity .3s, transform .3s; pointer-events: none; }
 .agent-chip.on { opacity: 1; transform: none; }
-.agent-chip b, .agent-say b { display: block; font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--cobalt-lt); margin-bottom: 5px; }
+.agent-chip strong, .agent-say strong { display: block; font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--cobalt-lt); margin-bottom: 5px; }
 .agent-stage { display: none; }
 .mascot .hero-art .stage, .mascot .film-toggle { display: none; }
 .mascot .agent-stage { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 16px; aspect-ratio: 1 / .86; max-width: 640px; margin: 0 auto; padding-bottom: 4%; position: relative; }
@@ -226,7 +226,7 @@
 .agent-pick button:hover { color: #fff; }
 .agent-pick button[aria-pressed="true"] { background: var(--cobalt); color: #fff; }
 @media (min-width: 1200px) { .mascot .hero-art { right: max(var(--gutter), calc(50% - 590px + var(--gutter))); width: min(46vw, 600px); translate: 0 -50%; } }
-@media (max-width: 700px) { .agent-chip { right: 92px; bottom: 16px; max-width: 220px; font-size: 12.5px; } .agent-chip span { display: none; } .agent-chip b { margin: 0; } .mascot .agent-stage { aspect-ratio: 1 / 1.05; margin-bottom: 56px; } .agent-pick button { padding: 8px 11px; font-size: 13px; } }
+@media (max-width: 700px) { .agent-chip { right: 92px; bottom: 16px; max-width: 220px; font-size: 12.5px; } .agent-chip span { display: none; } .agent-chip strong { margin: 0; } .mascot .agent-stage { aspect-ratio: 1 / 1.05; margin-bottom: 56px; } .agent-pick button { padding: 8px 11px; font-size: 13px; } }
 .mascot .hero-art { z-index: 3; }
 @media (min-width: 1200px) { .mascot .hero-copy { pointer-events: none; } .mascot .hero-copy > * { pointer-events: auto; } }
 @media (max-width: 1199px) { .mascot .hero { padding-bottom: 70px; } }

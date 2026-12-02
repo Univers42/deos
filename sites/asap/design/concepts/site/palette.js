@@ -1,11 +1,12 @@
 // ASAP homepage concept: the page answers to the keyboard, the way the product does.
-// Ctrl/⌘ K or "/" opens a command bar anywhere on the page; arrows move, Enter runs, Esc closes.
+// Ctrl/⌘ K opens a command bar anywhere on the page; arrows move, Enter runs, Esc closes. There is no single-key
+// shortcut (RGAA 12.10): "/" was dropped because it fired while a screen reader user typed in browse mode.
 // Every command here does something real on this page. Nothing is simulated.
 (() => {
   const mac = /mac|iphone|ipad/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '');
   const board = document.getElementById('board');
   setTimeout(() => { if (board && !board.classList.contains('gl')) board.classList.add('flat'); }, 12000);   // never leave the keyboard hidden
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm = document.documentElement.classList.contains('still');   // "Pause animations" or the system reduced-motion setting (set in <head>)
   // A section on this page scrolls into view; a section that lives on the home page opens there.
   const go = sel => () => { const el = document.querySelector(sel); if (el) el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); else location.href = 'index.html' + sel; };
   const page = href => () => { location.href = href; };
@@ -28,16 +29,20 @@
     ['Show only available extensions', 'Filter', () => { const b = document.querySelector('.mk-dot[data-s="ok"]'); if (!b) { location.href = 'extensions.html?st=ok#market'; return; } b.closest('section').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); if (b.getAttribute('aria-pressed') !== 'true') b.click(); }],
   ];
   const el = document.createElement('div'); el.className = 'pal'; el.hidden = true;
-  el.innerHTML = '<div class="pal-box" role="dialog" aria-modal="true" aria-label="Command bar"><div class="pal-in"><input type="text" placeholder="Type a command or a section…" aria-label="Command" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="pal-list"><kbd>esc</kbd></div><ul id="pal-list" role="listbox"></ul><p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> run</span><span>In ASAP the same bar reaches every page, command and setting.</span></p></div>';
+  el.innerHTML = '<div class="pal-box" role="dialog" aria-modal="true" aria-label="Command bar"><div class="pal-in"><input type="text" placeholder="Type a command or a section…" aria-label="Command" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list"><kbd>esc</kbd></div><ul id="pal-list" role="listbox" aria-label="Commands"></ul><div class="vh" role="status" id="pal-n"></div><p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> run</span><span>In ASAP the same bar reaches every page, command and setting.</span></p></div>';
   document.body.append(el);
-  const input = el.querySelector('input'), list = el.querySelector('ul'); let shown = [], at = 0, back = null;
+  const input = el.querySelector('input'), list = el.querySelector('ul'), count = el.querySelector('#pal-n'); let shown = [], at = 0, back = null, said = '';
   const draw = () => {
     const q = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     shown = CMDS.filter(c => q.every(w => c[0].toLowerCase().includes(w))); at = Math.min(at, Math.max(0, shown.length - 1));
-    list.replaceChildren(...(shown.length ? shown.map((c, i) => { const li = document.createElement('li'); li.setAttribute('role', 'option'); li.setAttribute('aria-selected', i === at); li.innerHTML = '<span></span><i></i>'; li.firstChild.textContent = c[0]; li.lastChild.textContent = c[1]; li.onmousemove = () => { if (at !== i) { at = i; draw(); } }; li.onclick = () => run(i); return li; }) : [Object.assign(document.createElement('li'), { className: 'none', textContent: 'No command on this page matches.' })]));
+    list.replaceChildren(...(shown.length ? shown.map((c, i) => { const li = document.createElement('li'); li.setAttribute('role', 'option'); li.id = 'pal-o' + i; li.setAttribute('aria-selected', i === at); li.innerHTML = '<span></span><span class="i"></span>'; li.firstChild.textContent = c[0]; li.lastChild.textContent = c[1]; li.onmousemove = () => { if (at !== i) { at = i; draw(); } }; li.onclick = () => run(i); return li; }) : [Object.assign(document.createElement('li'), { className: 'none', id: 'pal-none', textContent: 'No command on this page matches.' })]));
+    const none = list.querySelector('.none'); if (none) { none.setAttribute('role', 'option'); none.setAttribute('aria-disabled', 'true'); }
+    if (shown.length) input.setAttribute('aria-activedescendant', 'pal-o' + at); else input.removeAttribute('aria-activedescendant');
+    const n = shown.length ? `${shown.length} command${shown.length > 1 ? 's' : ''}` : 'No command matches';
+    if (n !== said) { said = n; clearTimeout(count.t); count.t = setTimeout(() => { count.textContent = n; }, 400); }
     list.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
   };
-  const open = () => { if (!el.hidden) return; back = document.activeElement; el.hidden = false; input.value = ''; at = 0; draw(); input.focus(); };
+  const open = () => { if (!el.hidden) return; back = document.activeElement; el.hidden = false; input.value = ''; at = 0; said = ''; count.textContent = ''; draw(); input.focus(); };
   const close = () => { if (el.hidden) return; el.hidden = true; back?.focus?.({ preventScroll: true }); };
   const run = i => { const c = shown[i]; if (!c) return; el.hidden = true; input.blur(); c[2](); };
   input.addEventListener('input', () => { at = 0; draw(); });
@@ -51,10 +56,10 @@
   });
   addEventListener('keydown', e => {
     if (!el.hidden) return;
-    const t = e.target, typing = t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+    const t = e.target;
     if (board && board.contains(t)) return;                                   // the keyboard demo keeps its own shortcuts
     const mod = mac ? e.metaKey : e.ctrlKey;
-    if ((mod && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing && !mod)) { e.preventDefault(); open(); }
+    if (mod && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); }
   });
   document.querySelectorAll('[data-palette]').forEach(b => b.addEventListener('click', open));
 })();

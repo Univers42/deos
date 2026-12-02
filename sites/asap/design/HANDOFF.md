@@ -198,3 +198,36 @@ The product already has a phone layout (compact top bar, bottom tabs, stacked pa
 **Open**
 - "Sign in" in the header points to the early-access form (`#cta`); there is no sign-in address to publish yet.
 - The inner pages are concept pages like the home page: not yet ported into the Astro app.
+
+## Accessibility pass, RGAA 4.1.2 / WCAG 2.1 AA (2 Dec 2026)
+
+Status shown on the site: **"Accessibility: not compliant (audit in progress)"** in every footer, linking to
+`accessibility.html`. That is the legal label until a full 106-criterion grid with screen-reader tests is done;
+switch `A11Y_STATUS` in `build.mjs` only from a computed rate (≥ 50 % = partially compliant).
+
+Measured on 2 Dec 2026, 9 pages (index, product, platform, agents, extensions, developers, company,
+accessibility, sitemap):
+
+- axe-core 4.14, HTML_CodeSniffer 2.5.1, IBM Equal Access 4.0.34, Nu validator 26.11.17: 0 issues, Chrome 1440,
+  Chrome 390, Firefox 1440 (`tools/a11y/audit.mjs`). IBM once flagged hero text mid-animation; 0 on rerun.
+- Lighthouse 13.6.0 accessibility: 100 on every page, phone and desktop.
+- Pixel contrast (`contrast.mjs`, still mode): 0 failures at 1440, 390 and 320 px.
+- Keyboard: Tab walk reaches every control, no trap; 12 of 12 keyboard-only scenarios pass (`tools/a11y/tests/`).
+- Reflow 320 px, 200 % zoom, text spacing: no page scroll, nothing newly clipped (index, product checked with `modes.mjs`).
+
+What changed: `a11y.css` (loaded last, each block names its criterion), still mode (`html.still`, header
+"Pause animations" button, also stops smooth scrolling), visible form labels and announced errors, ARIA tabs and
+command bar, `player.js` (video dialog named after the video, text-description track, audio-description toggle),
+transcripts and audio-described MP4s for all 8 videos (`motion/media/text/`, `*-ad.mp4`, rendered with
+`tools/a11y/tts`), site map page, footer headings, no `b/i/u`, no empty headings/buttons, contrast fixes,
+`scroll-padding` so focus never lands under the header or the docked agent, 320 px header fix.
+
+Open, in this order:
+1. Still mode: about 100 pixels still change in 2 s near the docked agent at 1440 px (`modes.mjs` motion meter
+   also shows its render loop running at 60 fps). Stop the agent loop when idle in still mode.
+2. Forced colours: "Previous cards" arrow (when disabled) and one edge tile draw almost nothing. Add borders.
+3. Contrast with motion on (`contrast.mjs --still 0`): 42 low readings on index, mostly text caught mid-fade by the
+   scroll walk. Triage which are real resting states.
+4. Run `modes.mjs` and `keyboard.mjs --forced 1` and `--width 390` on all 9 pages (done on index/product only).
+5. Fill the RGAA grid (template in the harness repo) and test with NVDA+Firefox, JAWS, VoiceOver (macOS, iOS),
+   TalkBack. Publish the accessibility contact address (placeholder on the statement page today).

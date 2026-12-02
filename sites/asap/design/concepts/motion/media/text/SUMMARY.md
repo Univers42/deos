@@ -1,0 +1,8 @@
+- tour (142.3 s): The seven short clips in sequence: writing a page, two database tables side by side, the workspace graph, a whiteboard, the calendar, the assistant and the settings pages.
+- engines (21.9 s): An invoices table stored in SQL Server and a “Pad Thai” table stored in SQLite open in two side-by-side panes, each with its connection details.
+- graph (26.4 s): The workspace graph of 9980 nodes is laid out as a sphere, a helix and stacked discs, then rotated.
+- governance (23.1 s): Settings pages show the role-by-resource permissions matrix, the paired machines and the four built-in AI agents.
+- whiteboard (22.2 s): On an empty whiteboard, two boxes and an ellipse are drawn and joined with arrows.
+- assistant (17.1 s): A request for a follow-up plan on the five largest open invoices is typed into a new assistant chat, without being sent.
+- calendar (15.8 s): The calendar switches between month, week and agenda views while one event's details stay open.
+- page (18.8 s): An empty page gets a sentence, a “This week” heading and three to-do items, then the “/” block menu opens and closes.

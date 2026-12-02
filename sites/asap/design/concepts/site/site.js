@@ -1,6 +1,6 @@
 // ASAP homepage concept: small enhancements only. Everything readable works without this file.
 (() => {
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm = document.documentElement.classList.contains('still');   // "Pause animations" or the system reduced-motion setting (set in <head>)
 
   // Hero film: a short seamless loop rendered in Blender. The still image is the page; the film is an enhancement.
   // It never starts for visitors who ask for reduced motion or data saving, it pauses off screen, and it can be paused by hand.
@@ -58,8 +58,10 @@
   const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
   const img = document.querySelector('#view img'), cap = document.querySelector('[data-cap]'), st = document.querySelector('.cap .st');
   tabs.forEach(t => { new Image().src = t.dataset.src; });
+  const panel = document.getElementById('view');
   const select = t => {
     tabs.forEach(o => { o.setAttribute('aria-selected', String(o === t)); o.tabIndex = o === t ? 0 : -1; });
+    if (panel && t.id) panel.setAttribute('aria-labelledby', t.id);
     img.style.opacity = calm ? 1 : 0;
     setTimeout(() => { img.src = t.dataset.src; img.alt = t.textContent + ' view of the ASAP workspace.'; img.style.opacity = 1; }, calm ? 0 : 150);
     cap.textContent = t.dataset.cap;
@@ -69,8 +71,9 @@
     t.tabIndex = i ? -1 : 0;
     t.addEventListener('click', () => select(t));
     t.addEventListener('keydown', e => {
-      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
-      const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); select(n);
+      const j = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+      if (j < 0) return; e.preventDefault();
+      const n = tabs[j]; n.focus(); select(n);
     });
   });
 
@@ -104,33 +107,19 @@
     rail.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
   }
 
-  // Video gallery: links open a player in place; without script they open the file.
-  const dlg = document.querySelector('.player');
-  if (dlg && typeof dlg.showModal === 'function') {
-    const video = dlg.querySelector('video'), title = dlg.querySelector('.p-title');
-    document.querySelectorAll('.vid').forEach(a => a.addEventListener('click', e => {
-      e.preventDefault();
-      video.replaceChildren(
-        Object.assign(document.createElement('source'), { src: a.getAttribute('href'), type: 'video/mp4; codecs="avc1.640028"' }),
-        Object.assign(document.createElement('source'), { src: a.dataset.webm, type: 'video/webm; codecs="vp9"' }));
-      video.load(); title.textContent = a.dataset.title;
-      dlg.showModal(); video.play().catch(() => {});
-    }));
-    const close = () => dlg.close();
-    dlg.querySelector('.p-close').addEventListener('click', close);
-    dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
-    dlg.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.replaceChildren(); video.load(); });
-  }
-
-  // Forms: concept only, nothing is sent from this page.
+  // Forms: concept only, nothing is sent from this page. An error names the field, is announced at once
+  // (role="alert", RGAA 7.5.2), marks the field invalid and stays tied to it (aria-describedby, RGAA 11.10).
   document.querySelectorAll('form.ask').forEach(form => {
-    const note = form.nextElementSibling;
+    const input = form.querySelector('input'), label = form.querySelector('label');
+    const err = document.getElementById(input.getAttribute('aria-describedby')), note = err && err.nextElementSibling;
     form.addEventListener('submit', e => {
       e.preventDefault();
-      const v = form.querySelector('input').value.trim();
-      note.textContent = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)
-        ? 'Concept page: nothing was sent. The real form goes through the access gateway.'
-        : 'Enter an email address, like name@company.com.';
+      const ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(input.value.trim());
+      input.setAttribute('aria-invalid', String(!ok));
+      err.textContent = ok ? '' : `${label.textContent}: ${input.value.trim() ? 'this is not an email address' : 'this field is empty'}. Enter an address like name@company.com.`;
+      note.textContent = ok ? 'Concept page: nothing was sent. The real form goes through the access gateway.' : '';
+      if (!ok) input.focus();
     });
+    input.addEventListener('input', () => { if (input.getAttribute('aria-invalid') === 'true' && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(input.value.trim())) { input.setAttribute('aria-invalid', 'false'); err.textContent = ''; } });
   });
 })();

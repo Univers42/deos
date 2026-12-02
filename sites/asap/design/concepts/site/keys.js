@@ -4,7 +4,7 @@
 (() => {
   const board = document.getElementById('board');
   if (!board) return;
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm = document.documentElement.classList.contains('still');   // "Pause animations" or the system reduced-motion setting (set in <head>)
   const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent;
   const mac = /mac|iphone|ipad/i.test(plat);
   const MOD = mac ? 'MetaLeft' : 'ControlLeft';
@@ -75,7 +75,7 @@
     'mod+,': ['Settings', ['Appearance', 'Shortcuts', 'AI', 'Members']] };
   const draw = () => { if (!scr) return; const q = s => scr.querySelector(s);
     scr.dataset.side = +S.side; scr.dataset.panes = S.panes; scr.dataset.focus = S.focus; scr.dataset.over = S.over ? 1 : 0;
-    q('.ks-title').textContent = S.page; q('.ks-pane h4').textContent = S.page; scr.dataset.blank = +(S.page === 'Untitled');
+    q('.ks-title').textContent = S.page; q('.ks-pane .ks-h').textContent = S.page; scr.dataset.blank = +(S.page === 'Untitled');
     scr.querySelectorAll('.ks-side span').forEach(s => s.classList.toggle('on', s.textContent === S.page)); q('.ks-new').hidden = S.page !== 'Untitled';
     if (S.over) { const [title, rows] = OVER[S.over]; q('.ks-in span').textContent = title; q('.ks-over ul').replaceChildren(...rows.map((r, i) => Object.assign(document.createElement('li'), { textContent: r, className: i ? '' : 'on' }))); } };
   const act = combo => {

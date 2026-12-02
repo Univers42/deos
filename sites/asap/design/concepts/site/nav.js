@@ -1,6 +1,22 @@
 // Shared header. Wide screens: each top-level link opens a large panel under the bar (hover, the small
 // disclosure button, or Arrow Down). Narrow screens: the menu button opens a full-screen sheet built from
 // the same panels, so the two menus can never drift apart. Without this script every link still works.
+// "Pause animations" (RGAA 13.8): stops every moving or blinking part of the page. The choice is kept for the
+// next visits and overrides the system reduced-motion setting; the page reloads in still mode and focus comes
+// back to the button.
+(() => {
+  const d = document.documentElement, still = d.classList.contains('still');
+  document.querySelectorAll('[data-motion]').forEach(b => {
+    b.setAttribute('aria-pressed', String(still));
+    b.title = still ? 'Animations are paused. Press to play them.' : 'Pause animations';
+    b.addEventListener('click', () => {
+      try { localStorage.setItem('asap-motion', still ? 'on' : 'off'); sessionStorage.setItem('asap-motion-focus', '1'); } catch (e) {}
+      location.reload();
+    });
+  });
+  try { if (sessionStorage.getItem('asap-motion-focus')) { sessionStorage.removeItem('asap-motion-focus'); const b = document.querySelector('header.nav [data-motion]'); if (b && b.offsetParent) b.focus({ preventScroll: true }); } } catch (e) {}
+})();
+
 (() => {
   const nav = document.querySelector('header.nav'), mega = nav && nav.querySelector('.mega');
   if (!mega) return;

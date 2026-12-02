@@ -4,16 +4,16 @@
 (() => {
   const team = document.querySelector('.team'), list = team && team.querySelector('.bots');
   if (!list || !list.animate) return;
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm = document.documentElement.classList.contains('still');   // "Pause animations" or the system reduced-motion setting (set in <head>)
   const EASE = 'cubic-bezier(.2, .8, .2, 1)', GROUPS = { agent: 'Agents', feature: 'Skills and memory', planned: 'Planned' };
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
 
   // layout test only: ?robots=100 repeats the real cards so the rail can be tried at size
   const want = Math.min(400, +new URLSearchParams(location.search).get('robots') || 0), seed = [...list.children];
-  for (let i = seed.length; i < want; i++) { const c = seed[i % seed.length].cloneNode(true); c.querySelector('b').textContent += ' ' + (i + 1); c.dataset.copy = ''; list.append(c); }
+  for (let i = seed.length; i < want; i++) { const c = seed[i % seed.length].cloneNode(true); c.querySelector('strong').textContent += ' ' + (i + 1); c.dataset.copy = ''; list.append(c); }
 
   const items = [...list.children].map((li, i) => { const b = li.querySelector('.bot'), q = s => b.querySelector(s), st = q('.st');
-    return { i, li, b, form: b.dataset.form, group: b.dataset.group || 'agent', tint: b.dataset.tint || '#5b7cff', img: q('img'), name: q('b').textContent, role: q('.bot-role').textContent,
+    return { i, li, b, form: b.dataset.form, group: b.dataset.group || 'agent', tint: b.dataset.tint || '#5b7cff', img: q('img'), name: q('strong').textContent, role: q('.bot-role').textContent,
       mood: q('.bot-mood').textContent, line: q('.bot-line').textContent, st: st.textContent, stc: st.className, text: b.textContent.toLowerCase() }; });
 
   const root = el('div', 'roster');
@@ -32,7 +32,7 @@
     </div>
     <div class="rbar">
       <div class="rchips" role="group" aria-label="Show"></div>
-      <label class="rfind"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="vh">Find a robot</span><input type="search" placeholder="Find a robot" autocomplete="off" spellcheck="false"></label>
+      <label class="rfind"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="vh">Find a robot</span><input type="search" title="Find a robot: type any word from its card" placeholder="Find a robot" autocomplete="off" spellcheck="false"></label>
     </div>
     <div class="rrail"><button type="button" class="rpad" data-pad="-1" aria-label="Scroll robots back" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
       <button type="button" class="rpad" data-pad="1" aria-label="Scroll robots forward" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div>
@@ -47,7 +47,7 @@
   const count = g => items.filter(it => g === 'all' || it.group === g).length;
   let group = 'all', sel = -1, shown = items, face = 0;
   ['all', ...Object.keys(GROUPS).filter(g => count(g)), ...[...new Set(items.map(it => it.group))].filter(g => !GROUPS[g])].forEach(g => {
-    const c = el('button', 'rchip', `${g === 'all' ? 'All' : GROUPS[g] || g} <i>${count(g)}</i>`); c.type = 'button'; c.dataset.g = g; c.setAttribute('aria-pressed', String(g === 'all')); chips.append(c); });
+    const c = el('button', 'rchip', `${g === 'all' ? 'All' : GROUPS[g] || g} <span class="i">${count(g)}</span>`); c.type = 'button'; c.dataset.g = g; c.setAttribute('aria-pressed', String(g === 'all')); chips.append(c); });
 
   const place = (smooth) => { const it = items[sel]; if (!it || it.li.hidden) { ind.style.opacity = 0; return; }
     ind.style.opacity = 1; ind.style.transform = `translateX(${it.li.offsetLeft}px)`; ind.style.width = it.li.offsetWidth + 'px';

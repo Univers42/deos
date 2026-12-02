@@ -10,7 +10,7 @@ const src = board && board.kb;
 if (src) start().catch(() => (board.classList.remove('gl'), board.classList.add('flat')));
 
 async function start() {
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm = document.documentElement.classList.contains('still');   // "Pause animations" or the system reduced-motion setting (set in <head>)
   const canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;

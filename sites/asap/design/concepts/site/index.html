@@ -6,15 +6,18 @@
 <title>ASAP — one place for everyday work</title>
 <meta name="description" content="ASAP connects the applications your company already uses into one place for everyday work, without replacing them, without a migration, under your control. Built to think in milliseconds.">
 <link rel="icon" href="../brand/marks/through-line-icon.svg">
-<link rel="stylesheet" href="site.css?v=12020255">
-<link rel="stylesheet" href="sections.css?v=12020255">
-<link rel="stylesheet" href="journey.css?v=12020255">
-<link rel="stylesheet" href="night.css?v=12020255">
-<link rel="stylesheet" href="nav.css?v=12020255">
-<link rel="stylesheet" href="touch.css?v=12020255">
+<link rel="stylesheet" href="site.css?v=12020421">
+<link rel="stylesheet" href="sections.css?v=12020421">
+<link rel="stylesheet" href="journey.css?v=12020421">
+<link rel="stylesheet" href="night.css?v=12020421">
+<link rel="stylesheet" href="nav.css?v=12020421">
+<link rel="stylesheet" href="touch.css?v=12020421">
+<link rel="stylesheet" href="a11y.css?v=12020421">
 <script>(function (d) { d.classList.replace("no-js", "js");
+  var m = null; try { m = localStorage.getItem("asap-motion"); } catch (e) {}
+  if (m === "off" || (m === null && matchMedia("(prefers-reduced-motion: reduce)").matches)) d.classList.add("still");
   // The journey pins the first screen. Decide before first paint so the page does not jump when its script arrives.
-  if ("WebGL2RenderingContext" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches && !/[?&]static/.test(location.search)) d.classList.add("jr");
+  if ("WebGL2RenderingContext" in window && !d.classList.contains("still") && !/[?&]static/.test(location.search)) d.classList.add("jr");
 })(document.documentElement)</script>
 </head>
 <body>
@@ -37,45 +40,45 @@
         <li><a class="nav-top" href="company.html" data-menu="company">Company</a><button type="button" class="nav-x" data-menu="company" aria-expanded="false" aria-controls="mg-company" aria-label="Show the Company menu"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
       </ul>
     </nav>
-    <div class="nav-end"><button type="button" class="nav-k" data-palette aria-label="Open the command bar"><span>Commands</span><kbd data-mod>Ctrl</kbd><kbd>K</kbd></button><a class="nav-link" href="#cta">Sign in</a><a class="pill sm" href="#cta">Get early access</a><a class="nav-burger" href="#sitemap" aria-label="Menu"><span aria-hidden="true"></span></a></div>
+    <div class="nav-end"><button type="button" class="nav-motion" data-motion aria-pressed="false"><svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><span class="vh">Pause animations</span></button><button type="button" class="nav-k" data-palette aria-keyshortcuts="Control+K Meta+K"><span>Commands</span> <kbd data-mod>Ctrl</kbd> <kbd>K</kbd></button><a class="nav-link" href="#cta">Sign in</a><a class="pill sm" href="#cta">Get early access</a><a class="nav-burger" href="sitemap.html" aria-label="Menu"><span aria-hidden="true"></span></a></div>
   </div>
   <div class="mega" id="mega">
     <div class="mega-in">
       <div class="mg" id="mg-product" data-menu="product" role="group" aria-label="Product">
         <div class="mg-big"><p class="mg-h">Explore Product</p><a href="product.html">Product overview</a><a href="product.html#workspace">Workspace</a><a href="product.html#pages">Pages</a><a href="product.html#databases">Databases</a><a href="product.html#graph">Knowledge graph</a><a href="product.html#whiteboard">Whiteboard</a><a href="product.html#messaging">Messaging</a></div>
-        <div class="mg-col"><p class="mg-h">Everyday</p><a href="#speed">Command bar and shortcuts</a><a href="product.html#more">Tasks</a><a href="product.html#more">Import</a><a href="product.html#more">Themes</a><a href="product.html#more">On a phone <i class="mg-st dev">In development</i></a></div>
-        <div class="mg-col"><p class="mg-h">Coming</p><a href="product.html#coming">Mail and Calendar <i class="mg-st dev">In development</i></a><a href="product.html#coming">Video rooms <i class="mg-st dev">In development</i></a></div>
-        <a class="mg-card" href="#videos"><img src="img/tour-poster.jpg" alt="" width="1600" height="1000" loading="lazy"><span class="mg-k">Video · 2:22</span><b>Product tour</b><span class="mg-d">Databases, graph, whiteboard, permissions, agents and calendar, recorded in the running product.</span></a>
+        <div class="mg-col"><p class="mg-h">Everyday</p><a href="#speed">Command bar and shortcuts</a><a href="product.html#more">Tasks</a><a href="product.html#more">Import</a><a href="product.html#more">Themes</a><a href="product.html#more">On a phone <span class="mg-st dev">In development</span></a></div>
+        <div class="mg-col"><p class="mg-h">Coming</p><a href="product.html#coming">Mail and Calendar <span class="mg-st dev">In development</span></a><a href="product.html#coming">Video rooms <span class="mg-st dev">In development</span></a></div>
+        <a class="mg-card" href="#videos"><img src="img/tour-poster.jpg" alt="" width="1600" height="1000" loading="lazy"><span class="mg-k">Video · 2:22</span><span class="mg-t">Product tour</span><span class="mg-d">Databases, graph, whiteboard, permissions, agents and calendar, recorded in the running product.</span></a>
       </div>
       <div class="mg" id="mg-platform" data-menu="platform" role="group" aria-label="Platform">
         <div class="mg-big"><p class="mg-h">Explore Platform</p><a href="platform.html">Platform overview</a><a href="platform.html#engines">Data engines</a><a href="platform.html#permissions">Permissions</a><a href="platform.html#machines">Your machines</a><a href="platform.html#architecture">Architecture</a></div>
         <div class="mg-col"><p class="mg-h">Proof</p><a href="platform.html#engines">Conformance results</a><a href="platform.html#numbers">Measured speed</a><a href="developers.html#tests">How we test</a></div>
         <div class="mg-col"><p class="mg-h">For builders</p><a href="platform.html#access">Tokens and keys</a><a href="agents.html#mcp">MCP server</a><a href="developers.html#docs">Documentation</a></div>
-        <a class="mg-card flat" href="platform.html#engines"><span class="mg-stat">76 / 0</span><span class="mg-k">Checked 1 December 2026</span><b>Engine checks passed / failed</b><span class="mg-d">The same battery, run against seven data sources before we call any of them available.</span></a>
+        <a class="mg-card flat" href="platform.html#engines"><span class="mg-stat">76 / 0</span><span class="mg-k">Checked 1 December 2026</span><span class="mg-t">Engine checks passed / failed</span><span class="mg-d">The same battery, run against seven data sources before we call any of them available.</span></a>
       </div>
       <div class="mg" id="mg-agents" data-menu="agents" role="group" aria-label="Agents">
         <div class="mg-big"><p class="mg-h">Explore Agents</p><a href="agents.html">Agents overview</a><a href="agents.html#team">The built-in team</a><a href="agents.html#approval">Approval before every write</a><a href="agents.html#memory">Memory you approve</a><a href="agents.html#skills">Skills you write</a></div>
         <div class="mg-col"><p class="mg-h">Connect</p><a href="agents.html#mcp">MCP server</a><a href="agents.html#models">Your own model key</a></div>
-        <div class="mg-col"><p class="mg-h">Coming</p><a href="agents.html#planned">Agents across other systems <i class="mg-st plan">Planned</i></a></div>
-        <a class="mg-card" href="agents.html#team"><img src="img/ui-assistant.jpg" alt="" width="1600" height="1000" loading="lazy"><span class="mg-k">In the workspace today</span><b>They propose. You decide.</b><span class="mg-d">Nothing an agent changes is saved until a person approves it.</span></a>
+        <div class="mg-col"><p class="mg-h">Coming</p><a href="agents.html#planned">Agents across other systems <span class="mg-st plan">Planned</span></a></div>
+        <a class="mg-card" href="agents.html#team"><img src="img/ui-assistant.jpg" alt="" width="1600" height="1000" loading="lazy"><span class="mg-k">In the workspace today</span><span class="mg-t">They propose. You decide.</span><span class="mg-d">Nothing an agent changes is saved until a person approves it.</span></a>
       </div>
       <div class="mg" id="mg-extensions" data-menu="extensions" role="group" aria-label="Extensions">
         <div class="mg-big"><p class="mg-h">Explore Extensions</p><a href="extensions.html">All extensions</a><a href="extensions.html?cat=data#market">Databases and APIs</a><a href="extensions.html?cat=built#market">Built in</a><a href="extensions.html?cat=google#market">Google</a><a href="extensions.html?cat=work#market">Work tools</a></div>
-        <div class="mg-col"><p class="mg-h">By status</p><a href="extensions.html?st=ok#market">Available</a><a href="extensions.html?st=dev#market">In development <i class="mg-st dev">In development</i></a><a href="extensions.html?st=plan#market">Planned <i class="mg-st plan">Planned</i></a></div>
+        <div class="mg-col"><p class="mg-h">By status</p><a href="extensions.html?st=ok#market">Available</a><a href="extensions.html?st=dev#market">In development <span class="mg-st dev">In development</span></a><a href="extensions.html?st=plan#market">Planned <span class="mg-st plan">Planned</span></a></div>
         <div class="mg-col"><p class="mg-h">How it works</p><a href="extensions.html#labels">What the labels mean</a><a href="platform.html#engines">How an engine is checked</a></div>
-        <a class="mg-card flat" href="extensions.html"><span class="mg-stat">27</span><span class="mg-k">Extensions listed</span><b>13 available today</b><span class="mg-d">6 in development and 8 planned. Each one carries its real status.</span></a>
+        <a class="mg-card flat" href="extensions.html"><span class="mg-stat">27</span><span class="mg-k">Extensions listed</span><span class="mg-t">13 available today</span><span class="mg-d">6 in development and 8 planned. Each one carries its real status.</span></a>
       </div>
       <div class="mg" id="mg-developers" data-menu="developers" role="group" aria-label="Developers">
         <div class="mg-big"><p class="mg-h">Explore Developers</p><a href="developers.html">Developers overview</a><a href="developers.html#docs">Documentation</a><a href="developers.html#architecture">Architecture</a><a href="developers.html#tests">Testing</a><a href="developers.html#source">Source code</a></div>
         <div class="mg-col"><p class="mg-h">Start here</p><a href="developers.html#docs">Getting started</a><a href="platform.html#engines">Supported engines</a><a href="developers.html#docs">Security model</a></div>
         <div class="mg-col"><p class="mg-h">Access</p><a href="platform.html#access">Tokens and keys</a><a href="agents.html#mcp">MCP server</a></div>
-        <a class="mg-card flat" href="developers.html#tests"><span class="mg-stat">326</span><span class="mg-k">Counted in the public code</span><b>Browser test files</b><span class="mg-d">Plus 229 tests in the agent service and a conformance battery for every engine.</span></a>
+        <a class="mg-card flat" href="developers.html#tests"><span class="mg-stat">326</span><span class="mg-k">Counted in the public code</span><span class="mg-t">Browser test files</span><span class="mg-d">Plus 229 tests in the agent service and a conformance battery for every engine.</span></a>
       </div>
       <div class="mg" id="mg-company" data-menu="company" role="group" aria-label="Company">
         <div class="mg-big"><p class="mg-h">Explore Company</p><a href="company.html">About ASAP</a><a href="company.html#team">Team</a><a href="company.html#claims">How we label claims</a><a href="company.html#changelog">Changelog</a><a href="company.html#contact">Contact</a></div>
         <div class="mg-col"><p class="mg-h">Legal</p><a href="company.html#legal">Privacy</a><a href="company.html#legal">Terms</a><a href="company.html#legal">Cookies</a><a href="company.html#legal">Your data rights</a></div>
         <div class="mg-col"><p class="mg-h">Follow</p><a href="https://github.com/Univers42" rel="noopener">GitHub<span class="mg-out" aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/groups/42835490/" rel="noopener">LinkedIn<span class="mg-out" aria-hidden="true">↗</span></a></div>
-        <a class="mg-card flat go" href="#cta"><span class="mg-stat">Early access</span><span class="mg-k">Opening to a few teams first</span><b>Tell us which tools you use.</b><span class="mg-d">We will show you what ASAP does with them.</span></a>
+        <a class="mg-card flat go" href="#cta"><span class="mg-stat">Early access</span><span class="mg-k">Opening to a few teams first</span><span class="mg-t">Tell us which tools you use.</span><span class="mg-d">We will show you what ASAP does with them.</span></a>
       </div>
     </div>
   </div>
@@ -92,14 +95,14 @@
           <h1>Do the everyday in ASAP.<br><span class="muted">Built to think in milliseconds.</span></h1>
           <p class="sub">ASAP connects the applications your company already uses into one place for everyday work — without replacing them, without a migration, under your control.</p>
           <div class="ctas"><a class="pill" href="#cta">Get early access</a><a class="pill glass" href="#videos">Watch the tour</a></div>
-          <a class="readout" href="#speed"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd>K</kbd></span><span>to search results</span><b>12.4 ms</b><span class="tag">measured</span></a>
+          <a class="readout" href="#speed"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd>K</kbd></span><span>to search results</span><strong>12.4 ms</strong><span class="tag">measured</span></a>
         </div>
         <p class="j-cue" aria-hidden="true">Scroll to look inside</p>
         <img class="j-still" src="journey/still-eye.jpg" width="1280" height="800" alt="A large dark glass eye with a cobalt iris. Points of light show through its pupil.">
       </div>
       <div class="jc" data-jc="cloud">
         <div class="jc-in">
-          <p class="eyebrow"><b>01</b>The everyday</p>
+          <p class="eyebrow"><strong>01</strong>The everyday</p>
           <h2>Every day, a company is thousands of small actions.</h2>
           <p>Messages, meetings, documents, records — spread across tools that do not talk to each other.</p>
         </div>
@@ -107,7 +110,7 @@
       </div>
       <div class="jc" data-jc="line">
         <div class="jc-in">
-          <p class="eyebrow"><b>02</b>The line</p>
+          <p class="eyebrow"><strong>02</strong>The line</p>
           <h2>ASAP runs one line through them.</h2>
           <p>One place to find, read and act. Connected to your tools, not a copy of them.</p>
         </div>
@@ -115,7 +118,7 @@
       </div>
       <div class="jc" data-jc="tools">
         <div class="jc-in">
-          <p class="eyebrow"><b>03</b>Your tools</p>
+          <p class="eyebrow"><strong>03</strong>Your tools</p>
           <h2>The tools you already run stay where they are.</h2>
           <p>Mail, calendar, documents, contacts, databases and your own computers. No migration, no replacement. <a class="j-more" href="#extensions">Every connection shows its real status.</a></p>
         </div>
@@ -123,7 +126,7 @@
       </div>
       <div class="jc" data-jc="place">
         <div class="jc-in">
-          <p class="eyebrow"><b>04</b>One place</p>
+          <p class="eyebrow"><strong>04</strong>One place</p>
           <h2>One place for the everyday.</h2>
           <p>Pages, databases, calendar, whiteboards and built-in agents in one interface. These are real screens of the product.</p>
         </div>
@@ -131,7 +134,7 @@
       </div>
       <div class="jc left" data-jc="speed">
         <div class="jc-in">
-          <p class="eyebrow"><b>05</b>Speed</p>
+          <p class="eyebrow"><strong>05</strong>Speed</p>
           <h2>Built to think in milliseconds.</h2>
           <p class="j-num">12.4<span>ms</span></p>
           <p>Median of 25 measured runs, from the first keystroke to search results on screen. Each bar is one run, to scale. One machine, a demo workspace, 1 December 2026.</p>
@@ -141,7 +144,7 @@
       </div>
       <div class="jc left" data-jc="end">
         <div class="jc-in">
-          <p class="eyebrow"><b>06</b>Access</p>
+          <p class="eyebrow"><strong>06</strong>Access</p>
           <h2>Ready when you are.</h2>
           <p>Early access is open to a first group of teams.</p>
           <div class="ctas"><a class="pill" href="#cta">Get early access</a><a class="pill glass" href="#speed">See it in detail</a></div>
@@ -170,15 +173,15 @@
     </div>
     <div class="cmdbar" data-reveal>
       <div class="kscreen" aria-hidden="true" data-side="1" data-panes="1" data-focus="1" data-over="0">
-        <p class="ks-bar"><i></i><i></i><i></i><span class="ks-title">Invoices</span><em>Illustration</em></p>
+        <p class="ks-bar"><span class="i"></span><span class="i"></span><span class="i"></span><span class="ks-title">Invoices</span><em>Illustration</em></p>
         <div class="ks-body">
-          <div class="ks-side"><b>Workspace</b><span class="on">Invoices</span><span>Clients</span><span>Roadmap</span><span>Notes</span><span>Conversations</span><span class="ks-new" hidden>Untitled</span></div>
-          <div class="ks-panes"><div class="ks-pane"><h4>Invoices</h4><i></i><i></i><i></i><i></i></div><div class="ks-pane"><h4>Clients</h4><i></i><i></i><i></i></div><div class="ks-pane"><h4>Notes</h4><i></i><i></i></div></div>
+          <div class="ks-side"><strong>Workspace</strong><span class="on">Invoices</span><span>Clients</span><span>Roadmap</span><span>Notes</span><span>Conversations</span><span class="ks-new" hidden>Untitled</span></div>
+          <div class="ks-panes"><div class="ks-pane"><span class="ks-h">Invoices</span><span class="i"></span><span class="i"></span><span class="i"></span><span class="i"></span></div><div class="ks-pane"><span class="ks-h">Clients</span><span class="i"></span><span class="i"></span><span class="i"></span></div><div class="ks-pane"><span class="ks-h">Notes</span><span class="i"></span><span class="i"></span></div></div>
           <div class="ks-over"><p class="ks-in"><span></span></p><ul></ul></div>
         </div>
       </div>
       <div class="cmd"><span class="combo" id="kb-combo"><kbd data-mod>Ctrl</kbd><kbd>K</kbd></span><span class="act" id="kb-act">Search pages or run a command</span></div>
-      <div class="meter" role="status" aria-live="polite"><span id="kb-note">Key to frame, on this page, in your browser</span><b id="kb-live">— ms</b></div>
+      <div class="meter" role="status" aria-live="polite"><span id="kb-note">Key to frame, on this page, in your browser</span><strong id="kb-live">— ms</strong></div>
     </div>
     <div class="board" id="board" tabindex="0" role="group" aria-label="Shortcut demo. Focus here and press a shortcut such as Control K or Control P, or use the shortcut buttons below." data-reveal></div>
     <ul class="shortcuts" aria-label="ASAP keyboard shortcuts">
@@ -192,9 +195,9 @@
       <li><button type="button" data-combo="mod+,"><span class="combo"><kbd data-mod>Ctrl</kbd><kbd>,</kbd></span>Settings</button></li>
     </ul>
     <div class="stats" data-reveal>
-      <div><b>12.4<small> ms</small></b><span>from the first keystroke to search results on screen</span></div>
-      <div><b>14.5<small> ms</small></b><span>from <kbd data-mod>Ctrl</kbd> <kbd>K</kbd> to a search field ready to type</span></div>
-      <div><b>76<small> / 0</small></b><span>engine checks passed / failed, across seven data sources</span></div>
+      <div><strong>12.4<small> ms</small></strong><span>from the first keystroke to search results on screen</span></div>
+      <div><strong>14.5<small> ms</small></strong><span>from <kbd data-mod>Ctrl</kbd> <kbd>K</kbd> to a search field ready to type</span></div>
+      <div><strong>76<small> / 0</small></strong><span>engine checks passed / failed, across seven data sources</span></div>
     </div>
     <p class="method">Medians of 25 runs each in the ASAP development deployment, Acme demo workspace, 1 December 2026: Chromium 149 on a 16-thread AMD Ryzen workstation, timed from the key event to the next painted frame. Search runs on the device, so these are not network or database timings. Every shortcut can be rebound.</p>
   </section>
@@ -206,16 +209,16 @@
       <p>The work that crosses tools — a table to check, a page to write, a decision to record — happens in one workspace, in panes side by side. When a job needs the specialist tool, ASAP gets out of the way.</p>
     </div>
     <div class="tabs" role="tablist" aria-label="Product views">
-      <button role="tab" aria-selected="true" aria-controls="view" data-src="img/ui-engines.jpg" data-cap="An invoices table read live from SQL Server in the Acme demo workspace. A menu from SQLite sits in the next tab." data-st="ok">Databases</button>
-      <button role="tab" aria-selected="false" aria-controls="view" data-src="img/ui-graph.jpg" data-cap="Every page, record and link in a demo workspace — 9,980 of them — drawn as one graph." data-st="ok">Graph</button>
-      <button role="tab" aria-selected="false" aria-controls="view" data-src="img/ui-whiteboard.jpg" data-cap="A whiteboard written in Rust and compiled for the browser." data-st="ok">Whiteboard</button>
-      <button role="tab" aria-selected="false" aria-controls="view" data-src="img/ui-governance.jpg" data-cap="Roles, clearance levels and field masks in one matrix, with a live test for any decision." data-st="ok">Permissions</button>
-      <button role="tab" aria-selected="false" aria-controls="view" data-src="img/ui-assistant.jpg" data-cap="Built-in agents work inside the workspace; every write they propose waits for approval." data-st="ok">Agents</button>
-      <button role="tab" aria-selected="false" aria-controls="view" data-src="img/ui-calendar.jpg" data-cap="The calendar runs today with events kept in your browser. Sync with your company calendar is in development." data-st="dev">Calendar</button>
+      <button role="tab" id="tab-databases" aria-selected="true" aria-controls="view" data-src="img/ui-engines.jpg" data-cap="An invoices table read live from SQL Server in the Acme demo workspace. A menu from SQLite sits in the next tab." data-st="ok">Databases</button>
+      <button role="tab" id="tab-graph" aria-selected="false" aria-controls="view" data-src="img/ui-graph.jpg" data-cap="Every page, record and link in a demo workspace — 9,980 of them — drawn as one graph." data-st="ok">Graph</button>
+      <button role="tab" id="tab-whiteboard" aria-selected="false" aria-controls="view" data-src="img/ui-whiteboard.jpg" data-cap="A whiteboard written in Rust and compiled for the browser." data-st="ok">Whiteboard</button>
+      <button role="tab" id="tab-permissions" aria-selected="false" aria-controls="view" data-src="img/ui-governance.jpg" data-cap="Roles, clearance levels and field masks in one matrix, with a live test for any decision." data-st="ok">Permissions</button>
+      <button role="tab" id="tab-agents" aria-selected="false" aria-controls="view" data-src="img/ui-assistant.jpg" data-cap="Built-in agents work inside the workspace; every write they propose waits for approval." data-st="ok">Agents</button>
+      <button role="tab" id="tab-calendar" aria-selected="false" aria-controls="view" data-src="img/ui-calendar.jpg" data-cap="The calendar runs today with events kept in your browser. Sync with your company calendar is in development." data-st="dev">Calendar</button>
     </div>
-    <figure class="window" id="view" role="tabpanel">
-      <div class="bar"><i></i><i></i><i></i><span>Acme workspace — ASAP</span></div>
-      <img src="img/ui-engines.jpg" width="1600" height="1000" alt="The ASAP workspace showing an invoices table from SQL Server.">
+    <figure class="window" id="view" role="tabpanel" aria-labelledby="tab-databases" tabindex="0">
+      <div class="bar"><span class="i"></span><span class="i"></span><span class="i"></span><span>Acme workspace — ASAP</span></div>
+      <img src="img/ui-engines.jpg" width="1600" height="1000" alt="Databases view of the ASAP workspace: an invoices table from SQL Server.">
     </figure>
     <p class="cap"><span class="st ok">Available</span> <span data-cap>An invoices table read live from SQL Server in the Acme demo workspace. A menu from SQLite sits in the next tab.</span></p>
   </section>
@@ -226,7 +229,7 @@
       <div><p class="eyebrow">In detail</p><h2 id="know-h">Get to know ASAP.</h2></div>
       <div class="arrows"><button type="button" class="arr" data-dir="-1" aria-label="Previous cards" aria-controls="rail">‹</button><button type="button" class="arr" data-dir="1" aria-label="Next cards" aria-controls="rail">›</button></div>
     </div>
-    <ul class="rail" id="rail">
+    <ul class="rail" id="rail" tabindex="0" aria-labelledby="know-h">
       <li class="kcard light">
         <p class="k-eyebrow">Connections</p><h3>Your tools stay where they are.</h3>
         <p>Mail, calendar, documents, contacts and databases keep their jobs. ASAP is where the quick actions across all of them happen.</p>
@@ -236,17 +239,17 @@
         <p class="k-eyebrow">Agents</p><h3>Agents that ask first.</h3>
         <p>A database architect, a doc writer and an analyst are built in. Every write they propose waits for your approval.</p>
         <div class="approve" aria-hidden="true">
-          <p class="ap-h"><i>An</i><span><b>Analyst</b> proposes 3 changes to <b>Invoices</b></span></p>
+          <p class="ap-h"><span class="i">An</span><span><strong>Analyst</strong> proposes 3 changes to <strong>Invoices</strong></span></p>
           <ul><li><span>#13 status</span><del>Open</del><ins>Paid</ins></li><li><span>#14 status</span><del>Open</del><ins>Paid</ins></li><li><span>#17 due</span><del>12 Dec</del><ins>19 Dec</ins></li></ul>
-          <p class="ap-f"><span>Nothing is saved yet</span><em>Reject</em><b>Approve</b></p>
+          <p class="ap-f"><span>Nothing is saved yet</span><em>Reject</em><strong>Approve</strong></p>
         </div>
       </li>
       <li class="kcard">
         <p class="k-eyebrow">Permissions</p><h3>Who sees what, in one matrix.</h3>
         <p>Roles, clearance levels and field masks — and a live test that tells you what a person can do before they try.</p>
-        <div class="matrix" aria-hidden="true">
-          <table><thead><tr><th></th><th>Read</th><th>Write</th><th>Export</th><th>Share</th></tr></thead><tbody><tr><th>Owner</th><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td></tr><tr><th>Finance</th><td class="f"></td><td class="f"></td><td class="h"></td><td class=""></td></tr><tr><th>Analyst</th><td class="f"></td><td class="h"></td><td class=""></td><td class=""></td></tr><tr><th>Guest</th><td class="h"></td><td class=""></td><td class=""></td><td class=""></td></tr></tbody></table>
-          <p class="mx-test"><span>Can <b>Analyst</b> export <b>Invoices</b>?</span><em>No — field mask</em></p>
+        <div class="matrix" role="img" aria-label="Illustration of a permissions matrix. Owner: read, write, export and share. Finance: read and write, export in part, no sharing. Analyst: read, write in part, no export or sharing. Guest: read in part only. A live test answers that the Analyst cannot export Invoices because of a field mask.">
+          <table><thead><tr><td></td><th scope="col">Read</th><th scope="col">Write</th><th scope="col">Export</th><th scope="col">Share</th></tr></thead><tbody><tr><th scope="row">Owner</th><td class="f"></td><td class="f"></td><td class="f"></td><td class="f"></td></tr><tr><th scope="row">Finance</th><td class="f"></td><td class="f"></td><td class="h"></td><td class=""></td></tr><tr><th scope="row">Analyst</th><td class="f"></td><td class="h"></td><td class=""></td><td class=""></td></tr><tr><th scope="row">Guest</th><td class="h"></td><td class=""></td><td class=""></td><td class=""></td></tr></tbody></table>
+          <p class="mx-test"><span>Can <strong>Analyst</strong> export <strong>Invoices</strong>?</span><em>No — field mask</em></p>
         </div>
       </li>
       <li class="kcard dark">
@@ -257,7 +260,7 @@
       <li class="kcard">
         <p class="k-eyebrow">Pages</p><h3>Write next to the work.</h3>
         <p>Pages, checklists and notes sit beside the tables they talk about.</p>
-        <div class="doc" aria-hidden="true"><b>Weekly operations review</b><u></u><u></u><u class="s"></u><span>☐ Chase the three largest open invoices</span><span>☐ Confirm stock for the new menu</span><span>☐ Review access for the new analyst</span></div>
+        <div class="doc" aria-hidden="true"><strong>Weekly operations review</strong><span class="u"></span><span class="u"></span><span class="u s"></span><span>☐ Chase the three largest open invoices</span><span>☐ Confirm stock for the new menu</span><span>☐ Review access for the new analyst</span></div>
       </li>
       <li class="kcard">
         <p class="k-eyebrow">Appearance</p><h3>Make it yours.</h3>
@@ -267,7 +270,7 @@
       <li class="kcard dark">
         <p class="k-eyebrow">Phone <span class="st dev">In development</span></p><h3>Pocket-sized.</h3>
         <p>On a phone, ASAP becomes bottom tabs and stacked pages, with real back navigation.</p>
-        <div class="phone" aria-hidden="true"><i></i><i></i><i></i><nav><b></b><b></b><b></b><b></b></nav></div>
+        <div class="phone" aria-hidden="true"><span class="i"></span><span class="i"></span><span class="i"></span><span class="pn"><span class="b"></span><span class="b"></span><span class="b"></span><span class="b"></span></span></div>
       </li>
     </ul>
   </section>
@@ -282,49 +285,49 @@
     <ul class="bots" data-reveal>
       <li><button type="button" class="bot" data-form="assistant" data-group="agent" data-tint="#8fc2ff">
         <span class="bot-pic"><img data-portrait="assistant" alt="" width="400" height="400" hidden></span>
-        <span class="bot-role">General agent</span><b>Assistant</b><i class="bot-mood">Cheerful</i>
+        <span class="bot-role">General agent</span><strong>Assistant</strong><span class="i bot-mood">Cheerful</span>
         <span class="bot-line">Answers anything in the workspace and can pass you to a specialist.</span>
         <span class="st ok">Available</span>
       </button></li>
       <li><button type="button" class="bot" data-form="architect" data-group="agent" data-tint="#aab4c8">
         <span class="bot-pic"><img data-portrait="architect" alt="" width="400" height="400" hidden></span>
-        <span class="bot-role">Database agent</span><b>Architect</b><i class="bot-mood">Precise</i>
+        <span class="bot-role">Database agent</span><strong>Architect</strong><span class="i bot-mood">Precise</span>
         <span class="bot-line">Shapes your tables. Every write it proposes waits for your approval.</span>
         <span class="st ok">Available</span>
       </button></li>
       <li><button type="button" class="bot" data-form="writer" data-group="agent" data-tint="#a9a2f5">
         <span class="bot-pic"><img data-portrait="writer" alt="" width="400" height="400" hidden></span>
-        <span class="bot-role">Doc agent</span><b>Writer</b><i class="bot-mood">Thoughtful</i>
+        <span class="bot-role">Doc agent</span><strong>Writer</strong><span class="i bot-mood">Thoughtful</span>
         <span class="bot-line">Drafts pages next to the work they describe.</span>
         <span class="st ok">Available</span>
       </button></li>
       <li><button type="button" class="bot" data-form="analyst" data-group="agent" data-tint="#4f6dff">
         <span class="bot-pic"><img data-portrait="analyst" alt="" width="400" height="400" hidden></span>
-        <span class="bot-role">Analysis agent</span><b>Analyst</b><i class="bot-mood">Curious</i>
+        <span class="bot-role">Analysis agent</span><strong>Analyst</strong><span class="i bot-mood">Curious</span>
         <span class="bot-line">Reads across your tools and shows what it found.</span>
         <span class="st ok">Available</span>
       </button></li>
       <li><button type="button" class="bot" data-form="guide" data-group="agent" data-tint="#e6eaf6">
         <span class="bot-pic"><img data-portrait="guide" alt="" width="400" height="400" hidden></span>
-        <span class="bot-role">Guide agent</span><b>Guide</b><i class="bot-mood">Welcoming</i>
+        <span class="bot-role">Guide agent</span><strong>Guide</strong><span class="i bot-mood">Welcoming</span>
         <span class="bot-line">Shows you around. On this page it walks with you and takes the shape of the others.</span>
         <span class="st ok">Available</span>
       </button></li>
       <li><button type="button" class="bot" data-form="apprentice" data-group="feature" data-tint="#ffc94d">
         <span class="bot-pic"><img data-portrait="apprentice" alt="" width="400" height="400" hidden></span>
-        <span class="bot-role">Your own skills</span><b>Apprentice</b><i class="bot-mood">Eager</i>
+        <span class="bot-role">Your own skills</span><strong>Apprentice</strong><span class="i bot-mood">Eager</span>
         <span class="bot-line">Import a skill file and the agents learn a new job, written by you.</span>
         <span class="st ok">Available</span>
       </button></li>
       <li><button type="button" class="bot" data-form="keeper" data-group="feature" data-tint="#7fd9a8">
         <span class="bot-pic"><img data-portrait="keeper" alt="" width="400" height="400" hidden></span>
-        <span class="bot-role">Memory</span><b>Keeper</b><i class="bot-mood">Discreet</i>
+        <span class="bot-role">Memory</span><strong>Keeper</strong><span class="i bot-mood">Discreet</span>
         <span class="bot-line">The agents’ memory. A fact is kept only after you approve it.</span>
         <span class="st ok">Available</span>
       </button></li>
       <li><button type="button" class="bot" data-form="courier" data-group="planned" data-tint="#ff8560">
         <span class="bot-pic"><img data-portrait="courier" alt="" width="400" height="400" hidden></span>
-        <span class="bot-role">External systems</span><b>Courier</b><i class="bot-mood">Asleep for now</i>
+        <span class="bot-role">External systems</span><strong>Courier</strong><span class="i bot-mood">Asleep for now</span>
         <span class="bot-line">Acting across systems such as Slack and Teams. Not built yet.</span>
         <span class="st plan">Planned</span>
       </button></li>
@@ -380,23 +383,107 @@
       <p>Screen recordings from the ASAP development deployment, in the Acme demo workspace. No mock-ups.</p>
     </div>
     <div class="vgrid">
-      <a class="vid feature" href="../motion/media/tour-1280.mp4" data-webm="../motion/media/tour-1280.webm" data-title="Product tour">
+      <div class="vidbox feature"><a class="vid feature" href="../motion/media/tour-1280.mp4" data-webm="../motion/media/tour-1280.webm" data-title="Product tour" data-tx="tour" data-ad="../motion/media/tour-ad.mp4" data-tx="tour" data-ad="../motion/media/tour-ad.mp4" data-tx="tour" data-ad="../motion/media/tour-ad.mp4" data-tx="tour" data-ad="../motion/media/tour-ad.mp4" data-tx="tour" data-ad="../motion/media/tour-ad.mp4" data-tx="tour" data-ad="../motion/media/tour-ad.mp4" data-tx="tour" data-ad="../motion/media/tour-ad.mp4" data-tx="tour" data-ad="../motion/media/tour-ad.mp4" data-tx="tour" data-ad="../motion/media/tour-ad.mp4" data-tx="tour" data-ad="../motion/media/tour-ad.mp4" data-tx="tour">
         <img src="img/tour-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
-        <span class="meta"><b>Product tour</b><span>Databases, graph, whiteboard, permissions, agents and calendar · 2:22</span></span>
-      </a>
-      <a class="vid" href="../motion/media/engines.mp4" data-webm="../motion/media/engines-960.webm" data-title="Two engines, one workspace"><img src="../motion/media/engines-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><b>Two engines, one workspace</b><span>0:22</span></span></a>
-      <a class="vid" href="../motion/media/graph.mp4" data-webm="../motion/media/graph-960.webm" data-title="9,980 records as one graph"><img src="../motion/media/graph-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><b>9,980 records as one graph</b><span>0:26</span></span></a>
-      <a class="vid" href="../motion/media/governance.mp4" data-webm="../motion/media/governance-960.webm" data-title="Permissions, tested live"><img src="../motion/media/governance-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><b>Permissions, tested live</b><span>0:23</span></span></a>
-      <a class="vid" href="../motion/media/whiteboard.mp4" data-webm="../motion/media/whiteboard-960.webm" data-title="Whiteboard"><img src="../motion/media/whiteboard-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><b>Whiteboard</b><span>0:22</span></span></a>
-      <a class="vid" href="../motion/media/assistant.mp4" data-webm="../motion/media/assistant-960.webm" data-title="Asking an agent"><img src="../motion/media/assistant-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><b>Asking an agent</b><span>0:17</span></span></a>
-      <a class="vid" href="../motion/media/calendar.mp4" data-webm="../motion/media/calendar-960.webm" data-title="Calendar (in development)"><img src="../motion/media/calendar-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><b>Calendar</b><span><span class="st dev">In development</span> 0:16</span></span></a>
+        <span class="meta"><strong>Product tour</strong><span>Databases, graph, whiteboard, permissions, agents and calendar · 2:22</span></span>
+      </a><details class="tx-d"><summary>What the video shows<span class="vh">: Product tour</span></summary>
+<p class="tx-note">Silent screen recording, 2:22. What happens on screen, in order:</p>
+<ol class="tx">
+  <li><time datetime="PT0S">0:00</time> Empty page “Untitled” opens; the cursor enters its body.</li>
+  <li><time datetime="PT3S">0:03</time> Typed: “Numbers come straight from the finance database. Nothing was copied.”</li>
+  <li><time datetime="PT8S">0:08</time> Heading “This week” is typed, then three to-do items: “Chase the three largest open invoices”, “Confirm stock for the new menu”, “Review access for the new analyst”.</li>
+  <li><time datetime="PT14S">0:14</time> Typing “/” opens the “Basic blocks” menu (Page, Text, Heading 1 to Heading 6, Bulleted list, Numbered list), with a preview of “Heading 6”. The menu closes; the “/” stays on the line.</li>
+  <li><time datetime="PT18S">0:18</time> “invoices 1” opens from the Shared folder in the explorer; the loader reads “Loading mssql · ASAP-finance…”.</li>
+  <li><time datetime="PT21S">0:21</time> Its “Invoices” table loads, with columns Id, Order Ref, Customer Ref, Amount Cents and Gl Account Id; the rows scroll down.</li>
+  <li><time datetime="PT24S">0:24</time> Hovering the “SQL Server · platform/finance” badge opens the “ASAP-finance” details: engine SQL Server, location platform/finance, database finance, TLS driver default, isolation shared_rls; supports read, write, upsert, batch writes, aggregates, schema read.</li>
+  <li><time datetime="PT27S">0:27</time> From the Selection menu, “Split editor right”: the invoices table now shows in two side-by-side panes.</li>
+  <li><time datetime="PT31S">0:31</time> “Pad Thai” opens in the left pane, with columns Id, Menu Id and Price Cents; its badge reads “SQLite · ASAP-restaurant.db”.</li>
+  <li><time datetime="PT35S">0:35</time> Hovering that badge shows the “ASAP-restaurant” details: engine SQLite, location ASAP-restaurant.db, TLS “Not applicable (local file)”, isolation shared_rls; supports read, write, upsert, batch writes, aggregates, schema read, schema changes. The right pane still shows the SQL Server invoices.</li>
+  <li><time datetime="PT39S">0:39</time> Graph view in the Home tab, filter “Everything”, “9980 nodes · 9843 links”. The “basic3d.sphere” layout is clicked and the nodes form a coloured sphere.</li>
+  <li><time datetime="PT44S">0:44</time> The legend lists node types with counts: folder 361, page 852, tags 89, customers 400, products 400, employees 61, inventory 400, orders 400, order_items 400, projects 40, tasks 400, tickets 400.</li>
+  <li><time datetime="PT47S">0:47</time> The “basic3d.helix” layout is clicked: the nodes wind into spiral rings.</li>
+  <li><time datetime="PT50S">0:50</time> The “hierarchical3d” layout is clicked: the nodes stack into layered discs, seen face-on.</li>
+  <li><time datetime="PT58S">0:58</time> Dragging on the canvas rotates the view: the discs line up as a cone of coloured rings.</li>
+  <li><time datetime="PT65S">1:05</time> Whiteboard tab, “Your Boards” list. The empty “Launch plan” board opens: blank canvas, drawing toolbar.</li>
+  <li><time datetime="PT72S">1:12</time> The rectangle tool is selected and a style panel opens (presets, stroke, background, width, sloppiness, edges). Two rounded boxes are drawn side by side.</li>
+  <li><time datetime="PT77S">1:17</time> Ellipse tool: an ellipse drawn below them.</li>
+  <li><time datetime="PT80S">1:20</time> Arrow tool: an arrow is drawn from the left box to the right box.</li>
+  <li><time datetime="PT84S">1:24</time> A second arrow runs from the right box down to the ellipse. The board shows “Saved”.</li>
+  <li><time datetime="PT87S">1:27</time> ASAP Calendar, week of Nov 30 to Dec 6, with “Bridge architecture review” details open on the right. The view switches from Week to Month (December 2026).</li>
+  <li><time datetime="PT90S">1:30</time> Back to Week, then Agenda.</li>
+  <li><time datetime="PT93S">1:33</time> Agenda lists events by day, Mon Nov 30 to Sun Dec 6: “Calendar performance pass”, “Onboarding mentoring”, “Bridge architecture review”, “Focus block”, “BaaS sync smoke test”, “San Esteban”.</li>
+  <li><time datetime="PT96S">1:36</time> Week view again; the pointer rests on the event. Side panel: “Bridge architecture review”, calendar “Projects”, repeat “Weekly”, busy, “Add video meeting” checked, location “Localhost room”.</li>
+  <li><time datetime="PT102S">1:42</time> Assistant tab, new chat: “Good evening, Demo” and “How can I help you today?” above an “Ask ASAP AI…” box.</li>
+  <li><time datetime="PT105S">1:45</time> Typed: “Draft a follow-up plan for the five largest open invoices”.</li>
+  <li><time datetime="PT110S">1:50</time> Below the box: “Get better answers from your apps”, “Connect your own model”, Slack, Gmail, Google Drive, GitHub, Linear.</li>
+  <li><time datetime="PT114S">1:54</time> The pointer hovers the shortcuts “Summarize the open page”, “Catch up on this week”, “Find what I wrote” and “Draft a page”. The prompt is not sent.</li>
+  <li><time datetime="PT119S">1:59</time> Settings › Permissions: “Role × resource access matrix, field masks, and live decision testing”. Roles are in rows, resources in columns; cells cycle – → r → rw → rwd (view / edit / full); badges: M field mask, C attribute conditions, × explicit deny.</li>
+  <li><time datetime="PT123S">2:03</time> Scrolling reveals more roles; several cells carry a “C” (attribute conditions) badge.</li>
+  <li><time datetime="PT127S">2:07</time> Below the matrix: “Conditions &amp; field masks” with an “Inspect policy” selector, and “View as”: “Simulate a person from the roster against the live decision endpoint.”, with a “Test access” button.</li>
+  <li><time datetime="PT130S">2:10</time> The “Machines” page opens: “Your own computers, opened from ASAP”. workstation-01 and lab-node-02 (linux-x64) are Online, studio-mac (darwin-arm64) is Offline; fingerprints are masked.</li>
+  <li><time datetime="PT136S">2:16</time> The “AI agents” page opens: “The agents of your workspace, and what each may do”. Four built-in agents are listed: Database architect, Doc writer, Analyst, ASAP guide.</li>
+</ol>
+<p class="tx-ad"><a href="../motion/media/tour-ad.mp4">Product tour, version with spoken audio description (MP4, 2:22)</a></p></details></div>
+      <div class="vidbox"><a class="vid" href="../motion/media/engines.mp4" data-webm="../motion/media/engines-960.webm" data-title="Two engines, one workspace" data-tx="engines" data-ad="../motion/media/engines-ad.mp4" data-tx="engines" data-ad="../motion/media/engines-ad.mp4" data-tx="engines" data-ad="../motion/media/engines-ad.mp4" data-tx="engines" data-ad="../motion/media/engines-ad.mp4" data-tx="engines" data-ad="../motion/media/engines-ad.mp4" data-tx="engines" data-ad="../motion/media/engines-ad.mp4" data-tx="engines" data-ad="../motion/media/engines-ad.mp4" data-tx="engines" data-ad="../motion/media/engines-ad.mp4" data-tx="engines" data-ad="../motion/media/engines-ad.mp4" data-tx="engines" data-ad="../motion/media/engines-ad.mp4" data-tx="engines" data-ad="../motion/media/engines-ad.mp4"><img src="../motion/media/engines-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><strong>Two engines, one workspace</strong><span>0:22</span></span></a><details class="tx-d"><summary>What the video shows<span class="vh">: Two engines, one workspace</span></summary>
+<p class="tx-note">Silent screen recording, 0:22. What happens on screen, in order:</p>
+<ol class="tx">
+  <li><time datetime="PT0S">0:00</time> “invoices 1” opens from the Shared folder in the explorer; the loader reads “Loading mssql · ASAP-finance…”.</li>
+  <li><time datetime="PT3S">0:03</time> Its “Invoices” table loads, with columns Id, Order Ref, Customer Ref, Amount Cents and Gl Account Id; the rows scroll down.</li>
+  <li><time datetime="PT6S">0:06</time> Hovering the “SQL Server · platform/finance” badge opens the “ASAP-finance” details: engine SQL Server, location platform/finance, database finance, TLS driver default, isolation shared_rls; supports read, write, upsert, batch writes, aggregates, schema read.</li>
+  <li><time datetime="PT9S">0:09</time> From the Selection menu, “Split editor right”: the invoices table now shows in two side-by-side panes.</li>
+  <li><time datetime="PT13S">0:13</time> “Pad Thai” opens in the left pane, with columns Id, Menu Id and Price Cents; its badge reads “SQLite · ASAP-restaurant.db”.</li>
+  <li><time datetime="PT17S">0:17</time> Hovering that badge shows the “ASAP-restaurant” details: engine SQLite, location ASAP-restaurant.db, TLS “Not applicable (local file)”, isolation shared_rls; supports read, write, upsert, batch writes, aggregates, schema read, schema changes. The right pane still shows the SQL Server invoices.</li>
+</ol>
+<p class="tx-ad"><a href="../motion/media/engines-ad.mp4">Two engines, one workspace, version with spoken audio description (MP4, 0:22)</a></p></details></div>
+      <div class="vidbox"><a class="vid" href="../motion/media/graph.mp4" data-webm="../motion/media/graph-960.webm" data-title="9,980 records as one graph" data-tx="graph" data-ad="../motion/media/graph-ad.mp4" data-tx="graph" data-ad="../motion/media/graph-ad.mp4" data-tx="graph" data-ad="../motion/media/graph-ad.mp4" data-tx="graph" data-ad="../motion/media/graph-ad.mp4" data-tx="graph" data-ad="../motion/media/graph-ad.mp4" data-tx="graph" data-ad="../motion/media/graph-ad.mp4" data-tx="graph" data-ad="../motion/media/graph-ad.mp4" data-tx="graph" data-ad="../motion/media/graph-ad.mp4" data-tx="graph" data-ad="../motion/media/graph-ad.mp4" data-tx="graph" data-ad="../motion/media/graph-ad.mp4" data-tx="graph" data-ad="../motion/media/graph-ad.mp4"><img src="../motion/media/graph-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><strong>9,980 records as one graph</strong><span>0:26</span></span></a><details class="tx-d"><summary>What the video shows<span class="vh">: 9,980 records as one graph</span></summary>
+<p class="tx-note">Silent screen recording, 0:26. What happens on screen, in order:</p>
+<ol class="tx">
+  <li><time datetime="PT0S">0:00</time> Graph view in the Home tab, filter “Everything”, “9980 nodes · 9843 links”. The “basic3d.sphere” layout is clicked and the nodes form a coloured sphere.</li>
+  <li><time datetime="PT5S">0:05</time> The legend lists node types with counts: folder 361, page 852, tags 89, customers 400, products 400, employees 61, inventory 400, orders 400, order_items 400, projects 40, tasks 400, tickets 400.</li>
+  <li><time datetime="PT8S">0:08</time> The “basic3d.helix” layout is clicked: the nodes wind into spiral rings.</li>
+  <li><time datetime="PT11S">0:11</time> The “hierarchical3d” layout is clicked: the nodes stack into layered discs, seen face-on.</li>
+  <li><time datetime="PT19S">0:19</time> Dragging on the canvas rotates the view: the discs line up as a cone of coloured rings.</li>
+</ol>
+<p class="tx-ad"><a href="../motion/media/graph-ad.mp4">9,980 records as one graph, version with spoken audio description (MP4, 0:26)</a></p></details></div>
+      <div class="vidbox"><a class="vid" href="../motion/media/governance.mp4" data-webm="../motion/media/governance-960.webm" data-title="Permissions, tested live" data-tx="governance" data-ad="../motion/media/governance-ad.mp4" data-tx="governance" data-ad="../motion/media/governance-ad.mp4" data-tx="governance" data-ad="../motion/media/governance-ad.mp4" data-tx="governance" data-ad="../motion/media/governance-ad.mp4" data-tx="governance" data-ad="../motion/media/governance-ad.mp4" data-tx="governance" data-ad="../motion/media/governance-ad.mp4" data-tx="governance" data-ad="../motion/media/governance-ad.mp4" data-tx="governance" data-ad="../motion/media/governance-ad.mp4" data-tx="governance" data-ad="../motion/media/governance-ad.mp4" data-tx="governance" data-ad="../motion/media/governance-ad.mp4" data-tx="governance" data-ad="../motion/media/governance-ad.mp4"><img src="../motion/media/governance-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><strong>Permissions, tested live</strong><span>0:23</span></span></a><details class="tx-d"><summary>What the video shows<span class="vh">: Permissions, tested live</span></summary>
+<p class="tx-note">Silent screen recording, 0:23. What happens on screen, in order:</p>
+<ol class="tx">
+  <li><time datetime="PT0S">0:00</time> Settings › Permissions: “Role × resource access matrix, field masks, and live decision testing”. Roles are in rows, resources in columns; cells cycle – → r → rw → rwd (view / edit / full); badges: M field mask, C attribute conditions, × explicit deny.</li>
+  <li><time datetime="PT4S">0:04</time> Scrolling reveals more roles; several cells carry a “C” (attribute conditions) badge.</li>
+  <li><time datetime="PT8S">0:08</time> Below the matrix: “Conditions &amp; field masks” with an “Inspect policy” selector, and “View as”: “Simulate a person from the roster against the live decision endpoint.”, with a “Test access” button.</li>
+  <li><time datetime="PT11S">0:11</time> The “Machines” page opens: “Your own computers, opened from ASAP”. workstation-01 and lab-node-02 (linux-x64) are Online, studio-mac (darwin-arm64) is Offline; fingerprints are masked.</li>
+  <li><time datetime="PT17S">0:17</time> The “AI agents” page opens: “The agents of your workspace, and what each may do”. Four built-in agents are listed: Database architect, Doc writer, Analyst, ASAP guide.</li>
+</ol>
+<p class="tx-ad"><a href="../motion/media/governance-ad.mp4">Permissions, tested live, version with spoken audio description (MP4, 0:23)</a></p></details></div>
+      <div class="vidbox"><a class="vid" href="../motion/media/whiteboard.mp4" data-webm="../motion/media/whiteboard-960.webm" data-title="Whiteboard" data-tx="whiteboard" data-ad="../motion/media/whiteboard-ad.mp4" data-tx="whiteboard" data-ad="../motion/media/whiteboard-ad.mp4" data-tx="whiteboard" data-ad="../motion/media/whiteboard-ad.mp4" data-tx="whiteboard" data-ad="../motion/media/whiteboard-ad.mp4" data-tx="whiteboard" data-ad="../motion/media/whiteboard-ad.mp4" data-tx="whiteboard" data-ad="../motion/media/whiteboard-ad.mp4" data-tx="whiteboard" data-ad="../motion/media/whiteboard-ad.mp4" data-tx="whiteboard" data-ad="../motion/media/whiteboard-ad.mp4" data-tx="whiteboard" data-ad="../motion/media/whiteboard-ad.mp4" data-tx="whiteboard" data-ad="../motion/media/whiteboard-ad.mp4" data-tx="whiteboard" data-ad="../motion/media/whiteboard-ad.mp4"><img src="../motion/media/whiteboard-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><strong>Whiteboard</strong><span>0:22</span></span></a><details class="tx-d"><summary>What the video shows<span class="vh">: Whiteboard</span></summary>
+<p class="tx-note">Silent screen recording, 0:22. What happens on screen, in order:</p>
+<ol class="tx">
+  <li><time datetime="PT0S">0:00</time> Whiteboard tab, “Your Boards” list. The empty “Launch plan” board opens: blank canvas, drawing toolbar.</li>
+  <li><time datetime="PT6S">0:06</time> The rectangle tool is selected and a style panel opens (presets, stroke, background, width, sloppiness, edges). Two rounded boxes are drawn side by side.</li>
+  <li><time datetime="PT11S">0:11</time> Ellipse tool: an ellipse drawn below them.</li>
+  <li><time datetime="PT15S">0:15</time> Arrow tool: an arrow is drawn from the left box to the right box.</li>
+  <li><time datetime="PT18S">0:18</time> A second arrow runs from the right box down to the ellipse. The board shows “Saved”.</li>
+</ol>
+<p class="tx-ad"><a href="../motion/media/whiteboard-ad.mp4">Whiteboard, version with spoken audio description (MP4, 0:22)</a></p></details></div>
+      <div class="vidbox"><a class="vid" href="../motion/media/assistant.mp4" data-webm="../motion/media/assistant-960.webm" data-title="Asking an agent" data-tx="assistant" data-ad="../motion/media/assistant-ad.mp4" data-tx="assistant" data-ad="../motion/media/assistant-ad.mp4" data-tx="assistant" data-ad="../motion/media/assistant-ad.mp4" data-tx="assistant" data-ad="../motion/media/assistant-ad.mp4" data-tx="assistant" data-ad="../motion/media/assistant-ad.mp4" data-tx="assistant" data-ad="../motion/media/assistant-ad.mp4" data-tx="assistant" data-ad="../motion/media/assistant-ad.mp4" data-tx="assistant" data-ad="../motion/media/assistant-ad.mp4" data-tx="assistant" data-ad="../motion/media/assistant-ad.mp4" data-tx="assistant" data-ad="../motion/media/assistant-ad.mp4" data-tx="assistant" data-ad="../motion/media/assistant-ad.mp4"><img src="../motion/media/assistant-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><strong>Asking an agent</strong><span>0:17</span></span></a><details class="tx-d"><summary>What the video shows<span class="vh">: Asking an agent</span></summary>
+<p class="tx-note">Silent screen recording, 0:17. What happens on screen, in order:</p>
+<ol class="tx">
+  <li><time datetime="PT0S">0:00</time> Assistant tab, new chat: “Good evening, Demo” and “How can I help you today?” above an “Ask ASAP AI…” box.</li>
+  <li><time datetime="PT3S">0:03</time> Typed: “Draft a follow-up plan for the five largest open invoices”.</li>
+  <li><time datetime="PT8S">0:08</time> Below the box: “Get better answers from your apps”, “Connect your own model”, Slack, Gmail, Google Drive, GitHub, Linear.</li>
+  <li><time datetime="PT11S">0:11</time> The pointer hovers the shortcuts “Summarize the open page”, “Catch up on this week”, “Find what I wrote” and “Draft a page”. The prompt is not sent.</li>
+</ol>
+<p class="tx-ad"><a href="../motion/media/assistant-ad.mp4">Asking an agent, version with spoken audio description (MP4, 0:17)</a></p></details></div>
+      <div class="vidbox"><a class="vid" href="../motion/media/calendar.mp4" data-webm="../motion/media/calendar-960.webm" data-title="Calendar (in development)" data-tx="calendar" data-ad="../motion/media/calendar-ad.mp4" data-tx="calendar" data-ad="../motion/media/calendar-ad.mp4" data-tx="calendar" data-ad="../motion/media/calendar-ad.mp4" data-tx="calendar" data-ad="../motion/media/calendar-ad.mp4" data-tx="calendar" data-ad="../motion/media/calendar-ad.mp4" data-tx="calendar" data-ad="../motion/media/calendar-ad.mp4" data-tx="calendar" data-ad="../motion/media/calendar-ad.mp4" data-tx="calendar" data-ad="../motion/media/calendar-ad.mp4" data-tx="calendar" data-ad="../motion/media/calendar-ad.mp4" data-tx="calendar" data-ad="../motion/media/calendar-ad.mp4" data-tx="calendar"><img src="../motion/media/calendar-poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="meta"><strong>Calendar</strong><span><span class="st dev">In development</span> 0:16</span></span></a><details class="tx-d"><summary>What the video shows<span class="vh">: Calendar (in development)</span></summary>
+<p class="tx-note">Silent screen recording, 0:16. What happens on screen, in order:</p>
+<ol class="tx">
+  <li><time datetime="PT0S">0:00</time> ASAP Calendar, week of Nov 30 to Dec 6, with “Bridge architecture review” details open on the right. The view switches from Week to Month (December 2026).</li>
+  <li><time datetime="PT3S">0:03</time> Back to Week, then Agenda.</li>
+  <li><time datetime="PT6S">0:06</time> Agenda lists events by day, Mon Nov 30 to Sun Dec 6: “Calendar performance pass”, “Onboarding mentoring”, “Bridge architecture review”, “Focus block”, “BaaS sync smoke test”, “San Esteban”.</li>
+  <li><time datetime="PT9S">0:09</time> Week view again; the pointer rests on the event. Side panel: “Bridge architecture review”, calendar “Projects”, repeat “Weekly”, busy, “Add video meeting” checked, location “Localhost room”.</li>
+</ol>
+<p class="tx-ad"><a href="../motion/media/calendar-ad.mp4">Calendar (in development), version with spoken audio description (MP4, 0:16)</a></p></details></div>
     </div>
-    <dialog class="player" aria-label="Video player">
-      <div class="p-in">
-        <div class="p-bar"><b class="p-title"></b><button type="button" class="p-close" aria-label="Close video">✕</button></div>
-        <video controls playsinline preload="metadata"></video>
-      </div>
-    </dialog>
   </section>
 
   <section class="infra" data-agent="architect" data-say="Your data stays in its engine." id="infrastructure">
@@ -440,11 +527,12 @@
     <div class="cta-card" data-reveal>
       <h2>Get early access.</h2>
       <p>We are opening ASAP to a small number of teams first. Tell us which tools you use and we will show you what ASAP does with them.</p>
-      <form class="ask" novalidate>
-        <label class="sr" for="em">Work email</label><input id="em" type="email" placeholder="Work email" autocomplete="email" required>
+      <form class="ask" novalidate aria-label="Request early access">
+        <label class="ask-l" for="em">Work email</label><input id="em" type="email" placeholder="name@company.com" autocomplete="email" required aria-describedby="em-err">
         <button class="pill" type="submit">Request access</button>
       </form>
-      <p class="formnote" role="status" aria-live="polite"></p>
+      <div class="formerr" id="em-err" role="alert"></div>
+      <div class="formnote" role="status"></div>
     </div>
   </section>
 
@@ -455,11 +543,12 @@
         <p class="eyebrow">Changelog</p>
         <h2>Stay in the loop.</h2>
         <p>Product notes when something ships. Nothing else.</p>
-        <form class="ask light" novalidate>
-          <label class="sr" for="em2">Email for product notes</label><input id="em2" type="email" placeholder="you@company.com" autocomplete="email" required>
+        <form class="ask light" novalidate aria-label="Subscribe to product notes">
+          <label class="ask-l" for="em2">Email for product notes</label><input id="em2" type="email" placeholder="name@company.com" autocomplete="email" required aria-describedby="em2-err">
           <button class="pill" type="submit">Subscribe</button>
         </form>
-        <p class="formnote" role="status" aria-live="polite"></p>
+        <div class="formerr" id="em2-err" role="alert"></div>
+        <div class="formnote" role="status"></div>
       </div>
       <div class="log" data-reveal>
         <h3>Latest changes <span class="tag">development build</span></h3>
@@ -480,30 +569,32 @@
 <footer class="foot" id="sitemap">
   <div class="foot-in">
     <div class="foot-brand"><a class="brand" href="#top" aria-label="ASAP, home"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="a" d="M21 104 L50 16 H70 L99 104 H80.5 L60 41.5 L39.5 104 Z"/><rect class="l" x="10" y="66" width="100" height="14" rx="7"/><circle class="l" cx="10" cy="73" r="9.5"/><circle class="l" cx="110" cy="73" r="9.5"/></svg><span>ASAP</span></a><p>One place for everyday work.</p><a class="pill sm" href="#cta">Get early access</a></div>
-    <div><h4><a href="product.html">Product</a></h4><a href="product.html#workspace">Workspace</a><a href="product.html#pages">Pages</a><a href="product.html#databases">Databases</a><a href="product.html#graph">Knowledge graph</a><a href="product.html#whiteboard">Whiteboard</a><a href="product.html#messaging">Messaging</a></div>
-    <div><h4><a href="platform.html">Platform</a></h4><a href="platform.html#engines">Data engines</a><a href="platform.html#permissions">Permissions</a><a href="platform.html#machines">Your machines</a><a href="platform.html#architecture">Architecture</a></div>
-    <div><h4><a href="agents.html">Agents</a></h4><a href="agents.html#team">The built-in team</a><a href="agents.html#approval">Approval before every write</a><a href="agents.html#memory">Memory you approve</a><a href="agents.html#skills">Skills you write</a></div>
-    <div><h4><a href="extensions.html">Extensions</a></h4><a href="extensions.html?cat=data#market">Databases and APIs</a><a href="extensions.html?cat=built#market">Built in</a><a href="extensions.html?cat=google#market">Google</a><a href="extensions.html?cat=work#market">Work tools</a></div>
-    <div><h4><a href="developers.html">Developers</a></h4><a href="developers.html#docs">Documentation</a><a href="developers.html#architecture">Architecture</a><a href="developers.html#tests">Testing</a><a href="developers.html#source">Source code</a></div>
-    <div><h4><a href="company.html">Company</a></h4><a href="company.html#team">Team</a><a href="company.html#claims">How we label claims</a><a href="company.html#changelog">Changelog</a><a href="company.html#contact">Contact</a></div>
+    <div><h2 class="foot-h"><a href="product.html">Product</a></h2><a href="product.html#workspace">Workspace</a><a href="product.html#pages">Pages</a><a href="product.html#databases">Databases</a><a href="product.html#graph">Knowledge graph</a><a href="product.html#whiteboard">Whiteboard</a><a href="product.html#messaging">Messaging</a></div>
+    <div><h2 class="foot-h"><a href="platform.html">Platform</a></h2><a href="platform.html#engines">Data engines</a><a href="platform.html#permissions">Permissions</a><a href="platform.html#machines">Your machines</a><a href="platform.html#architecture">Architecture</a></div>
+    <div><h2 class="foot-h"><a href="agents.html">Agents</a></h2><a href="agents.html#team">The built-in team</a><a href="agents.html#approval">Approval before every write</a><a href="agents.html#memory">Memory you approve</a><a href="agents.html#skills">Skills you write</a></div>
+    <div><h2 class="foot-h"><a href="extensions.html">Extensions</a></h2><a href="extensions.html?cat=data#market">Databases and APIs</a><a href="extensions.html?cat=built#market">Built in</a><a href="extensions.html?cat=google#market">Google</a><a href="extensions.html?cat=work#market">Work tools</a></div>
+    <div><h2 class="foot-h"><a href="developers.html">Developers</a></h2><a href="developers.html#docs">Documentation</a><a href="developers.html#architecture">Architecture</a><a href="developers.html#tests">Testing</a><a href="developers.html#source">Source code</a></div>
+    <div><h2 class="foot-h"><a href="company.html">Company</a></h2><a href="company.html#team">Team</a><a href="company.html#claims">How we label claims</a><a href="company.html#changelog">Changelog</a><a href="company.html#contact">Contact</a></div>
   </div>
   <div class="foot-base">
     <p class="foot-key"><span class="st ok">Available</span><span class="st dev">In development</span><span class="st plan">Planned</span><a href="company.html#claims">What the labels mean</a></p>
     <p class="foot-legal"><a href="company.html#legal">Privacy</a><a href="company.html#legal">Terms</a><a href="company.html#legal">Cookies</a><a href="company.html#legal">Your data rights</a><a href="https://github.com/Univers42" rel="noopener">GitHub</a><a href="https://www.linkedin.com/groups/42835490/" rel="noopener">LinkedIn</a></p>
+    <p class="foot-a11y"><a href="sitemap.html">Site map</a><a href="accessibility.html">Accessibility: not compliant (audit in progress)</a></p>
   </div>
   <p class="small">Product images and recordings were captured on 1 December 2026 in the ASAP development deployment, using the Acme demo workspace; the product’s previous name was replaced with ASAP on screen and machine names were anonymised. Timings were measured the same day (method beside each number). 3D illustrations are renders, not photographs. The guide character and its Architect, Writer and Analyst forms are illustrations of ASAP’s built-in agents, not people and not live agents on this page. Concept page — not yet approved.</p>
 </footer>
 <!-- /chrome:footer -->
 
-<script src="ext.js?v=12020255" defer></script>
-<script src="nav.js?v=12020255" defer></script>
-<script src="site.js?v=12020255" defer></script>
-<script src="keys.js?v=12020255" defer></script>
-<script src="roster.js?v=12020255" defer></script>
-<script src="palette.js?v=12020255" defer></script>
+<script src="ext.js?v=12020421" defer></script>
+<script src="nav.js?v=12020421" defer></script>
+<script src="site.js?v=12020421" defer></script>
+<script src="player.js?v=12020421" defer></script>
+<script src="keys.js?v=12020421" defer></script>
+<script src="roster.js?v=12020421" defer></script>
+<script src="palette.js?v=12020421" defer></script>
 <script type="importmap">{"imports":{"three":"../motion/vendor/three.module.js"}}</script>
-<script type="module" src="journey/journey.js?v=12020255"></script>
-<script type="module" src="keyboard3d.js?v=12020255"></script>
-<script type="module" src="agent3d.js?v=12020255"></script>
+<script type="module" src="journey/journey.js?v=12020421"></script>
+<script type="module" src="keyboard3d.js?v=12020421"></script>
+<script type="module" src="agent3d.js?v=12020421"></script>
 </body>
 </html>

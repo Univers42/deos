@@ -9,7 +9,7 @@
 .jc-in > p:not([class]) { font-size: clamp(17px, 1.4vw, 20px); color: var(--on-dark-2); max-width: 560px; margin: 0 0 22px; }
 .jc .sub { margin-left: 0; max-width: 470px; }
 .jc .ctas { justify-content: flex-start; }
-.jc .eyebrow b { font-weight: 500; color: var(--on-dark-2); margin-right: 10px; }
+.jc .eyebrow strong { font-weight: 500; color: var(--on-dark-2); margin-right: 10px; }
 .j-still { width: 100%; height: auto; border-radius: 18px; box-shadow: inset 0 0 0 1px var(--line-dark); }
 .j-num { font: 500 clamp(54px, 8vw, 116px)/1 var(--sans); letter-spacing: -0.05em; color: #fff; margin: 0 0 18px; font-variant-numeric: tabular-nums; }
 .j-num span { font: 500 .3em/1 var(--mono); letter-spacing: 0; color: var(--cobalt-lt); margin-left: .35em; }

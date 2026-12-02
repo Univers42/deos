@@ -1,0 +1,11 @@
+{
+  "name": "deos-a11y-audit",
+  "private": true,
+  "description": "Multi-engine accessibility audit (axe-core, HTML_CodeSniffer, IBM Equal Access, W3C Nu validator, Lighthouse) used for RGAA 4.1 checks. Playwright, axe-core and Lighthouse come from the repository root.",
+  "type": "module",
+  "dependencies": {
+    "accessibility-checker-engine": "4.0.34",
+    "html_codesniffer": "2.5.1",
+    "vnu-jar": "26.11.17"
+  }
+}

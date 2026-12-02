@@ -63,14 +63,14 @@
 .mg-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; filter: saturate(.9) brightness(.8); transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
 .mg-card:hover img { transform: scale(1.04); }
 .mg-card:not(.flat)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(6, 7, 10, .97) 14%, rgba(6, 7, 10, .78) 46%, rgba(6, 7, 10, 0) 82%); }
-.mg-card > span, .mg-card > b { position: relative; z-index: 1; }
+.mg-card > span, .mg-card > strong { position: relative; z-index: 1; }
 .mg-card.flat { justify-content: flex-start; background: radial-gradient(120% 90% at 100% 0%, rgba(35, 64, 200, .5), rgba(35, 64, 200, 0) 60%), #101218; }
 .mg-stat { font-size: 54px; font-weight: 700; line-height: 1; letter-spacing: -0.045em; margin-bottom: auto; padding-bottom: 26px; font-variant-numeric: tabular-nums; }
 .mg-card.go .mg-stat { font-size: 34px; letter-spacing: -0.03em; }
 .mg-k { font: 500 11.5px/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--cobalt-lt); margin-bottom: 7px; }
-.mg-card b { font-size: 18px; font-weight: 650; letter-spacing: -0.015em; line-height: 1.25; }
+.mg-card strong { font-size: 18px; font-weight: 650; letter-spacing: -0.015em; line-height: 1.25; }
 .mg-d { margin-top: 5px; font-size: 13.5px; line-height: 1.4; color: #AEB2BC; }
-.mg-card.go b::after { content: " →"; color: var(--cobalt-lt); }
+.mg-card.go strong::after { content: " →"; color: var(--cobalt-lt); }
 
 @media (prefers-reduced-motion: no-preference) {
   .mg.on > * { animation: mg-in .5s cubic-bezier(.2, .7, .2, 1) both; }

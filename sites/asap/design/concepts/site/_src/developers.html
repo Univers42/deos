@@ -31,7 +31,7 @@
         <li class="card"><span class="tag">12 pages</span><h3>Design</h3><ul><li>Design system</li><li>Token architecture</li><li>Light and dark themes</li><li>Accessibility and contrast</li></ul></li>
         <li class="card"><span class="tag">2 pages</span><h3>Reference</h3><ul><li>Markup reference</li><li>Style showcase</li></ul></li>
       </ul>
-      <div class="note" data-reveal><b>Read this first</b><p>The documentation is published today on our current site, still under the product’s earlier name. It moves to ASAP with the rest of the site. Documentation describes the code: a topic appearing there is not a statement that a feature has passed our checks. The status labels on the <a href="product.html">Product</a> and <a href="platform.html">Platform</a> pages are.</p></div>
+      <div class="note" data-reveal><strong>Read this first</strong><p>The documentation is published today on our current site, still under the product’s earlier name. It moves to ASAP with the rest of the site. Documentation describes the code: a topic appearing there is not a statement that a feature has passed our checks. The status labels on the <a href="product.html">Product</a> and <a href="platform.html">Platform</a> pages are.</p></div>
       <p style="margin-top:22px" data-reveal><a class="more" href="https://prismatica-eta.vercel.app/docs/" rel="noopener">Open the documentation</a></p>
     </div>
   </section>
@@ -49,7 +49,7 @@
         <li data-k="Data · Rust"><h3>Data layer</h3><p>A router and a pool of adapters, one per engine. Attribute-based access rules are enforced here.</p></li>
         <li data-k="Control · Go"><h3>Control layer</h3><p>Tenants, provisioning, organisations, teams, authorisation, metering and backup.</p></li>
       </ol>
-      <div class="note" data-reveal><b>Where it stands</b><p>The data layer is being moved from TypeScript to Rust and the move is still in progress. Seven data sources have passed the conformance battery; see <a href="platform.html#engines">the results</a>.</p></div>
+      <div class="note" data-reveal><strong>Where it stands</strong><p>The data layer is being moved from TypeScript to Rust and the move is still in progress. Seven data sources have passed the conformance battery; see <a href="platform.html#engines">the results</a>.</p></div>
     </div>
   </section>
 
@@ -66,7 +66,7 @@
         <li class="card"><div class="big">140</div><h3>Control layer test files</h3><p>Tests for the Go services that manage tenants and access.</p></li>
         <li class="card"><div class="big">76<small>/ 0</small></div><h3>Conformance checks</h3><p>Passed and failed across seven data sources, run on 1 December 2026.</p></li>
       </ul>
-      <div class="note" data-reveal><b>What we ran</b><p>The first three figures are counts from the public code, read at the versions of 23 and 28 November 2026. We did not run those suites ourselves. The conformance battery we ran ourselves, engine by engine, against real engines in containers (DynamoDB against its local emulator). It checks create, read, update and delete, upsert, atomic batches, aggregates, filtering, transactions and introspection, and it checks honesty: an operation an adapter says it does not support must fail.</p></div>
+      <div class="note" data-reveal><strong>What we ran</strong><p>The first three figures are counts from the public code, read at the versions of 23 and 28 November 2026. We did not run those suites ourselves. The conformance battery we ran ourselves, engine by engine, against real engines in containers (DynamoDB against its local emulator). It checks create, read, update and delete, upsert, atomic batches, aggregates, filtering, transactions and introspection, and it checks honesty: an operation an adapter says it does not support must fail.</p></div>
       <p style="margin-top:22px" data-reveal><a class="more" href="platform.html#engines">Results, engine by engine</a></p>
     </div>
   </section>

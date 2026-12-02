@@ -1,7 +1,7 @@
 // Inner pages: reveal on scroll, the section chips that follow the reader, and videos that open in place.
 // Without this script everything is visible and each video link opens its file.
 (() => {
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm = document.documentElement.classList.contains('still');   // "Pause animations" or the system reduced-motion setting (set in <head>)
 
   // Reveal: anything at or above the lower edge of the screen is shown, so a jump to an anchor
   // or a fast flick can never leave a block invisible.
@@ -30,24 +30,5 @@
       set(best ? best.id : null);
     }, { rootMargin: '-35% 0px -64% 0px' });
     secs.forEach(s => io.observe(s));
-  }
-
-  // Videos: play in a dialog.
-  const vids = document.querySelectorAll('a.vid');
-  if (vids.length && typeof HTMLDialogElement !== 'undefined') {
-    const dlg = document.createElement('dialog'); dlg.className = 'player'; dlg.setAttribute('aria-label', 'Video player');
-    dlg.innerHTML = '<div class="p-in"><div class="p-bar"><b class="p-title"></b><button type="button" class="p-close" aria-label="Close video">✕</button></div><video controls playsinline preload="metadata"></video></div>';
-    document.body.append(dlg);
-    const video = dlg.querySelector('video'), title = dlg.querySelector('.p-title');
-    vids.forEach(a => a.addEventListener('click', e => {
-      e.preventDefault();
-      const src = (href, type) => Object.assign(document.createElement('source'), { src: href, type });
-      video.replaceChildren(src(a.getAttribute('href'), 'video/mp4; codecs="avc1.640028"'), ...(a.dataset.webm ? [src(a.dataset.webm, 'video/webm; codecs="vp9"')] : []));
-      video.load(); title.textContent = a.dataset.title || '';
-      dlg.showModal(); video.play().catch(() => {});
-    }));
-    dlg.querySelector('.p-close').addEventListener('click', () => dlg.close());
-    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener('close', () => { video.pause(); video.replaceChildren(); video.load(); });
   }
 })();

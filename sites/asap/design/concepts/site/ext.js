@@ -4,7 +4,7 @@
 (() => {
   const store = document.querySelector('.store');
   if (!store || typeof HTMLDialogElement === 'undefined') return;
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm = document.documentElement.classList.contains('still');   // "Pause animations" or the system reduced-motion setting (set in <head>)
   const CATS = [['data', 'Databases & APIs', 'Your data stays where it lives.'], ['built', 'Built in', 'Part of every workspace.'],
     ['google', 'Google', 'Your Google account, in your pages.'], ['work', 'Work tools', 'The tools your team already runs.']];
   const ST = { ok: ['Available', 'Works in ASAP today and has passed its checks.'],
@@ -32,7 +32,7 @@
       <div class="mk-cats" role="group" aria-label="Category"></div>
       <label class="mk-find"><span class="vh">Search extensions</span>
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-        <input type="search" placeholder="Search ${items.length} extensions" autocomplete="off" spellcheck="false"></label>
+        <input type="search" title="Search extensions by name, description, category or status" placeholder="Search ${items.length} extensions" autocomplete="off" spellcheck="false"></label>
     </div>
     <div class="mk-sub">
       <div class="mk-sts" role="group" aria-label="Status"></div>
@@ -40,16 +40,16 @@
     </div>
     <div class="mk-shelves"></div>
     <div class="mk-grid" hidden></div>
-    <button type="button" class="mk-more" hidden></button>
-    <div class="mk-none" hidden><p></p><button type="button">Clear filters</button></div>`;
+    <button type="button" class="mk-more" hidden>Show more</button>
+    <div class="mk-none" hidden><p>Nothing matches.</p><button type="button">Clear filters</button></div>`;
   const $ = s => mk.querySelector(s);
   const cats = $('.mk-cats'), sts = $('.mk-sts'), find = $('.mk-find input'), count = $('.mk-count'),
     shelves = $('.mk-shelves'), grid = $('.mk-grid'), more = $('.mk-more'), none = $('.mk-none');
 
   cats.innerHTML = [['all', 'All'], ...CATS].filter(c => c[0] === 'all' || items.some(it => it.cat === c[0]))
-    .map(c => `<button type="button" class="mk-chip" data-c="${c[0]}" aria-pressed="${c[0] === 'all'}">${esc(c[1])}<i></i></button>`).join('');
+    .map(c => `<button type="button" class="mk-chip" data-c="${c[0]}" aria-pressed="${c[0] === 'all'}">${esc(c[1])}<span class="i"></span></button>`).join('');
   sts.innerHTML = [['all', 'Any status'], ...Object.entries(ST).map(([k, v]) => [k, v[0]])]
-    .map(c => `<button type="button" class="mk-dot ${c[0]}" data-s="${c[0]}" aria-pressed="${c[0] === 'all'}">${c[1]}<i></i></button>`).join('');
+    .map(c => `<button type="button" class="mk-dot ${c[0]}" data-s="${c[0]}" aria-pressed="${c[0] === 'all'}">${c[1]}<span class="i"></span></button>`).join('');
 
   CATS.forEach(([id, name, line]) => {
     const list = items.filter(it => it.cat === id); if (!list.length) return;
@@ -83,8 +83,8 @@
   function apply(fresh) {
     if (fresh) S.shown = PAGE;
     const hits = items.filter(it => match(it));
-    cats.querySelectorAll('.mk-chip').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.c === S.cat)); b.querySelector('i').textContent = items.filter(it => match(it, { cat: b.dataset.c })).length; });
-    sts.querySelectorAll('.mk-dot').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.s === S.st)); b.querySelector('i').textContent = items.filter(it => match(it, { st: b.dataset.s })).length; });
+    cats.querySelectorAll('.mk-chip').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.c === S.cat)); b.querySelector('.i').textContent = items.filter(it => match(it, { cat: b.dataset.c })).length; });
+    sts.querySelectorAll('.mk-dot').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.s === S.st)); b.querySelector('.i').textContent = items.filter(it => match(it, { st: b.dataset.s })).length; });
     const browse = S.cat === 'all' && !S.q;
     const was = shelves.hidden;
     shelves.hidden = !browse || !hits.length; grid.hidden = browse || !hits.length; none.hidden = !!hits.length;
@@ -131,9 +131,9 @@
   const sheet = el('dialog', 'mk-sheet'); sheet.setAttribute('aria-labelledby', 'mk-sheet-name');
   sheet.innerHTML = `<div class="mk-card">
       <button type="button" class="mk-x" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <div class="mk-top"><span class="ic big" aria-hidden="true"></span><div><p class="mk-kind"></p><h3 id="mk-sheet-name"></h3><p class="mk-badge"></p></div></div>
-      <p class="mk-desc"></p>
-      <div class="mk-facts"><div><span>Status</span><p class="mk-why"></p></div></div>
+      <div class="mk-top"><span class="ic big" aria-hidden="true"></span><div><p class="mk-kind">Extension</p><h3 id="mk-sheet-name">Extension</h3><p class="mk-badge">Status</p></div></div>
+      <p class="mk-desc">Description</p>
+      <div class="mk-facts"><div><span>Status</span><p class="mk-why">Status</p></div></div>
       <div class="mk-rel"><p>More in this category</p><div class="mk-rels"></div></div>
       <div class="mk-step"><button type="button" data-d="-1">Previous</button><span></span><button type="button" data-d="1">Next</button></div>
     </div>`;

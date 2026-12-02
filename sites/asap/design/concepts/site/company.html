@@ -6,13 +6,17 @@
 <title>Company — ASAP</title>
 <meta name="description" content="Who builds ASAP, how every claim on this site is labelled and checked, the latest changes, and where to reach us.">
 <link rel="icon" href="../brand/marks/through-line-icon.svg">
-<link rel="stylesheet" href="site.css?v=12020255">
-<link rel="stylesheet" href="sections.css?v=12020255">
-<link rel="stylesheet" href="night.css?v=12020255">
-<link rel="stylesheet" href="nav.css?v=12020255">
-<link rel="stylesheet" href="pages.css?v=12020255">
-<link rel="stylesheet" href="touch.css?v=12020255">
-<script>document.documentElement.classList.replace("no-js", "js")</script>
+<link rel="stylesheet" href="site.css?v=12020421">
+<link rel="stylesheet" href="sections.css?v=12020421">
+<link rel="stylesheet" href="night.css?v=12020421">
+<link rel="stylesheet" href="nav.css?v=12020421">
+<link rel="stylesheet" href="pages.css?v=12020421">
+<link rel="stylesheet" href="touch.css?v=12020421">
+<link rel="stylesheet" href="a11y.css?v=12020421">
+<script>(function (d) { d.classList.replace("no-js", "js");
+  var m = null; try { m = localStorage.getItem("asap-motion"); } catch (e) {}
+  if (m === "off" || (m === null && matchMedia("(prefers-reduced-motion: reduce)").matches)) d.classList.add("still");
+})(document.documentElement)</script>
 </head>
 <body class="inner-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -33,45 +37,45 @@
         <li><a class="nav-top" href="company.html" data-menu="company" aria-current="page">Company</a><button type="button" class="nav-x" data-menu="company" aria-expanded="false" aria-controls="mg-company" aria-label="Show the Company menu"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
       </ul>
     </nav>
-    <div class="nav-end"><button type="button" class="nav-k" data-palette aria-label="Open the command bar"><span>Commands</span><kbd data-mod>Ctrl</kbd><kbd>K</kbd></button><a class="nav-link" href="index.html#cta">Sign in</a><a class="pill sm" href="index.html#cta">Get early access</a><a class="nav-burger" href="#sitemap" aria-label="Menu"><span aria-hidden="true"></span></a></div>
+    <div class="nav-end"><button type="button" class="nav-motion" data-motion aria-pressed="false"><svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><span class="vh">Pause animations</span></button><button type="button" class="nav-k" data-palette aria-keyshortcuts="Control+K Meta+K"><span>Commands</span> <kbd data-mod>Ctrl</kbd> <kbd>K</kbd></button><a class="nav-link" href="index.html#cta">Sign in</a><a class="pill sm" href="index.html#cta">Get early access</a><a class="nav-burger" href="sitemap.html" aria-label="Menu"><span aria-hidden="true"></span></a></div>
   </div>
   <div class="mega" id="mega">
     <div class="mega-in">
       <div class="mg" id="mg-product" data-menu="product" role="group" aria-label="Product">
         <div class="mg-big"><p class="mg-h">Explore Product</p><a href="product.html">Product overview</a><a href="product.html#workspace">Workspace</a><a href="product.html#pages">Pages</a><a href="product.html#databases">Databases</a><a href="product.html#graph">Knowledge graph</a><a href="product.html#whiteboard">Whiteboard</a><a href="product.html#messaging">Messaging</a></div>
-        <div class="mg-col"><p class="mg-h">Everyday</p><a href="index.html#speed">Command bar and shortcuts</a><a href="product.html#more">Tasks</a><a href="product.html#more">Import</a><a href="product.html#more">Themes</a><a href="product.html#more">On a phone <i class="mg-st dev">In development</i></a></div>
-        <div class="mg-col"><p class="mg-h">Coming</p><a href="product.html#coming">Mail and Calendar <i class="mg-st dev">In development</i></a><a href="product.html#coming">Video rooms <i class="mg-st dev">In development</i></a></div>
-        <a class="mg-card" href="index.html#videos"><img src="img/tour-poster.jpg" alt="" width="1600" height="1000" loading="lazy"><span class="mg-k">Video · 2:22</span><b>Product tour</b><span class="mg-d">Databases, graph, whiteboard, permissions, agents and calendar, recorded in the running product.</span></a>
+        <div class="mg-col"><p class="mg-h">Everyday</p><a href="index.html#speed">Command bar and shortcuts</a><a href="product.html#more">Tasks</a><a href="product.html#more">Import</a><a href="product.html#more">Themes</a><a href="product.html#more">On a phone <span class="mg-st dev">In development</span></a></div>
+        <div class="mg-col"><p class="mg-h">Coming</p><a href="product.html#coming">Mail and Calendar <span class="mg-st dev">In development</span></a><a href="product.html#coming">Video rooms <span class="mg-st dev">In development</span></a></div>
+        <a class="mg-card" href="index.html#videos"><img src="img/tour-poster.jpg" alt="" width="1600" height="1000" loading="lazy"><span class="mg-k">Video · 2:22</span><span class="mg-t">Product tour</span><span class="mg-d">Databases, graph, whiteboard, permissions, agents and calendar, recorded in the running product.</span></a>
       </div>
       <div class="mg" id="mg-platform" data-menu="platform" role="group" aria-label="Platform">
         <div class="mg-big"><p class="mg-h">Explore Platform</p><a href="platform.html">Platform overview</a><a href="platform.html#engines">Data engines</a><a href="platform.html#permissions">Permissions</a><a href="platform.html#machines">Your machines</a><a href="platform.html#architecture">Architecture</a></div>
         <div class="mg-col"><p class="mg-h">Proof</p><a href="platform.html#engines">Conformance results</a><a href="platform.html#numbers">Measured speed</a><a href="developers.html#tests">How we test</a></div>
         <div class="mg-col"><p class="mg-h">For builders</p><a href="platform.html#access">Tokens and keys</a><a href="agents.html#mcp">MCP server</a><a href="developers.html#docs">Documentation</a></div>
-        <a class="mg-card flat" href="platform.html#engines"><span class="mg-stat">76 / 0</span><span class="mg-k">Checked 1 December 2026</span><b>Engine checks passed / failed</b><span class="mg-d">The same battery, run against seven data sources before we call any of them available.</span></a>
+        <a class="mg-card flat" href="platform.html#engines"><span class="mg-stat">76 / 0</span><span class="mg-k">Checked 1 December 2026</span><span class="mg-t">Engine checks passed / failed</span><span class="mg-d">The same battery, run against seven data sources before we call any of them available.</span></a>
       </div>
       <div class="mg" id="mg-agents" data-menu="agents" role="group" aria-label="Agents">
         <div class="mg-big"><p class="mg-h">Explore Agents</p><a href="agents.html">Agents overview</a><a href="agents.html#team">The built-in team</a><a href="agents.html#approval">Approval before every write</a><a href="agents.html#memory">Memory you approve</a><a href="agents.html#skills">Skills you write</a></div>
         <div class="mg-col"><p class="mg-h">Connect</p><a href="agents.html#mcp">MCP server</a><a href="agents.html#models">Your own model key</a></div>
-        <div class="mg-col"><p class="mg-h">Coming</p><a href="agents.html#planned">Agents across other systems <i class="mg-st plan">Planned</i></a></div>
-        <a class="mg-card" href="agents.html#team"><img src="img/ui-assistant.jpg" alt="" width="1600" height="1000" loading="lazy"><span class="mg-k">In the workspace today</span><b>They propose. You decide.</b><span class="mg-d">Nothing an agent changes is saved until a person approves it.</span></a>
+        <div class="mg-col"><p class="mg-h">Coming</p><a href="agents.html#planned">Agents across other systems <span class="mg-st plan">Planned</span></a></div>
+        <a class="mg-card" href="agents.html#team"><img src="img/ui-assistant.jpg" alt="" width="1600" height="1000" loading="lazy"><span class="mg-k">In the workspace today</span><span class="mg-t">They propose. You decide.</span><span class="mg-d">Nothing an agent changes is saved until a person approves it.</span></a>
       </div>
       <div class="mg" id="mg-extensions" data-menu="extensions" role="group" aria-label="Extensions">
         <div class="mg-big"><p class="mg-h">Explore Extensions</p><a href="extensions.html">All extensions</a><a href="extensions.html?cat=data#market">Databases and APIs</a><a href="extensions.html?cat=built#market">Built in</a><a href="extensions.html?cat=google#market">Google</a><a href="extensions.html?cat=work#market">Work tools</a></div>
-        <div class="mg-col"><p class="mg-h">By status</p><a href="extensions.html?st=ok#market">Available</a><a href="extensions.html?st=dev#market">In development <i class="mg-st dev">In development</i></a><a href="extensions.html?st=plan#market">Planned <i class="mg-st plan">Planned</i></a></div>
+        <div class="mg-col"><p class="mg-h">By status</p><a href="extensions.html?st=ok#market">Available</a><a href="extensions.html?st=dev#market">In development <span class="mg-st dev">In development</span></a><a href="extensions.html?st=plan#market">Planned <span class="mg-st plan">Planned</span></a></div>
         <div class="mg-col"><p class="mg-h">How it works</p><a href="extensions.html#labels">What the labels mean</a><a href="platform.html#engines">How an engine is checked</a></div>
-        <a class="mg-card flat" href="extensions.html"><span class="mg-stat">27</span><span class="mg-k">Extensions listed</span><b>13 available today</b><span class="mg-d">6 in development and 8 planned. Each one carries its real status.</span></a>
+        <a class="mg-card flat" href="extensions.html"><span class="mg-stat">27</span><span class="mg-k">Extensions listed</span><span class="mg-t">13 available today</span><span class="mg-d">6 in development and 8 planned. Each one carries its real status.</span></a>
       </div>
       <div class="mg" id="mg-developers" data-menu="developers" role="group" aria-label="Developers">
         <div class="mg-big"><p class="mg-h">Explore Developers</p><a href="developers.html">Developers overview</a><a href="developers.html#docs">Documentation</a><a href="developers.html#architecture">Architecture</a><a href="developers.html#tests">Testing</a><a href="developers.html#source">Source code</a></div>
         <div class="mg-col"><p class="mg-h">Start here</p><a href="developers.html#docs">Getting started</a><a href="platform.html#engines">Supported engines</a><a href="developers.html#docs">Security model</a></div>
         <div class="mg-col"><p class="mg-h">Access</p><a href="platform.html#access">Tokens and keys</a><a href="agents.html#mcp">MCP server</a></div>
-        <a class="mg-card flat" href="developers.html#tests"><span class="mg-stat">326</span><span class="mg-k">Counted in the public code</span><b>Browser test files</b><span class="mg-d">Plus 229 tests in the agent service and a conformance battery for every engine.</span></a>
+        <a class="mg-card flat" href="developers.html#tests"><span class="mg-stat">326</span><span class="mg-k">Counted in the public code</span><span class="mg-t">Browser test files</span><span class="mg-d">Plus 229 tests in the agent service and a conformance battery for every engine.</span></a>
       </div>
       <div class="mg" id="mg-company" data-menu="company" role="group" aria-label="Company">
         <div class="mg-big"><p class="mg-h">Explore Company</p><a href="company.html">About ASAP</a><a href="company.html#team">Team</a><a href="company.html#claims">How we label claims</a><a href="company.html#changelog">Changelog</a><a href="company.html#contact">Contact</a></div>
         <div class="mg-col"><p class="mg-h">Legal</p><a href="company.html#legal">Privacy</a><a href="company.html#legal">Terms</a><a href="company.html#legal">Cookies</a><a href="company.html#legal">Your data rights</a></div>
         <div class="mg-col"><p class="mg-h">Follow</p><a href="https://github.com/Univers42" rel="noopener">GitHub<span class="mg-out" aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/groups/42835490/" rel="noopener">LinkedIn<span class="mg-out" aria-hidden="true">↗</span></a></div>
-        <a class="mg-card flat go" href="index.html#cta"><span class="mg-stat">Early access</span><span class="mg-k">Opening to a few teams first</span><b>Tell us which tools you use.</b><span class="mg-d">We will show you what ASAP does with them.</span></a>
+        <a class="mg-card flat go" href="index.html#cta"><span class="mg-stat">Early access</span><span class="mg-k">Opening to a few teams first</span><span class="mg-t">Tell us which tools you use.</span><span class="mg-d">We will show you what ASAP does with them.</span></a>
       </div>
     </div>
   </div>
@@ -111,9 +115,9 @@
         <h2>The people behind ASAP.</h2>
       </div>
       <ul class="people" data-reveal>
-        <li><span class="mono" aria-hidden="true">D</span><span><b>Dylan Lesieur</b><span>Founder and Chief Executive Officer</span></span></li>
-        <li><span class="mono" aria-hidden="true">R</span><span><b>Regina</b><span>Chief Operating Officer</span></span></li>
-        <li><span class="mono" aria-hidden="true">M</span><span><b>Mostafa</b><span>Chief Technology Officer</span></span></li>
+        <li><span class="mono" aria-hidden="true">D</span><span><strong>Dylan Lesieur</strong><span>Founder and Chief Executive Officer</span></span></li>
+        <li><span class="mono" aria-hidden="true">R</span><span><strong>Regina</strong><span>Chief Operating Officer</span></span></li>
+        <li><span class="mono" aria-hidden="true">M</span><span><strong>Mostafa</strong><span>Chief Technology Officer</span></span></li>
       </ul>
       <p class="method" data-reveal>More of the team will be introduced here. We do not use stock photographs or generated portraits.</p>
     </div>
@@ -201,22 +205,23 @@
 <footer class="foot" id="sitemap">
   <div class="foot-in">
     <div class="foot-brand"><a class="brand" href="index.html" aria-label="ASAP, home"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="a" d="M21 104 L50 16 H70 L99 104 H80.5 L60 41.5 L39.5 104 Z"/><rect class="l" x="10" y="66" width="100" height="14" rx="7"/><circle class="l" cx="10" cy="73" r="9.5"/><circle class="l" cx="110" cy="73" r="9.5"/></svg><span>ASAP</span></a><p>One place for everyday work.</p><a class="pill sm" href="index.html#cta">Get early access</a></div>
-    <div><h4><a href="product.html">Product</a></h4><a href="product.html#workspace">Workspace</a><a href="product.html#pages">Pages</a><a href="product.html#databases">Databases</a><a href="product.html#graph">Knowledge graph</a><a href="product.html#whiteboard">Whiteboard</a><a href="product.html#messaging">Messaging</a></div>
-    <div><h4><a href="platform.html">Platform</a></h4><a href="platform.html#engines">Data engines</a><a href="platform.html#permissions">Permissions</a><a href="platform.html#machines">Your machines</a><a href="platform.html#architecture">Architecture</a></div>
-    <div><h4><a href="agents.html">Agents</a></h4><a href="agents.html#team">The built-in team</a><a href="agents.html#approval">Approval before every write</a><a href="agents.html#memory">Memory you approve</a><a href="agents.html#skills">Skills you write</a></div>
-    <div><h4><a href="extensions.html">Extensions</a></h4><a href="extensions.html?cat=data#market">Databases and APIs</a><a href="extensions.html?cat=built#market">Built in</a><a href="extensions.html?cat=google#market">Google</a><a href="extensions.html?cat=work#market">Work tools</a></div>
-    <div><h4><a href="developers.html">Developers</a></h4><a href="developers.html#docs">Documentation</a><a href="developers.html#architecture">Architecture</a><a href="developers.html#tests">Testing</a><a href="developers.html#source">Source code</a></div>
-    <div><h4><a href="company.html">Company</a></h4><a href="company.html#team">Team</a><a href="company.html#claims">How we label claims</a><a href="company.html#changelog">Changelog</a><a href="company.html#contact">Contact</a></div>
+    <div><h2 class="foot-h"><a href="product.html">Product</a></h2><a href="product.html#workspace">Workspace</a><a href="product.html#pages">Pages</a><a href="product.html#databases">Databases</a><a href="product.html#graph">Knowledge graph</a><a href="product.html#whiteboard">Whiteboard</a><a href="product.html#messaging">Messaging</a></div>
+    <div><h2 class="foot-h"><a href="platform.html">Platform</a></h2><a href="platform.html#engines">Data engines</a><a href="platform.html#permissions">Permissions</a><a href="platform.html#machines">Your machines</a><a href="platform.html#architecture">Architecture</a></div>
+    <div><h2 class="foot-h"><a href="agents.html">Agents</a></h2><a href="agents.html#team">The built-in team</a><a href="agents.html#approval">Approval before every write</a><a href="agents.html#memory">Memory you approve</a><a href="agents.html#skills">Skills you write</a></div>
+    <div><h2 class="foot-h"><a href="extensions.html">Extensions</a></h2><a href="extensions.html?cat=data#market">Databases and APIs</a><a href="extensions.html?cat=built#market">Built in</a><a href="extensions.html?cat=google#market">Google</a><a href="extensions.html?cat=work#market">Work tools</a></div>
+    <div><h2 class="foot-h"><a href="developers.html">Developers</a></h2><a href="developers.html#docs">Documentation</a><a href="developers.html#architecture">Architecture</a><a href="developers.html#tests">Testing</a><a href="developers.html#source">Source code</a></div>
+    <div><h2 class="foot-h"><a href="company.html">Company</a></h2><a href="company.html#team">Team</a><a href="company.html#claims">How we label claims</a><a href="company.html#changelog">Changelog</a><a href="company.html#contact">Contact</a></div>
   </div>
   <div class="foot-base">
     <p class="foot-key"><span class="st ok">Available</span><span class="st dev">In development</span><span class="st plan">Planned</span><a href="company.html#claims">What the labels mean</a></p>
     <p class="foot-legal"><a href="company.html#legal">Privacy</a><a href="company.html#legal">Terms</a><a href="company.html#legal">Cookies</a><a href="company.html#legal">Your data rights</a><a href="https://github.com/Univers42" rel="noopener">GitHub</a><a href="https://www.linkedin.com/groups/42835490/" rel="noopener">LinkedIn</a></p>
+    <p class="foot-a11y"><a href="sitemap.html">Site map</a><a href="accessibility.html">Accessibility: not compliant (audit in progress)</a></p>
   </div>
   <p class="small">Product images and recordings were captured on 1 December 2026 in the ASAP development deployment, using the Acme demo workspace; the product’s previous name was replaced with ASAP on screen and machine names were anonymised. Check results and timings were measured the same day, with the method beside each number. Counts of files and tests were taken from the public code. Concept page — not yet approved.</p>
 </footer>
 
-<script src="nav.js?v=12020255" defer></script>
-<script src="page.js?v=12020255" defer></script>
-<script src="palette.js?v=12020255" defer></script>
+<script src="nav.js?v=12020421" defer></script>
+<script src="page.js?v=12020421" defer></script>
+<script src="palette.js?v=12020421" defer></script>
 </body>
 </html>

@@ -17,7 +17,7 @@ import { Line, Tools } from './Line.jsx';
 import { Screens, Runs, Mark } from './Ends.jsx';
 
 const root = document.documentElement, el = document.querySelector('.journey'), mount = document.getElementById('journey-gl');
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calm = document.documentElement.classList.contains('still');   // "Pause animations" or the system reduced-motion setting (set in <head>)
 // Which renderer will draw this: null when there is no WebGL 2. A software renderer (no graphics card behind it)
 // gets a picture it can afford from the first frame instead of finding that out the slow way.
 const renderer = () => {

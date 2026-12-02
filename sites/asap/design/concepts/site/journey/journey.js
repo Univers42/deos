@@ -19305,7 +19305,7 @@ function $o({ parts: t }) {
 	});
 }
 // src/main.jsx
-var es = document.documentElement, ts = document.querySelector(".journey"), ns = document.getElementById("journey-gl"), rs = matchMedia("(prefers-reduced-motion: reduce)").matches, is = () => {
+var es = document.documentElement, ts = document.querySelector(".journey"), ns = document.getElementById("journey-gl"), rs = document.documentElement.classList.contains("still"), is = () => {
 	try {
 		let e = document.createElement("canvas").getContext("webgl2");
 		if (!e) return null;

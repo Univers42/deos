@@ -9,7 +9,7 @@
 //   2. rewrites the header and footer of index.html in place, between the "chrome:" comment markers;
 //   3. stamps every local stylesheet and script with a fresh ?v= so browsers drop their cached copy.
 // No dependencies. Edit NAV or the files in _src/, never the generated header or footer.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -78,13 +78,23 @@ const NAV = [
     card: { href: 'index.html#cta', stat: 'Early access', k: 'Opening to a few teams first', t: 'Tell us which tools you use.', d: 'We will show you what ASAP does with them.', cta: true } },
 ];
 
+// RGAA: the conformance state shown on every page, linked to the accessibility statement. Change it only after an audit.
+const A11Y_STATUS = 'not compliant (audit in progress)';
+const MOTION = '<button type="button" class="nav-motion" data-motion aria-pressed="false"><svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><span class="vh">Pause animations</span></button>';
+// Runs in <head> before first paint: the "Pause animations" choice, or else the system reduced-motion setting, puts the page in still mode.
+const HEADJS = home => `<script>(function (d) { d.classList.replace("no-js", "js");
+  var m = null; try { m = localStorage.getItem("asap-motion"); } catch (e) {}
+  if (m === "off" || (m === null && matchMedia("(prefers-reduced-motion: reduce)").matches)) d.classList.add("still");${home ? `
+  // The journey pins the first screen. Decide before first paint so the page does not jump when its script arrives.
+  if ("WebGL2RenderingContext" in window && !d.classList.contains("still") && !/[?&]static/.test(location.search)) d.classList.add("jr");` : ''}
+})(document.documentElement)</script>`;
 const LOGO = '<svg viewBox="0 0 120 120" aria-hidden="true"><path class="a" d="M21 104 L50 16 H70 L99 104 H80.5 L60 41.5 L39.5 104 Z"/><rect class="l" x="10" y="66" width="100" height="14" rx="7"/><circle class="l" cx="10" cy="73" r="9.5"/><circle class="l" cx="110" cy="73" r="9.5"/></svg>';
 const ST = { dev: 'In development', plan: 'Planned' };
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const out = h => /^https?:/.test(h);
 
 function link([label, href, st]) {
-  const mark = ST[st] ? ` <i class="mg-st ${st}">${ST[st]}</i>` : '';
+  const mark = ST[st] ? ` <span class="mg-st ${st}">${ST[st]}</span>` : '';
   return `<a href="${esc(href)}"${out(href) ? ' rel="noopener"' : ''}>${esc(label)}${mark}${out(href) ? '<span class="mg-out" aria-hidden="true">↗</span>' : ''}</a>`;
 }
 
@@ -94,7 +104,7 @@ function panel(m) {
   return `      <div class="mg" id="mg-${m.id}" data-menu="${m.id}" role="group" aria-label="${m.label}">
         <div class="mg-big"><p class="mg-h">Explore ${m.label}</p>${m.big.map(link).join('')}</div>
 ${m.cols.map(col => `        <div class="mg-col"><p class="mg-h">${esc(col.h)}</p>${col.links.map(link).join('')}</div>`).join('\n')}
-        <a class="mg-card${c.img ? '' : ' flat'}${c.cta ? ' go' : ''}" href="${esc(c.href)}">${media}<span class="mg-k">${esc(c.k)}</span><b>${esc(c.t)}</b><span class="mg-d">${esc(c.d)}</span></a>
+        <a class="mg-card${c.img ? '' : ' flat'}${c.cta ? ' go' : ''}" href="${esc(c.href)}">${media}<span class="mg-k">${esc(c.k)}</span><span class="mg-t">${esc(c.t)}</span><span class="mg-d">${esc(c.d)}</span></a>
       </div>`;
 }
 
@@ -111,7 +121,7 @@ function header(page) {
         ${NAV.map(top).join('\n        ')}
       </ul>
     </nav>
-    <div class="nav-end"><button type="button" class="nav-k" data-palette aria-label="Open the command bar"><span>Commands</span><kbd data-mod>Ctrl</kbd><kbd>K</kbd></button><a class="nav-link" href="index.html#cta">Sign in</a><a class="pill sm" href="index.html#cta">Get early access</a><a class="nav-burger" href="#sitemap" aria-label="Menu"><span aria-hidden="true"></span></a></div>
+    <div class="nav-end">${MOTION}<button type="button" class="nav-k" data-palette aria-keyshortcuts="Control+K Meta+K"><span>Commands</span> <kbd data-mod>Ctrl</kbd> <kbd>K</kbd></button><a class="nav-link" href="index.html#cta">Sign in</a><a class="pill sm" href="index.html#cta">Get early access</a><a class="nav-burger" href="sitemap.html" aria-label="Menu"><span aria-hidden="true"></span></a></div>
   </div>
   <div class="mega" id="mega">
     <div class="mega-in">
@@ -122,7 +132,7 @@ ${NAV.map(panel).join('\n')}
 }
 
 function footer(page) {
-  const col = m => `<div><h4><a href="${m.href}">${m.label}</a></h4>${m.big.slice(1).map(([l, h]) => `<a href="${esc(h)}">${esc(l)}</a>`).join('')}</div>`;
+  const col = m => `<div><h2 class="foot-h"><a href="${m.href}">${m.label}</a></h2>${m.big.slice(1).map(([l, h]) => `<a href="${esc(h)}">${esc(l)}</a>`).join('')}</div>`;
   const small = page === 'home'
     ? 'Product images and recordings were captured on 1 December 2026 in the ASAP development deployment, using the Acme demo workspace; the product’s previous name was replaced with ASAP on screen and machine names were anonymised. Timings were measured the same day (method beside each number). 3D illustrations are renders, not photographs. The guide character and its Architect, Writer and Analyst forms are illustrations of ASAP’s built-in agents, not people and not live agents on this page. Concept page — not yet approved.'
     : 'Product images and recordings were captured on 1 December 2026 in the ASAP development deployment, using the Acme demo workspace; the product’s previous name was replaced with ASAP on screen and machine names were anonymised. Check results and timings were measured the same day, with the method beside each number. Counts of files and tests were taken from the public code. Concept page — not yet approved.';
@@ -134,6 +144,7 @@ function footer(page) {
   <div class="foot-base">
     <p class="foot-key"><span class="st ok">Available</span><span class="st dev">In development</span><span class="st plan">Planned</span><a href="company.html#claims">What the labels mean</a></p>
     <p class="foot-legal"><a href="company.html#legal">Privacy</a><a href="company.html#legal">Terms</a><a href="company.html#legal">Cookies</a><a href="company.html#legal">Your data rights</a><a href="${GITHUB}" rel="noopener">GitHub</a><a href="${LINKEDIN}" rel="noopener">LinkedIn</a></p>
+    <p class="foot-a11y"><a href="sitemap.html"${page === 'sitemap' ? ' aria-current="page"' : ''}>Site map</a><a href="accessibility.html"${page === 'accessibility' ? ' aria-current="page"' : ''}>Accessibility: ${A11Y_STATUS}</a></p>
   </div>
   <p class="small">${small}</p>
 </footer>`;
@@ -152,11 +163,47 @@ const CTA = `
     </div>
   </section>`;
 
-const PAGES = ['product', 'platform', 'agents', 'extensions', 'developers', 'company'];
+// Videos (RGAA 4.1, 4.5, 4.7): every video link gets, right after it, a disclosure with the time-coded text of what
+// the video shows (motion/media/text/NAME.html) and a link to the version with spoken audio description
+// (motion/media/NAME-ad.mp4) when that file exists. Static HTML, so it works without script.
+const MEDIA = join(here, '../motion/media');
+const clock = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+function videos(html) {
+  html = html.replace(/<div class="vidbox[^"]*">\s*(<a class="vid[\s\S]*?<\/a>)\s*<details class="tx-d"[\s\S]*?<\/details>\s*<\/div>/g, '$1');
+  return html.replace(/<a class="vid([^"]*)" href="\.\.\/motion\/media\/([a-z]+)(?:-\d+)?\.mp4"([^>]*)>([\s\S]*?)<\/a>/g, (all, cls, name, attrs, inner) => {
+    const tx = join(MEDIA, 'text', `${name}.html`);
+    if (!existsSync(tx)) throw new Error(`video ${name}: no description at motion/media/text/${name}.html`);
+    const title = (attrs.match(/data-title="([^"]*)"/) || [])[1] || name;
+    const vtt = readFileSync(join(MEDIA, 'text', `${name}.vtt`), 'utf8'), ends = [...vtt.matchAll(/--> (\d\d):(\d\d):(\d\d\.\d+)/g)];
+    const last = ends.length ? ends[ends.length - 1] : null, secs = last ? +last[1] * 3600 + +last[2] * 60 + +last[3] : 0;
+    const ad = existsSync(join(MEDIA, `${name}-ad.mp4`));
+    const a = all.replace(`data-title="${title}"`, `data-title="${title}" data-tx="${name}"${ad ? ` data-ad="../motion/media/${name}-ad.mp4"` : ''}`);
+    return `<div class="vidbox${cls.includes('feature') ? ' feature' : ''}">${a}<details class="tx-d"><summary>What the video shows<span class="vh">: ${title}</span></summary>
+<p class="tx-note">Silent screen recording, ${clock(secs)}. What happens on screen, in order:</p>
+${readFileSync(tx, 'utf8').trim()}
+${ad ? `<p class="tx-ad"><a href="../motion/media/${name}-ad.mp4">${title}, version with spoken audio description (MP4, ${clock(secs)})</a></p>` : ''}</details></div>`;
+  });
+}
+
+const PAGES = ['product', 'platform', 'agents', 'extensions', 'developers', 'company', 'accessibility', 'sitemap'];
+// The site map page is written from NAV, so it always matches the header.
+const SITEMAP = () => `<!-- title: Site map — ASAP | description: Every page and section of the ASAP site. -->
+  <header class="ph">
+    <p class="eyebrow">Site map</p>
+    <h1>Every page, in one list.</h1>
+    <p class="lead">The same structure as the menu at the top of each page, with every section you can link to.</p>
+  </header>
+  <section class="sec" aria-labelledby="sm-h"><div class="sec-in"><h2 id="sm-h" class="vh">All pages and sections</h2>
+<ul class="smap">
+  <li><a href="index.html">Home</a></li>
+${NAV.map(m => `  <li><a href="${m.href}">${m.label}</a><ul>${[...m.big.slice(1), ...m.cols.flatMap(c => c.links)].filter(([, h], i, a) => a.findIndex(x => x[1] === h) === i).map(([l, h, st]) => `<li><a href="${esc(h)}"${out(h) ? ' rel="noopener"' : ''}>${esc(l)}</a>${ST[st] ? ` <span class="st ${st}">${ST[st]}</span>` : ''}</li>`).join('')}</ul></li>`).join('\n')}
+  <li><a href="accessibility.html">Accessibility</a><ul><li><a href="accessibility.html#statement">Accessibility statement</a></li><li><a href="accessibility.html#results">Audit results</a></li><li><a href="accessibility.html#contact">Report a problem</a></li><li><a href="accessibility.html#plan">Plan</a></li></ul></li>
+  <li><a href="sitemap.html" aria-current="page">Site map</a></li>
+</ul></div></section>`;
 const fill = s => s.replace(/\{\{store\}\}/g, store).replace(/\{\{n\.(\w+)\}\}/g, (_, k) => { if (!(k in N)) throw new Error(`unknown count ${k}`); return N[k]; });
 
 for (const id of PAGES) {
-  const src = read(`_src/${id}.html`);
+  const src = id === 'sitemap' ? SITEMAP() : read(`_src/${id}.html`);
   const meta = src.match(/^<!--\s*title:\s*(.*?)\s*\|\s*description:\s*(.*?)\s*-->/);
   if (!meta) throw new Error(`_src/${id}.html: first line must be <!-- title: … | description: … -->`);
   const body = fill(src.slice(meta[0].length).trim());
@@ -174,7 +221,8 @@ for (const id of PAGES) {
 <link rel="stylesheet" href="nav.css">
 <link rel="stylesheet" href="pages.css">
 <link rel="stylesheet" href="touch.css">
-<script>document.documentElement.classList.replace("no-js", "js")</script>
+<link rel="stylesheet" href="a11y.css">
+${HEADJS(false)}
 </head>
 <body class="inner-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -183,18 +231,18 @@ ${header(id)}
 
 <main id="main" class="page page-${id}">
 ${body}
-${CTA}
+${id === 'accessibility' || id === 'sitemap' ? '' : CTA}
 </main>
 
 ${footer(id)}
 
 ${id === 'extensions' ? '<script src="ext.js" defer></script>\n' : ''}<script src="nav.js" defer></script>
 <script src="page.js" defer></script>
-<script src="palette.js" defer></script>
+${/class="vid/.test(body) ? '<script src="player.js" defer></script>\n' : ''}<script src="palette.js" defer></script>
 </body>
 </html>
 `;
-  writeFileSync(join(here, `${id}.html`), stamp(html));
+  writeFileSync(join(here, `${id}.html`), stamp(videos(html)));
 }
 
 // index.html keeps its own body; only the header, the footer and the two shared files are managed here.
@@ -208,9 +256,11 @@ const swap = (name, re, html) => {
 };
 swap('header', /<header class="nav"[\s\S]*?<\/header>/, local(header('home'), 'home'));
 swap('footer', /<footer class="foot"[\s\S]*?<\/footer>/, local(footer('home'), 'home'));
+h = h.replace(/<script>\(function \(d\) \{ d\.classList\.replace\("no-js", "js"\);[\s\S]*?<\/script>/, () => HEADJS(true));
 if (!/href="nav\.css/.test(h)) h = h.replace(/(<link rel="stylesheet" href="night\.css[^>]*>)/, '$1\n<link rel="stylesheet" href="nav.css">');
 if (!/href="touch\.css/.test(h)) h = h.replace(/(<link rel="stylesheet" href="nav\.css[^>]*>)/, '$1\n<link rel="stylesheet" href="touch.css">');
+if (!/href="a11y\.css/.test(h)) h = h.replace(/(<link rel="stylesheet" href="touch\.css[^>]*>)/, '$1\n<link rel="stylesheet" href="a11y.css">');
 if (!/src="nav\.js/.test(h)) h = h.replace(/(<script src="site\.js[^>]*><\/script>)/, '<script src="nav.js" defer></script>\n$1');
-writeFileSync(join(here, 'index.html'), stamp(h));
+writeFileSync(join(here, 'index.html'), stamp(videos(h)));
 
 console.log(`built ${PAGES.length} pages + index.html · v=${V} · extensions: ${N.total} (${N.ok} available, ${N.dev} in development, ${N.plan} planned)`);

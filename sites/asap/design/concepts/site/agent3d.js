@@ -13,7 +13,7 @@ const fail = () => { root.classList.remove('mascot'); window.asapFilm && window.
 try { start(); } catch (e) { fail(); }
 
 function start() {
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm = document.documentElement.classList.contains('still');   // "Pause animations" or the system reduced-motion setting (set in <head>)
   const canvas = document.createElement('canvas'); canvas.className = 'agent-canvas'; canvas.setAttribute('aria-hidden', 'true');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.ACESFilmicToneMapping; let pr = Math.min(Math.max(devicePixelRatio || 1, 1.5), 2); renderer.setPixelRatio(pr);
@@ -177,7 +177,7 @@ function start() {
     wave: 0, cheer: 0, present: 0, build: 0, wide: 0, sleep: 0, near: 0, tilt: 0, tiltTo: 0, tiltUntil: 0, glance: -1, idleAt: 6, autoAt: 0, n: 0, last: performance.now(), tipped: false };
   // any sign of life from the visitor: it wakes up if it had dozed off
   const touch = () => { if (st.sleep > 0.6 && !calm && form !== 'courier') { st.wide = 1; st.hopV += 4; } st.last = performance.now(); };
-  const speak = (name, line) => { const html = `<b>${name}</b><span>${line}</span>`; chip.innerHTML = html; if (say) say.innerHTML = html; btn.setAttribute('aria-label', `${name}, an illustration of an ASAP agent. Activate to see it move.`); };
+  const speak = (name, line) => { const html = `<strong>${name}</strong><span>${line}</span>`; chip.innerHTML = html; if (say) say.innerHTML = html; btn.setAttribute('aria-label', `${name}, an illustration of an ASAP agent. Activate to see it move.`); };
   const setForm = (f, line) => {
     if (f !== form) { form = f; st.present = 1; if (!calm) { st.spinTo += Math.PI * 2; st.squashV -= 5; } }
     picks.forEach(p => p.setAttribute('aria-pressed', String(p.dataset.form === form)));
