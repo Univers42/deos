@@ -281,9 +281,14 @@ function start() {
     wear('guide', 1); for (const n in acc) { acc[n].scale.setScalar(0.0001); acc[n].visible = false; } antenna.scale.setScalar(1);
     cam.fov = FOV; cam.updateProjectionMatrix(); renderer.setPixelRatio(pr); buf = 0; body.rotation.set(0, 0, 0); lower.rotation.set(0, 0, 0); }
 
+  // RGAA 13.8: in still mode the character only redraws for 2.5 s after the visitor scrolls, points or types,
+  // so nothing keeps moving by itself (eyes and lids would otherwise keep easing in the corner).
+  let calmWake = performance.now();
+  if (calm) ['scroll', 'pointermove', 'pointerdown', 'keydown', 'focusin', 'resize'].forEach(ev => addEventListener(ev, () => { calmWake = performance.now(); }, { passive: true }));
   function frame(now) {
     if (dead) return; requestAnimationFrame(frame);
     if (document.hidden || root.classList.contains('in-journey')) { last = now; return; }   // asleep while the journey fills the screen
+    if (calm && now - calmWake > 2500) { last = now; return; }
     const soft = root.classList.contains('soft'); if (soft && now - last < 24) return;   // no graphics card: draw every second frame
     const raw = now - last, dt = Math.min(raw / 1000, 1 / 30), t = now / 1000; last = now;
     // A slow machine keeps the character and gets a softer picture: the drawing resolution steps down until frames are quick.

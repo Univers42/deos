@@ -121,3 +121,12 @@ html { scroll-padding-top: 96px; scroll-padding-bottom: 200px; }
 /* 10.11 — at 320 px the header row (logo, pause, commands, call to action, menu) was wider than the screen and
    pushed the menu button half off it. Below 400 px the call to action moves into the menu sheet (it is there too). */
 @media (max-width: 400px) { .nav-end > .pill { display: none; } }
+
+/* 3.3 / 10.7 in Windows contrast themes (forced colours): box-shadow rings and masks vanish or hide controls.
+   Give round icon buttons a real border, keep disabled arrows readable, drop the edge fade of rows. */
+@media (forced-colors: active) {
+  .arr, .mk-pad, .nav-motion, .p-ad, .p-close, .mk-x, .rpad, .mk-all { border: 1px solid ButtonText; }
+  .arr:disabled, .mk-pad:disabled { opacity: 1; color: GrayText; border-color: GrayText; }
+  .mk-row, .rail, .bots { -webkit-mask-image: none; mask-image: none; }
+  :focus-visible { outline: 3px solid Highlight !important; }
+}
