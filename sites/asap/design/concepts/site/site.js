@@ -75,7 +75,7 @@
   });
 
   // Rows that scroll sideways can be grabbed with the mouse and thrown; touch already scrolls them natively.
-  document.querySelectorAll('#rail, .bots').forEach(el => {
+  document.querySelectorAll('#rail, .bots, .mk-row').forEach(el => {
     let x0 = 0, s0 = 0, on = false, moved = false, v = 0, lx = 0, lt = 0, raf = 0;
     const end = () => { el.classList.remove('dragging'); };
     const glide = () => { if (Math.abs(v) < 0.02) { end(); return; } el.scrollLeft -= v * 16; v *= 0.94; raf = requestAnimationFrame(glide); };
@@ -103,25 +103,6 @@
     }));
     rail.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
   }
-
-  // Extension filters, with counts taken from the list itself.
-  const tiles = [...document.querySelectorAll('.store li')], filters = [...document.querySelectorAll('.filters [data-f]')];
-  const store = document.querySelector('.store');
-  if (store && tiles.length > 12) {
-    store.classList.add('clamp');
-    const more = Object.assign(document.createElement('button'), { type: 'button', className: 'more-ext', textContent: `Show all ${tiles.length} extensions` });
-    more.addEventListener('click', () => { store.classList.remove('clamp'); more.remove(); });
-    store.after(more);
-  }
-  filters.forEach(f => {
-    const n = f.dataset.f === 'all' ? tiles.length : tiles.filter(t => t.dataset.st === f.dataset.f).length;
-    f.insertAdjacentHTML('beforeend', `<span class="n">${n}</span>`);
-    f.addEventListener('click', () => {
-      filters.forEach(o => o.setAttribute('aria-pressed', String(o === f)));
-      store.classList.remove('clamp'); const m = document.querySelector('.more-ext'); if (m) m.remove();
-      tiles.forEach(t => { t.hidden = f.dataset.f !== 'all' && t.dataset.st !== f.dataset.f; });
-    });
-  });
 
   // Video gallery: links open a player in place; without script they open the file.
   const dlg = document.querySelector('.player');

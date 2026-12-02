@@ -141,3 +141,18 @@ While the roster stage is in view the 3D robot leaves the corner, stands on the 
 
 Checked: Firefox and Chrome 1440 px: key click, modifier hold, hover then real Ctrl+\, pointer leave releases focus, rail drag; no page errors.
 Not checked: Mac modifier (Cmd), phone layout of the small window, reduced motion, screen reader, browsers that reserve a shortcut (Ctrl+N, Ctrl+P may still be taken by the browser).
+
+## Extensions as a marketplace (2 Dec 2026)
+
+The extension wall of 27 full cards is replaced by a marketplace, built by `concepts/site/ext.js`.
+
+- **Data source:** the plain `<ul class="store">` in `index.html`. Each `<li>` carries `data-st` (ok, dev, plan) and `data-cat` (data, built, google, work). To add an extension, add one `<li>`; nothing else changes. Without script the list still shows as before.
+- **Browse view:** one shelf per category, each a row that slides by drag, touch or arrow buttons, with "See all N".
+- **Grid view:** opens when a category is chosen or text is typed. 24 tiles per page, "Show more" for the rest.
+- **Tiles:** icon, name and status only. The description moved to a detail sheet (native `<dialog>`, bottom sheet on phones) with the status explained in words, related extensions, and Previous / Next (also left and right arrow keys).
+- **Filters:** category chips and status chips, both with live counts, plus search over name, description, category and status. An empty result shows a "Clear filters" button.
+- **Keyboard:** arrows, Home and End walk the tiles; Escape clears the search or closes the sheet; focus returns to the tile that opened it.
+- **Scale check:** `?ext=300` repeats the real entries for layout testing only. Checked at 27 and 300 in Chrome (1440 and 390 px) and at 120 in Firefox, no script errors.
+- **Honesty:** no ratings, install counts or "install" buttons, since none exist. Status wording is fixed in the `ST` table in `ext.js`.
+- **Removed:** the old status filter bar in the HTML and the clamp-to-12 code in `site.js`.
+- **Not checked:** screen reader, Safari, a real phone, reduced motion by eye.
