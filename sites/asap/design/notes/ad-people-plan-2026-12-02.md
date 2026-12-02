@@ -1,150 +1,165 @@
-# ASAP advert with people: plan (2026-12-02)
+# ASAP advert with people: "Two clicks" (2026-12-02)
 
-Follows `brand-film-2026-12-02.md`. That film ("One line") has no people in it. This plan adds a second,
-human-led advert in the manner of Base44's "It's App to You", with AI-generated people, and says which tool
-does which job. Nothing here is produced yet: it needs one paid account (section 2).
+> Two cuts exist: the drawn one (sections 1–5) and the 3D one (section 6), which is the current direction.
 
-## 1. What to copy from Base44, and what not
+Follows `brand-film-2026-12-02.md`. That film ("One line") has no people in it. This one has three, and it was made
+at zero cost with the tools already in this repository. Source: `concepts/film/two-clicks.html`.
 
-Base44's 30-second spot is one office, one demo and a chain reaction: a worker shows a colleague what they
-built and everyone runs off to build their own. It is story-led, not feature-led, and it ends on one line.
-Nothing found says its people are AI-generated; it reads as a filmed spot with actors. Its reach came from
-media spend (a Super Bowl slot, YouTube pre-roll), not from the production method.
+## 1. Decisions
 
-Copy: one place, one small event, a reaction that spreads, 30–45 seconds, one closing line.
-Do not copy: the budget, or the idea that volume of views is the goal. ASAP's first visits come from LinkedIn
-and direct outreach, so the advert has to work muted, in a feed, in the first three seconds.
+- **Zero budget.** No paid generator, no new account. Everything is rendered on this machine.
+- **The people are drawn, not generated.** `MEDIA_BRIEF.md` says generated people are never shown as staff or
+  customers, and this machine has no GPU. So the three people are an illustration: each is one continuous outline
+  drawn by the brand's own line. Nobody can mistake them for real staff, so no "AI-generated" label is needed. The
+  end card still says what is what: *"People drawn · screens recorded from the product"*.
+- **Every readable screen is a real recording** of the Acme Operations demo workspace, with its status chip.
+- **The story shape is Base44's "It's App to You":** one office, one small event, and the others go and do the same.
+  Nothing found says that spot uses generated people; it reads as filmed with actors. Its reach came from media
+  spend, not from the production method.
+- **Dropped: the paid route** (Eromify, photoreal AI people). It cost money, it broke the MEDIA_BRIEF rule above,
+  and in the EU a realistic synthetic person in an advert needs a visible label (AI Act, Article 50, as read from
+  secondary guides). Kept here only so that nobody plans it twice.
 
-## 2. Tools
+## 2. The film: 50.8 seconds, 1920×1080, 25 fps
 
-| Job | Tool | Cost | Note |
+Three people on one line: Operations, Accounts, Warehouse. They have roles, not names, and they are not customers.
+
+| Time | Picture | Voice | On screen |
 |---|---|---|---|
-| Characters (same face in every shot) | Eromify: saved characters, `@mention` in prompts | paid | see below |
-| Shots with people, 5–8 s each | Eromify video models (Kling 4.0, Seedance, Veo 3.1) | credits | Veo 3.1 for the few spoken lines |
-| Product screens | Real recordings of the Acme Operations workspace | free | already captured for "One line" |
-| The line, the eye, the mark | Existing renders in `concepts/film/` | free | ties both films together |
-| Edit, supers, status chips, end card | `concepts/film/film.html` timeline + ffmpeg, or DaVinci Resolve (free) | free | |
-| Voice | A person, EN / ES / FR | to hire | Piper stays as scratch only |
-| Music | Licensed or commissioned | to buy | the synthesized score stays as scratch only |
+| 0–3.2 | A grey line runs in and draws Operations at her desk. Small actions pop up around her; her shoulders rise | | "Monday, 9:02." |
+| 3.2–6.2 | The line runs on to Accounts. Three versions of one address | Accounts: "Which address is right? I have three." | the line, as a quote |
+| 6.2–9.9 | On to the Warehouse. Two stock counts | Warehouse: "System says forty. Shelf says twelve." | the line, as a quote |
+| 9.9–13.5 | All three, one line, more and more small actions above them | "Spread across tools that were never made to talk to each other." | the same |
+| 13.5–15.5 | A light travels the line and through each person. The actions fall onto it and are gone. Shoulders drop | "ASAP runs one line through them." | the same |
+| 15.5–21.6 | Operations on the left, the product on the right: tables from two engines side by side | "One place. Your data stays where it lives." | chip: Available |
+| 21.6–27.5 | The assistant; an agent proposes three changes | "Ask an agent. It proposes. You decide." | chip: Available; the card is marked Illustration |
+| 27.5–30.5 | Accounts has walked over. Two people, one screen | Accounts: "It asked first?" Operations: "It always asks." | the lines, as quotes |
+| 30.5–34.5 | He goes back to his desk. His screen comes on, then the Warehouse's | "What takes two clicks happens here." | the same |
+| 34.5–37.9 | The Warehouse on the left, permissions on the right | "Who sees what, down to a single field." | chip: Available |
+| 37.9–41.1 | All three, lit, calm. Steam still rises from her cup | "Same Monday. Quieter." | the same |
+| 41.1–45.3 | The statement on black | "Do the everyday in ASAP. Go deep in the tool built for it." | the statement |
+| 45.3–50.8 | The site's own 3D mark, then the word | "ASAP. Early access is open." | "Early access is open" · `[ASAP domain]` · "People drawn · screens recorded from the product" |
 
-**Eromify, as read on its site on 2026-12-02**
+It works muted: every spoken line is also on screen.
 
-- No free plan or trial is listed on eromify.com. A "Start creating free" button exists; its terms are not shown.
-- Plans, billed yearly: Builder $2.99/mo (500 credits), Launch $7.99 (1,000), Growth $15.99 (4,000),
-  Creator $23.99 (6,000). The only monthly-billed price shown is Creator at $99/mo. Check the monthly price of
-  the plan before paying: the yearly price is charged for twelve months at once.
-- A 5-second Kling 4.0 shot at 720p costs 99 credits. Failed generations are not charged.
-- Growth and Creator include a Claude MCP connector and a CLI, so the shots can be generated from this
-  terminal once the account is connected.
-- Refund within 7 days only if no credits of that purchase were used.
-- Output can be used commercially.
-- eromify.in is a different-looking site that advertises free still images. It may not be the same product.
-- The product also markets adult-oriented models. That does not affect our output, but the name will show on
-  an invoice and nowhere in the film.
+## 3. How it is made (all free, all local)
 
-**Credit estimate for the hero cut:** 14 people shots × about 3 takes × 99 credits ≈ 4,200 credits. One month
-of Growth covers it if two or three shots use the plan's unlimited models (Seedance 2.0, Kling 3.0). The five
-shorts reuse hero shots plus about 10 new ones: a second month, or Creator.
-
-**If the budget is zero:** keep "One line" as the advert. It needs no people and no account. A free still-image
-tier can supply character portraits for the storyboard, not moving shots.
-
-## 3. Rules that come before the creative
-
-1. **AI people are characters, never customers.** No testimonial, no "I use ASAP every day", no job title of a
-   real company, no name on screen. They are the staff of the fictional Acme Operations, as actors would be.
-2. **Say it on screen.** Photoreal synthetic people fall under the EU AI Act's transparency duty (Article 50,
-   applicable since 2 August 2026), and the duty to show the label sits with whoever publishes, not with the
-   tool. The label is in frame from the first second and on the end card. Spain and France are the first
-   markets, so this is not optional. Have the wording checked before paid distribution.
-3. **Turn the label into the brand.** ASAP's promise is that it says what is real. End card line:
-   *"The people are generated. The screens are real."*
-4. **AI never draws the product.** A video model invents interfaces. In people shots the screen faces away, is
-   out of focus, or is a plain cobalt glow. Every readable screen is a real recording, cut in full frame.
-5. **Only verified capabilities**, each with its status chip (Available / In development / Planned), as in
-   "One line". The calendar stays "In development".
-6. **No logos of other companies, no real places, no likeness of a real person** in any prompt. Tool names
-   appear as words only.
-7. Also switch on each platform's own "altered or synthetic content" setting when uploading.
-
-## 4. Cast (fictional, unnamed on screen)
-
-| Role | Look | Where |
+| Part | Tool | File |
 |---|---|---|
-| OPS, operations lead | woman, mid-40s, short dark hair, navy overshirt, reading glasses pushed up | desk by a window |
-| ACCOUNTS | man, early 30s, light stubble, grey knit, lanyard | standing desk, two monitors |
-| WAREHOUSE | woman, mid-20s, hi-vis vest over a hoodie, hair tied back | doorway, then shelves |
+| People, line, chips, camera, words | HTML, SVG and CSS on one deterministic timeline | `concepts/film/two-clicks.html` |
+| Product shots | recordings already in `concepts/motion/media`, trimmed by `build-media.sh` | `concepts/film/media/p-*.mp4` |
+| The mark | the site's three.js opening, rendered by `render-journey.mjs` | `concepts/film/media/j-mark.mp4` |
+| Frames | Playwright + Chrome step the timeline | `concepts/film/render.mjs --page film/two-clicks.html` |
+| Voices (scratch) | Piper, four free voices: lessac (narrator), alan (Accounts), alba (Warehouse), amy (Operations) | `rhasspy/piper-voices` v1.0.0 |
+| Score (scratch) | numpy and scipy | `concepts/film/score-two-clicks.py` |
+| Encode | ffmpeg in the `asap-tools:1` image | |
 
-A small company: open office of eight desks next to a stockroom, morning light, plants, real clutter. Not a
-glass tower. Palette pulled toward the brand: night blue shadows, one cobalt accent per shot (a mug, a cable,
-the lanyard), warm skin tones.
+### Rebuild
 
-Character sheet prompt (one per role, still image, saved as a character):
+```sh
+# from sites/asap/design/concepts; media/ must exist (see brand-film-2026-12-02.md, "Rebuild the animatic")
+node film/serve.mjs 8766 &
+node film/render.mjs /tmp/film/frames2 --page film/two-clicks.html      # or four parts at once: --part 1/4 … 4/4
+python3 film/score-two-clicks.py /tmp/film/vo2 /tmp/film/mix2.wav       # vo2 holds n0…n8 and c1…c4 .wav
+ffmpeg -framerate 25 -i /tmp/film/frames2/f%04d.jpg -i /tmp/film/mix2.wav -c:v libx264 -crf 18 -pix_fmt yuv420p \
+  -af loudnorm=I=-16:TP=-1.5:LRA=11 -c:a aac -b:a 160k -shortest -movflags +faststart asap-two-clicks-animatic.mp4
+```
 
-> Photoreal portrait and three-quarter view of [look], neutral expression then a small relieved smile, soft
-> window light from the left, small European office in the background out of focus, 50 mm, natural skin
-> texture, no text, no logos, no brand marks, no screen content visible.
+Voice lines, one per file, `id|voice|text`:
 
-Shot prompt template:
+```
+c1|en_GB-alan-medium|Which address is right? I have three.
+c2|en_GB-alba-medium|System says forty. Shelf says twelve.          (--length_scale 0.9)
+n0|en_US-lessac-medium|Spread across tools that were never made to talk to each other.
+n1|en_US-lessac-medium|ASAP runs one line through them.
+n2|en_US-lessac-medium|One place. Your data stays where it lives.
+n3|en_US-lessac-medium|Ask an agent. It proposes. You decide.
+c3|en_GB-alan-medium|It asked first?
+c4|en_US-amy-medium|It always asks.
+n4|en_US-lessac-medium|What takes two clicks happens here.
+n5|en_US-lessac-medium|Who sees what, down to a single field.
+n6|en_US-lessac-medium|Same Monday. Quieter.
+n7|en_US-lessac-medium|Do the everyday in ASAP. Go deep in the tool built for it.
+n8|en_US-lessac-medium|ASAP. Early access is open.
+```
 
-> @OPS at her desk in the same office, [action in one clause], laptop seen from behind so the screen is not
-> visible, handheld camera, slow push-in, morning light, shallow depth of field, a single cobalt-blue mug on
-> the desk, no text, no logos, 5 seconds.
+## 4. Rules the film keeps
 
-## 5. Hero cut: "Two clicks", 45 seconds, 16:9 and 9:16
+1. The people are staff of the fictional Acme Operations, drawn. No testimonial, no name, no real company.
+2. Only verified capabilities, each with its status chip.
+3. The approval card is an illustration and says so, until a real capture replaces it.
+4. No logos of other companies; tool names appear as words only.
+5. The chips on screen are invented office chores ("Unit 4 / Unit 14 / Unit 41", "40 in stock / 12"), not data
+   from any real workspace.
 
-| # | Time | Picture | Source | Sound / line | On screen |
-|---|---|---|---|---|---|
-| 1 | 0–3 | OPS at her desk, phone buzzing, eyes moving between windows | AI | notification blips, the same as "One line" | "Monday, 9:02" · AI label |
-| 2 | 3–6 | ACCOUNTS leans over the partition holding a printout | AI | ACCOUNTS: "Which address is right? I have three." | |
-| 3 | 6–9 | WAREHOUSE in the doorway holding up a clipboard | AI | WAREHOUSE: "System says forty. Shelf says twelve." | |
-| 4 | 9–12 | OPS closes her eyes, breathes, opens one window. Sound drops out | AI | silence, then one swell | |
-| 5 | 12–14 | The cobalt line draws across black | existing render | swell lands | "ASAP runs one line through them." |
-| 6 | 14–20 | Invoices from SQL Server beside customers from PostgreSQL; the address is corrected once | real recording | VO: "One place. Your data stays where it lives." | chip: Available |
-| 7 | 20–26 | An agent proposes three changes; she approves | real recording | VO: "It proposes. You decide." | chip: Available |
-| 8 | 26–29 | ACCOUNTS, watching over her shoulder, eyebrows up | AI | ACCOUNTS: "It asked first?" OPS: "It always asks." | |
-| 9 | 29–33 | ACCOUNTS back at his own desk, already typing; WAREHOUSE pulls a chair to a free desk | AI | pulse starts | the chain reaction, as in Base44 |
-| 10 | 33–36 | Permissions: the Analyst role, one field masked | real recording | VO: "Who sees what, down to a single field." | chip: Available |
-| 11 | 36–39 | The office, wide: phones face down, nobody rushing, OPS drinks her coffee while it is hot | AI | pulse eases | |
-| 12 | 39–42 | Statement on black | type | VO: "Do the everyday in ASAP. Go deep in the tool built for it." | the statement |
-| 13 | 42–45 | The particle mark, then the word | existing render | bell | "Early access is open" · `[ASAP domain]` · "The people are generated. The screens are real." |
+## 5. Before a final cut
 
-Spoken lines total nine seconds, so the film still works muted with supers. Shot 7 needs the real approval
-capture that "One line" still shows as an illustration.
+- Human voices in English, Spanish and French; check the licence of each Piper voice before any public use of the
+  scratch track (the model cards point to their sources; amy is CC BY 4.0).
+- Licensed or commissioned music.
+- A real recording of the agent approval, and of one address corrected once across two tables.
+- The domain for the end card.
+- A 9:16 cut. The timeline's camera is data (`CAM`), so a vertical version is a second camera table and stacked copy,
+  not a crop.
+- Shorts ("One thing", 15–20 s each): one question from one of the three people, one answer on a real screen, the mark.
+  The first to run: Warehouse asks "Does the calendar work yet?" and the answer is "Not yet. It says so.", with the
+  In development chip.
 
-## 6. Shorts: "One thing", 5 × 15–20 seconds, 9:16
+## 6. The 3D cut (same day, later): `concepts/film/two-clicks-3d.html`
 
-Same three characters, one capability each, one question and one answer. Each ends on the mark and the label.
+The drawn people were turned down: the brief became **realistic 3D people in a room with servers**, still at zero
+cost. So the same film exists a second time with the same clock, words and sound, and 3D pictures.
 
-| # | Question, asked by | Answer on a real screen | Chip |
-|---|---|---|---|
-| 1 | "Do we have to move our data?" (ACCOUNTS) | six engines read in place, nothing imported | Available |
-| 2 | "What if the agent gets it wrong?" (WAREHOUSE) | nothing is saved until a person approves | Available |
-| 3 | "Can the intern see salaries?" (OPS) | a field mask, and the live test of who can do what | Available |
-| 4 | "Where does it run?" (ACCOUNTS) | paired machines; a stack you can host yourself | Available |
-| 5 | "Does the calendar work yet?" (WAREHOUSE) | "Not yet. It says so." | In development |
+- **Decision on `MEDIA_BRIEF.md`.** Its rule ("generated people are never shown as staff or customers") was raised
+  and the owner chose 3D characters. They are computer-modelled figures, not AI-generated photos of people, they play
+  staff of the fictional Acme Operations, and the end card says *"People: 3D characters · screens: recorded from the
+  product"*. If the brief's rule is meant to cover them too, the drawn cut is the one that complies.
+- **People:** MPFB 2 (MakeHuman for Blender, the `mpfb` extension from extensions.blender.org) with the MakeHuman
+  system asset pack. Code GPL, assets CC0. No account, no payment, no GPU.
+- **Set:** `assets/src/office_scene.py`: a night operations room, thirteen server racks with status lights (amber
+  and red before, steady cobalt after), the brand line as a strip of light on the wall and the floor, an ASAP sign,
+  two desks, a pallet. The laptop screen carries a frame of a real product recording.
+- **Render:** Blender 4.5 LTS, Cycles on the CPU, 1280×720, 14 samples with denoising, 4 bounces: about 8 s a frame
+  on 16 cores, 671 frames. Upscaled to 1080p at the encode. (32 samples and 6 bounces looked the same and cost 15 s.)
 
-Number 5 is the one to run first on LinkedIn: an advert that admits what is not ready is the difference.
+| Shot | Film time | Picture |
+|---|---|---|
+| s1 | 0–3.3 | Operations at her laptop, close. She glances at her phone |
+| s2 | 3.2–6.3 | Accounts raises a hand with his question |
+| s3 | 6.2–10.0 | Warehouse, standing, tablet in hand |
+| s4 | 9.9–15.6 | Wide: the three of them and the wall of servers. At 13.5 the line lights from left to right |
+| s5 | 15.5 (still) | Over her shoulder, the product on her laptop. It sits behind the product recordings |
+| s6 | 27.4–30.6 | Accounts has walked over; two people, one screen |
+| s7 | 30.5–34.6 | Wide: he is back at his desk; his screen comes on, then the tablet |
+| s8 | 34.5 (still) | Warehouse, behind the permissions recording |
+| s9 | 37.8–41.4 | Wide, everything lit and calm |
 
-## 7. Order of work
+The small task chips, the supers, the product pane, the statement and the mark are HTML over the 3D clips, as in the
+drawn cut.
 
-1. Choose: zero budget ("One line" only) or one month of Eromify Growth. The account and the payment are
-   the owner's to make.
-2. Connect the Eromify MCP connector or CLI to this terminal.
-3. Generate the three character sheets; pick one face each; save as characters.
-4. Generate shots 1–4, 8, 9, 11 at 720p, three takes each. Reject any take with readable text, a logo, extra
-   fingers or a screen that shows an interface.
-5. Record the missing real screens: the approval, the address correction, titled pages.
-6. Cut in the existing timeline (`film.html`) with the same supers, chips, line and mark; render with
-   `render.mjs`; mix with `score.py` as scratch.
-7. Review against section 3, then against `capability-verification`.
-8. Replace voice and music; add ES and FR; upscale the chosen takes.
-9. Cut the five shorts from the same shots plus ten new ones.
+### Rebuild the 3D cut
 
-## 8. Open points
+```sh
+# once: a Blender home with the people add-on and its assets (HOME=$B; about 300 MB)
+docker run --rm -e HOME=/h -v $B:/h asap-tools:1 sh -c 'blender -b --online-mode --command extension sync && blender -b --online-mode --command extension install -s -e mpfb'
+curl -LO https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+unzip makehuman_system_assets_cc0.zip -d $B/.config/blender/4.5/extensions/.user/blender_org/mpfb/data
 
-- Monthly price of Growth is not shown on the pricing page.
-- Which plans include character ("Influencer") training could not be read from the page.
-- The Article 50 summary above comes from secondary guides, not from the regulation text or the Commission's
-  guidelines. Read the primary text or ask counsel before paid distribution.
-- `[ASAP domain]`, the human voices and the music are still open from the first film.
+# each shot (s1 … s9); frames that exist are skipped, so a stopped render picks up where it was
+docker run --rm -e HOME=/h -v $B:/h -v $W:/w -v $PWD/assets/src:/src:ro -v $PWD/assets/raw/fonts:/fonts:ro asap-tools:1 \
+  blender -b -P /src/office_scene.py -- --shot s4 --res 1280x720 --samples 14 --bounces 4 --out /w/shots/s4 \
+  --screen /w/screen-engines.png --font /fonts/schibsted-700.ttf      # screen-engines.png: one frame of media/p-engines.mp4
+
+# frames -> concepts/film/media/o-s1.mp4 … (all-intra, so the timeline can seek them), o-s5.jpg and o-s8.jpg
+ffmpeg -framerate 25 -i $W/shots/s4/f%04d.png -vf scale=1920:1080:flags=lanczos -c:v libx264 -g 1 -crf 15 -pix_fmt yuv420p media/o-s4.mp4
+
+node film/render.mjs /tmp/film/frames3 --page film/two-clicks-3d.html   # then the same ffmpeg mux as above, with the same mix2.wav
+```
+
+### What is weak in the 3D cut, said plainly
+
+- The characters are MakeHuman figures: correct proportions, real cloth and skin shaders, but game-level faces and
+  card hair. They read as 3D characters, not as filmed people. Getting closer needs scanned heads or a GPU.
+- Motion is posed by script (typing, a glance, a raised hand, a jaw that opens on the line). There is no motion
+  capture and no lip-sync beyond the jaw.
+- The approval card is still an illustration.

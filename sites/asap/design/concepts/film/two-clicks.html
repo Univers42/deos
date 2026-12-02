@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ASAP — "Two clicks", the advert with people, animatic</title>
+<!--
+  The second ASAP film ("Two clicks"): one office, three people, one Monday. Same deterministic 1920×1080 timeline as film.html.
+  - The people are drawn by the brand's line (an illustration, never a generated photograph: MEDIA_BRIEF forbids generated
+    people shown as staff). Every readable screen is a recording of the product; the mark is the site's own 3D render.
+  - window.film.seek(t) draws the frame at t seconds: render.mjs steps it (node film/render.mjs <out> --page film/two-clicks.html).
+  - ?play plays it in real time for review; ?t=12.5 shows one moment.
+  Script and reasons: ../../notes/ad-people-plan-2026-12-02.md.
+-->
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url("../fonts/schibsted-2.woff2") format("woff2"); font-weight: 400 900; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../fonts/plexmono-2.woff2") format("woff2"); font-weight: 500; }
+:root { --night: #07080A; --ink: #F4F5F7; --ink-2: #9EA5AF; --cobalt: #2340C8; --cobalt-lt: #8EA2FF; --ok: #4FD08A; --dev: #F0B24A;
+  --sans: "Schibsted Grotesk", Arial, sans-serif; --mono: "IBM Plex Mono", monospace; }
+* { box-sizing: border-box; margin: 0; }
+html, body { background: #000; overflow: hidden; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--night); color: var(--ink); font-family: var(--sans); }
+#stage > * { position: absolute; }
+.full { inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+video { opacity: 0; }
+
+/* ---- the room: a glow that comes on with the line, and a floor that fades into the night ---- */
+#bg { inset: 0; background: radial-gradient(1200px 620px at 50% 66%, rgba(35,64,200,.34), rgba(35,64,200,0) 70%); }
+#floor { left: 0; right: 0; height: 420px; background: linear-gradient(rgba(142,162,255,.07), rgba(142,162,255,0) 60%); }
+
+/* ---- the world: one line, three people. The camera moves this element. ---- */
+#world { left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
+#art { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }
+#art path, #art rect, #art circle { vector-effect: none; }
+.base { fill: none; stroke: #7C8492; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.g3 { fill: none; stroke: #8EA2FF; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; opacity: .07; }
+.g2 { fill: none; stroke: #8EA2FF; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; opacity: .14; }
+.g1 { fill: none; stroke: #8EA2FF; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: .3; }
+.core { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.detail { fill: none; stroke: #8EA2FF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.body { stroke: none; fill: url(#bodyfill); }
+.lid { fill: #0A0C11; stroke: #C9CFDA; stroke-width: 2.2; }
+.role { position: absolute; top: 34px; width: 400px; margin-left: -200px; text-align: center; font: 500 15px/1 var(--mono); letter-spacing: .16em; color: var(--ink-2); }
+.chip { position: absolute; display: flex; align-items: center; gap: 10px; padding: 11px 16px 11px 13px; border-radius: 12px; background: #1A1F29;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.10), 0 18px 40px -20px rgba(0,0,0,.95); font: 500 19px/1.1 var(--sans); white-space: nowrap; will-change: transform, opacity; }
+.chip::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--cobalt-lt); box-shadow: 0 0 10px var(--cobalt-lt); flex: none; }
+.chip.hot::before { background: var(--dev); box-shadow: 0 0 10px var(--dev); }
+.chip b { font-weight: 500; color: var(--ink-2); }
+
+/* ---- words on screen ---- */
+.super { left: 120px; bottom: 96px; max-width: 1200px; display: grid; gap: 14px; font: 600 54px/1.12 var(--sans); letter-spacing: -.02em; text-wrap: balance; text-shadow: 0 2px 30px rgba(0,0,0,.8); }
+.super .mut { color: var(--ink-2); }
+.kicker { font: 500 16px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cobalt-lt); }
+.super .kicker { font-size: 18px; letter-spacing: .16em; text-shadow: none; }
+.status { display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px; border-radius: 999px; font: 500 14px/1 var(--mono); letter-spacing: .08em;
+  text-transform: uppercase; background: rgba(79,208,138,.12); color: var(--ok); }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+/* ---- the product: one window on the right, the person who uses it on the left ---- */
+#product { inset: 0; }
+#product > * { position: absolute; }
+#device { left: 600px; top: 110px; width: 1200px; height: 750px; border-radius: 18px; overflow: hidden; background: #fff;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 60px 120px -40px rgba(0,0,0,1), 0 0 120px -30px rgba(35,64,200,.55); }
+#device video { position: absolute; left: 0; top: 0; width: 1200px; height: 750px; transform-origin: 0 0; }
+.copy { left: 120px; top: 150px; width: 430px; display: grid; gap: 20px; }
+.copy h2 { font: 650 46px/1.1 var(--sans); letter-spacing: -.02em; text-wrap: balance; }
+.approve { right: 170px; bottom: 170px; width: 520px; padding: 22px 24px; border-radius: 16px; background: rgba(16,19,25,.96);
+  box-shadow: 0 0 0 1px rgba(142,162,255,.35), 0 40px 80px -30px #000; display: grid; gap: 12px; font: 400 19px/1.3 var(--sans); }
+.approve .h { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+.approve .tag { font: 500 12px/1 var(--mono); letter-spacing: .1em; color: var(--ink-2); border: 1px solid rgba(255,255,255,.2); padding: 5px 8px; border-radius: 6px; }
+.approve ul { list-style: none; padding: 0; display: grid; gap: 7px; font: 500 16px/1.2 var(--mono); color: var(--ink-2); }
+.approve del { color: #7a808b; } .approve ins { text-decoration: none; color: var(--cobalt-lt); }
+.approve .act { display: flex; gap: 10px; align-items: center; } .approve .act span:first-child { flex: 1; color: var(--ink-2); font-size: 16px; }
+.btn { padding: 9px 16px; border-radius: 10px; font: 600 16px/1 var(--sans); box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+.btn.go { background: var(--cobalt); box-shadow: none; }
+
+/* ---- statement, end ---- */
+#statement { inset: 0; display: grid; place-content: center; text-align: center; gap: 10px; }
+#statement p { font: 650 92px/1.04 var(--sans); letter-spacing: -.03em; }
+#statement p + p { color: var(--ink-2); }
+#rule { left: 0; top: 0; width: 1920px; height: 1080px; }
+#end { left: 846px; width: 960px; bottom: 96px; display: grid; justify-items: center; gap: 16px; text-align: center; }
+#end .kicker { font-size: 26px; }
+#end .url { font: 500 32px/1 var(--mono); color: var(--ink); letter-spacing: .04em; }
+#end .fine { margin-top: 10px; font: 500 16px/1 var(--mono); letter-spacing: .1em; color: var(--ink-2); }
+#draft { top: 28px; right: 34px; font: 500 13px/1 var(--mono); letter-spacing: .12em; color: rgba(255,255,255,.38); }
+#black { inset: 0; background: #000; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <video class="full" id="j-mark" src="media/j-mark.mp4" muted preload="auto"></video>
+  <div id="bg"></div>
+  <div id="floor"></div>
+
+  <div id="world">
+    <svg id="art" aria-hidden="true">
+      <defs>
+        <radialGradient id="halo"><stop offset="0" stop-color="#5C78FF" stop-opacity=".55"/><stop offset=".45" stop-color="#2340C8" stop-opacity=".22"/><stop offset="1" stop-color="#2340C8" stop-opacity="0"/></radialGradient>
+        <linearGradient id="bodyfill" gradientUnits="userSpaceOnUse" x1="0" y1="-340" x2="0" y2="0"><stop offset="0" stop-color="#8EA2FF" stop-opacity=".16"/><stop offset="1" stop-color="#8EA2FF" stop-opacity="0"/></linearGradient>
+        <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D5BFF"/><stop offset="1" stop-color="#1B2F9E"/></linearGradient>
+      </defs>
+      <g id="halos"></g><g id="bodies"></g><g id="lines"></g><g id="details"></g><g id="lids"></g><g id="props"></g>
+      <g id="pulse"><circle r="34" fill="#8EA2FF" opacity=".22"/><circle r="16" fill="#8EA2FF" opacity=".45"/><circle r="6.5" fill="#fff"/></g>
+    </svg>
+    <div id="chips"></div>
+    <div id="roles"></div>
+  </div>
+
+  <div id="product">
+    <div id="device">
+      <video id="p-engines" src="media/p-engines.mp4" muted preload="auto"></video>
+      <video id="p-assistant" src="media/p-assistant.mp4" muted preload="auto"></video>
+      <video id="p-governance" src="media/p-governance.mp4" muted preload="auto"></video>
+    </div>
+    <div class="copy" id="c-engines"><p class="kicker">Your data</p><h2>One place. Your data stays where it lives.</h2><span><span class="status">Available</span></span></div>
+    <div class="copy" id="c-assistant"><p class="kicker">Agents</p><h2>It proposes.<br>You decide.</h2><span><span class="status">Available</span></span></div>
+    <div class="copy" id="c-governance"><p class="kicker">Control</p><h2>Who sees what, down to a single field.</h2><span><span class="status">Available</span></span></div>
+    <div class="approve" id="approve">
+      <div class="h"><span>Analyst proposes 3 changes to Invoices</span><span class="tag">Illustration</span></div>
+      <ul><li>#13 status <del>Open</del> → <ins>Paid</ins></li><li>#14 status <del>Open</del> → <ins>Paid</ins></li><li>#17 due <del>12 Dec</del> → <ins>19 Dec</ins></li></ul>
+      <div class="act"><span>Nothing is saved yet</span><span class="btn">Reject</span><span class="btn go">Approve</span></div>
+    </div>
+  </div>
+
+  <svg id="rule" viewBox="0 0 1920 1080" aria-hidden="true"><g id="ruleg">
+    <line class="g2" x1="540" y1="720" x2="1380" y2="720"/><line class="g1" x1="540" y1="720" x2="1380" y2="720"/><line class="core" x1="540" y1="720" x2="1380" y2="720"/></g></svg>
+  <div id="statement"><p>Do the everyday in ASAP.</p><p>Go deep in the tool built for it.</p></div>
+  <div id="end"><p class="kicker">Early access is open</p><p class="url">[ASAP domain]</p><p class="fine">People drawn · screens recorded from the product</p></div>
+
+  <p class="super" id="m0">Monday, 9:02.</p>
+  <p class="super" id="q1"><span class="kicker">Accounts</span><span>“Which address is right? I have three.”</span></p>
+  <p class="super" id="q2"><span class="kicker">Warehouse</span><span>“System says forty. Shelf says twelve.”</span></p>
+  <p class="super" id="n0"><span class="mut">Spread across tools that were never made to talk to each other.</span></p>
+  <p class="super" id="n1">ASAP runs one line through them.</p>
+  <p class="super" id="q3"><span class="kicker">Accounts</span><span>“It asked first?”</span></p>
+  <p class="super" id="q4"><span class="kicker">Operations</span><span>“It always asks.”</span></p>
+  <p class="super" id="n4">What takes two clicks happens here.</p>
+  <p class="super" id="n6">Same Monday. <span class="mut">Quieter.</span></p>
+
+  <p id="draft">Draft animatic · scratch voices · v1</p>
+  <div id="black"></div>
+</div>
+<script>
+// ---------- helpers ----------
+const $ = s => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ss = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+const win = (t, a, b, c, d) => Math.min(ss(a, b, t), 1 - ss(c, d, t));      // in a→b, out c→d
+const lerp = (a, b, k) => a + (b - a) * k;
+const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(7);     // seeded: every render is the same film
+const el = (tag, cls, parent) => { const e = document.createElementNS(NS, tag); if (cls) e.setAttribute('class', cls); parent.append(e); return e; };
+
+// ---------- the timeline (seconds) ----------
+const T = { wide: 9.9, lit: 13.5, prod: 15.5, talk: 27.5, chain: 30.5, control: 34.5, calm: 37.9, statement: 41.1, mark: 45.3, end: 50.8 };
+// [id, film start, film end, fade, clip time at the start]
+const CLIPS = [['p-engines', 15.5, 21.8, 0.4, 0], ['p-assistant', 21.6, 27.6, 0.4, 0], ['p-governance', 34.5, 38.2, 0.4, 0], ['j-mark', T.mark, T.end, 0, 1.2]];
+// zoom framing for each product clip: [scale from, scale to, focus x, focus y] (focus in 0..1 of the source)
+const FRAME = { 'p-engines': [1.0, 1.12, 0.62, 0.35], 'p-assistant': [2.2, 2.45, 0.5, 0.37], 'p-governance': [1.45, 1.6, 0.42, 0.32] };
+const SUPERS = { m0: [0.4, 3.3], q1: [3.6, 6.4], q2: [6.8, 10.1], n0: [10.4, 13.3], n1: [13.7, 15.6], q3: [27.8, 29.2], q4: [29.3, 30.7], n4: [31.4, 34.1], n6: [38.4, 40.8] };
+const COPY = { 'c-engines': [16.2, 21.5], 'c-assistant': [21.9, 27.3], 'c-governance': [35.0, 37.8] };
+// when each of them speaks (the head nods a little)
+const SPEAK = { ops: [[29.4, 30.7]], acc: [[3.7, 6.4], [27.9, 29.2]], wh: [[6.9, 10.0]] };
+
+// ---------- the camera: [glide start, glide end, centre x, centre y, scale] in world units ----------
+const AX = 1000, WX = 2000;                                        // where accounts and the warehouse sit on the line (operations is at 0)
+const CAM = [
+  [0, 0, 0, -121, 1.56], [0, 3.2, 0, -121, 1.66],                 // 1. operations, a slow push
+  [3.1, 4.1, AX, -121, 1.62], [6.2, 7.2, WX, -121, 1.62],          // 2. accounts  3. the warehouse
+  [T.wide, 11.4, AX, -135, 0.7], [11.4, 15.2, AX, -135, 0.74],     // 4. all three, one line
+  [15.1, 16.1, 700, -333, 0.9],                                    // 5. her screen: she sits on the left, the product on the right
+  [27.3, 28.2, 195, -138, 1.45],                                   // 6. two people, one question
+  [T.chain, 32.0, AX, -135, 0.72],                                 // 7. the others go and do the same
+  [34.0, 34.9, WX + 700, -333, 0.9],                               // 8. the warehouse, and who may see what
+  [37.7, 38.8, AX, -135, 0.74], [38.8, 41.3, AX, -135, 0.78],      // 9. the same Monday
+];
+function camAt(t) {
+  let c = [CAM[0][2], CAM[0][3], CAM[0][4]];
+  for (const [a, b, x, y, s] of CAM) { if (t < a) break; const k = b > a ? ss(a, b, t) : 1; c = [lerp(c[0], x, k), lerp(c[1], y, k), lerp(c[2], s, k)]; }
+  return c;
+}
+
+// ---------- the people ----------
+// One outline per person, from the desk line up an arm, over the shoulder, round the head and down again.
+// p.s = tension 0..1 (shoulders up, neck gone), p.hx = where the head looks, p.hy = a breath or a nod.
+function figure(cx, p) {
+  const sy = -150 - 18 * p.s, ny = -200 - 8 * p.s, nx = p.hx * 0.35, hx = cx + p.hx, hy = -272 + p.hy + 6 * p.s;
+  const P = (x, y) => `${(cx + x).toFixed(1)},${y.toFixed(1)}`, H = (x, y) => `${(hx + x).toFixed(1)},${(hy + y).toFixed(1)}`;
+  return `M${P(-170, 0)} C${P(-166, -64)} ${P(-150, sy + 34)} ${P(-108, sy)} C${P(-84, sy - 24)} ${P(nx - 46, ny + 6)} ${P(nx - 20, ny)}` +
+    ` C${P(nx - 20, ny - 6)} ${H(-20, 62)} ${H(-18, 54)} C${H(-64, 42)} ${H(-62, -62)} ${H(0, -62)} C${H(62, -62)} ${H(64, 42)} ${H(18, 54)}` +
+    ` C${H(20, 62)} ${P(nx + 20, ny - 6)} ${P(nx + 20, ny)} C${P(nx + 46, ny + 6)} ${P(84, sy - 24)} ${P(108, sy)} C${P(150, sy + 34)} ${P(166, -64)} ${P(170, 0)}`;
+}
+// what tells them apart, in the thin cobalt line
+function details(who, cx, p) {
+  const sy = -150 - 18 * p.s, ny = -200 - 8 * p.s, nx = p.hx * 0.35, hx = cx + p.hx, hy = -272 + p.hy + 6 * p.s;
+  const P = (x, y) => `${(cx + x).toFixed(1)},${y.toFixed(1)}`, H = (x, y) => `${(hx + x).toFixed(1)},${(hy + y).toFixed(1)}`;
+  if (who === 'ops') return `M${H(-55, 34)} C${H(-80, -26)} ${H(-62, -82)} ${H(2, -80)} C${H(64, -80)} ${H(80, -24)} ${H(55, 34)}` +      // a bob
+    ` M${H(-34, -60)} C${H(-16, -30)} ${H(22, -20)} ${H(54, -12)}` +                                                                      // its parting
+    ` M${P(nx - 22, ny + 8)} L${P(nx * 0.4, sy + 44)} L${P(nx + 22, ny + 8)}`;                                                             // an open collar
+  if (who === 'acc') return `M${H(-56, -6)} C${H(-66, -80)} ${H(66, -80)} ${H(56, -6)}` +                                                  // short hair
+    ` M${P(nx - 30, ny + 10)} L${P(0, -122)} L${P(nx + 30, ny + 10)} M${P(-13, -122)} L${P(13, -122)} L${P(13, -98)} L${P(-13, -98)} Z`;   // a lanyard and its badge
+  return `M${H(-56, -4)} C${H(-66, -80)} ${H(66, -80)} ${H(56, -4)} M${H(44, -50)} C${H(96, -58)} ${H(104, 6)} ${H(74, 58)}` +             // hair tied back
+    ` M${P(-60, sy - 14)} L${P(-60, 0)} M${P(60, sy - 14)} L${P(60, 0)}` +                                                                 // a vest
+    ` M${P(-158, -54)} L${P(-60, -54)} M${P(-162, -34)} L${P(-60, -34)} M${P(60, -54)} L${P(158, -54)} M${P(60, -34)} L${P(162, -34)}`;    // its two bands
+}
+
+const WHO = ['ops', 'acc', 'wh'], ROLE = { ops: 'Operations', acc: 'Accounts', wh: 'Warehouse' };
+// the line in seven pieces, left to right: [kind, who, drawn from, drawn to]
+const PIECES = [['run', 0, 0.1, 0.7], ['fig', 'ops', 0.6, 1.7], ['run', 1, 2.8, 3.9], ['fig', 'acc', 3.6, 4.6], ['run', 2, 5.8, 6.9], ['fig', 'wh', 6.6, 7.6], ['run', 3, 8.6, 9.8]];
+const lines = PIECES.map(() => ['base', 'g3', 'g2', 'g1', 'core'].map(c => { const p = el('path', c, $('#lines')); p.setAttribute('pathLength', '1'); p.setAttribute('stroke-dasharray', '1 1'); return p; }));
+const det = Object.fromEntries(WHO.map(w => [w, el('path', 'detail', $('#details'))]));
+const body = Object.fromEntries(WHO.map(w => [w, el('path', 'body', $('#bodies'))]));
+const halo = Object.fromEntries(WHO.map(w => [w, el('circle', '', $('#halos'))]));
+const lid = Object.fromEntries(WHO.map(w => { const g = el('g', '', $('#lids')); const r = el('rect', 'lid', g); r.setAttribute('width', 148); r.setAttribute('height', 90); r.setAttribute('rx', 9);
+  r.setAttribute('x', -74); r.setAttribute('y', -93); const l = el('path', 'core', g); l.setAttribute('d', 'M-20,-48 L20,-48'); return [w, { g, r, l }]; }));
+for (const w of WHO) { halo[w].setAttribute('r', 330); halo[w].setAttribute('fill', 'url(#halo)'); }
+const role = Object.fromEntries(WHO.map(w => { const d = document.createElement('div'); d.className = 'role'; d.textContent = ROLE[w].toUpperCase(); $('#roles').append(d); return [w, d]; }));
+// her cup, and the steam that says the coffee is still hot
+const cup = el('path', 'detail', $('#props')); cup.setAttribute('d', 'M-272,-42 L-267,-5 Q-266,0 -261,0 L-241,0 Q-236,0 -235,-5 L-230,-42 Z M-231,-33 C-213,-33 -213,-11 -233,-11');
+const steam = [0, 1].map(i => { const p = el('path', 'detail', $('#props')); return p; });
+
+function pose(t) {
+  const calm = ss(T.lit, T.lit + 1.6, t), speak = w => SPEAK[w].some(([a, b]) => t > a && t < b);
+  const tense = { ops: ss(0.6, 3.0, t), acc: 1, wh: 1 };
+  const P = {};
+  WHO.forEach((w, i) => {
+    const s = tense[w] * (1 - calm);
+    const breath = Math.sin(t * 1.5 + i * 2.1) * 2.4, shake = Math.sin(t * 23 + i * 1.7) * 1.3 * s, nod = speak(w) ? -5 * Math.abs(Math.sin(t * 9.5)) : 0;
+    P[w] = { s: s + breath * 0.012, hx: shake, hy: breath * (1 - s) + nod };
+  });
+  // where they look
+  P.ops.hx += 16 * win(t, 15.7, 16.5, 26.9, 27.5) + 17 * win(t, 27.7, 28.3, 30.5, 31.2) - 10 * ss(1.2, 2.4, t) * (1 - ss(2.6, 3.4, t));
+  P.acc.hx += -16 * win(t, 3.4, 4.2, 6.2, 7.0) - 18 * win(t, 27.3, 27.9, 30.5, 31.1);
+  P.wh.hx += -14 * win(t, 6.5, 7.3, 9.9, 10.7) + 16 * win(t, 34.7, 35.4, 37.5, 38.1);
+  return P;
+}
+// accounts walks over to look at her screen, then goes back to his own
+const accX = t => lerp(lerp(AX, 385, ss(25.7, 27.5, t)), AX, ss(30.6, 32.1, t));
+
+function drawWorld(t) {
+  const [cx, cy, s] = camAt(t), tx = 960 - cx * s, ty = 600 - cy * s;
+  $('#floor').style.top = `${ty}px`; $('#floor').style.opacity = ss(T.lit, T.lit + 1.6, t) * (1 - ss(T.statement - 0.4, T.statement, t));
+  $('#bg').style.opacity = ss(T.lit + 0.2, T.lit + 2.0, t) * (1 - ss(T.statement - 0.4, T.statement, t)) * 0.9;
+  const world = $('#world'), on = t < T.statement + 0.4; world.style.display = on ? '' : 'none'; if (!on) return;
+  world.style.transform = `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px) scale(${s.toFixed(4)})`;
+  world.style.opacity = 1 - ss(T.statement - 0.4, T.statement + 0.2, t);
+
+  const P = pose(t), X = { ops: 0, acc: accX(t), wh: WX };
+  const ds = [`M-1700,0 L-170,0`, figure(0, P.ops), `M170,0 L${X.acc - 170},0`, figure(X.acc, P.acc), `M${X.acc + 170},0 L${WX - 170},0`, figure(WX, P.wh), `M${WX + 170},0 L${WX + 1800},0`];
+  // the light that travels the line when ASAP arrives: everything behind it is lit
+  const len = ds.map((d, i) => { lines[i][0].setAttribute('d', d); return lines[i][0].getTotalLength(); });
+  const total = len.reduce((a, b) => a + b, 0), head = lerp(1250, total - 1150, ss(T.lit, T.lit + 1.75, t)), lit = t >= T.lit;
+  let acc = 0, dot = null;
+  PIECES.forEach(([kind, who, a, b], i) => {
+    const drawn = ss(a, b, t), k = lit ? clamp((head - acc) / len[i]) : 0, [base, ...glow] = lines[i];
+    base.setAttribute('stroke-dashoffset', 1 - drawn); base.style.visibility = drawn > 0 ? '' : 'hidden';
+    for (const g of glow) { g.setAttribute('d', ds[i]); g.setAttribute('stroke-dashoffset', 1 - k); g.style.visibility = k > 0 ? '' : 'hidden'; }
+    if (lit && head >= acc && head <= acc + len[i]) dot = lines[i][0].getPointAtLength(head - acc);
+    acc += len[i];
+  });
+  const pulse = $('#pulse'), pv = win(t, T.lit, T.lit + 0.15, T.lit + 1.65, T.lit + 1.8);
+  pulse.style.opacity = dot ? pv : 0; if (dot) pulse.setAttribute('transform', `translate(${dot.x.toFixed(1)}, ${dot.y.toFixed(1)}) scale(${1 + 0.25 * Math.sin(t * 30)})`);
+
+  // details, screens, names
+  const shown = { ops: ss(1.5, 2.1, t), acc: ss(4.4, 5.0, t), wh: ss(7.4, 8.0, t) };
+  const litAt = { ops: T.lit + 0.45, acc: T.lit + 0.95, wh: T.lit + 1.45 };                  // when the light reaches each of them
+  const screenOn = { ops: ss(litAt.ops + 0.5, litAt.ops + 1.1, t), acc: ss(31.9, 32.5, t), wh: ss(32.9, 33.5, t) };   // ASAP open on their screen
+  const hasLid = { ops: 1, acc: 1, wh: ss(32.3, 32.9, t) };
+  for (const w of WHO) {
+    const x = X[w], l = lid[w], glowUp = ss(litAt[w], litAt[w] + 0.6, t);
+    det[w].setAttribute('d', details(w, x, P[w])); det[w].style.opacity = shown[w] * lerp(0.55, 1, glowUp);
+    body[w].setAttribute('d', figure(x, P[w])); body[w].style.opacity = shown[w] * lerp(0.35, 1, glowUp);
+    l.g.setAttribute('transform', `translate(${x.toFixed(1)}, 0)`); l.g.style.opacity = shown[w] * hasLid[w];
+    l.r.setAttribute('fill', screenOn[w] > 0.5 ? 'url(#lit)' : '#0A0C11'); l.r.setAttribute('stroke', screenOn[w] > 0.5 ? '#8EA2FF' : '#C9CFDA');
+    l.r.style.opacity = 1; l.l.style.opacity = screenOn[w];
+    const flash = Math.exp(-(((t - (w === 'ops' ? litAt.ops + 0.8 : w === 'acc' ? 32.2 : 33.2)) * 2.2) ** 2));
+    halo[w].setAttribute('cx', x); halo[w].setAttribute('cy', -60); halo[w].style.opacity = screenOn[w] * (0.5 + 0.5 * flash);
+    const away = w === 'ops' ? win(t, T.control, T.control + 0.4, T.calm - 0.2, T.calm + 0.2) : w === 'wh' ? win(t, T.prod, T.prod + 0.4, T.talk - 0.2, T.talk + 0.2) : Math.max(win(t, T.prod, T.prod + 0.4, T.talk - 0.2, T.talk + 0.2), win(t, T.control, T.control + 0.4, T.calm - 0.2, T.calm + 0.2));
+    role[w].style.left = `${x}px`; role[w].style.opacity = shown[w] * 0.9 * (1 - away);   // only the person at the screen keeps a name beside the product
+  }
+  cup.style.opacity = shown.ops * 0.9;
+  steam.forEach((p, i) => { const k = (t * 0.45 + i * 0.5) % 1, x = -258 + i * 14, y = -52 - k * 34;
+    p.setAttribute('d', `M${x},${y} c-7,-9 7,-15 0,-26`); p.style.opacity = shown.ops * Math.sin(k * Math.PI) * 0.8; });
+  drawChips(t);
+}
+
+// ---------- the small actions that land on them ----------
+const CH = [];
+// leave = when the camera leaves that person: their chips step back until the wide shot brings everyone's back
+const chip = (text, x, y, at, hot, leave = 99) => { const e = document.createElement('div'); e.className = 'chip' + (hot ? ' hot' : ''); e.innerHTML = text; $('#chips').append(e); CH.push({ e, x, y, at, leave, ph: rnd() * 6.28 }); };
+[['Re: revised quote — Ines', -530, -400, 0.5], ['Is invoice #13 paid?', 215, -430, 0.85], ['Move Thursday’s review?', -565, -270, 1.2], ['Where’s the signed contract?', 205, -300, 1.5],
+ ['Approve access for the new analyst', -340, -458, 1.85], ['Copy Q4 totals into the deck', 225, -170, 2.15], ['Which version is the latest?', -572, -140, 2.45]].forEach(c => chip(...c, 0, 3.1));
+[['<b>CRM</b> Unit 4', AX - 430, -370, 3.9, 1], ['<b>Invoices</b> Unit 14', AX + 215, -420, 4.3, 1], ['<b>Spreadsheet</b> Unit 41', AX + 230, -265, 4.7, 1]].forEach(c => chip(...c, 6.2));
+[['<b>System</b> 40 in stock', WX - 470, -360, 6.9, 1], ['<b>Shelf</b> 12', WX + 250, -400, 7.4, 1]].forEach(c => chip(...c));
+['Send the launch mail', 'Export → paste → reformat', 'Book the room for Friday', 'Same client, two spellings', 'New stock count from the warehouse', 'Chase the three largest open invoices',
+ 'Reminder: renew the licence', 'Who can see this file?', 'Update the client’s address (3 places)', 'Forward to finance', 'Check the delivery note', 'Is this the signed version?']
+  .forEach((txt, i) => chip(txt, -300 + i * 215 + rnd() * 60, -545 - (i % 3) * 72 + rnd() * 24, T.wide + 0.3 + i * 0.17));
+function drawChips(t) {
+  const gather = ss(T.lit + 0.1, T.lit + 1.3, t), crowd = ss(1, 12.5, t) * (1 - ss(T.lit - 0.2, T.lit, t));
+  $('#chips').style.display = gather < 1 ? '' : 'none';
+  CH.forEach((c, i) => {
+    const a = ss(c.at, c.at + 0.25, t), pop = 1 + 0.14 * Math.exp(-(((t - c.at) * 6) ** 2));
+    const x = c.x + Math.sin(t * 1.3 + c.ph) * 8 + Math.sin(t * 11 + i) * 2.2 * crowd, y = lerp(c.y + Math.cos(t * 1.1 + c.ph) * 6 + Math.cos(t * 13 + i) * 2.2 * crowd, -14, gather * gather);
+    c.e.style.opacity = a * (1 - ss(0.55, 0.95, gather)) * (1 - win(t, c.leave, c.leave + 0.4, T.wide - 0.1, T.wide + 0.6));
+    c.e.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-0%, -50%) scale(${(pop * lerp(1, 0.25, gather)).toFixed(3)})`;
+  });
+}
+
+// ---------- clips ----------
+const pending = [];
+function drawClips(t) {
+  for (const [id, a, b, f, off] of CLIPS) {
+    const v = document.getElementById(id), on = t >= a - 0.001 && t < b;
+    v.style.opacity = on ? (f ? win(t, a, a + f, b - f, b) : 1) : 0;
+    if (!on) continue;
+    const ct = Math.min(t - a + off, (v.duration || 1e9) - 0.02);
+    if (Math.abs(v.currentTime - ct) > 0.001) {
+      // done when the seek has finished AND the new frame has been handed to the compositor (else the shot shows the old one)
+      pending.push(new Promise(r => { let n = 0; const one = () => { if (++n === 2) r(); };
+        v.addEventListener('seeked', one, { once: true }); v.requestVideoFrameCallback(one); setTimeout(r, 4000); }));
+      v.currentTime = ct;
+    }
+    const fr = FRAME[id];
+    if (fr) {
+      const k = (t - a) / (b - a), s = lerp(fr[0], fr[1], k), vw = 1200 * s, vh = 750 * s;
+      const x = clamp(600 - fr[2] * vw, 1200 - vw, 0), y = clamp(375 - fr[3] * vh, 750 - vh, 0);
+      v.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+    }
+  }
+  const dev = Math.max(win(t, T.prod + 0.3, T.prod + 0.9, T.talk - 0.3, T.talk + 0.1), win(t, T.control + 0.2, T.control + 0.7, T.calm - 0.1, T.calm + 0.3));
+  const rise = t < T.chain ? ss(T.prod + 0.3, T.prod + 1.1, t) : ss(T.control + 0.2, T.control + 0.9, t);
+  $('#device').style.opacity = dev; $('#device').style.transform = `translateY(${(1 - rise) * 40}px)`;
+}
+
+// ---------- words ----------
+function show(el, o, rise = 18) { el.style.opacity = o; el.style.transform = `translateY(${(1 - o) * rise}px)`; }
+function drawWords(t) {
+  for (const [id, [a, b]] of Object.entries(SUPERS)) show(document.getElementById(id), win(t, a, a + 0.3, b - 0.3, b));
+  for (const [id, [a, b]] of Object.entries(COPY)) show(document.getElementById(id), win(t, a, a + 0.45, b - 0.35, b), 26);
+  show($('#approve'), win(t, 23.5, 24.0, 26.8, 27.2), 30);
+  const st = $('#statement'); st.style.display = t > T.statement - 0.1 && t < T.mark + 0.1 ? '' : 'none';
+  const [p1, p2] = st.children; show(p1, win(t, T.statement + 0.4, T.statement + 0.9, T.mark - 0.5, T.mark), 20); show(p2, win(t, T.statement + 1.8, T.statement + 2.3, T.mark - 0.5, T.mark), 20);
+  const k = win(t, T.statement + 0.5, T.statement + 1.3, T.mark - 0.4, T.mark), g = $('#ruleg'); g.style.opacity = k;
+  for (const l of g.children) { l.setAttribute('x1', 960 - 420 * k); l.setAttribute('x2', 960 + 420 * k); }
+  show($('#end'), win(t, T.mark + 2.2, T.mark + 2.9, 99, 100), 14);
+  $('#black').style.opacity = Math.max(1 - ss(0, 0.5, t), ss(T.end - 0.6, T.end, t));
+  const blk = ss(T.statement - 0.3, T.statement + 0.2, t);         // pure black under the statement and the mark: the 3D frames are black
+  $('#stage').style.background = `rgb(${7 * (1 - blk)}, ${8 * (1 - blk)}, ${10 * (1 - blk)})`;
+}
+
+async function seek(t) {
+  pending.length = 0;
+  drawWorld(t); drawClips(t); drawWords(t);
+  await Promise.all(pending);
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+}
+window.film = { seek, duration: T.end, ready: Promise.all([document.fonts.ready, ...[...document.querySelectorAll('video')].map(v => v.readyState >= 1 ? 0 : new Promise(r => { v.onloadedmetadata = r; v.onerror = r; }))]) };
+
+if (new URLSearchParams(location.search).has('play')) {
+  window.film.ready.then(() => { const t0 = performance.now(); const loop = async () => { const t = (performance.now() - t0) / 1000; if (t > T.end) return; await seek(t); loop(); }; loop(); });
+} else {
+  const t = +(new URLSearchParams(location.search).get('t') || 0); window.film.ready.then(() => seek(t));
+}
+</script>
+</body>
+</html>

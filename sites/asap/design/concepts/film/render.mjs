@@ -1,9 +1,10 @@
-// Steps film.html frame by frame and writes numbered JPEG frames (or a few stills, for checking).
+// Steps a film timeline (film.html, or --page film/two-clicks.html) frame by frame and writes numbered JPEG frames (or a few stills, for checking).
 // System Chrome is used because it plays H.264. Serve the concepts folder with film/serve.mjs (:8766): videos need Range requests to seek.
 //   node render.mjs <outDir>                       every frame, 25 fps
 //   node render.mjs <outDir> --part 2/4            the second quarter of the frames (run four at once)
 //   node render.mjs <outDir> --range 38.4,64.4     only the frames between those times (seconds)
 //   node render.mjs <outDir> --stills 3,9,16.5     only those times, named t<seconds>.jpg
+//   node render.mjs <outDir> --page film/two-clicks.html   another timeline (path under the served folder)
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
@@ -13,7 +14,7 @@ mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome' });
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
 page.on('pageerror', e => console.error('page error:', e.message));
-await page.goto('http://127.0.0.1:8766/film/film.html?t=0', { waitUntil: 'load' });
+await page.goto(`http://127.0.0.1:8766/${opt('--page') || 'film/film.html'}?t=0`, { waitUntil: 'load' });
 const dur = await page.evaluate(() => window.film.ready.then(() => window.film.duration));
 const shot = async (t, path) => { await page.evaluate(t => window.film.seek(t), t); await page.screenshot({ path, type: 'jpeg', quality: 94 }); };
 
