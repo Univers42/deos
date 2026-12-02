@@ -24,6 +24,9 @@ const here = dirname(fileURLToPath(import.meta.url));
 const req = createRequire(join(here, 'package.json'));
 const pw = req('playwright');
 const { PNG } = req('pngjs');
+// Still mode: the browser asks for reduced motion; sites with their own pause switch read it from localStorage.
+// A11Y_STILL_KEY names that key (the ASAP site uses "asap-motion" = off/on). Empty = reduced motion only.
+const STILL_KEY = process.env.A11Y_STILL_KEY ?? 'asap-motion';
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const base = arg('base', 'http://localhost:4400/site/'), pages = arg('pages', 'index').split(','), out = arg('out', join(here, 'out'));
 const only = new Set(arg('only', 'reflow,zoom,spacing,forced,cssoff,motion').split(','));
@@ -33,8 +36,8 @@ const browser = await pw.chromium.launch({ executablePath: process.env.CHROME_PA
 const report = { base, date: new Date().toISOString(), pages: {} };
 
 async function load(p, opts = {}, { still = true, init } = {}) {
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, ...opts });
-  if (still) await ctx.addInitScript(() => { try { localStorage.setItem('asap-motion', 'off'); } catch (e) {} });
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: still ? 'reduce' : 'no-preference', ...opts });
+  if (still) await ctx.addInitScript(k => { try { if (k) localStorage.setItem(k, 'off'); } catch (e) {} }, STILL_KEY);
   else await ctx.addInitScript(() => { try { localStorage.setItem('asap-motion', 'on'); } catch (e) {} });
   if (init) await ctx.addInitScript(init);
   const page = await ctx.newPage();
@@ -117,7 +120,11 @@ for (const p of pages) {
       for (let y = 0; y < total; y += 800) {
         await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y); await page.waitForTimeout(80);
         const boxes = await page.evaluate(new Function(`${path}
-          return [...document.querySelectorAll('a[href],button,input,select,textarea,summary,[role="button"],[role="tab"]')].filter(e => e.checkVisibility() && !e.closest('[hidden],dialog:not([open])')).map(e => { const r = e.getBoundingClientRect(); return { p: path(e), name: (e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 40), text: !!e.textContent.trim(), r: [r.left, r.top, r.width, r.height] }; }).filter(b => b.r[2] >= 6 && b.r[3] >= 6 && b.r[1] >= 0 && b.r[1] + b.r[3] <= innerHeight && b.r[0] >= 0 && b.r[0] + b.r[2] <= innerWidth);`));
+          return [...document.querySelectorAll('a[href],button,input,select,textarea,summary,[role="button"],[role="tab"]')].filter(e => e.checkVisibility() && !e.closest('[hidden],dialog:not([open])')).map(e => { const r = e.getBoundingClientRect(); let x0 = r.left, y0 = r.top, x1 = r.right, y1 = r.bottom;
+            // Only the part not clipped by a scrolling or clipping ancestor counts (a tile scrolled out of its row is not "invisible").
+            for (let n = e.parentElement; n && n !== document.body; n = n.parentElement) { const c = getComputedStyle(n); if (c.overflowX !== 'visible' || c.overflowY !== 'visible') { const q = n.getBoundingClientRect(); x0 = Math.max(x0, q.left); y0 = Math.max(y0, q.top); x1 = Math.min(x1, q.right); y1 = Math.min(y1, q.bottom); } }
+            const shown = Math.max(0, x1 - x0) * Math.max(0, y1 - y0) / Math.max(1, r.width * r.height);
+            return { p: path(e), name: (e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 40), text: !!e.textContent.trim(), shown, r: [r.left, r.top, r.width, r.height] }; }).filter(b => b.shown > 0.9).filter(b => b.r[2] >= 6 && b.r[3] >= 6 && b.r[1] >= 0 && b.r[1] + b.r[3] <= innerHeight && b.r[0] >= 0 && b.r[0] + b.r[2] <= innerWidth);`));
         if (!boxes.length) continue;
         const shot = PNG.sync.read(await page.screenshot({ animations: 'disabled' }));
         for (const b of boxes) {

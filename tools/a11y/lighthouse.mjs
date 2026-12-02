@@ -6,16 +6,17 @@
 // failure found", never "accessible": it is one signal among the engines in audit.mjs and the manual RGAA tests.
 // Chrome comes from CHROME_PATH (default /bin/google-chrome). Reports: DIR/lh-<page>-<mobile|desktop>.json.
 import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const root = join(here, '../..');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const base = arg('base', 'http://localhost:4400/site/'), pages = arg('pages', 'index').split(','), out = arg('out', join(here, 'out'));
 mkdirSync(out, { recursive: true });
-const bin = join(root, 'node_modules/.bin/lighthouse');
+const lhPkg = createRequire(join(here, 'package.json')).resolve('lighthouse/package.json');
+const bin = join(dirname(lhPkg), JSON.parse(readFileSync(lhPkg, 'utf8')).bin.lighthouse);
 const env = { ...process.env, CHROME_PATH: process.env.CHROME_PATH || '/bin/google-chrome' };
 
 const rows = [];

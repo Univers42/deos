@@ -26,6 +26,9 @@ const here = dirname(fileURLToPath(import.meta.url));
 const req = createRequire(join(here, 'package.json'));
 const pw = req('playwright');
 const { PNG } = req('pngjs');
+// Still mode: the browser asks for reduced motion; sites with their own pause switch read it from localStorage.
+// A11Y_STILL_KEY names that key (the ASAP site uses "asap-motion" = off/on). Empty = reduced motion only.
+const STILL_KEY = process.env.A11Y_STILL_KEY ?? 'asap-motion';
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const base = arg('base', 'http://localhost:4400/site/'), pages = arg('pages', 'index').split(','), out = arg('out', join(here, 'out'));
 const which = arg('browser', 'chrome'), W = +arg('width', 1440), H = +arg('height', 900);
@@ -39,7 +42,7 @@ const ratio = (a, b) => { const x = lum(...a), y = lum(...b); return (Math.max(x
 const browser = which === 'firefox' ? await pw.firefox.launch()
   : await pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/bin/google-chrome', args: ['--no-sandbox', '--force-color-profile=srgb'] });
 const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, reducedMotion: still ? 'reduce' : 'no-preference', forcedColors: forced ? 'active' : 'none' });
-if (still) await ctx.addInitScript(() => { try { localStorage.setItem('asap-motion', 'off'); } catch (e) {} });
+if (still) await ctx.addInitScript(k => { try { if (k) localStorage.setItem(k, 'off'); } catch (e) {} }, STILL_KEY);
 const report = { base, browser: which, width: W, height: H, forced, still, date: new Date().toISOString(), pages: {} };
 
 // Runs in the page: list what Tab should reach, and what looks clickable without being focusable.
