@@ -366,3 +366,39 @@ working portal of the app (Prismatica, branch `asap/redesign`).
 - Lighthouse accessibility: 100 on mobile and desktop. No page error, no horizontal overflow, no request leaves the site.
 
 **Not checked:** a screen reader, Firefox and Safari, a real phone, and password managers' autofill.
+
+## Sign-in page, second design (2 Dec 2026, late night)
+
+The first design was judged cheap. Asked for: Apple-grade interface, good transitions, and a background animation that
+makes the page stand out. Same steps, same wording, same hooks; the look and the motion changed.
+
+- **Background (`auth-sky.js`, our own code).** One silk ribbon of 56 fine lines crosses behind the card, dips under
+  the story and rises to the right edge; it twists slowly, a point of light travels along it, and it bends a little
+  towards the mouse. Canvas 2D, pixel ratio capped at 1.5, fewer lines if a frame takes more than 9 ms. It stops when
+  the tab is hidden, when it is off screen, and under "Pause animations" or reduced motion (one still frame is drawn).
+  The ribbon is erased behind the story text, so no line runs under the words.
+- **Card.** Frosted glass over the ribbon, a 1 px moving light on its edge, and a halo behind it that lights up blue
+  while the page waits (signing in, checking the code, waiting for approval) and green when the code is verified.
+- **Motion.** The card rises on arrival and the story follows line by line. "Sign in" / "Create account" is a sliding
+  switch: the fields that stay move to their new place and the new ones fade in. A step change fades the old step
+  out, morphs the card to its new height and brings the new step in from the side it comes from. Code boxes pop as
+  digits arrive, wave while the code is checked, shake on a wrong code and merge into "Verified". The submit button
+  shows three dots while busy. All of it is off under `html.still`.
+- **One screen.** The whole sign-in (both providers, email, password, the button) now fits a 1440×900 screen and a
+  390×844 phone without scrolling: the card went from 935 px to 801 px. The long "Design preview" note became a short
+  chip in the card ("Design preview. Nothing here is sent.") and the full sentence sits under the story. The email
+  example moved beside its label.
+- Fixed on the way: the code field painted a dark block over the six boxes when it had keyboard focus; the "Create an
+  account. More fields are shown." message is now spoken only, not shown.
+- Sources: `TECHNICAL_SPEC.md`, "Third-party code" (Magic UI shine-border for the edge light; the background is ours).
+
+**Checked again after the redesign** (Chrome 1440×900 and 390×844)
+- axe, HTML_CodeSniffer, IBM Equal Access, the Nu validator and Chrome Issues: 0 on the start step at both widths;
+  axe, HTML_CodeSniffer and IBM: 0 on create, code, approve, forgot and sent.
+- Contrast with states: 251 texts measured at 1440, 77 at 390, 0 failures. Non-text contrast: 0 failures.
+- Keyboard: 75 of 75 controls reached, no trap, every focus visible. Lighthouse accessibility: 100 and 100.
+- No page error, no horizontal overflow, no request leaves the site.
+
+**Not checked:** contrast is measured with the animation paused, not on moving frames; frame rate on a real graphics
+card (the headless test machine caps at 30 frames a second); the frosted glass in Firefox and Safari; a screen reader;
+a real phone; password managers' autofill.

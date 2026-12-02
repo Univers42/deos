@@ -6,15 +6,15 @@
 <title>Sign in — ASAP</title>
 <meta name="description" content="Sign in to ASAP or create an account: Google, GitHub or email, with a one-time code and approval of new sign-ins by email.">
 <link rel="icon" href="../brand/marks/through-line-icon.svg">
-<link rel="stylesheet" href="site.css?v=12021715">
-<link rel="stylesheet" href="sections.css?v=12021715">
-<link rel="stylesheet" href="night.css?v=12021715">
-<link rel="stylesheet" href="nav.css?v=12021715">
-<link rel="stylesheet" href="pages.css?v=12021715">
-<link rel="stylesheet" href="fx.css?v=12021715">
-<link rel="stylesheet" href="auth.css?v=12021715">
-<link rel="stylesheet" href="touch.css?v=12021715">
-<link rel="stylesheet" href="a11y.css?v=12021715">
+<link rel="stylesheet" href="site.css?v=12021742">
+<link rel="stylesheet" href="sections.css?v=12021742">
+<link rel="stylesheet" href="night.css?v=12021742">
+<link rel="stylesheet" href="nav.css?v=12021742">
+<link rel="stylesheet" href="pages.css?v=12021742">
+<link rel="stylesheet" href="fx.css?v=12021742">
+<link rel="stylesheet" href="auth.css?v=12021742">
+<link rel="stylesheet" href="touch.css?v=12021742">
+<link rel="stylesheet" href="a11y.css?v=12021742">
 <script>(function (d) { d.classList.replace("no-js", "js");
   var m = null; try { m = localStorage.getItem("asap-motion"); } catch (e) {}
   if (m === "off" || (m === null && matchMedia("(prefers-reduced-motion: reduce)").matches)) d.classList.add("still");
@@ -84,16 +84,22 @@
 </header>
 
 <main id="main" class="page page-signin">
-<div class="auth" data-auth>
+<div class="auth-stage">
+  <canvas class="auth-sky" data-sky aria-hidden="true"></canvas>
+  <div class="auth" data-auth>
     <section class="auth-card" aria-labelledby="auth-title">
-      <p class="auth-preview" data-auth-preview hidden><strong>Design preview.</strong> This page is not connected to an account service: the buttons walk through the screens. The working sign-in is the one in the app.</p>
+      <span class="auth-halo" aria-hidden="true"></span><span class="auth-shine" aria-hidden="true"></span>
+      <p class="auth-preview" data-auth-preview hidden><strong>Design preview.</strong> Nothing here is sent.</p>
+
+      <div class="auth-steps">
 
       <!-- Step: choose a way in -->
       <div class="auth-step" data-step="start">
         <h1 id="auth-title" class="auth-title" data-title-signin="Sign in to ASAP" data-title-create="Create your ASAP account" tabindex="-1">Sign in to ASAP</h1>
         <p class="auth-lead" data-lead-signin="Welcome back. Pick the way you used last time." data-lead-create="One account for your workspace. Google, GitHub or an email address.">Welcome back. Pick the way you used last time.</p>
 
-        <div class="auth-mode" role="group" aria-label="Account">
+        <div class="auth-mode" role="group" aria-label="Account" data-on="signin">
+          <span class="auth-mode-thumb" aria-hidden="true"></span>
           <button type="button" class="auth-mode-b" data-mode="signin" aria-pressed="true">Sign in</button>
           <button type="button" class="auth-mode-b" data-mode="create" aria-pressed="false">Create account</button>
         </div>
@@ -113,9 +119,11 @@
             <p class="auth-err" id="auth-name-err"></p>
           </div>
           <div class="auth-field">
-            <label for="auth-email">Email address</label>
+            <div class="auth-field-head">
+              <label for="auth-email">Email address</label>
+              <span class="auth-hint" id="auth-email-hint">Example: name@company.com</span>
+            </div>
             <input id="auth-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="auth-email-hint auth-email-err">
-            <p class="auth-hint" id="auth-email-hint">For example: name@company.com</p>
             <p class="auth-err" id="auth-email-err"></p>
           </div>
           <div class="auth-field">
@@ -205,19 +213,23 @@
         <div class="auth-row"><button type="button" class="auth-link" data-go="start">Back to sign in</button></div>
       </div>
 
+      </div>
+
       <p class="auth-foot">Signing in keeps a session on this device so that you stay signed in. <a href="privacy.html#forms">How we use your data</a></p>
     </section>
 
-    <aside class="auth-side" aria-labelledby="auth-side-t">
-      <div class="auth-mark" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="a" d="M21 104 L50 16 H70 L99 104 H80.5 L60 41.5 L39.5 104 Z"/><rect class="l" x="10" y="66" width="100" height="14" rx="7"/><circle class="l" cx="10" cy="73" r="9.5"/><circle class="l" cx="110" cy="73" r="9.5"/></svg><span class="auth-line"></span></div>
-      <h2 id="auth-side-t">One account for your workspace.</h2>
+    <aside class="auth-side" aria-labelledby="auth-side-t" data-sky-quiet>
+      <p class="auth-kicker">ASAP account</p>
+      <h2 id="auth-side-t">One account for your whole workspace.</h2>
       <ul class="auth-points">
         <li><a href="product.html">Pages, databases, whiteboard and messages</a> in one place.</li>
         <li><a href="platform.html#engines">Your data stays in its engine</a>: ASAP reads and writes it in place.</li>
         <li><a href="agents.html">Agents ask before they act</a>: a person approves what they propose.</li>
       </ul>
       <p class="auth-side-note">New sign-ins from an unknown browser can ask for your approval by email.</p>
+      <p class="auth-side-note auth-side-preview"><strong>Design preview.</strong> This page is not connected to an account service: the buttons walk through the screens and nothing is sent. The working sign-in is the one in the app.</p>
     </aside>
+  </div>
   </div>
 
 </main>
@@ -240,10 +252,11 @@
   <p class="small">Product images and recordings were captured on 1 December 2026 in the ASAP development deployment, using the Acme demo workspace; the product’s previous name was replaced with ASAP on screen and machine names were anonymised. Check results and timings were measured the same day, with the method beside each number. Counts of files and tests were taken from the public code. Concept page — not yet approved.</p>
 </footer>
 
-<script src="nav.js?v=12021715" defer></script>
-<script src="page.js?v=12021715" defer></script>
-<script src="fx.js?v=12021715" defer></script>
-<script src="auth.js?v=12021715" defer></script>
-<script src="palette.js?v=12021715" defer></script>
+<script src="nav.js?v=12021742" defer></script>
+<script src="page.js?v=12021742" defer></script>
+<script src="fx.js?v=12021742" defer></script>
+<script src="auth-sky.js?v=12021742" defer></script>
+<script src="auth.js?v=12021742" defer></script>
+<script src="palette.js?v=12021742" defer></script>
 </body>
 </html>

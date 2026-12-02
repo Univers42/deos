@@ -171,7 +171,7 @@ function footer(page) {
 
 // On the home page a link to "index.html#x" is a jump inside the page.
 const local = (html, page) => page === 'home' ? html.replace(/href="index\.html(#[^"]*)"/g, 'href="$1"') : html;
-const stamp = html => html.replace(/(href|src)="((?:journey\/)?[a-z0-9]+\.(?:css|js))(?:\?v=\d+)?"/g, `$1="$2?v=${V}"`);
+const stamp = html => html.replace(/(href|src)="((?:journey\/)?[a-z0-9-]+\.(?:css|js))(?:\?v=\d+)?"/g, `$1="$2?v=${V}"`);
 
 const CTA = `
   <section class="band">
@@ -261,7 +261,7 @@ ${footer(id)}
 ${id === 'extensions' ? '<script src="ext.js" defer></script>\n' : ''}<script src="nav.js" defer></script>
 <script src="page.js" defer></script>
 <script src="fx.js" defer></script>
-${id === 'signin' ? '<script src="auth.js" defer></script>\n' : ''}${/class="vid/.test(body) ? '<script src="player.js" defer></script>\n' : ''}<script src="palette.js" defer></script>
+${id === 'signin' ? '<script src="auth-sky.js" defer></script>\n<script src="auth.js" defer></script>\n' : ''}${/class="vid/.test(body) ? '<script src="player.js" defer></script>\n' : ''}<script src="palette.js" defer></script>
 </body>
 </html>
 `;
