@@ -25,7 +25,7 @@ video, .still { opacity: 0; }
 .still { transform-origin: 50% 55%; }
 /* under the words: the bottom of the picture darkens a little, and the whole picture steps back behind the product */
 #scrim { inset: 0; background: linear-gradient(to top, rgba(3,4,8,.82), rgba(3,4,8,0) 34%); }
-#dim { inset: 0; background: linear-gradient(to right, rgba(3,4,8,.86), rgba(3,4,8,.62) 45%, rgba(3,4,8,.7)); }
+#dim { inset: 0; background: linear-gradient(to right, rgba(3,4,8,.84), rgba(3,4,8,.5) 45%, rgba(3,4,8,.6)); }
 
 .chip { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 12px; padding: 14px 20px 14px 16px; border-radius: 14px; background: rgba(22,26,35,.92);
   box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 18px 40px -20px rgba(0,0,0,.95); font: 500 24px/1.1 var(--sans); white-space: nowrap; will-change: transform, opacity; }
@@ -155,7 +155,7 @@ const chip = (text, x, y, at, hot, a, b, cls = '') => { const e = document.creat
  'Reminder: renew the licence', 'Who can see this file?', 'Update the client’s address (3 places)', 'Forward to finance', 'Check the delivery note', 'Is this the signed version?']
   .forEach((txt, i) => chip(txt, 60 + (i % 6) * 305 + rnd() * 50, 70 + Math.floor(i / 6) * 96 + (i % 2) * 34 + rnd() * 10, T.wide + 0.3 + i * 0.17, 0, T.wide, T.prod, 'sm'));
 // where the line of light is on screen in the wide shot, and where its head is at time t (the same sweep as in the 3D scene)
-const LINE_Y = 322, headX = t => t < T.lit ? -1e4 : 960 + (lerp(-7.5, 8.5, ss(T.lit, T.lit + 1.75, t)) - 0.2) * 185;
+const LINE_Y = 236, headX = t => t < T.lit ? -1e4 : 960 + (lerp(-7.5, 8.5, ss(T.lit, T.lit + 1.75, t)) - 0.2) * 185;
 function drawChips(t) {
   const crowd = ss(1, 12.5, t) * (1 - ss(T.lit - 0.2, T.lit, t)), hx = headX(t);
   CH.forEach((c, i) => {
