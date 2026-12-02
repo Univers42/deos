@@ -111,7 +111,7 @@ async function start() {
   canvas.addEventListener('pointerleave', () => { inside = false; ndc.set(9, 9); over = null; wake(); });
   canvas.addEventListener('pointerdown', e => {
     pick(e); ray.setFromCamera(ndc, cam); const hit = ray.intersectObjects(meshes, false)[0]; if (!hit) return;
-    const k = hit.object.userData.k; k.el.classList.add('down'); ripples.push({ x: k.x, z: k.z, t: performance.now() / 1000, soft: true });
+    const k = hit.object.userData.k; k.el.classList.add('down'); board.dispatchEvent(new CustomEvent('asap:key', { detail: k.el })); ripples.push({ x: k.x, z: k.z, t: performance.now() / 1000, soft: true });
     const up = () => { k.el.classList.remove('down'); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); };
     addEventListener('pointerup', up); addEventListener('pointercancel', up);
   });

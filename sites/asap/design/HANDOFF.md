@@ -128,3 +128,16 @@ While the roster stage is in view the 3D robot leaves the corner, stands on the 
 - `agent3d.js`: `stage` is now `.rs-art`; `DOING` holds the captions; `move(true)` is the automatic play; an `asap:move` event carries the caption to `roster.js`.
 - Checked: Firefox and Chrome 1440 px, Firefox 390 px; captions and forms change with the selection; no page errors.
 - Not checked: smoothness by eye (no GPU here), reduced motion, the flight between corner and stage on a real phone.
+
+## Grab-and-slide rails, and a keyboard worth trying (2026-12-02)
+
+**Rails.** "Get to know ASAP" (`#rail`) and the robot rail (`.bots`) can be grabbed with the mouse and thrown, with momentum; a drag does not fire a click. Touch keeps native scrolling. Code: top of the rail block in `site.js`; `.grab` styles in `night.css`.
+
+**Keyboard.** The complaint was that a visitor had no reason to try it. Three changes:
+- A small ASAP window above the keyboard (`.kscreen`, marked "Illustration") shows what each shortcut does: search and palette overlays, side bar hide/show, pane split and focus, new page, conversations, settings. Esc closes an overlay.
+- No click needed first: with the mouse over the keyboard, real shortcuts go to it; they return to the page when the pointer leaves.
+- Keys are clickable. A lit key runs its shortcut; Ctrl, Alt or Shift stay held for the next key (`keyboard3d.js` sends `asap:key`, `keys.js` handles it).
+- The keyboard sits closer under the window so both fit one screen.
+
+Checked: Firefox and Chrome 1440 px: key click, modifier hold, hover then real Ctrl+\, pointer leave releases focus, rail drag; no page errors.
+Not checked: Mac modifier (Cmd), phone layout of the small window, reduced motion, screen reader, browsers that reserve a shortcut (Ctrl+N, Ctrl+P may still be taken by the browser).

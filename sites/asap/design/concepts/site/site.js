@@ -74,6 +74,22 @@
     });
   });
 
+  // Rows that scroll sideways can be grabbed with the mouse and thrown; touch already scrolls them natively.
+  document.querySelectorAll('#rail, .bots').forEach(el => {
+    let x0 = 0, s0 = 0, on = false, moved = false, v = 0, lx = 0, lt = 0, raf = 0;
+    const end = () => { el.classList.remove('dragging'); };
+    const glide = () => { if (Math.abs(v) < 0.02) { end(); return; } el.scrollLeft -= v * 16; v *= 0.94; raf = requestAnimationFrame(glide); };
+    el.classList.add('grab');
+    el.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button || el.scrollWidth <= el.clientWidth + 2) return; on = true; moved = false; x0 = lx = e.clientX; s0 = el.scrollLeft; lt = e.timeStamp; v = 0; cancelAnimationFrame(raf); });
+    addEventListener('pointermove', e => { if (!on) return; const dx = e.clientX - x0; if (!moved && Math.abs(dx) < 6) return;
+      if (!moved) { moved = true; el.classList.add('dragging'); }
+      el.scrollLeft = s0 - dx; const dtm = Math.max(1, e.timeStamp - lt); v = 0.7 * v + 0.3 * (e.clientX - lx) / dtm; lx = e.clientX; lt = e.timeStamp; });
+    const up = () => { if (!on) return; on = false; if (!moved) return; if (calm) { end(); return; } raf = requestAnimationFrame(glide); };
+    addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    el.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    el.addEventListener('dragstart', e => e.preventDefault());
+  });
+
   // Card rail arrows.
   const rail = document.getElementById('rail'), arrows = [...document.querySelectorAll('.arr')];
   if (rail) {

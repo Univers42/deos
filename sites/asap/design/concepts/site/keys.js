@@ -59,7 +59,7 @@
   board.appendChild(kb);
   board.kb = { rows: ROWS, caps, used };  // read by keyboard3d.js, which draws the same keyboard in WebGL
   const hint = document.createElement('p'); hint.className = 'board-hint';
-  hint.textContent = 'Click the keyboard, then press a shortcut. Dots mark keys ASAP uses. Nothing leaves this page.';
+  const HINT = 'Point at the keyboard and press a shortcut, or click any lit key. Nothing leaves this page.'; hint.textContent = HINT;
   board.after(hint);
 
   const comboEl = document.getElementById('kb-combo'), actEl = document.getElementById('kb-act');
@@ -68,11 +68,31 @@
   const afterPaint = cb => requestAnimationFrame(() => { const ch = new MessageChannel(); ch.port1.onmessage = () => cb(performance.now()); ch.port2.postMessage(0); });
   const label = p => p === 'mod' ? (mac ? '⌘' : 'Ctrl') : p === 'alt' ? (mac ? '⌥' : 'Alt') : p === 'shift' ? '⇧' : p.toUpperCase();
 
+  // The small screen above the keyboard: an illustration of what each shortcut does in ASAP.
+  const scr = document.querySelector('.kscreen'), S = { side: true, panes: 1, focus: 1, over: null, page: 'Invoices' };
+  const OVER = { 'mod+k': ['Search pages or run a command', ['Invoices', 'Clients', 'New page', 'Settings']], 'mod+p': ['Go to page', ['Invoices', 'Clients', 'Roadmap', 'Notes']],
+    'mod+shift+p': ['Run a command', ['Split pane right', 'Show or hide side bar', 'New page', 'Open settings']], 'mod+shift+f': ['Search inside every page', ['Invoices', 'Clients', 'Notes']],
+    'mod+,': ['Settings', ['Appearance', 'Shortcuts', 'AI', 'Members']] };
+  const draw = () => { if (!scr) return; const q = s => scr.querySelector(s);
+    scr.dataset.side = +S.side; scr.dataset.panes = S.panes; scr.dataset.focus = S.focus; scr.dataset.over = S.over ? 1 : 0;
+    q('.ks-title').textContent = S.page; q('.ks-pane h4').textContent = S.page; scr.dataset.blank = +(S.page === 'Untitled');
+    scr.querySelectorAll('.ks-side span').forEach(s => s.classList.toggle('on', s.textContent === S.page)); q('.ks-new').hidden = S.page !== 'Untitled';
+    if (S.over) { const [title, rows] = OVER[S.over]; q('.ks-in span').textContent = title; q('.ks-over ul').replaceChildren(...rows.map((r, i) => Object.assign(document.createElement('li'), { textContent: r, className: i ? '' : 'on' }))); } };
+  const act = combo => {
+    if (combo === 'esc') S.over = null;
+    else if (OVER[combo]) S.over = S.over === combo ? null : combo;
+    else { S.over = null;
+      if (combo === 'mod+b') S.side = !S.side; else if (combo === 'mod+\\') { S.panes = S.panes >= 3 ? 1 : S.panes + 1; S.focus = S.panes; }
+      else if (combo === 'mod+alt+n') { S.page = 'Untitled'; S.focus = 1; } else if (combo === 'mod+alt+m') { S.page = 'Conversations'; S.focus = 1; }
+      else if (/^mod\+[123]$/.test(combo)) { const n = +combo.slice(-1); S.panes = Math.max(S.panes, n); S.focus = n; } }
+    draw(); };
+  draw();
+
   let hitTimer;
   const show = (combo, t0, source) => {
     const codes = codesFor(combo);
     comboEl.replaceChildren(...combo.split('+').map(p => Object.assign(document.createElement('kbd'), { textContent: label(p) })));
-    actEl.textContent = SC[combo];
+    actEl.textContent = SC[combo]; act(combo);
     cmd.classList.remove('flash'); void cmd.offsetWidth; cmd.classList.add('flash');
     Object.values(caps).forEach(c => c.classList.remove('hit'));
     codes.forEach(c => caps[c] && caps[c].classList.add('hit'));
@@ -80,7 +100,7 @@
     clearTimeout(hitTimer); hitTimer = setTimeout(() => Object.values(caps).forEach(c => c.classList.remove('hit')), 900);
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.combo === combo)));
     if (source !== 'auto') board.dispatchEvent(new CustomEvent('asap:shortcut'));
-    if (source === 'auto') { noteEl.textContent = 'Demo — click the keyboard and try it yourself'; liveEl.textContent = '— ms'; return; }
+    if (source === 'auto') { noteEl.textContent = 'Demo. Point at the keyboard and try it yourself'; liveEl.textContent = '— ms'; return; }
     noteEl.textContent = (source === 'key' ? 'Key' : 'Click') + ' to frame, on this page, in your browser';
     afterPaint(t1 => { liveEl.textContent = (t1 - t0).toFixed(1) + ' ms'; });
   };
@@ -92,6 +112,7 @@
     stopDemo();
     const cap = caps[e.code]; if (cap) cap.classList.add('down');
     if (e.code === 'Tab') return;
+    if (e.code === 'Escape') { act('esc'); return; }
     const parts = [];
     if (mac ? e.metaKey : e.ctrlKey) parts.push('mod');
     if (e.altKey) parts.push('alt');
@@ -103,8 +124,27 @@
   });
   board.addEventListener('keyup', e => { const cap = caps[e.code]; if (cap) cap.classList.remove('down'); if (e.key === 'Meta' || e.key === 'Control') Object.values(caps).forEach(c => c.classList.remove('down')); });
   board.addEventListener('focus', () => board.classList.add('live'));
-  board.addEventListener('blur', () => { board.classList.remove('live'); Object.values(caps).forEach(c => c.classList.remove('down')); });
+  board.addEventListener('blur', () => { board.classList.remove('live'); Object.values(caps).forEach(c => c.classList.remove('down')); if (typeof holdShow === 'function') holdShow(); });
   board.addEventListener('pointerdown', () => { stopDemo(); });
+  // No click needed first: with the pointer over the keyboard, shortcuts go to it; they go back to the page when it leaves.
+  let armed = false;
+  board.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && document.activeElement !== board && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { armed = true; board.classList.add('armed'); board.focus({ preventScroll: true }); } });
+  board.addEventListener('pointerleave', () => { if (armed) { armed = false; board.blur(); } board.classList.remove('armed'); });
+  // Keys can be clicked. A lit key runs its shortcut; a modifier stays held for the next key.
+  const codeOfEl = new Map(Object.entries(caps).map(([c, el]) => [el, c])), held = new Set();
+  const MODS = { ControlLeft: mac ? null : 'mod', ControlRight: mac ? null : 'mod', MetaLeft: mac ? 'mod' : null, MetaRight: mac ? 'mod' : null, AltLeft: 'alt', AltRight: 'alt', ShiftLeft: 'shift', ShiftRight: 'shift' };
+  const holdShow = () => setTimeout(() => Object.entries(caps).forEach(([c, el]) => { if (MODS[c] && held.has(MODS[c]) && codesFor([...held].join('+') + '+k').includes(c)) el.classList.add('down'); }), 0);
+  const tap = (code, t0) => { stopDemo();
+    if (code === 'Escape') { act('esc'); return; }
+    if (code in MODS) { const m = MODS[code]; if (!m) return; held.has(m) ? held.delete(m) : held.add(m); Object.entries(caps).forEach(([c, el]) => { if (MODS[c]) el.classList.remove('down'); }); holdShow();
+      noteEl.textContent = held.size ? [...held].map(label).join(' + ') + ' held. Now click a lit key.' : 'Click any lit key'; return; }
+    const key = keyOf(code), order = ['mod', 'alt', 'shift'], exact = key && order.filter(m => held.has(m)).concat(key).join('+');
+    const combo = key && (SC[exact] && held.size ? exact : Object.keys(SC).filter(c => c.split('+').pop() === key).sort((a, b) => a.length - b.length)[0]);
+    held.clear(); Object.entries(caps).forEach(([c, el]) => { if (MODS[c]) el.classList.remove('down'); });
+    if (combo) show(combo, t0, 'click'); else noteEl.textContent = 'No ASAP shortcut on that key. Try a lit one.'; };
+  board.addEventListener('asap:key', e => { const c = codeOfEl.get(e.detail); if (c) tap(c, e.timeStamp || performance.now()); });
+  kb.addEventListener('click', e => { const c = codeOfEl.get(e.target); if (c) tap(c, e.timeStamp); });
+  addEventListener('pointerup', holdShow);
   buttons.forEach(b => b.addEventListener('click', e => { stopDemo(); show(b.dataset.combo, e.timeStamp, 'click'); }));
 
   // A slow, quiet demo while the keyboard is on screen and nobody has touched it.
