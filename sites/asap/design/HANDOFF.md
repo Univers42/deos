@@ -106,3 +106,17 @@ The `#agents` section now shows eight robots, each with a speciality, a temper a
 
 Checked: Firefox 1440 px and 390 px (two columns), Chrome 1440 px; eight portraits render, no page errors, no horizontal overflow; hover turns the corner robot into the four new forms.
 Not checked: reduced motion, screen reader, real GPU, click moves of the new forms.
+
+## Agent roster as a stage and a rail (2026-12-02)
+
+The grid of cards is replaced, when scripts run, by a pattern that holds any number of robots. New file `concepts/site/roster.js`; styles at the end of `night.css`.
+
+- **Stage**: one large robot with role, name, temper, status, what it does, "Show a move", previous / next, and a position counter. Changing robot slides the portrait, staggers the text and eases the stage tint to the robot's colour.
+- **Rail**: a horizontally scrolling row of small avatars with a sliding selection frame, edge fades, paddle buttons, neighbour magnification on hover. Arrow keys, Home and End walk it; swiping the stage also steps.
+- **Filters and search**: chips with live counts (All, Agents, Skills and memory, Planned) and a search field over name, role and description; an empty state offers "Show all".
+- **Data**: the `<ul class="bots">` in `index.html` stays the single source. Add an `<li>` with `data-form`, `data-group`, `data-tint` and the roster picks it up. Without scripts the list is still the earlier grid of cards.
+- **Scale test**: `?robots=100` repeats the real cards up to that number, for layout testing only. It is never on by default and the copies are not real agents.
+- Add `roster.js` to the cache-stamp `sed` list.
+
+Checked: Firefox 1440 px and 390 px, Chrome 1440 px with `?robots=100`; click, arrow key, filter, search, empty state; no page errors, no horizontal overflow.
+Not checked: reduced motion, screen reader, touch swipe on a real phone, Safari, hover magnification by eye, frame rate with 100 on a real GPU (100 portraits are rendered at load, which is slow on software rendering; a real roster of that size should render portraits lazily).
