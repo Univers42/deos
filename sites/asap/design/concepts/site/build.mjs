@@ -4,8 +4,8 @@
 //   node build.mjs
 //
 // One source for the navigation (NAV below) and one body file per page in _src/. The script:
-//   1. writes product.html, platform.html, agents.html, extensions.html, developers.html, company.html
-//      from _src/<name>.html, wrapped in the shared header and footer;
+//   1. writes product, platform, agents, extensions, developers, company, accessibility, privacy, legal and
+//      sitemap .html from _src/<name>.html (the site map from NAV), wrapped in the shared header and footer;
 //   2. rewrites the header and footer of index.html in place, between the "chrome:" comment markers;
 //   3. stamps every local stylesheet and script with a fresh ?v= so browsers drop their cached copy.
 // No dependencies. Edit NAV or the files in _src/, never the generated header or footer.
@@ -72,7 +72,8 @@ const NAV = [
   { id: 'company', label: 'Company', href: 'company.html',
     big: [['About ASAP', 'company.html'], ['Team', 'company.html#team'], ['How we label claims', 'company.html#claims'], ['Changelog', 'company.html#changelog'], ['Contact', 'company.html#contact']],
     cols: [
-      { h: 'Legal', links: [['Privacy', 'company.html#legal'], ['Terms', 'company.html#legal'], ['Cookies', 'company.html#legal'], ['Your data rights', 'company.html#legal']] },
+      // GDPR art. 12-13 and LCEN art. 1-1: the privacy notice and the legal notice are one click away from every page.
+      { h: 'Legal', links: [['Privacy notice', 'privacy.html'], ['Legal notice', 'legal.html'], ['Storage on your device', 'privacy.html#storage'], ['Your data rights', 'privacy.html#rights'], ['Terms of service', 'company.html#legal']] },
       { h: 'Follow', links: [['GitHub', GITHUB, 'ext'], ['LinkedIn', LINKEDIN, 'ext']] },
     ],
     card: { href: 'index.html#cta', stat: 'Early access', k: 'Opening to a few teams first', t: 'Tell us which tools you use.', d: 'We will show you what ASAP does with them.', cta: true } },
@@ -143,7 +144,7 @@ function footer(page) {
   </div>
   <div class="foot-base">
     <p class="foot-key"><span class="st ok">Available</span><span class="st dev">In development</span><span class="st plan">Planned</span><a href="company.html#claims">What the labels mean</a></p>
-    <p class="foot-legal"><a href="company.html#legal">Privacy</a><a href="company.html#legal">Terms</a><a href="company.html#legal">Cookies</a><a href="company.html#legal">Your data rights</a><a href="${GITHUB}" rel="noopener">GitHub</a><a href="${LINKEDIN}" rel="noopener">LinkedIn</a></p>
+    <p class="foot-legal"><a href="privacy.html"${page === 'privacy' ? ' aria-current="page"' : ''}>Privacy notice</a><a href="legal.html"${page === 'legal' ? ' aria-current="page"' : ''}>Legal notice</a><a href="privacy.html#storage">Storage on your device</a><a href="privacy.html#rights">Your data rights</a><a href="company.html#legal">Terms of service</a><a href="${GITHUB}" rel="noopener">GitHub</a><a href="${LINKEDIN}" rel="noopener">LinkedIn</a></p>
     <p class="foot-a11y"><a href="sitemap.html"${page === 'sitemap' ? ' aria-current="page"' : ''}>Site map</a><a href="accessibility.html"${page === 'accessibility' ? ' aria-current="page"' : ''}>Accessibility: ${A11Y_STATUS}</a></p>
   </div>
   <p class="small">${small}</p>
@@ -185,7 +186,8 @@ ${ad ? `<p class="tx-ad"><a href="../motion/media/${name}-ad.mp4">${title}, vers
   });
 }
 
-const PAGES = ['product', 'platform', 'agents', 'extensions', 'developers', 'company', 'accessibility', 'sitemap'];
+const PAGES = ['product', 'platform', 'agents', 'extensions', 'developers', 'company', 'accessibility', 'privacy', 'legal', 'sitemap'];
+const NO_CTA = ['accessibility', 'privacy', 'legal', 'sitemap'];   // statements and notices do not end with a sales pitch
 // The site map page is written from NAV, so it always matches the header.
 const SITEMAP = () => `<!-- title: Site map — ASAP | description: Every page and section of the ASAP site. -->
   <header class="ph">
@@ -231,7 +233,7 @@ ${header(id)}
 
 <main id="main" class="page page-${id}">
 ${body}
-${id === 'accessibility' || id === 'sitemap' ? '' : CTA}
+${NO_CTA.includes(id) ? '' : CTA}
 </main>
 
 ${footer(id)}

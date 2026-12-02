@@ -1,6 +1,6 @@
 # RGAA 4.1.2 self-audit — ASAP concept site — 2 December 2026
 
-Self-assessment by the ASAP team, criterion by criterion, on the nine pages of the concept site
+Self-assessment by the ASAP team, criterion by criterion, on the eleven pages of the concept site
 (`sites/asap/design/concepts/site/`). Grid: `rgaa-audit-2026-12-02.csv` (one line per criterion, one column per page).
 
 ## Result
@@ -49,11 +49,24 @@ node tools/a11y/lighthouse.mjs --base $B --pages $P --out OUT
 A11Y_BASE=$B node --test --test-concurrency=1 "tools/a11y/tests/*.test.mjs"
 ```
 
-Asqatasun 6.0.0-rc.6 (RGAA 4.1.2 rules) in Docker, scenario API, same nine pages: see `tools/a11y/asqatasun/`.
+Asqatasun 6.0.0-rc.6 (RGAA 4.1.2 rules) in Docker, scenario API, same pages: see `tools/a11y/asqatasun/`.
 
 ## Measured on 2 December 2026 (final run, after the fixes below)
 
 Commands as above, base `http://127.0.0.1:4400/site/`, all nine pages. Raw outputs are kept outside the repository.
+
+**Privacy notice and legal notice (added later on 2 December 2026, GDPR and LCEN work).** `privacy.html` and `legal.html`
+were measured with the same tools on the five pages the change touched (index, company, privacy, legal, sitemap):
+`audit.mjs` Chrome 1440 and 390 and Firefox 1440: 0 on every engine; `contrast.mjs` 1440 and 390 with opened states and
+320: 0 below threshold; `nontext.mjs` 1440 and 390: 0 below 3:1; `keyboard.mjs`: every tabbable element reached, no trap,
+the same two known items on the home page as before; `lighthouse.mjs`: 100 phone and desktop; Asqatasun scenario on the five
+pages: 0 failed. `inventory.mjs` on the two new pages, reviewed by hand: one h1 then h2 sections, two data tables each
+with a caption and scoped headers, French phrases in `lang="fr"`, no new kind of component. Their columns in the CSV
+follow the accessibility page, which uses the same components.
+
+`nontext.mjs` was corrected the same day: a field covered at every scroll step (the fixed header or the floating
+character) was measured on the cover, 1.02:1; it now skips covered steps and measures such a field centred in the view
+(4.28:1 for the product-notes field, as before the change).
 
 | Check | Tool, settings | Result |
 |---|---|---|

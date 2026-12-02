@@ -280,3 +280,24 @@ Still open:
 4. Optional: a light theme (forced colours light and dark are tested; no light design exists).
 
 Harness: github.com/Univers42/agent_qa_accessibility (skill, agent, rules, hooks, MCP config, tools, templates).
+
+## GDPR, cookies and legal notice (2 Dec 2026, afternoon)
+
+Audit and fixes with the new harness github.com/Univers42/agent_qa_gdpr (copy of its tools in `tools/gdpr/`).
+Report and 57-item grid: `reports/gdpr-audit-2026-12-02.md` and `.csv`.
+
+- Status: **not conforming yet, 0 failing item, 23 owed** (17 C, 17 NA). Everything owed is a fact or a document
+  only the publisher or the host can give; the pages show each one as a visible `[To be confirmed: …]`.
+- Measured before and after (`consent.mjs`, `forms.mjs`, `notice.mjs`, EDPS Website Evidence Collector 5.0.0,
+  gitleaks, osv-scanner, Semgrep privacy rules): no cookie, no storage before the visitor presses a button, no
+  third-party request, on all 11 pages.
+- New pages `privacy.html` and `legal.html` (from `_src/`), linked from the Company menu, every footer and the site
+  map. A short notice under both email forms. The company legal section points to them.
+- Accessibility kept: the five pages touched were measured again with the full a11y tool set (0 everywhere,
+  Lighthouse 100, Asqatasun 0 failed); the RGAA grid and the statement now cover eleven pages. `nontext.mjs`
+  was fixed (a covered field was measured on its cover); same fix pushed to agent_qa_accessibility.
+
+Owed before the site goes live: legal identity of the publisher (name, form, capital, office, RCS/RNE, SIREN, VAT,
+phone, director of publication), privacy contact address, DPO decision, retention periods (proposals on the page),
+host and email provider with contracts and transfer safeguards, HTTPS and headers on the real host (then re-run
+`headers.mjs`, `testssl.sh`, `zap.sh`), record of processing, DPIA screening, request and breach procedures.
